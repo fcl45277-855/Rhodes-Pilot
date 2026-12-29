@@ -4,7 +4,7 @@
 
 ## 首次使用
 
-所有命令从仓库根目录执行。下文 `rp` 是 `python -B -X utf8 rhodes.py` 的简写，实际调用使用全名。先读当前目标，离线查攻略或样例路线可直接运行。
+所有命令从项目根目录执行。安装版用 `.\runtime\python.exe -E -s -B -X utf8 rhodes.py`，源码版用 `python -B -X utf8 rhodes.py`，下文简写为 `rp`。先读当前目标，离线查攻略或样例路线可直接运行。安装版首次配置或更换实例时打开 `1-setup.cmd`，无需重新安装 Python。
 
 1. `rp verify` 检查数据。需要实机时检查 `.runtime/device.json`。首次或模拟器未启动时 `rp setup --launch --install-core`。缺少 Python、MuMu、maa-cli 或资源按[安装说明](使用说明.md)定位。多实例按用户所指的实例号加 `--index N`，不猜测账号。
 2. `rp doctor` 检查 MAA 与 ADB。`rp see` 只读当前画面。确实需要打开游戏且没有其他控制者时用 `rp launch`，再观察。登录、验证码、用户亲自操作的页面交还用户，勿接收账号密码。

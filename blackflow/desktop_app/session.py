@@ -251,7 +251,9 @@ def connect(client, log):
         return
     if not status:
         root = Path.home()
-        python = root / ".arkfast/venv/Scripts/python.exe"
+        python = ROOT.parent / "runtime" / "python.exe"
+        if not python.is_file():
+            python = root / ".arkfast/venv/Scripts/python.exe"
         script = next((p for p in (ROOT.parent / "recognition/scripts/arkd.py", root / ".codex/skills/arknights-fast/scripts/arkd.py",
                                    root / ".claude/skills/arknights-fast/scripts/arkd.py") if p.is_file()), None)
         if not python.is_file() or script is None:

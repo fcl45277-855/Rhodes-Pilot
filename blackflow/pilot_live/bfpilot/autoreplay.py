@@ -40,6 +40,7 @@ import os
 import re
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable, Optional
 
 from bfpilot import emergency_ops as EM
@@ -1047,7 +1048,9 @@ class Runner:
 # 「因为这关有刺箱子，在红门下面，脚本要能识别那个此项…和先前那个打法区分开来」（手动操作偏好）)
 # ------------------------------------------------------------------------------------------------------------
 FEATURES_KEY = "user_rules.stage_features"
-ARK_PY = os.path.join(os.path.expanduser("~"), ".arkfast", "venv", "Scripts", "python.exe")
+ARK_PY = str(Path(__file__).resolve().parents[3] / "runtime" / "python.exe")
+if not os.path.isfile(ARK_PY):
+    ARK_PY = os.path.join(os.path.expanduser("~"), ".arkfast", "venv", "Scripts", "python.exe")
 PROBE_PY = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "tile_probe.py")
 PROBE_TRIES = 3
 
@@ -1063,7 +1066,7 @@ def stage_feature_checks(pd: Any, stage: Optional[str]) -> list:
 
 
 def _shot_path(text: str) -> Optional[str]:
-    m = re.search(r"shot\s+(\S+\.(?:jpg|png))", text or "")
+    m = re.search(r"\bshot[ \t]+([^\r\n]+?\.(?:jpg|png))(?=[ \t]+\(|[ \t]*\r?$)", text or "", re.M | re.I)
     return m.group(1) if m else None
 
 

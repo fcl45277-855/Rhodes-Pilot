@@ -161,7 +161,7 @@ class ArkReader:
 
     def shot(self):
         out = self.run("shot")
-        m = re.search(r"shot (\S+\.jpg)", out)
+        m = re.search(r"shot ([^\r\n]+?\.jpg)(?=[ \t]+\(|[ \t]*\r?$)", out, re.M | re.I)
         return m.group(1) if m else None
 
     # v2 frame capture: `cards; shot` / `see; shot` in ONE request.  arkd sets `dirty` once at the start of a
@@ -177,5 +177,5 @@ class ArkReader:
 
 
 def shot_path(text):
-    m = re.search(r"^shot (\S+\.(?:jpg|png))", text or "", re.M)
+    m = re.search(r"^shot ([^\r\n]+?\.(?:jpg|png))(?=[ \t]+\(|[ \t]*\r?$)", text or "", re.M | re.I)
     return m.group(1) if m else None

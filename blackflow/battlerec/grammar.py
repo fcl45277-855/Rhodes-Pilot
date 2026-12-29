@@ -85,7 +85,7 @@ IGNORE = re.compile(r"^(精英/BOSS能力|追猎时会来|可能随机出1只|�
                     r"行\d+\s|[０-９⑩⑪⑫⑬⑭⑮]+$|换技能:|"
                     # ark round 10-12 (2026-11-11): own DP clock line + drag/facing states; battlerec keeps its own clock
                     r"战斗时间≈|部署中·拖卡|部署中·选朝向|关卡物件)")   # ark #12: stage objects (宝箱位) line
-SHOT = re.compile(r"^shot (?P<path>\S+\.(?:jpg|png))", re.M)
+SHOT = re.compile(r"^shot (?P<path>[^\r\n]+?\.(?:jpg|png))(?=[ \t]+\(|[ \t]*\r?$)", re.M | re.I)
 # module switch (ark #68, 2026-11-15): the `召唤物卡:` segment of the bar line is read card by card (` ; ` between
 # cards: the old parser kept only the first card), `没认出是哪种(…)×5` is an unnamed card (it used to come out as a card
 # named `一次编队页)`), and `(本关给的装置)` is a stage device (owner None, stage_device True) instead of owner `本关给`

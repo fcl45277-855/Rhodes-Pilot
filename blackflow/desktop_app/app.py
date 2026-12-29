@@ -166,6 +166,9 @@ def load_squads(db: Path = DB_PATH) -> tuple[list[str], dict[str, str], str]:
 
 def console_python() -> str:
     """The interpreter for session.py: python.exe next to pythonw.exe so stdout is a real pipe."""
+    bundled = ROOT.parent / "runtime" / "python.exe"
+    if bundled.is_file():
+        return str(bundled)
     exe = Path(sys.executable)
     if exe.name.lower() == "pythonw.exe":
         cand = exe.with_name("python.exe")
@@ -1750,7 +1753,9 @@ def diagnostics(backend: "Backend", live_state: Path = LIVE_STATE, session_py: P
     names, _desc, warn = load_squads()
     yield "db", not warn, warn or f"{DB_PATH.name} · {len(names)} 个分队"
     yield "config", PILOT_CONFIG.is_file(), str(PILOT_CONFIG) if PILOT_CONFIG.is_file() else f"缺少 {PILOT_CONFIG}"
-    vpy = ARKFAST / "venv" / "Scripts" / "python.exe"
+    vpy = ROOT.parent / "runtime" / "python.exe"
+    if not vpy.is_file():
+        vpy = ARKFAST / "venv" / "Scripts" / "python.exe"
     yield "arkfast", vpy.is_file(), str(vpy) if vpy.is_file() else "缺少 ~/.arkfast/venv。请先运行 1-setup.cmd。"
     script = next((p for p in (ROOT.parent / "recognition/scripts/arkd.py", Path.home() / ".codex/skills/arknights-fast/scripts/arkd.py",
                                Path.home() / ".claude/skills/arknights-fast/scripts/arkd.py") if p.is_file()), None)

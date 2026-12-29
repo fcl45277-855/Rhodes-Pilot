@@ -16,7 +16,9 @@ import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VENV_PY = os.path.join(os.path.expanduser("~"), ".arkfast", "venv", "Scripts", "python.exe")
+VENV_PY = os.path.join(os.path.dirname(os.path.dirname(HERE)), "runtime", "python.exe")
+if not os.path.isfile(VENV_PY):
+    VENV_PY = os.path.join(os.path.expanduser("~"), ".arkfast", "venv", "Scripts", "python.exe")
 WORKER = os.path.join(HERE, "vision_worker.py")
 REVIEW = os.path.join(HERE, "review.py")
 BELOW_NORMAL, NO_WINDOW = 0x4000, 0x08000000

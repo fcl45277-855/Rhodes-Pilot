@@ -15,7 +15,8 @@ import venv
 ROOT = Path(__file__).resolve().parent
 HOME = Path.home()
 ARK = HOME / ".arkfast"
-PY = ARK / "venv/Scripts/python.exe"
+BUNDLED = ROOT / "runtime/python.exe"
+PY = BUNDLED if BUNDLED.is_file() else ARK / "venv/Scripts/python.exe"
 BF = ROOT / "blackflow"
 LIVE = BF / "pilot_live/state/run_state.json"
 LOCAL = ROOT / ".runtime"
@@ -37,6 +38,19 @@ def save(path, data):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     Path(f.name).replace(path)
+
+
+if PY == BUNDLED:
+    os.environ.update(PYTHONNOUSERSITE="1", PYTHONUTF8="1")
+    for key in ("PYTHONPATH", "PYTHONHOME"):
+        os.environ.pop(key, None)
+    try:
+        options = read(LOCAL / "installed.json")
+        for key in ("MAA_AGENT_CLI", "MAA_AGENT_DATA_DIR", "MAA_DATA_DIR", "MUMU_MANAGER"):
+            if isinstance(options.get(key), str) and Path(options[key]).exists():
+                os.environ.setdefault(key, options[key])
+    except (AttributeError, OSError, ValueError):
+        pass  # The setup shortcut can rebuild a damaged configuration.
 
 
 def record_default():
@@ -66,7 +80,8 @@ def manager():
 
 
 def devices(exe):
-    raw = subprocess.check_output([exe, "info", "-v", "all"], timeout=20)
+    raw = subprocess.check_output([exe, "info", "-v", "all"], timeout=20,
+                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     data = json.loads(raw.decode("utf-8-sig", errors="replace"))
     return [data] if "index" in data else [v for v in data.values() if isinstance(v, dict) and "index" in v]
 
@@ -130,6 +145,8 @@ def setup(args):
     probe = [PY, "-c", "import maa, cv2, numpy, PIL, tkinter; from maa.controller import AdbController; "
              "from importlib.metadata import version; assert version('maafw').lower().removeprefix('v') == '5.14.3'"]
     if subprocess.run(probe, stderr=subprocess.DEVNULL).returncode:
+        if PY == BUNDLED:
+            raise SystemExit("安装目录里的运行环境不完整，请重新运行安装包。")
         subprocess.run([PY, "-m", "pip", "install", "-r", ROOT / "requirements.txt"], check=True)
         subprocess.run(probe, check=True)
     config.update(adb=str(adb), address=address, maa_resource=list(dict.fromkeys(

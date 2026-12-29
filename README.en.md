@@ -1,12 +1,22 @@
 # Rhodes Pilot | AI decision-making for BlackFlow in Arknights
 
+**[Download the Windows x64 installer](https://github.com/fcl45277-855/Rhodes-Pilot/releases/latest/download/Rhodes-Pilot-Setup-x64.exe)** · [Release notes and SHA256SUMS.txt](https://github.com/fcl45277-855/Rhodes-Pilot/releases/latest) · [中文](README.md)
+
 **Is a shop worth triggering a hunt?** Rhodes Pilot reads the map, compares connected routes and weighs available moves, parts and collectible opportunities against your target ending. An MCP agent can choose routes, handle events, shop and recruit. Combat stays with the player except for approved first-floor replays that match the current conditions.
 
 The game interface and guide notes are in Chinese. You can try the guide search and route planner without an emulator.
 
+## Install on Windows 10 or 11
+
+Run `Rhodes-Pilot-Setup-x64.exe` as your regular user. It installs under `%LOCALAPPDATA%\Programs\Rhodes Pilot` with its own Python, recognition libraries and MCP tools. No system Python, Git or administrator rights are required. The installer is unsigned. Compare its SHA-256 hash with the file on the same release before running it.
+
+For offline use, open **Rhodes Pilot → 攻略库** in the Start menu. To play, install the Chinese game client in [MuMu 12](https://mumu.163.com/), log in and enable local ADB connections. Launch **Rhodes Pilot** from the desktop. Choose your instance if several are available. If prompted, browse to `MuMuManager.exe`. Setup reuses compatible local resources or downloads and verifies about 300 MB of components from GitHub. It connects to MuMu and opens the app without starting a run. Choose **Rhodes Pilot → 重新配置** in the Start menu to change instances.
+
+The installer leaves your saves in place on uninstall. To use the commands below, open PowerShell in the installation folder and replace `python` with `.\runtime\python.exe`.
+
 ## Try it offline
 
-Use Python 3.11 or later with SQLite FTS5. Open a terminal in the extracted folder. To browse the guide library locally, run `python -X utf8 rhodes.py library`. You can also ask a question or plan a route from the command line.
+For a [source checkout](https://github.com/fcl45277-855/Rhodes-Pilot/archive/refs/heads/main.zip), use Python 3.11–3.13 with SQLite FTS5. Open a terminal in the extracted folder. To browse the guide library locally, run `python -X utf8 rhodes.py library`. You can also ask a question or plan a route from the command line.
 
 ```powershell
 python -X utf8 rhodes.py ask "一层离店必须留 20 锭吗？" --squad 文明开化分队 --ending I --floor 1
@@ -31,7 +41,9 @@ The desktop app starts with built-in rules. To choose a model served on your mac
 
 ## Play on MuMu
 
-Enable ADB in MuMu, sign into the Chinese game client and install 64-bit Python with Tk. Daily tasks and Copilot jobs require [maa-cli](https://github.com/MaaAssistantArknights/maa-cli) and MaaCore. Run `1-setup.cmd` to check the installation. Open `2-start.cmd` for the BlackFlow desktop app.
+If you use a source checkout, install 64-bit Python with Tk and [maa-cli](https://github.com/MaaAssistantArknights/maa-cli). After enabling ADB and signing into the game in MuMu, run `1-setup.cmd` to configure the environment. Open `2-start.cmd` for the BlackFlow desktop app.
+
+The Windows app generates `.runtime/codex-mcp.toml` and `.runtime/mcp-client.json` on first launch. To connect an external MCP client, add the `rhodes` entry to your existing client configuration.
 
 To use a coding agent, open this folder in the agent and ask it to follow [AGENTS.md](AGENTS.md) for your task. Your agent provides the language model. You can start with a fresh chat and use the CLI directly or [configure the optional MCP stdio server](使用说明.md). Custom UI workflows can resume after an interruption.
 
