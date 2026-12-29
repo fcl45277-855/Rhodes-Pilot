@@ -1,28 +1,73 @@
 """Optional local MCP stdio server. All game actions go through rhodes.py."""
 from pathlib import Path
+from functools import wraps
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 from typing import Literal
 from uuid import uuid4
 
 from mcp.server.fastmcp import FastMCP, Image
 from pydantic import BaseModel, ConfigDict, Field
+from pydantic_core import to_json
 
 from rhodes import ROOT, LOCAL, LIVE, read, save
 
 server = FastMCP("Rhodes Pilot", instructions=(
     "日常先用 connect_maa 和 maa_catalog 了解本机能力，整套或自选用 maa_daily，其他 MAA 任务用 maa_queue。"
     "先预览，执行时传 execute=true。等 job_status 返回 run_id 后用 maa_operation 的 poll 检查子任务与画面。"
-    "接管前用 decision_status 检查会话绑定。黑流默认由你决策。每步用 game_actions 读取工具、局面、候选和攻略，"
-    "用 call_game_action 提交本轮工具名和编号。用 audit_run 或 job_status 核对执行结果，没收到请求时不能猜选项。"
+    "接管前用 decision_status 检查会话绑定。黑流默认由你决策。优先复用返回的 next，缺少本轮请求时用 game_actions 等待。"
+    "同页购买或匹配确认用 call_game_batch，其余用 call_game_action 提交本轮工具名和编号并传 wait_seconds=15。"
+    "用 audit_run 或 job_status 核对执行结果，没收到请求时不能猜选项。"
     "查攻略先用 ask_guide。结合返回的资料和当前局面回答，用 [编号] 注明出处。"
     "问打法不代表授权操作。执行任务前先看画面，核对游戏结算后才能报告通关。"
     "页面看不清、玩家接管或资源不足时暂停。不自动放弃、付费或重发结果不明的动作。"))
 Ending = Literal["I", "II", "III", "IV"]
 JOBS = LOCAL / "mcp"
+
+
+def _turn_tool(fn):
+    """Keep dictionary results for Python. Send the same JSON without MCP's nested indentation."""
+    @wraps(fn)
+    def wire(*args, **kwargs):
+        return to_json(fn(*args, **kwargs), fallback=str).decode("utf8")
+    server.tool(structured_output=False)(wire)
+    return fn
+
+
+def _first_turn(process, old_id):
+    """A pilot may be blocked on its first request before the launch grace period ends."""
+    from guide import game_tools, session_state, turn_view
+    deadline = time.monotonic() + 4
+    while (remaining := deadline - time.monotonic()) > 0:
+        try:
+            process.wait(min(.05, remaining))
+            return None
+        except subprocess.TimeoutExpired:
+            pass
+        try:
+            request = game_tools.available()
+            if (not request.get("waiting") or request["id"] == old_id or request.get("preview_only")):
+                continue
+            state = read(LIVE)
+            active = state.get("flags", {}).get(session_state.KEY) or {}
+            session = request.get("session") or {}
+            session_state.check(active, state.get("run_id"))
+            if (active["mode"] == "agent" and active["host"] == session_state.host_stamp(active["id"])
+                    and not state.get("ended") and request.get("run_id")
+                    and request["run_id"] == state.get("run_id") == session.get("run_id")
+                    and session.get("id") and session["id"] == active.get("id")):
+                return turn_view.compact(request)
+            # The first step may not have been checkpointed yet. Do not
+            # attribute a different game's turn to this job.
+            return None
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            # Preserve the job receipt even on an unreadable or foreign turn.
+            return None
+    return None
 
 
 def invoke(*args):
@@ -31,10 +76,23 @@ def invoke(*args):
     folder = JOBS / key
     folder.mkdir(parents=True)
     save(folder / "request.json", list(args))
+    launch = args[0] in ("start", "resume")
+    if launch:
+        from guide.decisions import folder as mailbox
+        try:
+            old_id = read(mailbox() / "current.json").get("id")
+        except (ValueError, OSError, AttributeError):
+            old_id = None
     with (folder / "output.log").open("wb") as log:
-        p = subprocess.Popen([sys.executable, "-B", "-X", "utf8", str(ROOT / "agent_worker.py"), key],
+        p = subprocess.Popen([sys.executable, "-u", "-B", "-X", "utf8", str(ROOT / "agent_worker.py"), key],
                              cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if launch:
+        first = _first_turn(p, old_id)
+        result = job_status(key)
+        if first and result["exit_code"] is None:
+            result["next"] = first
+        return result
     try:
         p.wait(4)
     except subprocess.TimeoutExpired:
@@ -158,7 +216,7 @@ def list_decision_models(port: int=11434) -> dict:
     return {"port":port,"models":list_models(port)}
 
 
-@server.tool()
+@_turn_tool
 def blackflow(action: Literal["navigate","start","pause","resume"], squad: str="文明开化分队",
               ending: Ending="I", difficulty: str="auto", bank: Literal["guide","reserve","off"]="guide",
               auto_replay: bool=True, record: bool | None=None,
@@ -225,7 +283,7 @@ def game_latency(steps: int=200) -> dict:
     return current(ROOT, steps)
 
 
-@server.tool()
+@_turn_tool
 def game_actions(wait_seconds: int=0, focus: bool=False) -> dict:
     """Read this turn, costs, choices and evidence. focus shortens history for events and recruitment only. Apply view.defaults. pending_decision returns the full copy. Wait 0–30s."""
     from guide.game_tools import available
@@ -233,7 +291,7 @@ def game_actions(wait_seconds: int=0, focus: bool=False) -> dict:
     return (turn_view.focus if focus else turn_view.compact)(available(wait_seconds))
 
 
-@server.tool()
+@_turn_tool
 def call_game_action(id: str, tool: str, choice: str, why: str, cite: int, wait_seconds: int=0, focus: bool=False) -> dict:
     """Choose once. The pilot verifies matching event, recruitment and trade confirmations. Check next or audit_run. focus shortens event or recruitment results."""
     from guide.game_tools import perform
@@ -244,7 +302,7 @@ def call_game_action(id: str, tool: str, choice: str, why: str, cite: int, wait_
     return accepted
 
 
-@server.tool()
+@_turn_tool
 def find_recruits(id: str, names: list[str], why: str, cite: int, max_pages: int=4, focus: bool=True, direction: str="forward") -> dict:
     """Scan up to 6 pages of the current recruit list. Use direction='back' to return toward higher rarities. Stops on named or temporary cards, ambiguity, repeated page or change. No recruitment or hope spent. Choose from next."""
     from guide.recruit_scan import find
@@ -254,7 +312,7 @@ def find_recruits(id: str, names: list[str], why: str, cite: int, max_pages: int
     return result
 
 
-@server.tool()
+@_turn_tool
 def recruit_free_boost(id: str, name: str, why: str, cite: int, max_pages: int=4, focus: bool=True) -> dict:
     """Search and commit the named operator on a collectible boost voucher only. Consumes this boost, never spends hope. Stops on unexpected feedback. Verify the result in next."""
     from guide import recruit_scan, turn_view
@@ -263,7 +321,7 @@ def recruit_free_boost(id: str, name: str, why: str, cite: int, max_pages: int=4
     return result
 
 
-@server.tool()
+@_turn_tool
 def call_game_batch(id: str, choices: list[str], why: str, cite: int, reserve: int=0, focus: bool=False) -> dict:
     """Submit same-page buy or sell IDs together with an ingot reserve, or one event, node or recruit ID and its matching confirmation. Check feedback. Never retry uncertain actions."""
     from guide.action_batch import execute
@@ -273,14 +331,14 @@ def call_game_batch(id: str, choices: list[str], why: str, cite: int, reserve: i
     return result
 
 
-@server.tool()
+@_turn_tool
 def pending_decision(wait_seconds: int=0) -> dict:
     """Read one current request including map, inventory, alternatives and numbered evidence."""
     from guide.decisions import pending
     return pending(wait_seconds)
 
 
-@server.tool()
+@_turn_tool
 def answer_decision(id: str, choice: str, why: str, cite: int, wait_seconds: int=0) -> dict:
     """Choose exactly one listed option or STOP. Give a short reason and a 1-based reference number."""
     from guide.decisions import turn

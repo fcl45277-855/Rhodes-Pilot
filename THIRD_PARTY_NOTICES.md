@@ -12,6 +12,8 @@ Rhodes Pilot is an independent community tool. The archive excludes the game cli
 
 ## Windows installer
 
+Local GPU calibration uses ONNX, ONNX Runtime DirectML, pyclipper and their dependencies. The installer contains the runtime libraries and their package notices. It generates the optimized models locally from the user's recognition resources.
+
 The Windows release bundles CPython 3.13.18 from [python-build-standalone](https://github.com/astral-sh/python-build-standalone), Tcl/Tk and the [pinned Python dependencies](installer/requirements-app.txt), including MaaFramework, Pillow, NumPy, OpenCV and the MCP Python SDK. See `runtime/LICENSE.txt` and the individual package notices under `runtime/Lib/site-packages`, including their `.dist-info` directories. The installer is built with [Inno Setup](https://jrsoftware.org/isinfo.php).
 
 On first use, the application checks for compatible local resources. If needed, it downloads [maa-cli 0.7.5](https://github.com/MaaAssistantArknights/maa-cli/releases/tag/v0.7.5) and [MaaCore 6.22.0 with recognition resources](https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/tag/v6.22.0) from their upstream releases. The [setup code](installer/maa_bundle.py) lists the source URLs and verifies SHA-256 hashes before extraction. These downloads are separate from the installer.

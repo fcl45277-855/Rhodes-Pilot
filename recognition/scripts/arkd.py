@@ -677,6 +677,12 @@ class Engine:
         # answer. Compare all channels at native resolution, including odd rows.
         if old.shape != (H, W, 3) or new.shape != old.shape:
             return None
+        # The full comparison below rejects changes in >20 distinct blocks.
+        # A single changed pixel in each of 21 blocks already proves that.
+        # Sparse sampling may only force a full read, never authorize reuse.
+        if not ignore and np.count_nonzero(np.any(
+                old[60::120, 80::160] != new[60::120, 80::160], axis=2)) > 20:
+            return None
         delta = cv2.absdiff(old, new)
         d = cv2.bitwise_not(cv2.inRange(delta, (0, 0, 0), (0, 0, 0)))
         for ix, iy, iw, ih in ignore:
@@ -743,7 +749,9 @@ class Engine:
             self.stats["ocr_ms"] += (time.perf_counter() - t) * 1000
             return words
         memo = self._ocr_memo
-        if memo is not None and np.array_equal(memo[0], img):
+        if (memo is not None and memo[0].shape == img.shape
+                and np.array_equal(memo[0][::120, ::160], img[::120, ::160])
+                and np.array_equal(memo[0], img)):
             self.stats["ocr_reuse"] += 1
             words = [w.copy() for w in memo[1]]
             if img is self.frame:
@@ -1030,6 +1038,38 @@ class Engine:
         return (time.perf_counter() - t0) * 1000
 
     # ---- scene hint -------------------------------------------------------
+    def _scene_template(self, img, rule):
+        """Cache only exact BGR matches for the small fixed scene controls."""
+        import numpy as np
+        files = tuple(rule["tpl"])
+        threshold = rule.get("th", .85)
+        roi = tuple(rule.get("roi", (0, 0, W, H)))
+        x, y, w, h = roi
+        if w*h > 100000 or img is None:
+            return self.match(img, files, [threshold]*len(files), roi)
+        if not hasattr(self, "_scene_cache"):
+            self._scene_cache = {}
+        key = files, threshold, roi
+        region = img[y:y+h, x:x+w]
+        old = self._scene_cache.get(key)
+        if old is not None and np.array_equal(region, old[0]):
+            return old[1]
+        result = self.match(img, files, [threshold]*len(files), roi)
+        self._scene_cache[key] = region.copy(), result
+        return result
+
+    def _fixed_controls(self, img):
+        icons = self.widgets(img)
+        # The caller joins this worker before scene classification. Never
+        # open files on the worker or prefetch user-defined large searches.
+        loaded = getattr(getattr(self, "nodes", None), "_img", {})
+        for rule in getattr(self, "scenes", ()):
+            if (rule.get("name") in ("in_battle", "quick_menu", "loading") and rule.get("tpl")
+                    and rule.get("roi") and rule["roi"][2]*rule["roi"][3] <= 100000
+                    and all(f in loaded for f in rule["tpl"])):
+                self._scene_template(img, rule)
+        return icons
+
     def scene(self, img, words):
         blob = "\n".join(w["n"] for w in words)
         if "快捷编队" in blob and _team_transition(words):
@@ -1049,7 +1089,7 @@ class Engine:
                     if hits < rule.get("re_min", 1):
                         continue
                 if rule.get("tpl"):
-                    if not self.match(img, rule["tpl"], [rule.get("th", 0.85)] * len(rule["tpl"]), rule.get("roi", (0, 0, W, H))):
+                    if not self._scene_template(img, rule):
                         continue
                 if rule["name"] in ("rogue_main", "rogue_difficulty", "rogue_squad_pick", "rogue_summary", "home"):
                     # a page that only shows between runs: what scout / mapscan looked at on a floor belongs to the
@@ -1439,6 +1479,75 @@ class Runner:
         except arkbattle.BattleFail as f:
             raise Fail(str(f))
 
+    @staticmethod
+    def _destination_check(words, cmds):
+        """A hint for a terminal read, never a target for an input.
+
+        Return the inert artwork rectangle and the OCR markers expected after
+        a specific transition. The first marker must be NEW at this location.
+        """
+        if not cmds or cmds[0] != "quiet" or cmds[-1] not in ("ready 5", "ready 8"):
+            return
+        tap = re.fullmatch(r"tap (\d+),(\d+)", cmds[-2])
+        if not tap:
+            return
+        tx, ty = map(int, tap.groups())
+        points = [(w["t"], w["x"] + w["w"]//2, w["y"] + w["h"]//2)
+                  for w in words if w.get("s", 0) >= .8]
+
+        def near(label, x, y):
+            return any(t == label and abs(cx-x) <= 10 and abs(cy-y) <= 8 for t,cx,cy in points)
+
+        if (len(cmds) == 4 and cmds[1] in ("expect 确认购买", "expect 确认出售")
+                and abs(tx-985) < 10 and abs(ty-492) < 10 and near(cmds[1][7:], tx, ty)):
+            # The shopkeeper animates independently of the two rows of goods.
+            return (0, 100, 286, 402), (((1138,116,71,37), "购买"), ((992,115,74,38), "售卖"))
+        if len(cmds) == 3 and abs(ty-541) < 7 and near("收下", tx, ty):
+            leaves = [x for t,x,y in points if t == "直接离开" and abs(y-413) <= 7]
+            if len(leaves) != 1 or tx >= leaves[0]:
+                return
+            if any("招募券" in t and abs(x-tx) < 12 and abs(y-352) < 9 for t,x,y in points):
+                return (0, 85, 300, 640), (((1113,655,134,43), "确认招募"), ((930,658,80,39), "放弃"))
+            # Exactly one reward disappeared. All names, counts, buttons,
+            # roster and HUD remain inside the compared region.
+            if any(abs(leaves[0]-x) <= 6 for x in (704, 970, 1232)):
+                return (0, 90, 1280, 308), (((leaves[0]-265-55,391,110,44), "直接离开"),
+                                            ((113,520,86,43), "收下"))
+        story = cmds == ["quiet", "tap 640,600", "ready 8"]
+        confirmed = (len(cmds) == 4 and cmds[1] == "wait 确定这么做 2" and 1180 <= tx <= 1206
+                     and any(near(t, tx, ty-51) for t in ("确定这么做？", "确定这么做?")))
+        if story or confirmed:
+            # The encounter title shifts 169 px when the choices slide
+            # into view, and back again when the result replaces them.
+            names = [(t,x,y) for t,x,y in points if re.fullmatch(r"[\u4e00-\u9fff]{2,7}", t)
+                     and 448 <= y <= 523 and abs(x - (311 if story else 142) - 14*len(t)) < 10]
+            if len(names) == 1:
+                title, x, y = names[0]
+                x += -169 if story else 169
+                w = 14 * len(title) + 9
+                # Choices have a visible HUD. Result prose has no HUD.
+                return (0, 88, 740, 423), (((x-w,y-21,2*w,43), title),
+                                           ((170,4,91,28), "目标生命值" if story else ""))
+
+    @staticmethod
+    def _destination_still(anchor, frame, artwork):
+        """Compare every pixel outside the illustration, including dim prices."""
+        import cv2
+        if anchor.shape != (720, 1280, 3) or frame.shape != anchor.shape:
+            return False
+        x1, y1, x2, y2 = artwork
+        delta = cv2.absdiff(anchor, frame)
+        delta[y1:y2, x1:x2] = 0
+        return cv2.minMaxLoc(delta.reshape(720, -1))[1] <= 5
+
+    def _destination_visible(self, frame, markers):
+        try:
+            roi, title = markers[0]
+            return (all(self.e.ocr_line(frame, box).strip() == label for box, label in markers)
+                    and self.e.ocr_line(self.e.pre_tap, roi).strip() != title)
+        except Exception:
+            return False
+
     def wait_ready(self, max_s=8.0, change_wait=3.0, stable=0.4):
         """After a tap that opens another page, wait until that page is really there — instead of a fixed `sleep`.
         1) the screen must differ from the frame before the tap by more than a button highlight (in the roguelike a
@@ -1480,6 +1589,8 @@ class Runner:
         intro = self._intro and ref is not None and not e.widget("skip", e.pre_tap)
         last_skip = None
         destination = self._opening_destination if inspect_ui else None
+        check = getattr(self, "_destination", None) if inspect_ui and getattr(e, "dp_clock", None) is None else None
+        anchor, anchor_samples = None, 0
         list_anchor = None
         list_samples = 0
         while True:
@@ -1563,6 +1674,20 @@ class Runner:
                     plateau_samples += 1
                     if plateau_samples >= 3 and now - plateau_time >= .16 and now - t0 >= .32:
                         early = True
+            # On these known pages an animated illustration can continually
+            # invalidate a whole-screen plateau. Keep the original timing
+            # checks and require a new, matching destination control as well.
+            if check and changed and not early and now-t0 >= .15:
+                if cur.mean() < 25 or cur.std() < 24 or (np.abs(cur-ref) > 14).mean() < .07:
+                    anchor, anchor_samples = None, 0
+                elif anchor is None or not self._destination_still(anchor, f, check[0]):
+                    anchor, anchor_time, anchor_samples = f.copy(), now, 1
+                else:
+                    anchor_samples += 1
+                    if anchor_samples >= 3 and now-anchor_time >= .16 and now-t0 >= .32:
+                        if not e.widget("loading", f) and self._destination_visible(f, check[1]):
+                            early, quiet = True, now
+                        check = None
             if not changed and now - t0 >= change_wait:
                 why = "no change"
                 break
@@ -1590,6 +1715,7 @@ class Runner:
                 quiet = None
                 inspect_ui = False
                 destination = None
+                check = None
                 still_frame, samples, fast = None, 0, False
             if now - t0 >= max_s:
                 break
@@ -1684,29 +1810,35 @@ class Runner:
         """Overlap OpenCV widget matching with full OCR on the very same frame.
 
         Capture, MAA and controller access stay on the caller. Never prefetch
-        another frame. Join even on failure so no worker can outlive this dump.
+        another frame. Join even on failure before the engine can be reused.
         """
         e = self.e
         start = time.perf_counter()
         img = e.frame
-        pending = (isinstance(e, Engine) and getattr(e, "fast_ocr", None) is not None
+        pending = (isinstance(e, Engine) and (getattr(e, "fast_ocr", None) is not None
+                                             or getattr(e, "tasker", None) is not None)
                    and not e.dirty and e.words is None and getattr(e, "dp_clock", None) is None
                    and all(f in e._gray_tpl for files, _, _ in WIDGETS.values() for f in files))
         icons = None
         if pending:
             from concurrent.futures import ThreadPoolExecutor
-            with ThreadPoolExecutor(max_workers=1, thread_name_prefix="ui-icons") as pool:
-                try:
-                    future = pool.submit(e.widgets, img)
-                except RuntimeError:  # thread unavailable, keep the original serial read
-                    future = None
+            try:
+                if not hasattr(e, "_controls_pool"):
+                    e._controls_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ui-icons")
+                future = e._controls_pool.submit(e._fixed_controls, img)
+            except RuntimeError:  # thread unavailable, keep the original serial read
+                future = None
+            try:
                 frame, words = e.screen()
                 ocr_done = time.perf_counter()
-                if future is not None and frame is img and e.frame is img:
+            finally:
+                if future is not None:
                     try:
                         icons = future.result()
                     except Exception as exc:
                         log("concurrent icon read failed, reading on the caller:", exc)
+            if frame is not img or e.frame is not img:
+                icons = None
         else:
             _, words = e.screen()
             ocr_done = time.perf_counter()
@@ -1782,7 +1914,9 @@ class Runner:
             t_ = time.perf_counter()
             self.atlas(self._atlas_scene, words, len(rows) + 3)
             e.last_timing["atlas"] = time.perf_counter() - t_
-            if (self._atlas_scene.startswith("rogue") and not e.dry and e.frozen is None
+            event_result = (self._atlas_scene == "unknown"
+                            and any(line.startswith("事件引子/结果页:") for line in extra))
+            if ((self._atlas_scene.startswith("rogue") or event_result) and not e.dry and e.frozen is None
                     and e.words is words and not e.dirty):
                 e._previous_ui = (e.frame.copy(), [d.copy() for d in words])
         self.dumped = True
@@ -1800,16 +1934,28 @@ class Runner:
                 return
             sig = hashlib.md5((scene + "|" + "|".join(keys)).encode("utf-8")).hexdigest()[:10]
             d = HOME / "atlas"
-            d.mkdir(parents=True, exist_ok=True)
-            if any(d.glob(f"*_{sig}.jpg")):
+            # The image archive is for diagnostics only. A descriptor hit never
+            # substitutes for OCR or a capture in the live decision pipeline.
+            known = getattr(e, "_atlas_files", {})
+            existing = known.get(sig)
+            if existing is not None and existing.parent == d and existing.is_file():
                 return
-            for old in sorted(d.glob("*.jpg"))[:-500]:
+            d.mkdir(parents=True, exist_ok=True)
+            # One enumeration, even when adding a new screen after a transition.
+            with os.scandir(d) as entries:
+                names = [p.name for p in entries if p.name.lower().endswith(".jpg") and p.is_file()]
+            known = e._atlas_files = {name[-14:-4]: d / name for name in names if name[-15:-14] == "_"}
+            if sig in known:
+                return
+            for name in sorted(names)[:-500]:
+                old = d / name
                 old.unlink(missing_ok=True)
                 old.with_suffix(".txt").unlink(missing_ok=True)
             stem = d / f"{time.strftime('%m%d_%H%M%S')}_{scene}_{sig}"
             ok, buf = cv2.imencode(".jpg", e.frame, [cv2.IMWRITE_JPEG_QUALITY, 75])
             stem.with_suffix(".jpg").write_bytes(buf.tobytes())
             stem.with_suffix(".txt").write_text("\n".join(self.out[-nlines:]), encoding="utf-8")
+            known[sig] = stem.with_suffix(".jpg")
         except Exception as ex:
             log("atlas error", ex)
 
@@ -2803,7 +2949,9 @@ class Runner:
                                                 and i == len(cmds) - 1 and cmds[0] == "quiet"
                                                 and cmds[i].startswith("ready ") and not optional)
                     self._opening_destination = None
+                    self._destination = None
                     if self._rogue_terminal:
+                        self._destination = self._destination_check(previous[1], cmds)
                         labels = {w.get("t") for w in previous[1]}
                         if (cmd in ("drag 1000,467 300,467", "drag 300,467 1000,467",
                                     "drag 900,467 200,467", "drag 400,467 1100,467") and "选择分队" in labels

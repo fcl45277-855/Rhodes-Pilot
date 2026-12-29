@@ -57,6 +57,61 @@ def selected_instance(items, saved, manager, repair=False):
         return next((str(x["index"]) for x in items if str(x["index"]) == saved.get("index")), None)
 
 
+def prepare_gpu(env, report, repair=False):
+    """Calibrate once per model revision. Optional GPU setup must never block normal OCR."""
+    base = LOCAL / "fastocr"
+    receipt, marker = base / "automatic.json", base / "enabled.json"
+    script = ROOT / "scripts/setup_fast_ocr.py"
+    resource = Path(env["MAA_DATA_DIR"]) / "resource"
+    if (os.getenv("ARKFAST_FAST_OCR") == "0" or (base / "disabled").exists()):
+        return "已关闭显卡加速，使用原生识别。"
+    def verified_device():
+        try:
+            device = rhodes.read(marker).get("device")
+            if (type(device) is int and device >= 0 and (base / "top1.onnx").is_file()
+                    and (base / "portraits.onnx").is_file()):
+                return device
+        except (ValueError, OSError, AttributeError):
+            pass
+        return None
+
+    try:
+        files = [resource / "PaddleOCR" / name for name in
+                 ("det/inference.onnx", "rec/inference.onnx", "rec/keys.txt")]
+        key = [str(resource), sys.implementation.cache_tag]
+        for path in [*files, script, script.with_name("portrait_bounds.py"), ROOT / "recognition/scripts/fastocr.py"]:
+            stat = path.stat()
+            key.extend([stat.st_size, stat.st_mtime_ns])
+        try:
+            previous = rhodes.read(receipt)
+        except (ValueError, OSError):
+            previous = {}
+        if not repair and isinstance(previous, dict) and previous.get("key") == key:
+            if (device := verified_device()) is not None:
+                return f"已配置文字与头像加速，显卡 {device}。"
+            if previous.get("enabled") is False:
+                return "使用原生识别。可从开始菜单「重新配置」重试显卡测试。"
+        report("正在离线测试各显卡的文字与头像识别速度，首次配置最多约一分钟…")
+        marker.unlink(missing_ok=True)
+        device = None
+        try:
+            subprocess.run([PY, *OPTIONS, script, "--auto", "--resource", resource],
+                           cwd=ROOT, creationflags=HIDDEN, timeout=65, capture_output=True,
+                           check=True, env={**os.environ, **env})
+            device = verified_device()
+            if device is None:
+                raise ValueError("未生成有效的显卡配置")
+            status = f"文字与头像自检通过，已选择显卡 {device}。"
+        except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
+            marker.unlink(missing_ok=True)
+            status = "显卡测试未通过，已使用原生识别。可从开始菜单「重新配置」重试。"
+        rhodes.save(receipt, {"key": key, "enabled": device is not None, "status": status})
+        return status
+    except OSError:
+        env["ARKFAST_FAST_OCR"] = "0"
+        return "无法配置显卡，本次使用原生识别。"
+
+
 def configure(manager, index, env, report):
     report("正在连接 MuMu 并检查识别资源，首次启动模拟器可能需要两分钟…")
     cmd = [PY, *OPTIONS, ROOT / "rhodes.py", "setup", "--launch", "--index", index,
@@ -133,13 +188,14 @@ class Launcher:
             report("正在检查识别组件。首次安装最多需从 GitHub 下载约 300 MB。")
             env = maa_bundle.prepare(ROOT, report)
             env["MUMU_MANAGER"] = str(self.manager)
+            gpu = prepare_gpu(env, report, self.repair)
             item = next((x for x in items if str(x["index"]) == index), {})
             address = "127.0.0.1:" + str(item.get("adb_port", ""))
             if (self.repair or not item.get("is_android_started") or saved != {**env, "index": index}
                     or not (LOCAL / "maa/profiles/default.json").is_file()
                     or not self.connected(address, env)):
-                configure(self.manager, index, env, report)
-            report("配置完成，正在打开助手…")
+                configure(self.manager, index, env, lambda message: report(gpu + "\n" + message))
+            report(gpu + "\n配置完成，正在打开助手…")
             start_desktop(env)
             self.events.put(("done", None))
         except Exception as error:

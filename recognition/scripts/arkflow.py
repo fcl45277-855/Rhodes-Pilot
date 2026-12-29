@@ -918,7 +918,7 @@ def _box_gap(cols, have):
 
 
 def _box_pause(r, before, limit):
-    """Wait for changed cards to settle. Always perform the fresh box OCR afterwards."""
+    """Return the second of two identical post-transition samples, or require a new capture."""
     if before is None or not hasattr(r.e, "cap"):
         r.breathe(limit)
         return
@@ -934,11 +934,12 @@ def _box_pause(r, before, limit):
         r.breathe(min(delay, remaining))
         if remaining <= delay:
             break
-        current = r.e.cap()[140:615, 335:1260]
+        frame = r.e.cap()
+        current = frame[140:615, 335:1260]
         if previous is not None and np.array_equal(previous, current):
             delta = cv2.absdiff(original, current)
             if cv2.countNonZero(cv2.inRange(delta, (0, 0, 0), (14, 14, 14))) < .98*current.shape[0]*current.shape[1]:
-                break
+                return frame
         previous = current.copy()
 
 
@@ -962,6 +963,17 @@ def _box_charges_line(cols, readings, names, complete):
     return "移动件余次: " + " | ".join(output) if output else None
 
 
+def _read_after_box_motion(e, stable):
+    # No OCR or slot data from before the gesture may be carried forward.
+    # Only the capture taken at the end of the wait is eligible.
+    if (stable is not None and stable is getattr(e, "frame", None)
+            and not e.dirty and not e.dry and e.frozen is None and e.words is None
+            and getattr(e, "dp_clock", None) is None
+            and 0 <= time.time() - getattr(e, "frame_t", 0) <= .10):
+        return e.screen()
+    return e.screen(fresh=True)
+
+
 def rogue_parts(r, args):
     """parts: open the 零件箱 from the run's bottom bar, read every part on every page (the cards scroll sideways,
     6 to a screen), close it again.  For route planning: which parts can be loaded to move, and how far each
@@ -970,8 +982,8 @@ def rogue_parts(r, args):
     e = r.e
     t0 = time.perf_counter()
 
-    def look():
-        frame, words = e.screen(fresh=True)
+    def look(stable=None):
+        frame, words = _read_after_box_motion(e, stable)
         box = next((d for d in words if d["t"].startswith("零件箱容量") and d["x"] < 260 and 370 <= arkinfo._cy(d) <= 425), None)
         return frame, words, box
 
@@ -1044,8 +1056,7 @@ def rogue_parts(r, args):
         if getattr(e, "dry", False) or (have is not None and total >= have) or (page and total == before) or (have is None and total < 6):
             break
         e.drag(1000, 400, 450, 400)                       # more to the right: pull the cards left
-        _box_pause(r, frame, .6)
-        frame, words, box2 = look()
+        frame, words, box2 = look(_box_pause(r, frame, .6))
     rows = [(slot[1], *prices[id(column)][slot]) for column in cols for slot in column]
     rows = _joined_box_rows(rows, have, sale_names if counts_match else None, totals if counts_match else set())
     names = [n for n, _ in rows]
@@ -1054,8 +1065,7 @@ def rogue_parts(r, args):
         fold = next((d for d in words if d["t"] == "收起" and arkinfo._cy(d) > 660), None)
         if fold is not None:
             e.tap(int(arkinfo._cx(fold)), int(arkinfo._cy(fold)) - 12)
-            _box_pause(r, frame, .5)
-            closed = look()[2] is None
+            closed = look(_box_pause(r, frame, .5))[2] is None
     cnt = Counter((name, value or None) for name, value in rows)
     okn = have is None or len(names) == have
     r.say(f"parts {len(names)}件" + (f" (零件箱写 {have}/{cap}" + (" ✓" if okn else ", 数目对不上: 再 `ark parts` 一次或打开零件箱 see 核对") + ")" if have is not None else "")
@@ -1202,6 +1212,17 @@ def _scout_restored(e, view, origin):
     return not right or bool(right & exposed(model))
 
 
+def _same_visible_lattice(origin, model):
+    """An exact return to visible labelled cells can finish the camera wait early."""
+    def visible(m):
+        return [(tuple(n["ij"]), n["label"], n["x"], n["y"]) for n in m["nodes"]
+                if not n.get("inferred") and n.get("label") not in (None, "", "空节点", "未知节点")]
+    old, new = visible(origin), visible(model)
+    return (len(old) >= 6 and len(old) == len(new) and len({k for k, *_ in old}) == len(old)
+            and len({k[0] for k, *_ in old}) >= 3 and len({k[1] for k, *_ in old}) >= 2
+            and any(x > 835 for _, _, x, _ in old) and sorted(old) == sorted(new))
+
+
 def _close_node_panel(r, tries=2, *, current=None, verified=None, scout_origin=None, scout_stats=None):
     """Tap bare map until the node panel is gone (the map slides back to where it was).  -> closed?"""
     e = r.e
@@ -1236,6 +1257,11 @@ def _close_node_panel(r, tries=2, *, current=None, verified=None, scout_origin=N
             if any("出发前往" in d["t"] and d["x"] > 1000 for d in check[1]):
                 raise FlowFail("侦察时出现待打的战斗，保留出发面板。")
             delay = deadline - time.perf_counter()
+            if (delay > 0 and _scout_restored(e, check, scout_origin)
+                    and _same_visible_lattice(scout_origin, check[2])):
+                scout_stats["restore_exact"] += 1
+                verified.append(check)
+                return True
             if delay > 0:
                 time.sleep(delay)
             if _scout_restored(e, check, scout_origin):

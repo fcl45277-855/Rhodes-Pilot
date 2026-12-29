@@ -1,5 +1,6 @@
 """Local section retrieval. Store original lines separately from normalized FTS terms."""
 from collections import Counter
+import atexit
 from contextlib import closing
 from functools import lru_cache
 import hashlib
@@ -10,6 +11,7 @@ from pathlib import Path
 import re
 import sqlite3
 import threading
+import time
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -182,6 +184,43 @@ def _sources(catalog):
     return revision(files), revision(corpus), schema, files
 
 
+_watch = _snapshot = None
+
+
+@atexit.register
+def _forget_snapshot():
+    global _watch, _snapshot
+    if _watch:
+        _watch.close()
+    _watch = _snapshot = None
+
+
+def _checked_sources(catalog, rebuild, manifest_key):
+    """Reuse only an unchanged input inventory under LOCK, never a choice or search answer."""
+    global _watch, _snapshot
+    if os.name != "nt":
+        return _sources(catalog)
+    from ._handoff import SourceWatch
+    key = (ROOT, GAME, DB, VERSION, tuple(TEXT_PATTERNS), tuple(catalog.VIDEO_PATTERNS),
+           catalog.__file__, __file__)
+    if (not rebuild and _snapshot and _snapshot[0] == key and _snapshot[1] > time.monotonic()
+            and _snapshot[2][0] == manifest_key and _watch.unchanged()):
+        return _snapshot[2]
+    _forget_snapshot()
+    # Arm every source directory *before* reading the inventory. A change
+    # during a scan also invalidates that snapshot. Never watch logs or saves.
+    directories = {(ROOT / base.removesuffix("/**"), base.endswith("/**"))
+                   for base, _, _ in _patterns(key[4], key[5])}
+    directories.update((p.parent, False) for p in (GAME, Path(__file__), Path(catalog.__file__)))
+    _watch = SourceWatch(directories)
+    result = _sources(catalog)
+    if _watch.unchanged():
+        _snapshot = (key, time.monotonic() + 60, result)
+    else:
+        _forget_snapshot()
+    return result
+
+
 def _refresh_text(db, files, changed, spans):
     """Row ids for each file form one interval. Removing a note never scans the entire FTS table."""
     for path in changed:
@@ -213,8 +252,8 @@ def prepare(rebuild=False):
     with LOCK, closing(sqlite3.connect(DB, timeout=90)) as db, db:
         db.execute("CREATE TABLE IF NOT EXISTS manifest (key TEXT PRIMARY KEY, value TEXT)")
         db.execute("BEGIN IMMEDIATE")
-        key,text_key,schema,files = _sources(catalog)
         current = db.execute("SELECT key,value FROM manifest").fetchone()
+        key,text_key,schema,files = _checked_sources(catalog, rebuild, current and current[0])
         if current and current[0] == key and not rebuild:
             return json.loads(current[1])
         if not db.execute("SELECT sqlite_compileoption_used('ENABLE_FTS5')").fetchone()[0]:

@@ -25,6 +25,36 @@ def _windows():
     return first, wait, rearm, close, HANDLE(-1).value
 
 
+class SourceWatch:
+    """One-shot change detectors. A failure always forces a full metadata scan."""
+
+    def __init__(self, directories):
+        self.handles = []
+        if os.name != "nt":
+            return
+        try:
+            first, self.wait, _, self.close_handle, invalid = _windows()
+            for directory, subtree in directories:
+                # Filename, directory name, attributes, size, write, creation.
+                handle = first(os.fspath(directory), subtree, 1 | 2 | 4 | 8 | 16 | 64)
+                if not handle or handle == invalid:
+                    self.close()
+                    return
+                self.handles.append(handle)
+        except (ImportError, AttributeError, OSError):
+            self.close()
+
+    def unchanged(self):
+        try:
+            return bool(self.handles) and all(self.wait(h, 0) == 258 for h in self.handles)
+        except OSError:
+            return False
+
+    def close(self):
+        while self.handles:
+            self.close_handle(self.handles.pop())
+
+
 @contextmanager
 def publication_wait(directory):
     """Arm before inspecting the file so even a reply during the check wakes us.

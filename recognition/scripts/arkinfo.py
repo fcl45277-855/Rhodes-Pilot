@@ -1471,6 +1471,7 @@ class _MapFeat:
 
     def __init__(self, gf, sat, z):
         self.gf, self.sat, self.z = gf, sat, z
+        self._dots = {}
 
     def _ring(self, plane, r0, r1, box):
         import cv2
@@ -1486,6 +1487,14 @@ class _MapFeat:
 
     def dot(self, x, y):
         """Search the original ±4 scaled pixels for the grey disc with a sharp rim."""
+        # Several neighbours and growth passes can test the same unlabelled
+        # cell. The filters use integer centres, and this object owns one frame.
+        key = int(x), int(y)
+        if key not in self._dots:
+            self._dots[key] = self._dot(*key)
+        return self._dots[key]
+
+    def _dot(self, x, y):
         import numpy as np
         s = int(round(4 * self.z))
         y0, x0 = max(0, int(y) - s), max(0, int(x) - s)
@@ -1650,7 +1659,7 @@ def _line_planes(frame):
         hi = cv2.max(cv2.max(b, g), r)
     else:
         lo, hi = frame.min(axis=2), frame.max(axis=2)
-    return lo.astype(np.float32), 255.0 - hi.astype(np.float32)
+    return lo.astype(np.float32), np.subtract(255.0, hi, dtype=np.float32)
 
 
 def _link_scores(mn, dk, starts, zoom):
@@ -1737,6 +1746,36 @@ def _recover_dot_label(e, frame, gray, n, limit_x):
         n["label"] = "未知节点"
 
 
+@lru_cache(maxsize=1)
+def _map_worker():
+    # OpenCV releases the GIL. Keep one worker across frames, with no access
+    # to the engine, OCR, template store, simulator or other mutable UI state.
+    from concurrent.futures import ThreadPoolExecutor
+    return ThreadPoolExecutor(max_workers=1, thread_name_prefix="map-dots")
+
+
+def _empty_features(gray, tpl, zoom, limit_x):
+    """One score image for dot peaks, recording calibration and dim-line recovery."""
+    import cv2
+    import numpy as np
+    if tpl is None:
+        return None, (0, 0), ()
+    tg = cv2.cvtColor(tpl, cv2.COLOR_BGR2GRAY)
+    if zoom != 1.0:
+        tg = cv2.resize(tg, None, fx=zoom, fy=zoom, interpolation=cv2.INTER_LINEAR)
+    scores = cv2.matchTemplate(gray[95:615, 79:limit_x], tg, cv2.TM_CCOEFF_NORMED)
+    scores[~np.isfinite(scores)] = 0
+    peaks = []
+    work = scores.copy()
+    for _ in range(40):
+        _, mx, _, loc = cv2.minMaxLoc(work)
+        if mx < 0.62:
+            break
+        peaks.append(loc)
+        cv2.rectangle(work, (max(0, loc[0]-25), max(0, loc[1]-25)), (loc[0]+25, loc[1]+25), 0, -1)
+    return scores, (tg.shape[1], tg.shape[0]), peaks
+
+
 def rogue_map(e, frame, words, limit_x=None, anchor=None, connect=True, floor_no=None, *, scout_position=False):
     """Model of the roguelike map, or None if the player marker is not found.
 
@@ -1756,6 +1795,7 @@ def rogue_map(e, frame, words, limit_x=None, anchor=None, connect=True, floor_no
     if anchor is not None:                                 # (x, y, zoom): player position known from a previous view
         here, zoom = (int(anchor[0]), int(anchor[1])), anchor[2]
         step, label_dy = ROGUE_STEP * zoom, (25 if zoom == 1.0 else 35)
+    pending = None
     weak = []                                              # (score, here, scale, dy) below the strong threshold
     for scale, dy in (() if anchor is not None else ((1.0, 25), (1.713, 35))):   # standard zoom, then zoomed-in
         key = ("marker", scale)
@@ -1766,6 +1806,12 @@ def rogue_map(e, frame, words, limit_x=None, anchor=None, connect=True, floor_no
         mt = e._gray_tpl[key]
         if mt is None:
             return None
+        if scale == 1.0 and not scout_position:
+            # Overlap independent full-size searches. Other zooms always
+            # compute their own scores. Position-only scouts skip this work.
+            tpl = e.nodes.image("BlackFlow@Roguelike@empty.png")
+            if tpl is not None:
+                pending = _map_worker().submit(_empty_features, gray, tpl, scale, limit_x)
         res = cv2.matchTemplate(gray[95:599, 79:limit_x], mt, cv2.TM_CCOEFF_NORMED)
         res[~np.isfinite(res)] = 0
         _, mx, _, loc = cv2.minMaxLoc(res)
@@ -1797,6 +1843,13 @@ def rogue_map(e, frame, words, limit_x=None, anchor=None, connect=True, floor_no
         return {"here": here, "zoom": zoom, "nodes": [], "position_only": True}
     nodes = {}
     top, bottom, left = 105, 610, 60
+    ex0, ey0 = 79, 95
+    if pending is not None and zoom == 1.0:
+        empty_res, dims, peaks = pending.result()
+    else:
+        tpl = e.nodes.image("BlackFlow@Roguelike@empty.png")
+        empty_res, dims, peaks = _empty_features(gray, tpl, zoom, limit_x)
+    eh = dims[0] // 2, dims[1] // 2
 
     sx = sy = step
     if getattr(e, "frozen", None) is not None:
@@ -1805,19 +1858,7 @@ def rogue_map(e, frame, words, limit_x=None, anchor=None, connect=True, floor_no
             pts = [(d["x"] + d["w"] / 2.0, d["y"] + d["h"] / 2.0 - label_dy) for d in words
                    if d["x"] + d["w"] <= limit_x and 150 <= d["y"] <= 620 and CJK.search(d["t"]) and 2 <= len(d["t"]) <= 7
                    and not ROGUE_NOT_NODE.search(d["t"]) and _is_node_name(d["t"])]
-            tpl0 = e.nodes.image("BlackFlow@Roguelike@empty.png")
-            if tpl0 is not None:
-                tg0 = cv2.cvtColor(tpl0, cv2.COLOR_BGR2GRAY)
-                if zoom != 1.0:
-                    tg0 = cv2.resize(tg0, None, fx=zoom, fy=zoom, interpolation=cv2.INTER_LINEAR)
-                r0 = cv2.matchTemplate(gray[95:615, 79:limit_x], tg0, cv2.TM_CCOEFF_NORMED)
-                r0[~np.isfinite(r0)] = 0
-                for _ in range(40):
-                    _, mx0, _, lc = cv2.minMaxLoc(r0)
-                    if mx0 < 0.62:
-                        break
-                    pts.append((79 + lc[0] + tg0.shape[1] / 2.0, 95 + lc[1] + tg0.shape[0] / 2.0))
-                    cv2.rectangle(r0, (max(0, lc[0] - 25), max(0, lc[1] - 25)), (lc[0] + 25, lc[1] + 25), 0, -1)
+            pts.extend((ex0 + x + dims[0] / 2.0, ey0 + y + dims[1] / 2.0) for x, y in peaks)
             sx = _fit_pitch([x - here[0] for x, _ in pts], step)
             sy = _fit_pitch([y - here[1] for _, y in pts], step)
         except Exception:
@@ -1850,22 +1891,10 @@ def rogue_map(e, frame, words, limit_x=None, anchor=None, connect=True, floor_no
             if len(full) == 1:
                 right = d["x"] + d["w"]                    # the name is centred under its node: place it by its right end
                 add(full[0], right - d["w"] * len(full[0]) / len(d["t"]) / 2.0, d["y"] + d["h"] // 2 - label_dy, tol=40 * zoom)
-    empty_res, ex0, ey0, eh = None, 79, 95, (0, 0)
-    tpl = e.nodes.image("BlackFlow@Roguelike@empty.png")
-    if tpl is not None:
-        tg = cv2.cvtColor(tpl, cv2.COLOR_BGR2GRAY)
-        if zoom != 1.0:
-            tg = cv2.resize(tg, None, fx=zoom, fy=zoom, interpolation=cv2.INTER_LINEAR)
-        res = cv2.matchTemplate(gray[ey0:ey0 + 520, ex0:limit_x], tg, cv2.TM_CCOEFF_NORMED)
-        res[~np.isfinite(res)] = 0
-        empty_res, eh = res.copy(), (tg.shape[1] // 2, tg.shape[0] // 2)
-        for _ in range(40):                              # weak matches are fine: they must sit on the lattice
-            _, mx, _, loc = cv2.minMaxLoc(res)
-            if mx < 0.62:
-                break
-            if not _map_blocked(ex0 + loc[0] + eh[0], ey0 + loc[1] + eh[1], limit_x):
-                add("空节点", ex0 + loc[0] + eh[0], ey0 + loc[1] + eh[1], tol=12 * zoom)
-            cv2.rectangle(res, (max(0, loc[0] - 25), max(0, loc[1] - 25)), (loc[0] + 25, loc[1] + 25), 0, -1)
+    for x, y in peaks:                                    # weak matches are fine: they must sit on the lattice
+        x, y = ex0 + x + eh[0], ey0 + y + eh[1]
+        if not _map_blocked(x, y, limit_x):
+            add("空节点", x, y, tol=12 * zoom)
     if (0, 0) in nodes and not nodes[(0, 0)]["label"].startswith("当前位置"):
         nodes[(0, 0)]["label"] = "当前位置(" + nodes[(0, 0)]["label"] + ")"
 
@@ -5623,16 +5652,23 @@ def part_info(name):
 
 def _lcs_len(a, b):
     """Length of the longest run of characters two strings share."""
+    # For each start offset only prefixes longer than the current best can
+    # improve it. A failed prefix rules out every longer run at that offset.
+    if len(a) > len(b):
+        a, b = b, a
     best = 0
-    prev = [0] * (len(b) + 1)
-    for x in a:
-        cur = [0]
-        for j, y in enumerate(b):
-            cur.append(prev[j] + 1 if x == y else 0)
-            if cur[-1] > best:
-                best = cur[-1]
-        prev = cur
+    for i in range(len(a)):
+        if i + best >= len(a):
+            break
+        while i + best < len(a) and a[i:i + best + 1] in b:
+            best += 1
     return best
+
+
+@lru_cache(maxsize=128)
+def _part_fragments(usage, width):
+    text = re.sub(r"[\s，,。（）()]", "", usage)
+    return text, frozenset(text[i:i+width] for i in range(len(text) - width + 1))
 
 
 def part_by_desc(desc, near=None, strict=False):
@@ -5640,10 +5676,22 @@ def part_by_desc(desc, near=None, strict=False):
     at least 6 characters in a row in common and clearly more than any other part.  near: names to choose among."""
     parts = parts_data()["parts"]
     d = re.sub(r"[\s，,。（）()]", "", desc or "")
-    if len(d) < 6:
+    minimum = 8 if strict else 6
+    if len(d) < minimum:
         return None
-    sc = sorted(((_lcs_len(d, re.sub(r"[\s，,。（）()]", "", pi["usage"])), n) for n, pi in parts.items() if near is None or n in near), reverse=True)
-    if sc and sc[0][0] >= (8 if strict else 6) and (len(sc) == 1 or sc[0][0] - sc[1][0] >= 2):
+    # A runner-up one character short of the minimum can still veto a match.
+    # All weaker entries are guaranteed to be outside the ambiguity margin.
+    width = minimum - 1
+    fragments = {d[i:i+width] for i in range(len(d) - width + 1)}
+    sc = []
+    for n, pi in parts.items():
+        if near is not None and n not in near:
+            continue
+        usage, lookup = _part_fragments(pi["usage"], width)
+        if not fragments.isdisjoint(lookup):
+            sc.append((_lcs_len(d, usage), n))
+    sc.sort(reverse=True)
+    if sc and sc[0][0] >= minimum and (len(sc) == 1 or sc[0][0] - sc[1][0] >= 2):
         return sc[0][1]
     return None
 

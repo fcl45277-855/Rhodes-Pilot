@@ -14,6 +14,8 @@ For offline use, open **Rhodes Pilot → 攻略库** in the Start menu. To play,
 
 The installer leaves your saves in place on uninstall. To use the commands below, open PowerShell in the installation folder and replace `python` with `.\runtime\python.exe`.
 
+First launch benchmarks local DirectML adapters using sample text and portrait matching. The app remembers the fastest adapter that passed both checks. Calibration can take about a minute. If no adapter passes, the original recognition engine remains available. Use **Rhodes Pilot → 重新配置** to repeat the checks after a hardware change.
+
 ## Try it offline
 
 For a [source checkout](https://github.com/fcl45277-855/Rhodes-Pilot/archive/refs/heads/main.zip), use Python 3.11–3.13 with SQLite FTS5. Open a terminal in the extracted folder. To browse the guide library locally, run `python -X utf8 rhodes.py library`. You can also ask a question or plan a route from the command line.
