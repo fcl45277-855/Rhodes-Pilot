@@ -11,7 +11,9 @@ from pathlib import Path
 
 
 METRICS = ("capture", "parse", "step_read", "exec", "guide", "route_search", "rereads",
-           "proposal_save", "reply_to_dispatch", "dispatch_to_input", "reply_to_input")
+           "proposal_save", "reply_to_dispatch", "dispatch_to_input", "reply_to_input",
+           "poll_sleep", "overlay_rechecks", "capture_to_request", "answer_to_input",
+           "grab", "ocr", "info", "widgets", "scene", "atlas")
 
 
 def _valid(value):
@@ -48,7 +50,8 @@ class Samples:
         if not isinstance(timing, dict):
             self.untimed += 1
             timing = {}
-        for name in ("guide", "route_search", "proposal_save", "reply_to_dispatch", "reply_to_input"):
+        for name in ("guide", "route_search", "proposal_save", "reply_to_dispatch", "reply_to_input",
+                     "capture_to_request", "answer_to_input"):
             if timing.get(name) is not None:
                 self.values[name].append(timing[name])
         reads = timing.get("reads")
@@ -61,6 +64,13 @@ class Samples:
         components = []
         for read in reads:
             read = read if isinstance(read, dict) else {}
+            if type(read.get("captures")) is int and read["captures"] >= 1:
+                self.values["overlay_rechecks"].append(read["captures"] - 1)
+            if read.get("poll_sleep_ms") is not None:
+                self.values["poll_sleep"].append(read["poll_sleep_ms"])
+            for name in ("grab","ocr","info","widgets","scene","atlas"):
+                if read.get(name+"_ms") is not None:
+                    self.values[name].append(read[name+"_ms"])
             for name, field in (("capture","capture_ocr_settle_ms"), ("parse","parse_ms")):
                 self.values[name].append(read.get(field))
                 components.append(read.get(field))
@@ -121,6 +131,8 @@ def report(data):
     print("capture 含取帧、OCR 和画面稳定等待，parse 按次统计。step_read 为每步全部读图与解析之和。")
     print("exec 含脚本内等待。统计未计模型等待。no_reads 为没有读图记录的步数，缺测不记零。")
     print("reads 为读图总次数，extra 为首读后的重读总次数。rereads 按每步重读次数统计。")
+    print("overlay_rechecks 为每次读图内部的复读次数。poll_sleep 已包含在 capture 中。")
+    print("grab、ocr、info、widgets、scene、atlas 为 capture 中的取帧、文字、局面、额外图标耗时、分类和样本记录。")
     print("reply_to_dispatch 从收到选择计到调用客户端，含复核和存档 proposal_save。")
     print("dispatch_to_input 计至首次请求按下或滑动。reply_to_input 合计这两段，未含游戏响应。")
     print("记录范围",data["first_step"],"至",data["last_step"],"全文件跳过无效行",data["invalid_lines"])

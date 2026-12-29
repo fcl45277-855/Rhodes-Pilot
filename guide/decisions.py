@@ -17,6 +17,7 @@ SYSTEM = (Path(__file__).parent/"prompts/decision.md").read_text(encoding="utf-8
 # Monotonic times scoped to this pilot step. Never include timing in the
 # signed choice, the model prompt or the persisted game state.
 step_times = ContextVar("pilot_step_times", default=None)
+_accepted_turn = ContextVar("pilot_accepted_turn", default=None)
 
 
 def folder():
@@ -86,12 +87,43 @@ def current(*, unanswered=False):
     return request
 
 
-def pending(wait_seconds=0):
+def finish_wait(reason):
+    """Wake just the submitting client when this pilot will not ask for a while.
+
+    A notification is never a reply, a completion receipt or a stop signal.
+    The read-only battle watcher can run on and publish another turn later.
+    """
+    path = _accepted_turn.get()
+    if path is None or reason not in ("player_battle", "session_returned"):
+        return
+    _accepted_turn.set(None)
+    try:
+        write(path/"idle.json", {"id": path.name, "reason": reason})
+    except OSError:
+        pass  # The client still has its normal bounded timeout.
+
+
+def _idle_result(path):
+    try:
+        if path is None or not path.is_file():
+            return None
+        data = load(path)
+        if (isinstance(data, dict) and data.get("id") == path.parent.name
+                and data.get("reason") in ("player_battle", "session_returned")):
+            return {"waiting": False, "reason": data["reason"]}
+    except (ValueError, OSError):
+        pass
+    return None
+
+
+def pending(wait_seconds=0, *, after=None):
     """Wait in one local call. An accepted or expired response never gets replayed."""
     if type(wait_seconds) is not int or not 0<=wait_seconds<=30:
         raise ValueError("等待时间为 0 到 30 秒。")
     start = time.monotonic()
     deadline = start+wait_seconds
+    idle = folder()/after/"idle.json" if (wait_seconds and isinstance(after, str)
+                                         and re.fullmatch("[0-9a-f]{32}", after)) else None
     with publication_wait(folder() if wait_seconds else None) as pause:
         while True:
             request = current(unanswered=True)
@@ -103,6 +135,8 @@ def pending(wait_seconds=0):
                 if owner and stamp!=owner:
                     raise ValueError("这局已由另一个 Codex 对话接管。请回到原对话继续。")
                 return dict(request,waiting=True)
+            if idle is not None and (notice := _idle_result(idle)):
+                return notice
             left = deadline-time.monotonic()
             if left<=0 or stopped():
                 return {"waiting":False}
@@ -115,7 +149,7 @@ def turn(token, choice, why, cite, wait_seconds=0):
     accepted = answer(token,choice,why,cite)
     if not wait_seconds or choice=="STOP" or accepted["preview_only"]:
         return accepted
-    return dict(accepted, next=pending(wait_seconds))
+    return dict(accepted, next=pending(wait_seconds, after=token))
 
 
 def answer(token, choice, why, cite, *, tool=None):
@@ -220,6 +254,8 @@ def decide(packet, mode=None, model=None, port=None, timeout=300, *, session=Non
             if mode=="responses":
                 session["pending_call_id"] = tool_state.get("call_id")
         result = reply
+        if mode == "agent" and not packet["preview_only"]:
+            _accepted_turn.set(path)
         print(f"模型已选择 {reply['choice']} · {reply['why']} [{reply['cite']}]",flush=True)
         return result
     finally:

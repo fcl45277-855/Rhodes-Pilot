@@ -1648,17 +1648,20 @@ def _fit_pitch(vals, nominal):
     return bs
 
 
-def _line_planes(frame):
-    """Bright strokes on dark ground, and dark strokes on bright ground."""
+def _channel_bounds(frame):
+    """Exact per-pixel extremes on BGR frames, including strided counter crops."""
     import cv2
     import numpy as np
-    if frame.ndim == 3 and frame.shape[2] == 3 and frame.dtype == np.uint8:
-        # Exact channel extrema. OpenCV avoids two reductions per pixel in NumPy.
+    if frame.size and frame.ndim == 3 and frame.shape[2] == 3 and frame.dtype in (np.uint8, np.int16):
         b, g, r = cv2.split(frame)
-        lo = cv2.min(cv2.min(b, g), r)
-        hi = cv2.max(cv2.max(b, g), r)
-    else:
-        lo, hi = frame.min(axis=2), frame.max(axis=2)
+        return cv2.min(cv2.min(b, g), r), cv2.max(cv2.max(b, g), r)
+    return frame.min(axis=2), frame.max(axis=2)
+
+
+def _line_planes(frame):
+    """Bright strokes on dark ground, and dark strokes on bright ground."""
+    import numpy as np
+    lo, hi = _channel_bounds(frame)
     return lo.astype(np.float32), np.subtract(255.0, hi, dtype=np.float32)
 
 
@@ -1725,6 +1728,28 @@ def _link_scores(mn, dk, starts, zoom):
     return result
 
 
+def _punctuated_node(e, frame, words, x, y, zoom, limit_x):
+    """Particles beside a zoomed-in caption can look like a trailing colon.
+
+    Only called at an actual line endpoint. Require one centred, complete
+    catalogue name and a second, tighter crop reading the exact same name.
+    """
+    cy = int(y) + round(23 * zoom)
+    near = [d for d in words if abs(_cx(d)-x) <= 7*zoom and abs(_cy(d)-cy) <= 5*zoom
+            and CJK.search(d["t"])]
+    if len(near) != 1 or near[0].get("s", 0) < .84:
+        return None
+    m = re.fullmatch(r"([一-鿿]{2,7})[：:。·.]", near[0]["t"])
+    if not m or m[1] not in _rogue_names()[1]:
+        return None
+    name = m[1]
+    dx, dy = round(6 * zoom * len(name) + 4), round(8 * zoom)
+    if int(x)-dx < 0 or int(x)+dx > limit_x or cy-dy < 95 or cy+dy > 626:
+        return None
+    roi = (int(x)-dx, cy-dy, 2*dx, 2*dy)
+    return name if _cached_ocr(e, frame, roi).strip() == name else None
+
+
 def _recover_dot_label(e, frame, gray, n, limit_x):
     """A dim caption (e.g. 先行一步) can sit below a false empty-dot hit."""
     import cv2
@@ -1776,6 +1801,129 @@ def _empty_features(gray, tpl, zoom, limit_x):
     return scores, (tg.shape[1], tg.shape[0]), peaks
 
 
+def _marker_image(e, scale):
+    import cv2
+    key = ("marker", scale)
+    if key not in e._gray_tpl:
+        t = e.nodes.image("BlackFlow@Roguelike@current_marker.png")
+        tg0 = None if t is None else cv2.cvtColor(t, cv2.COLOR_BGR2GRAY)
+        e._gray_tpl[key] = tg0 if tg0 is None or scale == 1.0 else cv2.resize(
+            tg0, None, fx=scale, fy=scale, interpolation=cv2.INTER_LINEAR)
+    return e._gray_tpl[key]
+
+
+def _marker_scores(gray, mt, right):
+    import cv2
+    import numpy as np
+    scores = cv2.matchTemplate(gray[95:599, 79:right], mt, cv2.TM_CCOEFF_NORMED)
+    scores[~np.isfinite(scores)] = 0
+    return scores
+
+
+def _matching_pass(gray, right, markers, empty):
+    """OpenCV only. No engine access, controlled inputs, or node decisions."""
+    import cv2
+    scores = {}
+    for scale, mt in markers:
+        scores[scale] = raw = _marker_scores(gray, mt, right)
+        if cv2.minMaxLoc(raw)[1] >= .72:
+            return scores, scale, _empty_features(gray, empty, scale, right)
+    # Weak candidates still go through the crosshair test on the caller.
+    return scores, None, None
+
+
+def map_controls(frame):
+    """Visible toolbar or node drawer on an unobstructed map, for timing only."""
+    import cv2
+    if frame is None or frame.shape != (720, 1280, 3):
+        return None
+    def ink(x, y, right, bottom):
+        return cv2.countNonZero(cv2.inRange(frame[y:bottom, x:right], (169,)*3, (255,)*3))
+    if ink(880,643,1134,714) < 535:
+        return None  # the operator and team buttons are hidden
+    center, zoom = ink(35,495,75,534), ink(35,554,75,594)
+    go = ink(1117,539,1258,574)
+    if 153 <= center <= 220 and 144 <= zoom <= 220 and go < 40:
+        return "map"
+    if center < 35 and zoom < 35 and 570 <= go <= 980:
+        return "node"
+    return None
+
+
+def map_wait_key(e, frame, target, anchor=None):
+    """The camera, AP and drawer must agree across captures. Never infer a node."""
+    import cv2
+    if map_controls(frame) != target:
+        return None
+    ap = ap_read(frame)
+    if not ap or not ap[1]:
+        return None
+    mt = _marker_image(e, 1.)
+    if mt is None:
+        return None
+    right = 820 if target == "node" else MAP_RIGHT
+    if anchor is not None:
+        # An equally strong peak at a different pixel means the camera is
+        # still moving. Require a new complete match on the next read.
+        x, y = anchor[1:]
+        h, w = mt.shape
+        patch = frame[y-2:y+h+2,x-2:x+w+2]
+        scores = cv2.matchTemplate(cv2.cvtColor(patch, cv2.COLOR_BGR2GRAY), mt, cv2.TM_CCOEFF_NORMED)
+        _, score, _, loc = cv2.minMaxLoc(scores)
+        if loc == (2,2) and score >= .72 and ap[0] == anchor[0]:
+            return anchor
+        return None
+    scores = _marker_scores(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), mt, right)
+    _, score, _, (x,y) = cv2.minMaxLoc(scores)
+    if score >= .72:
+        return ap[0], x+79, y+95
+
+
+def prepare_map_pass(e, frame):
+    """Start pixel searches during text recognition on an apparent map.
+
+    The AP glyph and white count only choose what work to start. The OCR
+    result independently selects the actual scene and panel boundary.
+    """
+    import cv2
+    if (getattr(e, "frame", None) is not frame or getattr(e, "dirty", True)
+            or getattr(e, "dry", False) or getattr(e, "frozen", None) is not None
+            or getattr(e, "dp_clock", None) is not None or frame.shape != (720,1280,3)):
+        return None
+    ap = ap_read(frame)
+    if not ap or not ap[1]:
+        return None
+    last = getattr(e, "_map_readout", None)
+    if last is not None:
+        import numpy as np
+        if np.array_equal(frame, last[3]):
+            return None
+    white = cv2.inRange(frame[525:587,1050:1267], (146,146,146), (255,255,255))
+    right = 820 if cv2.countNonZero(white) >= 500 else MAP_RIGHT
+    markers = [(s, _marker_image(e,s)) for s in (1.0,1.713)]
+    empty = e.nodes.image("BlackFlow@Roguelike@empty.png")
+    if any(t is None for s,t in markers) or empty is None:
+        return None
+    gray = e.gray(frame)
+    future = _map_worker().submit(_matching_pass, gray, right, markers, empty)
+    return frame, gray, right, future
+
+
+def _take_map_pass(e, frame, gray, limit_x):
+    job = getattr(e, "_prepared_map", None)
+    if not job:
+        return {}, None, None
+    e._prepared_map = None
+    if (frame is job[0] and gray is job[1] and limit_x == job[2] and frame is e.frame
+            and not e.dirty and not e.dry and e.frozen is None and getattr(e,"dp_clock",None) is None):
+        try:
+            return job[3].result()
+        except Exception:
+            pass  # independent foreground retry
+    job[3].cancel()
+    return {}, None, None
+
+
 def rogue_map(e, frame, words, limit_x=None, anchor=None, connect=True, floor_no=None, *, scout_position=False):
     """Model of the roguelike map, or None if the player marker is not found.
 
@@ -1796,24 +1944,21 @@ def rogue_map(e, frame, words, limit_x=None, anchor=None, connect=True, floor_no
         here, zoom = (int(anchor[0]), int(anchor[1])), anchor[2]
         step, label_dy = ROGUE_STEP * zoom, (25 if zoom == 1.0 else 35)
     pending = None
+    prepared, pre_scale, pre_empty = ({}, None, None)
+    if anchor is None and not scout_position:
+        prepared, pre_scale, pre_empty = _take_map_pass(e,frame,gray,limit_x)
     weak = []                                              # (score, here, scale, dy) below the strong threshold
     for scale, dy in (() if anchor is not None else ((1.0, 25), (1.713, 35))):   # standard zoom, then zoomed-in
-        key = ("marker", scale)
-        if key not in e._gray_tpl:
-            t = e.nodes.image("BlackFlow@Roguelike@current_marker.png")
-            tg0 = None if t is None else cv2.cvtColor(t, cv2.COLOR_BGR2GRAY)
-            e._gray_tpl[key] = tg0 if tg0 is None or scale == 1.0 else cv2.resize(tg0, None, fx=scale, fy=scale, interpolation=cv2.INTER_LINEAR)
-        mt = e._gray_tpl[key]
+        mt = _marker_image(e, scale)
         if mt is None:
             return None
-        if scale == 1.0 and not scout_position:
+        if scale == 1.0 and not scout_position and not prepared:
             # Overlap independent full-size searches. Other zooms always
             # compute their own scores. Position-only scouts skip this work.
             tpl = e.nodes.image("BlackFlow@Roguelike@empty.png")
             if tpl is not None:
                 pending = _map_worker().submit(_empty_features, gray, tpl, scale, limit_x)
-        res = cv2.matchTemplate(gray[95:599, 79:limit_x], mt, cv2.TM_CCOEFF_NORMED)
-        res[~np.isfinite(res)] = 0
+        res = prepared[scale] if scale in prepared else _marker_scores(gray, mt, limit_x)
         _, mx, _, loc = cv2.minMaxLoc(res)
         if mx >= 0.72:
             here = (int(79 + loc[0] + mt.shape[1] / 2 + 24 * scale), int(95 + loc[1] + mt.shape[0] / 2 + 2 * scale))
@@ -1844,7 +1989,9 @@ def rogue_map(e, frame, words, limit_x=None, anchor=None, connect=True, floor_no
     nodes = {}
     top, bottom, left = 105, 610, 60
     ex0, ey0 = 79, 95
-    if pending is not None and zoom == 1.0:
+    if pre_scale == zoom and pre_empty is not None:
+        empty_res, dims, peaks = pre_empty
+    elif pending is not None and zoom == 1.0:
         empty_res, dims, peaks = pending.result()
     else:
         tpl = e.nodes.image("BlackFlow@Roguelike@empty.png")
@@ -1956,7 +2103,9 @@ def rogue_map(e, frame, words, limit_x=None, anchor=None, connect=True, floor_no
                         label = "空节点"
                 if label == "未知节点":                    # dim label the detector skipped: read its fixed box
                     w = int(120 * zoom)
-                    t = _cached_ocr(e, frame, (int(x - w / 2), int(y + label_dy - 13), w, 26)).strip()
+                    t = _punctuated_node(e, frame, words, x, y, zoom, limit_x)
+                    if not t:
+                        t = _cached_ocr(e, frame, (int(x - w / 2), int(y + label_dy - 13), w, 26)).strip()
                     if 2 <= len(t) <= 7 and re.fullmatch(r"[一-鿿]+", t):
                         label = t
                     elif x + 20 * zoom <= limit_x and _grey_dot(feat, x, y):
@@ -2687,7 +2836,7 @@ def _trade_teal_amount(e, frame, question, verb, x, y, w, h):
         end = l + a
     if len(marks)-1 != len(match[1]):
         return ""
-    digits = np.isin(labels, [m[-1] for m in marks[1:]]).astype(np.uint8)
+    digits = _glyph_mask(labels, len(stats), [m[-1] for m in marks[1:]])
     l, t, a, d = cv2.boundingRect(digits)
     canvas = np.full((d+12, a+16, 3), 255, np.uint8)
     canvas[6:6+d, 8:8+a][digits[t:t+d, l:l+a] != 0] = 0
@@ -2695,6 +2844,14 @@ def _trade_teal_amount(e, frame, question, verb, x, y, w, h):
     if re.fullmatch(r"[0-9]{1,3}", local):
         return local if local == match[1] else ""
     return None
+
+
+def _glyph_mask(labels, count, glyphs):
+    """Connected components have contiguous IDs from 0 through count - 1."""
+    import numpy as np
+    selected = np.zeros(count, dtype=np.uint8)
+    selected[glyphs] = 1
+    return selected[labels]
 
 
 def _white_digits(e, frame, x, y, w, h, lo=150):
@@ -2705,7 +2862,8 @@ def _white_digits(e, frame, x, y, w, h, lo=150):
     crop = frame[y:y + h, x:x + w]
     if crop.size == 0:
         return ""
-    white = (crop.min(axis=2) >= lo) & (crop.max(axis=2).astype(np.int16) - crop.min(axis=2) <= 45)
+    low, high = _channel_bounds(crop)
+    white = (low >= lo) & (high.astype(np.int16) - low <= 45)
     canvas = np.full((h + 24, w + 24, 3), 255, np.uint8)
     canvas[12:12 + crop.shape[0], 12:12 + crop.shape[1]][white] = 0
     return re.sub(r"\D", "", _cached_ocr(e, canvas, (0, 0, w + 24, h + 24)).replace("O", "0").replace("o", "0"))
@@ -2812,8 +2970,8 @@ def _shop_quote(e, frame, words, anchor, *, refresh=False, sell=False):
     if x < 0 or y < 0 or y+h > frame.shape[0] or x+w > frame.shape[1]:
         return ""
     crop = frame[y:y+h, x:x+w]
-    low = crop.min(axis=2)
-    mask = ((low >= 86) & (crop.max(axis=2) - low <= 62)).astype(np.uint8)
+    low, high = _channel_bounds(crop)
+    mask = ((low >= 86) & (high - low <= 62)).astype(np.uint8)
     _, labels, stats, _ = cv2.connectedComponentsWithStats(mask)
     # The triangle is wider than a digit, the minus sign shorter. Keep the actual glyph count:
     # if OCR drops the leading 1 of 16, a one-digit reading is not a valid price.
@@ -2826,7 +2984,7 @@ def _shop_quote(e, frame, words, anchor, *, refresh=False, sell=False):
         glyphs.append(i)
     if not 1 <= len(glyphs) <= 3:
         return ""
-    digits = np.isin(labels, glyphs).astype(np.uint8)
+    digits = _glyph_mask(labels, len(stats), glyphs)
     gx, gy, gw, gh = cv2.boundingRect(digits)
     if not 0 <= x + gx + gw - cx <= 23 or abs(gy + gh/2 - h/2) > 5:
         return ""
@@ -3738,8 +3896,8 @@ def _relic_counter(e, frame, cx, cy, text):
     import cv2
     import numpy as np
     tile = frame[cy-43:cy-12, cx-40:cx+40]
-    lo = tile.min(axis=2)
-    white = (lo >= 159) & (tile.max(axis=2) - lo <= 45)
+    lo, hi = _channel_bounds(tile)
+    white = (lo >= 159) & (hi - lo <= 45)
     components = cv2.connectedComponentsWithStats(white.astype(np.uint8))[2][1:]
     digits = sorted((int(x), int(y), int(w), int(h)) for x,y,w,h,area in components if area >= 15)
     if (not 1 <= len(digits) <= 3
@@ -4024,7 +4182,8 @@ def _recover_map_ingots(e, frame):
     if np.count_nonzero((g > 120) & (b > 90) & (r < 85) & (g >= b)) < 330:
         return None
     tile = frame[20:49, 1160:1254]
-    white = (tile.min(axis=2) > 145) & (np.ptp(tile, axis=2) < 45)
+    lo, hi = _channel_bounds(tile)
+    white = (lo > 145) & (hi - lo < 45)
     stats = cv2.connectedComponentsWithStats(white.astype(np.uint8), 8)[2][1:]
     boxes = sorted(row.tolist() for row in stats if row[4] >= 8)
     if not 1 <= len(boxes) <= 4 or not 75 <= boxes[-1][0] + boxes[-1][2] <= 79:
@@ -5152,7 +5311,8 @@ def info_rogue_run(e, frame, words):
 
 def _learn_icons(e, frame, items):
     """items: [(name, kind, icon centre x, y)] read on this frame.  Live frames only; never raises."""
-    if getattr(e, "frozen", None) is not None or not items:
+    if (getattr(e, "frozen", None) is not None or getattr(e, "dry", False)
+            or os.environ.get("ARKFAST_OFFLINE") or not items):
         return
     try:
         import arkicons
@@ -5193,8 +5353,8 @@ def _exchange_tile(frame, cx, cy):
     t = frame[cy - h:cy + h, cx - h:cx + h]
     if t.shape[:2] != (EX_TILE, EX_TILE):
         return None
-    mx = t.max(axis=2).astype(np.int16)
-    mn = t.min(axis=2).astype(np.int16)
+    mn, mx = _channel_bounds(t)
+    mn, mx = mn.astype(np.int16), mx.astype(np.int16)
     gr = t[..., 1].astype(np.int16) - t[..., 2].astype(np.int16)
     corners = [(slice(7, 17), slice(7, 17)), (slice(7, 17), slice(-17, -7)), (slice(-17, -7), slice(7, 17)), (slice(-17, -7), slice(-17, -7))]
     own = (mx < 60) | ((mx - mn) * 100 > 45 * np.maximum(mx, 1)) | (gr > 35)      # black, a halo, or the teal of the selected tile
@@ -5313,6 +5473,41 @@ def exchange_cells(frame, fit=False):
     return cells
 
 
+def _same_exchange_art(old, current):
+    """Match central edges through the teal selection tint, never by slot alone."""
+    import cv2
+    if old.shape != current.shape or old.shape != (EX_TILE, EX_TILE, 3):
+        return False
+    def edges(crop):
+        g = cv2.cvtColor(crop[24:-24,24:-24],cv2.COLOR_BGR2GRAY).astype("float32")
+        return g - cv2.GaussianBlur(g, (9,9), 1.6)
+    a, b = edges(old), edges(current)
+    return (a.std() > 4 and b.std() > 4
+            and float(cv2.matchTemplate(a,b,cv2.TM_CCOEFF_NORMED)[0,0]) >= .93)
+
+
+def _remember_exchange(e, kind, cells, selected_name):
+    """Learn only from the immediately preceding grid and a verified selection."""
+    import arkicons
+    old = getattr(e, "_exchange_seen", None)
+    e._exchange_seen = None
+    if (os.environ.get("ARKFAST_OFFLINE") or getattr(e, "frozen", None) is not None
+            or getattr(e,"dry",False) or not cells or sum(bool(c["sel"]) for c in cells) > 1):
+        return
+    key = kind, tuple((c["r"],c["k"],c["x"],c["y"]) for c in cells)
+    # exchange_cells already owns its cropped pixels. Replace the entire
+    # reference even if reading this selection failed or a slot disappeared.
+    e._exchange_seen = (key, cells)
+    if not selected_name or not old or old[0] != key:
+        return
+    previous = old[1]
+    index = next((i for i,c in enumerate(cells) if c["sel"]), None)
+    if index is None or previous[index]["sel"]:
+        return
+    if all(_same_exchange_art(a["crop"],b["crop"]) for a,b in zip(previous,cells)):
+        arkicons.learn(selected_name,kind,previous[index]["crop"])
+
+
 def rogue_exchange_page(e, frame, words):
     """失与得: hand over one of your collectibles / parts for a random one.  The list shows icons only, so every
     tile is named by its picture (arkicons); the item that is selected is also written at the lower left
@@ -5330,12 +5525,15 @@ def rogue_exchange_page(e, frame, words):
         except Exception:
             cells = []
     sel_w = has("已选择")
-    sel_name = sel_desc = None
+    sel_name = sel_desc = verified_name = None
     if sel_w:
         nm = next((d for d in sorted(words, key=lambda d: d["x"]) if d is not sel_w and d["x"] > sel_w["x"] + sel_w["w"] - 5
                    and abs(_cy(d) - _cy(sel_w)) < 14 and CJK.search(d["t"])), None)
         if nm:
             sel_name = (fix_part(nm["t"], "") if parts else fix_item(nm["t"])) or nm["t"]
+            if (nm.get("s",0) >= .94 and sel_name == nm["t"]
+                    and sel_name in (parts_data()["parts"] if parts else _rogue_names()[0])):
+                verified_name = sel_name
             sel_desc = "".join(d["t"] for d in sorted(words, key=lambda d: (round(d["y"] / 14), d["x"]))
                                if 25 <= _cy(d) - _cy(nm) <= 95 and d["x"] < 620 and CJK.search(d["t"]))
     kinds = ("part",) if parts else ("relic", "ticket")
@@ -5363,17 +5561,7 @@ def rogue_exchange_page(e, frame, words):
     # learn: the tile that is selected now was seen unselected a moment ago -> its picture, with the name the game
     # itself prints.  Live frames only.
     try:
-        if getattr(e, "frozen", None) is None:
-            mem = getattr(e, "_exchange_seen", None)
-            key = (what, len(cells))
-            if mem is None or mem.get("key") != key:
-                mem = e._exchange_seen = {"key": key, "crops": {}}
-            sel = next((c for c in cells if c["sel"]), None)
-            if sel and sel_name and (sel["r"], sel["k"]) in mem["crops"]:
-                arkicons.learn(sel_name, "part" if parts else "relic", mem["crops"][(sel["r"], sel["k"])])
-            for c in cells:
-                if not c["sel"]:
-                    mem["crops"][(c["r"], c["k"])] = c["crop"]
+        _remember_exchange(e,"part" if parts else "relic",cells if grid else [],verified_name)
     except Exception:
         pass
     ok = next((d for d in words if d["y"] > 560 and d["x"] > 850 and re.search(r"失去", d["t"])), None)
@@ -5401,7 +5589,12 @@ def _dark_tiles(frame, roi):
     shows no names.  A tile shows as long runs of black along its top and bottom edge."""
     import numpy as np
     x0, y0, w, h = roi
-    dark = frame[y0:y0 + h, x0:x0 + w].max(axis=2) < 26
+    tile = frame[y0:y0 + h, x0:x0 + w]
+    if tile.size and tile.shape[2] == 3 and tile.dtype == np.uint8:
+        import cv2
+        dark = cv2.inRange(tile, (0, 0, 0), (25, 25, 25)) != 0
+    else:
+        dark = tile.max(axis=2) < 26
     sizes = []
     runs = {}                                            # run start -> rows where a black run of tile width starts there
     for yy in range(dark.shape[0]):
@@ -6460,7 +6653,14 @@ def _recruit_level_one(frame, lx, ly):
             or not (16 <= x <= 1264 and 16 <= y <= 704) or not recruit_ring(frame, x, y)):
         return False
     tile = frame[y-8:y+11, x-8:x+11]
-    white = ((tile.min(axis=2) > 137) & (np.ptp(tile, axis=2) < 85)).astype(np.uint8)
+    low, high = _channel_bounds(tile)
+    white = ((low > 137) & (high - low < 85)).astype(np.uint8)
+    # The tiny yellow ring sometimes includes a pixel or two of the
+    # adjacent "Lv". Only ignore an isolated fragment touching the left
+    # boundary at its baseline. Keep any other ink, including a second digit.
+    if (0 < white[:,0].sum() <= 2 and not white[:,1:4].any()
+            and not white[:7,0].any() and not white[12:,0].any()):
+        white[:,0] = 0
     left, top, w, h = cv2.boundingRect(white)
     if not (4 <= w <= 7 and 10 <= h <= 12 and abs(2*left+w-19) <= 5 and abs(2*top+h-19) <= 7):
         return False
@@ -6678,7 +6878,18 @@ def _recruit_cards(e, frame, words, hope, labels):
         if how != "ok" and hasattr(e, "ocr_line"):
             # the detector's reading is no operator name: read the name box by itself (recognition only)
             x0 = max(int(nx0) - 4, RECRUIT_PANEL_X + 2)
-            for wd in (min(215, 1280 - x0), min(120, 1280 - x0)):
+            for wd in dict.fromkeys((min(215, 1280 - x0), min(120, 1280 - x0))):
+                # Two crops at the right edge can be identical. A second
+                # exact read of the *same visible prefix* supplies no new
+                # spelling. It cannot by itself complete or select a card.
+                if (cut_right and wd <= 120 and len(row) == 1 and row[0].get("s",0) >= .95
+                        and getattr(e, "_ui_digits", False) and getattr(e,"fast_ocr",None) is not None):
+                    y0 = int(ay)+33
+                    try:
+                        if e.fast_ocr.label_hint(frame[y0:y0+30,x0:x0+wd], (row[0]["t"],)) == row[0]["t"]:
+                            continue
+                    except Exception:
+                        pass
                 try:
                     cands.append(e.ocr_line(frame, (x0, int(ay) + 33, wd, 30)) or "")
                 except Exception:
@@ -6932,12 +7143,15 @@ def summary_cells(frame):
     import numpy as np
     if frame is None:
         return []
-    mx, mn = frame.max(axis=2).astype(np.int16), frame.min(axis=2).astype(np.int16)
-    raw = ((mx > 120) & ((mx - mn > 60) | (mn > 150))).astype(np.uint8)
-    raw[:, :255] = 0
-    raw[:, 1165:] = 0
-    raw[:190] = 0
-    raw[665:] = 0
+    # Keep the original full-sized morphology and its border handling.
+    # Pixels outside the item list were always cleared before that pass.
+    raw = np.zeros(frame.shape[:2], dtype=np.uint8)
+    roi = frame[190:665, 255:1165]
+    if not roi.size:
+        return []
+    mn, mx = _channel_bounds(roi)
+    mn, mx = mn.astype(np.int16), mx.astype(np.int16)
+    raw[190:665, 255:1165] = (mx > 120) & ((mx - mn > 60) | (mn > 150))
     mask = cv2.morphologyEx(raw, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
     n, _, st, cen = cv2.connectedComponentsWithStats(mask, 8)
     blobs = [(float(cen[i][0]), float(cen[i][1])) for i in range(1, n)
@@ -7147,7 +7361,8 @@ def info_rogue_difficulty(e, frame, words):
             crop = frame[max(0, yk - 60):yk + 60, 440:640].astype(np.int16)
             b, g, r = crop[..., 0], crop[..., 1], crop[..., 2]
             green = int(((g >= 120) & (g - r >= 25) & (g - b >= 60)).sum())
-            grey = int(((crop.min(axis=2) >= 110) & (crop.max(axis=2) - crop.min(axis=2) <= 25)).sum())
+            low, high = _channel_bounds(crop)
+            grey = int(((low >= 110) & (high - low <= 25)).sum())
             locked[k] = green < 150 and grey >= 300
     if mid is None:                                       # nothing readable: the old raw list
         levels = sorted((d for d in words_in(words, (480, 180, 100, 540)) if re.fullmatch(r"\d{1,2}", d["t"])), key=lambda d: d["y"])
@@ -7837,6 +8052,9 @@ def stream_chat_words(frame, words):
 
 
 def info(e, frame, words, scene):
+    if getattr(e, "_exchange_seen", None) and not (
+            any("失与得" in d["t"] for d in words) and any("可供交换" in d["t"] for d in words)):
+        e._exchange_seen = None
     if scene == "rogue_team_transition":
         return ["编队和选人页仍有重叠，等待切换完成"]
     if scene in ("formation", "stage_loading", "settlement", "battle_failed"):

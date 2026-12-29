@@ -65,6 +65,42 @@ class DecisionProtocol(unittest.TestCase):
             D.turn(following["id"],"STOP","下一步的条件还不够明确",1)
             self.assertEqual([r["choice"] for r in future.result()],["R2","STOP"])
 
+    def test_next_wait_returns_on_handover_without_closing_the_session(self):
+        from guide import game_tools
+        for reason in ("player_battle", "session_returned"):
+            with self.subTest(reason=reason), ThreadPoolExecutor(1) as pool:
+                def pilot():
+                    reply = D.decide(PACKET, "agent", timeout=4)
+                    D.finish_wait(reason)
+                    D.finish_wait("session_returned")
+                    return reply
+                future = pool.submit(pilot)
+                token = self.wait()
+                ack = game_tools.perform(token, "game_route", **ANSWER, wait_seconds=3)
+                self.assertEqual(ack["next"], {"waiting": False, "reason": reason})
+                self.assertEqual(future.result(), ANSWER)
+                self.assertEqual(D.pending(), {"waiting": False})
+                self.assertFalse(self.stop.exists())
+                with self.assertRaises(ValueError):
+                    D.answer(token, **ANSWER)
+
+    def test_idle_marker_must_belong_to_the_just_submitted_round(self):
+        p = D.folder() / ("f" * 32)
+        p.mkdir()
+        file = p/"idle.json"
+        for data in ({"id":"a"*32, "reason":"player_battle"}, {}, [], {"id":p.name, "reason":"ok"}):
+            D.write(file, data)
+            self.assertIsNone(D._idle_result(file))
+        D.write(file, {"id":p.name, "reason":"player_battle"})
+        self.assertEqual(D.pending(0, after=p.name), {"waiting":False})
+        self.assertEqual(D.pending(1, after=p.name)["reason"], "player_battle")
+        with ThreadPoolExecutor(1) as pool:
+            future = pool.submit(D.decide, PACKET, "agent", timeout=4)
+            token = self.wait()
+            self.assertEqual(D.pending(1, after=p.name)["id"], token)
+            D.answer(token, **ANSWER)
+            self.assertEqual(future.result(), ANSWER)
+
     def test_interrupt_expiry_and_partial_map(self):
         with self.assertRaises(ValueError):
             D.decide(PACKET|{"blocking":["尚未核对连线"]},"agent")

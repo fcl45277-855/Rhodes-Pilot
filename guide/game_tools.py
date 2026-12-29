@@ -44,9 +44,9 @@ def decode(packet, name, arguments):
     return args
 
 
-def available(wait_seconds=0):
+def available(wait_seconds=0, *, after=None):
     from .decisions import pending
-    request = pending(wait_seconds)
+    request = pending(wait_seconds, after=after)
     if request["waiting"]:
         request["tools"] = catalog(request)
     return request
@@ -63,5 +63,5 @@ def perform(id, tool, choice, why, cite, wait_seconds=0):
     accepted = answer(id,choice,why,cite,tool=tool)
     accepted.update(tool=tool, status="submitted")
     if wait_seconds and choice!="STOP" and not accepted["preview_only"]:
-        accepted["next"] = available(wait_seconds)
+        accepted["next"] = available(wait_seconds, after=id)
     return accepted

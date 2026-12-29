@@ -65,6 +65,54 @@ def scene(*, x=611, panel=False, zoom=1., bright=False):
 
 @unittest.skipUnless(find_spec("cv2") and find_spec("numpy"), "requires recognition dependencies")
 class MapSpeed(unittest.TestCase):
+    def test_marker_and_dot_pass_uses_one_capture_at_the_actual_zoom(self):
+        import numpy as np
+        for zoom, panel in ((1.,False),(1.,True),(1.713,False)):
+            with self.subTest(zoom=zoom,panel=panel):
+                e = scene(zoom=zoom,panel=panel)
+                e.frame, words = e.screen()
+                if panel:
+                    e.frame[543:560,1110:1210] = 238
+                gray = e.gray(e.frame)
+                e.gray = lambda frame: gray
+                e.dry = e.dirty = False
+                e.frozen = None
+                tpl = np.random.default_rng(41).integers(0,255,(18,18,3),dtype=np.uint8)
+                e.nodes.image = lambda _: tpl
+                right = 820 if panel else arkinfo.MAP_RIGHT
+                expected = arkinfo.rogue_map(e,e.frame,words,right)
+                with patch.object(arkinfo,"ap_read",return_value=("5",True,[])):
+                    e._prepared_map = arkinfo.prepare_map_pass(e,e.frame)
+                self.assertEqual(e._prepared_map[2],right)
+                self.assertEqual(e._prepared_map[3].result()[1],zoom)
+                with patch.object(arkinfo, "_marker_scores", side_effect=AssertionError), \
+                        patch.object(arkinfo, "_empty_features", side_effect=AssertionError):
+                    self.assertEqual(arkinfo.rogue_map(e,e.frame,words,right),expected)
+                self.assertIsNone(e._prepared_map)
+                e.tap.assert_not_called()
+
+    def test_wrong_boundary_superseded_pixels_and_failed_worker_fall_back(self):
+        e = scene()
+        e.frame, words = e.screen()
+        gray = e.gray(e.frame)
+        e.gray = lambda frame: gray
+        e.dry = e.dirty = False
+        e.frozen = None
+        expected = arkinfo.rogue_map(e,e.frame,words)
+        for case in ("bounds","other_frame","other_gray","clock","dirty","failure"):
+            with self.subTest(case=case):
+                e.dp_clock = {} if case=="clock" else None
+                e.dirty = case=="dirty"
+                future = Mock()
+                future.result.side_effect = RuntimeError("no worker")
+                e._prepared_map = (e.frame.copy() if case=="other_frame" else e.frame,
+                                   gray.copy() if case=="other_gray" else gray,
+                                   820 if case=="bounds" else arkinfo.MAP_RIGHT, future)
+                self.assertEqual(arkinfo.rogue_map(e,e.frame,words),expected)
+                self.assertIsNone(e._prepared_map)
+                self.assertEqual(future.result.call_count,int(case=="failure"))
+                e.tap.assert_not_called()
+
     def test_whole_model_matches_original_planes(self):
         import numpy as np
         for zoom in (1., 1.713):

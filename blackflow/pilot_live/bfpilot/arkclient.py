@@ -193,12 +193,14 @@ class ArkClient:
         if measure:
             req.add_header("X-Rhodes-Measure", "1")
         self._meter.first = None
+        self._meter.read_ms = None
         before = time.perf_counter_ns()
         # Offer the terminal ready frame only to this caller's immediately
         # following observation. Older recognition services ignore the header.
         previous = getattr(self._meter, "next_frame", None)
         self._meter.next_frame = None
-        offer = measure and script.startswith("quiet; ") and re.search(r"; ready [1-9]\d*$", script)
+        offer = measure and (script == "quiet; parts" or
+                             (script.startswith("quiet; ") and re.search(r"; ready [1-9]\d*$", script)))
         if offer:
             req.add_header("X-Rhodes-Frame", str(before))
         elif measure and script == "see" and previous:
@@ -209,6 +211,11 @@ class ArkClient:
                 if offer:
                     self._meter.next_frame = str(before)
                 if measure:
+                    if script == "see":
+                        timing = (getattr(r, "headers", None) or {}).get("X-Rhodes-Read-Us")
+                        if isinstance(timing,str) and re.fullmatch(r"[0-9]{1,8}(?:,[0-9]{1,8}){5}",timing):
+                            parts = ("grab","ocr","info","widgets","scene","atlas")
+                            self._meter.read_ms = {k:int(v)/1000 for k,v in zip(parts,timing.split(","))}
                     # Same-host monotonic clock. Old daemons simply omit this
                     # optional header. A timing sample cannot change the reply.
                     raw = (getattr(r, "headers", None) or {}).get("X-Rhodes-Input-Ns")
@@ -272,7 +279,8 @@ class ArkClient:
         if sd.scene == "unknown" and "# scene=" not in text:
             raise ArkError(f"no screen dump in the `see` reply: {text.strip()[:200]}")
         return Observation(see=sd, source=self.mode, frame=self.frame, t=t0,
-                           ms=sd.ms if sd.ms is not None else int((time.time() - t0) * 1000))
+                           ms=sd.ms if sd.ms is not None else int((time.time() - t0) * 1000),
+                           read_ms=getattr(self._meter, "read_ms", None))
 
     def run(self, script: str, *, validate: bool = False, timeout: Optional[float] = None) -> ArkResult:
         full = self.compose(script, validate=validate)

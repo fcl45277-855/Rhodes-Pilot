@@ -101,6 +101,39 @@ class FrameReuse(TestCase):
             runner.atlas("rogue_run", words, 1)
             self.assertEqual(len(list((Path(td)/"atlas").glob("*.jpg"))), 1)
 
+    def test_delayed_atlas_has_its_own_frame_and_bounded_queue(self):
+        import cv2
+        import numpy as np
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event
+        release = Event()
+        runner = arkd.Runner(self.e)
+        runner.out = ["not in sample", "saved text"]
+        words = [dict(t=t, s=.98) for t in ("零件箱", "指挥等级", "行动力")]
+        with tempfile.TemporaryDirectory() as td, patch.object(arkd, "HOME", Path(td)):
+            with ThreadPoolExecutor(1) as writer:
+                self.e._atlas_writer = writer
+                writer.submit(release.wait, 4)
+                try:
+                    for scene in ("first", "first", "second", "third", "fourth"):
+                        runner.atlas(scene, words, 1)
+                    self.assertFalse(release.is_set())
+                    self.assertEqual(len(self.e._atlas_pending), 3)
+                    self.f[:] = 255
+                    runner.out[:] = ["different text"]
+                finally:
+                    release.set()
+                for job in self.e._atlas_pending.values():
+                    self.assertTrue(job.result(timeout=3))
+                runner.atlas("first", words, 1)
+                self.assertFalse(self.e._atlas_pending)
+            files = list((Path(td)/"atlas").glob("*.jpg"))
+            self.assertEqual(len(files), 3)
+            for file in files:
+                frame = cv2.imdecode(np.fromfile(file, dtype=np.uint8), 1)
+                self.assertEqual(frame.max(), 0)
+                self.assertEqual(file.with_suffix(".txt").read_text(encoding="utf-8"), "saved text")
+
 
 class OperatorMetadata(TestCase):
     def test_one_read_for_roster_and_rarity_with_older_resource(self):

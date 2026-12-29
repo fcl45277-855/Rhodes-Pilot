@@ -241,7 +241,7 @@ LABEL_ONLY = frozenset((K.UNKNOWN_SECRET, K.UNKNOWN_OMINOUS, K.SAFE_CORNER, K.PA
 # outcome, a shop's stock or a hidden node. A badge always takes precedence.
 OVERVIEW_LABELS = LABEL_ONLY | frozenset((
     K.ENCOUNTER, K.STRANGE_SHOP, K.SECRET_SHOP, K.EMERGENCY_AID, K.FORWARD_STEP,
-    K.LOOKOUT, K.LOSS_GAIN, K.DEAD_END, K.PATH_EXIT,
+    K.LOOKOUT, K.LOSS_GAIN, K.DEAD_END, K.PATH_EXIT, K.WISH, K.WONDERLAND,
 ))
 
 
@@ -304,10 +304,21 @@ def scout_delta(page: Page, st: T.RunState, *, overview=False) -> Optional[dict]
                       and sum(n.badge == "人形" and n.kind == K.FATE for n in v.nodes) == 1
                       and sum(n.badge == "兽头" and n.kind == K.EMPTY for n in v.nodes) == 3
                       and sum(bool(n.badge) for n in v.nodes) == 4)
+    # The base may still be hidden. A complete graph can prove the
+    # locations of three roaming badges without guessing which ominous
+    # tile is the base. Keep every occupied panel, revealed base, stage
+    # and fate panel in the request, including any site just vacated.
+    roaming = (overview and floor in (4, 5)
+               and sum(n.kind == K.SETTLEMENT for n in v.nodes) <= 1
+               and sum(n.badge == "兽头" for n in v.nodes) == 3
+               and sum(n.badge == "人形" for n in v.nodes) <= 1
+               and all(not n.badge or n.badge == "兽头" or
+                       (floor == 5 and n.kind == K.FATE and n.badge == "人形") for n in v.nodes))
     if first and (floor not in range(1,6) or fm.visited_order or fm.player_cell != fm.start_cell
                   or (v.template_start and v.template_start != fm.start_cell)
                   or st.flags.get(f"scout_runs_f{floor}") or any(m.detail or m.pending_downgrade for m in fm.nodes.values())
-                  or (not opening_badges and any(n.badge or n.kind == K.SETTLEMENT for n in v.nodes))):
+                  or (not (opening_badges or roaming)
+                      and any(n.badge or n.kind == K.SETTLEMENT for n in v.nodes))):
         return None
     x, y = fm.player_cell
     def absolute(rel):
@@ -388,15 +399,20 @@ def scout_delta(page: Page, st: T.RunState, *, overview=False) -> Optional[dict]
     # moving, bind every visible badge (even on empty cells) to a second
     # independent recognition in _scout_focus before updating any location.
     refresh_beasts = []
-    if residents and not opening_badges and (not checked_badges or not fm.mapscanned or not fm.verified_cells
-                      or st.flags.get(f"link_cov_f{floor}") is not True
-                      or tuple(fm.resident_scan_cell or ()) != (x, y)):
+    refresh_needed = (residents and not opening_badges and
+                      (not checked_badges or not fm.mapscanned or not fm.verified_cells
+                       or st.flags.get(f"link_cov_f{floor}") is not True
+                       or tuple(fm.resident_scan_cell or ()) != (x, y)))
+    if roaming or refresh_needed:
         beasts = sorted(absolute(rel) for rel,n in by_rel.items() if n.badge == "兽头")
-        if (first or floor != 5 or fm.mapscanned or fm.verified_cells or fm.verified_edges
-                or v.offscreen_count != 0 or v.floor_node_count != len(cells)
-                or len(beasts) != 3 or sum(role == "base" for _,_,role in residents) != 1
-                or any(n.badge and n.badge != "兽头" and not (n.kind == K.FATE and n.badge == "人形")
-                       for n in v.nodes)):
+        if not roaming and (first or floor != 5 or fm.mapscanned or fm.verified_cells or fm.verified_edges
+                             or len(beasts) != 3 or sum(role == "base" for _,_,role in residents) != 1
+                             or any(n.badge and n.badge != "兽头" and not (n.kind == K.FATE and n.badge == "人形")
+                                    for n in v.nodes)):
+            return None
+        if (v.offscreen_count != 0 or v.floor_node_count != len(cells)
+                or (fm.verified_edges and not fm.verified_cells)
+                or (fm.resident_scan_cell == (x, y) and not checked_badges)):
             return None
         for m in fm.nodes.values():
             if tuple(m.cell) in beasts:

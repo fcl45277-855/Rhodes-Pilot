@@ -150,6 +150,59 @@ class ResidentScoutDelta(TestCase):
             self.assertEqual(self.fm.nodes[k].resident_seen_from, self.fm.player_cell)
         self.assertIsNone(pn.scout_delta(self.page,self.st))
 
+    def test_complete_roaming_opening_with_hidden_base_preserves_all_three_badges(self):
+        self.unscanned_complete_view()
+        self.fm.nodes["8,3"].badge = None
+        self.fm.scouted = False
+        self.fm.start_cell = self.fm.player_cell
+        self.st.flags.clear()
+        for memo in self.fm.nodes.values():
+            memo.detail = None
+        for rel, text in (((-1,-1), "未知的凶戾"), ((-1,0), "得偿所愿"), ((0,1), "误入奇境")):
+            cell = T.cell_key((rel[0]+4, rel[1]+3))
+            visible = next(n for n in self.v.nodes if n.rel == rel)
+            self.v.grid.cells[rel] = self.v.floor_grid.cells[rel] = text
+            for m in (self.fm.nodes[cell], visible):
+                m.label, m.kind = text, T.node_kind(text)
+        self.assertIsNone(pn.scout_delta(self.page,self.st))
+        delta = pn.scout_delta(self.page,self.st,overview=True)
+        self.assertCountEqual(delta["targets"], [[0,-1,"羽瞰点"],[1,0,"作战"]])
+        self.assertEqual(len(delta["labels_only"]), 3)
+        action = pn.tool_action(self.page,T.ActKind.SCOUT,delta=delta)
+        for pos in ((2,0), (3,0), (0,-1)):
+            _, probe = self.reply(action, lambda ns: ns[pos].update(badge=None))
+            probe.assert_not_called()
+        text, probe = self.reply(action)
+        self.assertEqual(len(probe.call_args.args[1]), 2)
+        self.assertTrue(self.receive(action,text))
+        self.assertEqual(self.fm.nodes["4,2"].detail.name,"进退趋同")
+        self.assertIsNone(self.fm.nodes["3,2"].detail)
+        self.assertEqual(self.fm.nodes["3,2"].checked_label,"未知的凶戾")
+        for key in ("4,2", "6,3", "7,3"):
+            self.assertEqual(self.fm.nodes[key].resident_seen_from, self.fm.player_cell)
+
+    def test_fourth_floor_cover_requires_fresh_proof_of_all_three_occupants(self):
+        self.unscanned_complete_view()
+        self.page.hud.floor = self.st.floor = self.fm.floor = 4
+        self.fm.template = self.v.template = "floor-4-test"
+        self.st.floors = {"4": self.fm}
+        self.st.flags = {"scout_cov_f4": True}
+        self.assertIsNone(pn.scout_delta(self.page,self.st))
+        delta = pn.scout_delta(self.page,self.st,overview=True)
+        self.assertEqual(len(delta["refresh_beasts"]),3)
+        self.assertCountEqual(delta["targets"], [[-1,-1,"“居民”据点"], [0,-1,"羽瞰点"], [1,0,"作战"]])
+        for case in ("missing","unknown","extra","occluded","stale","inferred","conflicting"):
+            page,st = deepcopy(self.page),deepcopy(self.st)
+            view = page.payload
+            if case == "missing": view.nodes[-2].badge = None
+            if case == "unknown": view.nodes[-2].badge = "其他"
+            if case == "extra": view.nodes[-1].badge = "兽头"
+            if case == "occluded": view.offscreen_count = 1
+            if case == "stale": st.floors["4"].nodes["8,3"].resident_seen_from = self.fm.player_cell
+            if case == "inferred": view.nodes[0].source = "floor"
+            if case == "conflicting": page.info = ["画面上不明显、按整层版型补上的连线"]
+            self.assertIsNone(pn.scout_delta(page,st,overview=True),case)
+
     def test_no_resident_refresh_with_partial_or_contradictory_view(self):
         self.unscanned_complete_view()
         self.v.nodes[-2].badge = None

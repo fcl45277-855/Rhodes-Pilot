@@ -331,6 +331,9 @@ class Engine:
         self.points_path = HOME / "points.json"
         self.points = self._load_json(self.points_path, {})
         self._init_framework()
+        if not os.environ.get("ARKFAST_OFFLINE"):
+            from concurrent.futures import ThreadPoolExecutor
+            self._atlas_writer = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ui-archive")
 
     @staticmethod
     def _load_json(path, default):
@@ -406,6 +409,11 @@ class Engine:
                 self.fast_ocr = fastocr.load(model)
                 if self.fast_ocr is not None:
                     log("fixed shape full-screen OCR enabled on DirectML", self.fast_ocr.device)
+                    if not os.environ.get("ARKFAST_OFFLINE"):
+                        try:
+                            self.fast_ocr.prepare_ui()
+                        except Exception as exc:
+                            log("UI models will load on demand:", exc)
             except Exception as ex:
                 log("optional OCR unavailable, continuing with native MAA:", ex)
         self.connect()
@@ -502,7 +510,13 @@ class Engine:
             raise Fail(f"unexpected screenshot size {img.shape[1]}x{img.shape[0]}; the game must be landscape 16:9")
         self.stats["cap"] += 1
         self.stats["cap_ms"] += (time.perf_counter() - t) * 1000
+        # A controller may write the next capture into the same ndarray.
+        # Identity alone must never carry a grey map into a new capture.
+        self._gray_of = None
         self.frame, self.words, self.dirty = img, None, False
+        self._capture_tick = (id(img), time.perf_counter())
+        self._prepared_map = None
+        self._exact_ocr = None
         self.frame_t = time.time()                        # (arkclock.now: a reading carries its frame's time)
         if getattr(self, "dp_clock", None) is not None:   # a battle clock exists: this frame is a timer reading
             try:
@@ -527,6 +541,13 @@ class Engine:
             ("OPERATION", "ISW-"),
             ("已留存招募券", "尽头节点使用"),
             ("进入黑潭", "未萌生的摇篮"),
+            # Results, pre-battle roster, forced pursuit and title screens
+            # can all have a dark strip in the position of the DP gauge.
+            ("本次作战", "完美的战术"),
+            ("快捷编队", "编队上限"),
+            ("你耗尽了所有行动力", "无路可逃"),
+            ("黑流树海中的道路危机四伏", "通过提升干员等级"),
+            ("开始唤醒", "ARKNIGHTS"),
         )
         return any(i != j for a, b in pairs for i, line in enumerate(labels) if a in line
                    for j, other in enumerate(labels) if b in other)
@@ -643,7 +664,13 @@ class Engine:
             x, y, w, h = map(int, roi)
             if 0 <= x < x+w <= img.shape[1] and 0 <= y < y+h <= img.shape[0]:
                 try:
-                    value = self.fast_ocr.digits(img[y:y+h, x:x+w])
+                    tile = img[y:y+h, x:x+w]
+                    if (x, y, w, h) in ((158, 30, 80, 28), (160, 29, 75, 28), (171, 30, 64, 27)):
+                        # _recover_run_life still requires the independently
+                        # isolated numerator and agreement of multiple crops.
+                        value = self.fast_ocr.fraction(tile)
+                    else:
+                        value = self.fast_ocr.digits(tile)
                     if value is not None:
                         self.stats["fast_digits"] = self.stats.get("fast_digits", 0) + 1
                         return value
@@ -656,7 +683,16 @@ class Engine:
     def _line_native(self, img, roi):
         from maa.pipeline import JOCR
         tasker = self.tasker_cpu or self.tasker
-        job = tasker.post_recognition("OCR", JOCR(roi=tuple(int(v) for v in roi), threshold=0.3, only_rec=True), img)
+        roi = tuple(int(v) for v in roi)
+        x, y, w, h = roi
+        if (getattr(self, "dp_clock", None) is None and img.shape == (H, W, 3)
+                and 0 <= x < x+w <= W and 0 <= y < y+h <= H and min(w,h) >= 8 and w*h <= 50000):
+            # Recognition-only reads have no detector, coordinates or
+            # surrounding context to translate. Pass the identical BGR tile
+            # over the native boundary instead of copying 2.7 MB per digit.
+            img = img[y:y+h,x:x+w].copy()
+            roi = (0, 0, w, h)
+        job = tasker.post_recognition("OCR", JOCR(roi=roi, threshold=0.3, only_rec=True), img)
         job.wait()
         try:
             detail = job.get()
@@ -756,6 +792,7 @@ class Engine:
             words = [w.copy() for w in memo[1]]
             if img is self.frame:
                 self.words = words
+                self._exact_ocr = memo
             self.stats["ocr_ms"] += (time.perf_counter() - t) * 1000
             return words
         layout = self._layout(img)
@@ -932,7 +969,7 @@ class Engine:
         """A tap that stays down ~0.1 s.  A plain post_click is down+up at once: menus take it, but a deployed unit
         on the battlefield is not selected by it (the fighter's live finding 11-11: 'MaaTouch taps never select a unit')."""
         x, y = max(0, min(W - 1, int(x))), max(0, min(H - 1, int(y)))
-        self.pre_tap = self.frame
+        self.pre_tap = self.frame.copy() if self.frame is not None else None
         if not self.dry:
             c = self.controller
             try:
@@ -951,7 +988,7 @@ class Engine:
         """`adb shell input tap` in device pixels (the raw resolution, 1600x900 on MuMu = x1.25): the Android input
         path, which selected units live where the injected taps did not."""
         x, y = max(0, min(W - 1, int(x))), max(0, min(H - 1, int(y)))
-        self.pre_tap = self.frame
+        self.pre_tap = self.frame.copy() if self.frame is not None else None
         if not self.dry:
             try:
                 rw, rh = self.controller.resolution
@@ -1018,11 +1055,15 @@ class Engine:
             return 0.0
         t0 = time.perf_counter()
         prev = self.cap()[::8, ::8, 1].astype(np.int16)
+        last_start = t0
         changed = bool(before is not None and before.shape == prev.shape
                        and (np.abs(prev - before) > 14).mean() >= .07)
         quiet_since = None
         while True:
-            time.sleep(0.045)
+            # Keep the quiet-period test. A slow capture already accounts
+            # for part or all of the sampling interval.
+            time.sleep(max(.01, .045 - (time.perf_counter() - last_start)))
+            last_start = time.perf_counter()
             cur = self.cap()[::8, ::8, 1].astype(np.int16)
             now = time.perf_counter()
             moving = (np.abs(cur - prev) > 14).mean() > 0.012
@@ -1238,9 +1279,16 @@ class Runner:
         self._guard = None
         self._dialog_roi = None
         self._intro = False
+        self._floor_wait = False
         self._rogue_terminal = False
         self._frame_link = None
+        self._read_us = None
+        self._frame_meter = False
         self._opening_destination = None
+        self._map_destination = None
+        self._box_return = None
+        self._plain_see = False
+        self._prior_info = None
 
     def say(self, s):
         self.out.append(s)
@@ -1498,10 +1546,11 @@ class Runner:
         def near(label, x, y):
             return any(t == label and abs(cx-x) <= 10 and abs(cy-y) <= 8 for t,cx,cy in points)
 
+        parts = ((740,647,68,31), "零件箱")
         if (len(cmds) == 4 and cmds[1] in ("expect 确认购买", "expect 确认出售")
                 and abs(tx-985) < 10 and abs(ty-492) < 10 and near(cmds[1][7:], tx, ty)):
             # The shopkeeper animates independently of the two rows of goods.
-            return (0, 100, 286, 402), (((1138,116,71,37), "购买"), ((992,115,74,38), "售卖"))
+            return (0, 100, 286, 402), (((1138,116,71,37), "购买"), ((992,115,74,38), "售卖"), parts)
         if len(cmds) == 3 and abs(ty-541) < 7 and near("收下", tx, ty):
             leaves = [x for t,x,y in points if t == "直接离开" and abs(y-413) <= 7]
             if len(leaves) != 1 or tx >= leaves[0]:
@@ -1512,8 +1561,13 @@ class Runner:
             # roster and HUD remain inside the compared region.
             if any(abs(leaves[0]-x) <= 6 for x in (704, 970, 1232)):
                 return (0, 90, 1280, 308), (((leaves[0]-265-55,391,110,44), "直接离开"),
-                                            ((113,520,86,43), "收下"))
+                                            ((113,520,86,43), "收下"), parts)
         story = cmds == ["quiet", "tap 640,600", "ready 8"]
+        if (story and near("成功通过", 172, 550) and near("指挥等级", 389, 18)
+                and not any(t in ("收下", "直接离开", "确定这么做？") for t,_,_ in points)):
+            # Check arrival at the reward list only. No card is selected
+            # here, and even the first button requires the normal next read.
+            return (0, 90, 1280, 308), (((113,520,86,43), "收下"), ((350,5,81,29), "指挥等级"), parts)
         confirmed = (len(cmds) == 4 and cmds[1] == "wait 确定这么做 2" and 1180 <= tx <= 1206
                      and any(near(t, tx, ty-51) for t in ("确定这么做？", "确定这么做?")))
         if story or confirmed:
@@ -1526,11 +1580,11 @@ class Runner:
                 x += -169 if story else 169
                 w = 14 * len(title) + 9
                 # Choices have a visible HUD. Result prose has no HUD.
-                return (0, 88, 740, 423), (((x-w,y-21,2*w,43), title),
-                                           ((170,4,91,28), "目标生命值" if story else ""))
+                markers = (((x-w,y-21,2*w,43), title), ((170,4,91,28), "目标生命值" if story else ""))
+                return (0, 88, 740, 423), markers + ((parts,) if story else ())
 
     @staticmethod
-    def _destination_still(anchor, frame, artwork):
+    def _destination_still(anchor, frame, artwork, *, parts=False):
         """Compare every pixel outside the illustration, including dim prices."""
         import cv2
         if anchor.shape != (720, 1280, 3) or frame.shape != anchor.shape:
@@ -1538,15 +1592,138 @@ class Runner:
         x1, y1, x2, y2 = artwork
         delta = cv2.absdiff(anchor, frame)
         delta[y1:y2, x1:x2] = 0
+        if parts:
+            # Only for the layout with a verified case title to its right.
+            # Both the total estimate and the capacity remain in the check.
+            delta[644:715, 605:742] = 0
         return cv2.minMaxLoc(delta.reshape(720, -1))[1] <= 5
 
     def _destination_visible(self, frame, markers):
         try:
             roi, title = markers[0]
-            return (all(self.e.ocr_line(frame, box).strip() == label for box, label in markers)
+            return (all(self._preview_line(frame, box, (label,)) == label for box, label in markers)
+                    and (title != "收下" or any(
+                        self._preview_line(frame, (x-55,391,110,44), ("直接离开",)) == "直接离开"
+                        for x in (970,704,440,1232)))
                     and self.e.ocr_line(self.e.pre_tap, roi).strip() != title)
         except Exception:
             return False
+
+    def _preview_line(self, frame, roi, expected):
+        """For ending a wait only. A hint cannot satisfy a tap guard or skip the next observation."""
+        e = self.e
+        fast = getattr(e, "fast_ocr", None)
+        if (fast is not None and all(expected) and getattr(e, "dp_clock", None) is None
+                and not getattr(e, "_hints_disabled", False)):
+            x, y, w, h = roi
+            if 0 <= x < x+w <= W and 0 <= y < y+h <= H:
+                try:
+                    text = fast.label_hint(frame[y:y+h, x:x+w], expected)
+                    if text in expected:
+                        e.stats["label_hints"] = e.stats.get("label_hints", 0) + 1
+                        return text
+                except Exception:
+                    e._hints_disabled = True
+        return e.ocr_line(frame, roi).strip()
+
+    @staticmethod
+    def _scroll_target(words, cmds):
+        """Only plain, terminal list drags. Keep named guards and confirmations separate."""
+        if len(cmds) != 3 or cmds[0] != "quiet" or cmds[-1] != "ready 2":
+            return None
+        labels = {w["t"] for w in words if w.get("s", 0) >= .84}
+        if (cmds[1] in ("swipe 1060,550 1060,300", "swipe 1060,300 1060,550")
+                and {"选择移动方式", "直接耗尽", "指挥等级"} <= labels
+                and not labels.intersection(("出发前往", "直接离开", "确定这么做？", "确认招募"))):
+            return "movement"
+        if cmds[1] in ("drag 1100,380 500,380", "drag 500,380 1100,380"):
+            if {"确认招募", "放弃"} <= labels and not labels.intersection(("直接离开", "收下", "确定这么做？")):
+                if "把券存下来" in labels and "选择助战" not in labels:
+                    return "stored"
+                if "选择助战" in labels and "把券存下来" not in labels:
+                    return "operators"
+        if (not {"目标生命值", "指挥等级", "零件箱"} <= labels
+                or labels.intersection(("确认购买", "确认出售", "确定这么做？", "确定这么做?", "确认招募", "直接离开"))
+                or not any(w["t"] == "零件箱" and w.get("s", 0) >= .84
+                           and 742 <= w["x"] <= 752 and 648 <= w["y"] <= 658 for w in words)):
+            return None
+        if cmds[1] in ("swipe 800,520 800,300", "swipe 800,300 800,520") and {"购买", "售卖"} <= labels:
+            return "goods"
+        if cmds[1] in ("swipe 1040,500 1040,250", "swipe 1040,250 1040,500"):
+            titles = [d for d in words if d["t"] in labels and 138 <= d["x"] <= 166
+                      and 448 <= d["y"] + d["h"]//2 <= 523 and re.fullmatch(r"[\u4e00-\u9fff]{2,7}", d["t"])]
+            if len(titles) == 1 and not labels.intersection(("选择移动方式", "购买", "行动力")):
+                return "options"
+        return None
+
+    def _list_visible(self, frame, destination):
+        # This is a terminal read hint. The next full observation supplies the
+        # names, costs and actions. A bright but unrelated popup is not enough.
+        checks = {
+            "movement": (((891,36,194,44), "选择移动方式"), ((1145,116,105,43), "直接耗尽")),
+            "operators": (((1070,9,88,42), "选择助战"),),
+            "stored": (((1041,6,102,27), "把券存下来"), ((1113,655,134,43), "确认招募")),
+            "tickets": (((584,10,126,45), "初始招募"),),
+            "squads": (((600,9,146,46), "选择分队"),),
+            "goods": (((1138,116,71,37), "购买"), ((992,115,74,38), "售卖"),
+                      ((740,647,68,31), "零件箱")),
+            "options": (((170,4,91,28), "目标生命值"), ((350,5,81,29), "指挥等级"),
+                        ((740,647,68,31), "零件箱")),
+        }
+        if destination in ("goods", "options", "stored", "movement"):
+            import cv2
+            before = self.e.pre_tap
+            if before is None or before.shape != frame.shape:
+                return False
+            x = {"goods": 405, "options": 824, "stored": 355, "movement": 877}[destination]
+            delta = cv2.absdiff(before[85:625,x:], frame[85:625,x:])
+            still = cv2.inRange(delta, (0,0,0), (14,14,14))
+            if cv2.countNonZero(still) >= .97 * still.size:
+                return False
+        return all(self._preview_line(frame, box, (text,)) == text for box, text in checks[destination])
+
+    @staticmethod
+    def _map_target(previous, cmds):
+        """Only terminal camera changes. Never shorten a travel or confirmation script."""
+        if len(cmds) != 3 or cmds[0] != "quiet" or cmds[2] != "ready 3":
+            return None
+        tap = re.fullmatch(r"tap (\d+),(\d+)", cmds[1])
+        if not tap:
+            return None
+        screen, words = previous[:2]
+        labels = {w["t"] for w in words if w.get("s", 0) >= .84}
+        if (not {"指挥等级", "零件箱"} <= labels
+                or labels.intersection(("确定这么做？", "确认购买", "确认招募", "确认出售",
+                                        "直接离开", "收下", "出发前往", "正在提交反馈"))):
+            return None
+        import arkinfo
+        if cmds[1] == "tap 40,420":
+            if "选择移动方式" in labels or (arkinfo.map_controls(screen) == "node"
+                    and any(t.endswith("前往") for t in labels)):
+                return "map"
+        elif "行动力" in labels and arkinfo.map_controls(screen) == "map":
+            x,y = map(int, tap.groups())
+            if (x,y) == (55,573):
+                return "map"
+            if 90 <= x <= 1090 and 99 <= y <= 599:
+                return "node"
+        return None
+
+    @staticmethod
+    def _map_text_still(a, b, target):
+        """Hold the top bar, prices, button strokes and box counters still."""
+        import cv2
+        for box in ((slice(4,60),slice(150,475)), (slice(21,50),slice(916,1256)),
+                    (slice(646,715),slice(743,1256))):
+            if cv2.minMaxLoc(cv2.absdiff(a[box], b[box]).reshape(-1))[1] > 5:
+                return False
+        if target == "node":
+            old, new = a[534:576,1050:1264], b[534:576,1050:1264]
+            # Only the bright cost and destination glyphs are stationary.
+            ink = cv2.inRange(cv2.max(old, new), (180,)*3, (255,)*3)
+            if cv2.minMaxLoc(cv2.cvtColor(cv2.absdiff(old,new),cv2.COLOR_BGR2GRAY), mask=ink)[1] > 5:
+                return False
+        return True
 
     def wait_ready(self, max_s=8.0, change_wait=3.0, stable=0.4):
         """After a tap that opens another page, wait until that page is really there — instead of a fixed `sleep`.
@@ -1588,11 +1765,18 @@ class Runner:
         last_leave = None
         intro = self._intro and ref is not None and not e.widget("skip", e.pre_tap)
         last_skip = None
-        destination = self._opening_destination if inspect_ui else None
+        destination = self._opening_destination if inspect_ui and getattr(e, "dp_clock", None) is None else None
         check = getattr(self, "_destination", None) if inspect_ui and getattr(e, "dp_clock", None) is None else None
+        has_parts = bool(check and ((740,647,68,31), "零件箱") in check[1])
         anchor, anchor_samples = None, 0
         list_anchor = None
         list_samples = 0
+        camera = self._map_destination if inspect_ui and getattr(e, "dp_clock", None) is None else None
+        # A small moving marker or a blanked AP number can still leave a
+        # globally quiet image. Do not let the generic short wait bypass
+        # the camera proof. A failed probe keeps the regular settling time.
+        camera_wait = bool(camera)
+        cam_key, cam_reads = None, 0
         while True:
             # Include capture time in the polling interval when the emulator
             # is busy. Still yield the controller between every two frames.
@@ -1630,6 +1814,31 @@ class Runner:
             # channels to the start of the plateau so slow fades and small
             # changes in a price or a button cannot slip through.
             early = False
+            if camera and changed and now-t0 >= .15:
+                # Check actual camera position on each frame. The underlying
+                # map is animated and cannot satisfy a whole-screen pixel test.
+                try:
+                    import arkinfo
+                    if moving or cur.mean() < 25 or cur.std() < 24:
+                        cam_key = None
+                    else:
+                        key = arkinfo.map_wait_key(e, f, camera, cam_key)
+                        if key is None:
+                            cam_key = None
+                        elif cam_key is None or not self._map_text_still(cam_anchor, f, camera):
+                            cam_key, cam_anchor, cam_since, cam_reads = key, f.copy(), now, 1
+                        else:
+                            cam_reads += 1
+                            if cam_reads >= 3 and now-cam_since >= .14 and now-t0 >= .32:
+                                early = (self._preview_line(f,(1122,77,64,31),("行动力",)) == "行动力"
+                                         and (camera == "map" or self._preview_line(
+                                             f,(1135,535,121,40),("步行前往","加工品前往","出发前往"))
+                                             in ("步行前往","加工品前往","出发前往")))
+                                camera = None
+                except Exception:
+                    camera = None
+                if now-t0 > 1.25:
+                    camera = None
             if destination and changed and now-t0 >= .14:
                 # The recruiting background keeps shimmering. Compare all
                 # card rows, prices and buttons against one anchor instead
@@ -1639,17 +1848,14 @@ class Runner:
                 else:
                     list_samples += 1
                     if list_samples >= 3 and now-list_time >= .14 and now-t0 >= .32:
-                        roi, title = {"operators": ((1070, 9, 88, 42), "选择助战"),
-                                      "tickets": ((584, 10, 126, 45), "初始招募"),
-                                      "squads": ((600, 9, 146, 46), "选择分队")}[destination]
                         try:
-                            early = e.ocr_line(f, roi).strip() == title
+                            early = self._list_visible(f, destination)
                         except Exception:
                             early = False
                         destination = None
                         if early:
                             quiet = now
-            if fast and changed:
+            if fast and changed and not camera_wait:
                 if moving:
                     still_frame, samples = None, 0
                 elif still_frame is None:
@@ -1665,7 +1871,7 @@ class Runner:
                         early = early or cv2.countNonZero(still) == still.size
             # A terminal read can start earlier on an animated background.
             # Verify the whole plateau, never just a pair of sampled frames.
-            if inspect_ui and not early and changed and now - t0 >= .15:
+            if inspect_ui and not camera_wait and not early and changed and now - t0 >= .15:
                 if (moving or cur.mean() < 25 or cur.std() < 24 or (np.abs(cur-ref) > 14).mean() < .07):
                     plateau, plateau_samples = None, 0
                 elif plateau is None or not self._stable_controls(plateau, f):
@@ -1680,7 +1886,7 @@ class Runner:
             if check and changed and not early and now-t0 >= .15:
                 if cur.mean() < 25 or cur.std() < 24 or (np.abs(cur-ref) > 14).mean() < .07:
                     anchor, anchor_samples = None, 0
-                elif anchor is None or not self._destination_still(anchor, f, check[0]):
+                elif anchor is None or not self._destination_still(anchor, f, check[0], parts=has_parts):
                     anchor, anchor_time, anchor_samples = f.copy(), now, 1
                 else:
                     anchor_samples += 1
@@ -1714,6 +1920,7 @@ class Runner:
                     break
                 quiet = None
                 inspect_ui = False
+                camera = None
                 destination = None
                 check = None
                 still_frame, samples, fast = None, 0, False
@@ -1735,10 +1942,33 @@ class Runner:
         import cv2
         if before.shape != (720,1280,3) or before.shape != after.shape:
             return False
+        if destination == "movement":
+            # Ignore the background map only. Check the whole drawer,
+            # including AP, remaining uses, selected mode and partial rows.
+            delta = cv2.absdiff(before[:,866:], after[:,866:])
+            return cv2.minMaxLoc(delta.reshape(720, -1))[1] <= 5
+        if destination in ("options", "goods"):
+            # Compare all prices, stock, options, descriptions and HUD
+            # numbers, excluding only the illustration and rotating case.
+            delta = cv2.absdiff(before, after)
+            if destination == "options":
+                delta[88:423, :740] = 0
+            else:
+                delta[100:402, :272] = 0
+            delta[644:715, 605:742] = 0
+            return cv2.minMaxLoc(delta.reshape(720, -1))[1] <= 5
         if destination == "squads":
             # All four names, descriptions, and confirm area. Animated
             # emblems above this band can move long after scrolling stops.
             a, b = before[396:629], after[396:629]
+        elif destination == "stored":
+            # The in-run page shows an animated component case at the
+            # bottom. Compare every row (including partial left cards),
+            # the hope bar, saved ticket counter and both decision buttons.
+            a, b = before[:,355:], after[:,355:]
+            if cv2.minMaxLoc(cv2.absdiff(a[638:, 482:], b[638:, 482:]).reshape(82,-1))[1] > 5:
+                return False
+            a, b = a[:638], b[:638]
         else:
             x = 425 if destination == "operators" else 184
             a, b = before[:710,x:], after[:710,x:]
@@ -1770,25 +2000,45 @@ class Runner:
         return cv2.countNonZero(cv2.bitwise_and(ink, cv2.bitwise_not(same))) == 0
 
     def steady(self, tg, hit, max_s=1.6):
-        """Wait until the located target stops moving; returns the (possibly updated) hit."""
+        """Require the named control on a second frame, even after a slow OCR."""
         import numpy as np
         e = self.e
         if e.frozen is not None or tg.kind in ("xy", "point"):
             return hit
         t0 = time.perf_counter()
         while time.perf_counter() - t0 < max_s:
-            x, y = hit[0], hit[1]
+            # Offsets describe the tap, not the label whose motion we track.
+            x, y = hit[0] - tg.off[0], hit[1] - tg.off[1]
             box = (slice(max(0, y - 14), y + 14), slice(max(0, x - 45), x + 45))
             before = e.frame[box].astype(np.int16)
-            time.sleep(0.07)
+            tick = getattr(e, "_capture_tick", None)
+            age = (time.perf_counter() - tick[1] if tick and tick[0] == id(e.frame)
+                   and not e.dirty and getattr(e, "dp_clock", None) is None else 0.)
+            if age < .07:
+                time.sleep(.07 - max(0., age))
             e.cap()
-            if np.abs(before - e.frame[box].astype(np.int16)).mean() < 5:
+            delta = np.abs(before - e.frame[box].astype(np.int16))
+            # A small disappearing glyph can leave the mean almost unchanged.
+            if delta.size and delta.max() <= 22 and delta.mean() < 5:
                 return hit
-            moved = self.probe(tg, fresh=False) or self.locate(tg, 1.0)
+            moved = self.probe(tg, fresh=False)
             if moved is None:
-                return hit
+                # Never use stale coordinates after a page transition.
+                remaining = max_s - (time.perf_counter() - t0)
+                if remaining <= 0:
+                    return None
+                moved = self.locate(tg, min(.9, remaining))
+                if moved is None:
+                    return None
+            elif moved[:3] == hit[:3]:
+                return moved  # re-read at the same spot on the latest frame
             hit = moved
-        return hit
+        return None
+
+    @staticmethod
+    def _button_interval(start, now, deadline):
+        """80 ms between probe starts, including the screenshot and recognition."""
+        time.sleep(min(max(0., deadline - now), max(.012, .08 - (now - start))))
 
     def locate(self, tg, timeout=None):
         timeout = self.e.cfg["find_timeout"] if timeout is None else timeout
@@ -1796,6 +2046,7 @@ class Runner:
         deadline, hard = t0 + timeout, t0 + timeout + 25
         first = True
         while True:
+            sample = time.perf_counter()
             hit = self.probe(tg, fresh=not first or self.e.dirty)
             first = False
             now = time.perf_counter()
@@ -1803,7 +2054,7 @@ class Runner:
                 return hit
             if now >= deadline and not (timeout >= 1 and now < hard and self.is_loading()):
                 return None
-            time.sleep(0.08)
+            self._button_interval(sample, now, hard if now >= deadline else deadline)
 
     # ---- output -----------------------------------------------------------
     def _read_dump_frame(self, tm):
@@ -1847,14 +2098,59 @@ class Runner:
         tm["widgets"] = time.perf_counter() - ocr_done
         return words, icons
 
+    @staticmethod
+    def _static_details(scene, lines):
+        """Only self-contained menus. Exclude map, battle and learning pages."""
+        if scene not in ("rogue_run","rogue_recruit") or not lines:
+            return False
+        if any(any(tag in s for tag in ("⚠","遮挡","正在提交","出错","没读出","没有读到",
+                                        "希望=?","可招募: 直接离开","右上提示:",
+                                        "地图网格:","失与得·交换页","info parser error","arkinfo unavailable"))
+               for s in lines):
+            return False
+        return any(s.startswith(("商店=","购买确认弹窗:","出售确认弹窗:","不期而遇事件=",
+                                 "卡片说明:","战利品:","2选1(","招募卡星级(")) for s in lines)
+
+    def _menu_details(self, e, words, scene, widgets, parse):
+        """Reuse one interpretation only after a new byte-identical read.
+
+        Engine.ocr sets _exact_ocr only on full equality with its detached
+        screenshot. Partial OCR and annotation changes do not qualify. Even
+        a hit still runs normal page validation and input guards.
+        """
+        prior, self._prior_info = self._prior_info, None
+        memo = getattr(e, "_ocr_memo", None)
+        eligible = (self._plain_see and memo is not None and not e.dirty and e.words is words
+                    and not e.dry and e.frozen is None and getattr(e, "dp_clock", None) is None
+                    and scene in ("rogue_run","rogue_recruit")
+                    and (not widgets or (len(widgets)==1 and widgets[0].startswith("back@")))
+                    and words == memo[1])
+        if (eligible and prior is not None and prior[0] is memo and prior[1] == scene
+                and getattr(e, "_exact_ocr", None) is memo and tuple(widgets) == prior[3]):
+            e.stats["menu_recheck"] = e.stats.get("menu_recheck",0) + 1
+            return list(prior[2])
+        result = parse(e, e.frame, words, scene)
+        if (eligible and getattr(e, "_ocr_memo", None) is memo and words == memo[1]
+                and self._static_details(scene, result)):
+            e._menu_recheck = (memo, scene, tuple(result), tuple(widgets))
+        return result
+
     def dump(self, roi=None):
         e = self.e
+        capture = time.perf_counter()
         if e.dirty or e.frame is None:
             e.cap()
-        tm = {}
+        tm = {"grab": time.perf_counter()-capture}
         if roi:
             words, head = e.ocr(e.frame, roi), f"# region {','.join(map(str, roi))}"
         else:
+            e._prepared_map = None
+            if isinstance(e, Engine) and getattr(e, "fast_ocr", None) is not None and e.words is None:
+                try:
+                    import arkinfo
+                    e._prepared_map = arkinfo.prepare_map_pass(e, e.frame)
+                except Exception:
+                    pass  # This optional head start is never needed for correctness.
             words, wd = self._read_dump_frame(tm)
             t_ = time.perf_counter()
             sc = e.scene(e.frame, words)
@@ -1876,9 +2172,12 @@ class Runner:
                 import arkinfo
                 e._ui_digits = isinstance(e, Engine) and e._allow_ui_digits(sc)
                 try:
-                    extra = arkinfo.info(e, e.frame, words, sc)
+                    extra = self._menu_details(e, words, sc, wd, arkinfo.info)
                 finally:
                     e._ui_digits = False
+                    if e._prepared_map is not None:
+                        e._prepared_map[3].cancel()
+                        e._prepared_map = None
             except Exception as ex:
                 extra = [f"(arkinfo unavailable: {ex})"]
             tm["info"] = time.perf_counter() - t_
@@ -1901,6 +2200,8 @@ class Runner:
             for line in extra:
                 self.say("# info: " + line)
             self._atlas_scene = sc
+            e._floor_splash = bool(sc == "unknown" and not wd and len(extra) == 1
+                                   and extra[0].startswith("进入新层:") and "wait 行动力 15" in extra[0])
             e._recruit_splash = bool(sc == "unknown" and not wd and len(extra) == 1
                                      and extra[0].startswith(("干员登场动画:", "干员招募展示页(")))
             if sc in TIP_SCENES and sc not in e.tipped and e.frozen is None:
@@ -1914,6 +2215,9 @@ class Runner:
             t_ = time.perf_counter()
             self.atlas(self._atlas_scene, words, len(rows) + 3)
             e.last_timing["atlas"] = time.perf_counter() - t_
+            if self._frame_meter:
+                self._read_us = ",".join(str(round(tm[k]*1e6)) for k in
+                                         ("grab","ocr","info","widgets","scene","atlas"))
             event_result = (self._atlas_scene == "unknown"
                             and any(line.startswith("事件引子/结果页:") for line in extra))
             if ((self._atlas_scene.startswith("rogue") or event_result) and not e.dry and e.frozen is None
@@ -1927,7 +2231,6 @@ class Runner:
         if e.frozen is not None or scene in ("in_battle", "battle_paused", "battle_menu", "loading", "stage_loading"):
             return
         try:
-            import cv2
             import hashlib
             keys = sorted({k for k in (re.sub(r"[^\u4e00-\u9fff]+", "", w["t"]) for w in words if w["s"] >= 0.9) if len(k) >= 2})[:40]
             if len(keys) < 3:
@@ -1936,26 +2239,59 @@ class Runner:
             d = HOME / "atlas"
             # The image archive is for diagnostics only. A descriptor hit never
             # substitutes for OCR or a capture in the live decision pipeline.
+            writer = getattr(e, "_atlas_writer", None)
+            if writer is not None:
+                # Only the engine thread publishes completed indices. Keep a slow
+                # drive from blocking input or retaining an unbounded frame queue.
+                pending = vars(e).setdefault("_atlas_pending", {})
+                while pending:
+                    key, job = next(iter(pending.items()))
+                    if not job.done():
+                        break
+                    del pending[key]
+                    result = job.result()
+                    if result is not None:
+                        e._atlas_files = result
+                if (d, sig) in pending or len(pending) >= 3:
+                    return
             known = getattr(e, "_atlas_files", {})
             existing = known.get(sig)
             if existing is not None and existing.parent == d and existing.is_file():
                 return
+            stem = d / f"{time.strftime('%m%d_%H%M%S')}_{scene}_{sig}"
+            lines = "\n".join(self.out[-nlines:])
+            if writer is not None:
+                # Controller buffers and the command output may be reused immediately.
+                pending[d, sig] = writer.submit(self._save_sample, stem, sig, e.frame.copy(), lines)
+            elif (result := self._save_sample(stem, sig, e.frame, lines)) is not None:
+                e._atlas_files = result
+        except Exception as ex:
+            log("atlas error", ex)
+
+    @staticmethod
+    def _save_sample(stem, sig, frame, lines):
+        try:
+            import cv2
+            d = stem.parent
             d.mkdir(parents=True, exist_ok=True)
             # One enumeration, even when adding a new screen after a transition.
             with os.scandir(d) as entries:
                 names = [p.name for p in entries if p.name.lower().endswith(".jpg") and p.is_file()]
-            known = e._atlas_files = {name[-14:-4]: d / name for name in names if name[-15:-14] == "_"}
+            known = {name[-14:-4]: d / name for name in names if name[-15:-14] == "_"}
             if sig in known:
-                return
+                return known
+            ok, buf = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 75])
+            if not ok:
+                return None
             for name in sorted(names)[:-500]:
                 old = d / name
                 old.unlink(missing_ok=True)
                 old.with_suffix(".txt").unlink(missing_ok=True)
-            stem = d / f"{time.strftime('%m%d_%H%M%S')}_{scene}_{sig}"
-            ok, buf = cv2.imencode(".jpg", e.frame, [cv2.IMWRITE_JPEG_QUALITY, 75])
+                known.pop(name[-14:-4], None)
             stem.with_suffix(".jpg").write_bytes(buf.tobytes())
-            stem.with_suffix(".txt").write_text("\n".join(self.out[-nlines:]), encoding="utf-8")
+            stem.with_suffix(".txt").write_text(lines, encoding="utf-8")
             known[sig] = stem.with_suffix(".jpg")
+            return known
         except Exception as ex:
             log("atlas error", ex)
 
@@ -2007,7 +2343,12 @@ class Runner:
             if optional:
                 return f"skip (no {tg.spec})"
             raise Fail(f"target not found: {tg.spec}")
-        x, y, desc, n = hit = self.steady(tg, hit)
+        hit = self.steady(tg, hit)
+        if hit is None:
+            if optional:
+                return f"skip (unstable {tg.spec})"
+            raise Fail(f"target moved or disappeared: {tg.spec}")
+        x, y, desc, n = hit
         for i in range(times):
             self.e.tap(x, y)
             if i < times - 1:
@@ -2047,19 +2388,43 @@ class Runner:
         # takes a fresh full observation before it can approve a trade.
         roi = self._dialog_roi
         if roi and not gone and not self.e.dry and self.e.frozen is None:
+            expected = ("确定这么做？", "确定这么做?") if tg.spec == "确定这么做" else (tg.spec,)
             for attempt in range(4):
+                sample = time.perf_counter()
                 frame = self.e.cap()
                 try:
-                    line = self.e.ocr_line(frame, roi).strip()
+                    line = self._preview_line(frame, roi, expected)
                 except Exception:
                     break
-                if (line in ("确定这么做？", "确定这么做?") if tg.spec == "确定这么做"
-                        else line == tg.spec):
+                if line in expected:
                     return f"{line} after {(time.perf_counter()-t0)*1000:.0f}ms"
                 if attempt == 3 or time.perf_counter() - t0 >= .22:
                     break
-                self.breathe(.04)
+                self.breathe(max(.01, .04 - (time.perf_counter() - sample)))
+        # Only the stand-alone floor title wait can poll fixed regions.
+        # During the transition still run a full probe every fourth frame,
+        # and rely on a new full observation for the actual AP and options.
+        floor = (self._floor_wait and not gone and tg.spec == "行动力"
+                 and not self.e.dry and self.e.frozen is None and getattr(self.e, "dp_clock", None) is None)
+        probes = 0
         while True:
+            sample = time.perf_counter()
+            if floor and probes % 4 < 3 and sample - t0 < timeout - .1:
+                frame = self.e.cap()
+                try:
+                    import arkinfo
+                    ap = arkinfo.ap_read(frame)
+                    if (ap and ap[1] and self._preview_line(frame, (1122,77,64,31), ("行动力",)) == "行动力"
+                            and self._preview_line(frame, (350,5,81,29), ("指挥等级",)) == "指挥等级"
+                            and not self.e.widget("loading", frame)
+                            and not re.search("提交|反馈", self.e.ocr_line(frame, (700,646,300,34)))):
+                        return f"行动力 after {(time.perf_counter()-t0)*1000:.0f}ms"
+                    probes += 1
+                    self.breathe(max(.014, .074 - (time.perf_counter() - sample)))
+                    continue
+                except Exception:
+                    floor = False
+            probes += 1
             hit = self.probe(tg, fresh=not roi)
             roi = None
             if bool(hit) != gone:
@@ -2068,7 +2433,9 @@ class Runner:
             if time.perf_counter() - t0 >= timeout:
                 raise Fail(f"timeout {timeout:g}s waiting for {tg.spec}{' to disappear' if gone else ''}")
             # poll fast at first, then back off; the lock is released while sleeping
-            self.breathe(0.1 if time.perf_counter() - t0 < 8 else 0.5)
+            now = time.perf_counter()
+            period = .1 if now - t0 < 8 else .5
+            self.breathe(min(max(0., t0 + timeout - now), max(.012, period - (now - sample))))
 
     def do_loop(self, args, until):
         # until <A> tap <B> [max=N] [every=S]   /   while <A> tap <B> ...
@@ -2186,14 +2553,16 @@ class Runner:
         for i in range(times):
             deadline = time.perf_counter() + (1.5 if i == 0 else 2.5)
             while True:
+                sample = time.perf_counter()
                 e.cap()
                 hit = e.widget(name, e.frame)
                 if hit is None and name == "skip":      # many skip buttons are just the text SKIP in the top-right corner
                     w = next((d for d in e.ocr(e.frame, (1120, 15, 160, 70)) if "skip" in d["n"]), None)
                     hit = w and (w["x"] + w["w"] // 2, w["y"] + w["h"] // 2, "SKIP")
-                if hit or time.perf_counter() >= deadline:
+                now = time.perf_counter()
+                if hit or now >= deadline:
                     break
-                time.sleep(0.08)
+                self._button_interval(sample, now, deadline)
             if hit is None:
                 if i:
                     return f"{name} x{i} (no more {name} button)"
@@ -2860,6 +3229,9 @@ class Runner:
     def run(self, text):
         cmds = split_script(text) or ["see"]
         e = self.e
+        self._plain_see = cmds == ["see"] and isinstance(e, Engine)
+        self._prior_info = getattr(e, "_menu_recheck", None) if self._plain_see else None
+        e._menu_recheck = e._exact_ocr = None
         settled = getattr(e, "_settled_ui", None)
         e._settled_ui = None
         use_settled = (settled is not None and cmds == ["see"] and self._frame_link == settled[0]
@@ -2875,6 +3247,8 @@ class Runner:
         reference = self._transition_reference(previous, cmds)
         splash = getattr(self.e, "_recruit_splash", False)
         self.e._recruit_splash = False
+        self._floor_wait = bool(getattr(e, "_floor_splash", False) and cmds == ["quiet", "wait 行动力 15"])
+        e._floor_splash = False
         t_all = time.perf_counter()
         self.e.dirty = not use_settled
         self.e.dry = False
@@ -2949,17 +3323,23 @@ class Runner:
                                                 and i == len(cmds) - 1 and cmds[0] == "quiet"
                                                 and cmds[i].startswith("ready ") and not optional)
                     self._opening_destination = None
+                    self._map_destination = None
                     self._destination = None
                     if self._rogue_terminal:
                         self._destination = self._destination_check(previous[1], cmds)
+                        if getattr(self.e, "dp_clock", None) is None:
+                            self._map_destination = self._map_target(previous, cmds)
                         labels = {w.get("t") for w in previous[1]}
-                        if (cmd in ("drag 1000,467 300,467", "drag 300,467 1000,467",
+                        if (cmds == ["quiet", "tap 1235,162", "ready 3"]
+                                and {"行动力", "指挥等级", "零件箱"} <= labels
+                                and not labels.intersection(("选择移动方式", "直接耗尽", "出发前往"))):
+                            self._opening_destination = "movement"
+                        elif (cmd in ("drag 1000,467 300,467", "drag 300,467 1000,467",
                                     "drag 900,467 200,467", "drag 400,467 1100,467") and "选择分队" in labels
                                 and "确定要这么做" not in labels):
                             self._opening_destination = "squads"
-                        elif (cmd == "drag 1100,380 500,380" and "确认招募" in labels
-                                and "选择助战" in labels):
-                            self._opening_destination = "operators"
+                        elif (scroll := self._scroll_target(previous[1], cmds)):
+                            self._opening_destination = scroll
                         elif ("初始招募" in labels and i == 3 and cmds[1] in
                               ("expect 重装招募券", "expect 术师招募券", "expect 医疗招募券")):
                             self._opening_destination = "operators"
@@ -2981,6 +3361,11 @@ class Runner:
                     self.say(f"ok {cmd.split()[0]} {msg} [{(time.perf_counter() - t0) * 1000:.0f}ms]")
         if acted and not self.dumped and not self.quiet:
             self.dump()
+        if (cmds == ["quiet","parts"] and self._frame_link and self.failed is None
+                and self._box_return is not None and self._box_return is e.frame and not e.dirty
+                and not e.dry and e.frozen is None and getattr(e, "dp_clock", None) is None
+                and not e.widget("loading", e.frame)):
+            e._settled_ui = (self._frame_link, e.frame, e.frame_t)
         if len(cmds) > 1:
             self.say(f"# total {(time.perf_counter() - t_all) * 1000:.0f}ms")
         if self.json:
@@ -3010,13 +3395,15 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def reply(self, text, code=200, *, first_input=None):
+    def reply(self, text, code=200, *, first_input=None, read_us=None):
         data = text.encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         if first_input:
             self.send_header("X-Rhodes-Input-Ns", str(first_input))
+        if read_us:
+            self.send_header("X-Rhodes-Read-Us", read_us)
         self.end_headers()
         self.wfile.write(data)
 
@@ -3054,6 +3441,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             with eng.lock:
                 runner = Runner(eng)
+                runner._frame_meter = bool(meter and body == "see")
                 link = self.headers.get("X-Rhodes-Frame", "")
                 if meter and re.fullmatch(r"[0-9]{1,20}", link):
                     runner._frame_link = link
@@ -3066,7 +3454,7 @@ class Handler(BaseHTTPRequestHandler):
             first = _input_meter.first
         finally:
             _input_meter.first = 0
-        self.reply(out + "\n", first_input=first)
+        self.reply(out + "\n", first_input=first, read_us=getattr(runner, "_read_us", None))
 
 
 def gtimer_sampler():

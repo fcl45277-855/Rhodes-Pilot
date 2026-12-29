@@ -4,7 +4,7 @@
 [Setup]
 AppId=RhodesPilot.Blackflow
 AppName=Rhodes Pilot
-AppVersion=1.0.1
+AppVersion=1.0.2
 AppPublisher=Rhodes Pilot
 AppPublisherURL=https://github.com/fcl45277-855/Rhodes-Pilot
 AppSupportURL=https://github.com/fcl45277-855/Rhodes-Pilot/issues

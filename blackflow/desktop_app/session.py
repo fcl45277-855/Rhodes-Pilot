@@ -588,6 +588,9 @@ def main():
             return drive_session(client, s, folder, args.action, log, invoke,
                                  saved=live if args.action == "resume" else None)
         finally:
+            # A queued next-decision read need not outlive this invocation.
+            if (notify := getattr(sys.modules.get("guide.decisions"), "finish_wait", None)) is not None:
+                notify("session_returned")
             if invoked:
                 run_id = rhodes.read(rhodes.LIVE).get("run_id")
                 write_json(last, {"session": str(folder.resolve()), "running": False, "run_id": run_id})

@@ -52,7 +52,8 @@ class Sweep(TestCase):
                           badge="beast" if ij==(-1,0) and not (change and len(moves)==1) else None)
                      for ij,lab in self.cells.items()]
             return dict(nodes=nodes, edges=deepcopy(self.edges), zoom=1., here=tuple(centre))
-        def collect(r, targets, initial=None):
+        def collect(r, targets, initial=None, *, flexible=False):
+            self.assertTrue(flexible)
             self.assertIsNotNone(initial)
             calls.append([n["ij"] for n in targets])
             self.assertEqual(len(set(calls[-1])),len(targets))

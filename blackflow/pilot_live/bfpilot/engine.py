@@ -1593,9 +1593,40 @@ def _unobstructed_event_intro(see: SeeDump) -> Optional[str]:
     return None
 
 
-def _settled_observation(env: Env) -> Observation:
+def _poll_gap(obs, period):
+    """Space out capture starts, not the end of OCR and the next capture.
+
+    Only discount a measured read. Keep a small yield for the controller
+    and stop requests, even when one read already took the whole period.
+    """
+    elapsed = getattr(obs, "ms", None)
+    if type(elapsed) not in (int, float) or not 0 < elapsed < 60000:
+        return period
+    return max(min(.012, period), period - elapsed / 1000)
+
+
+def _settled_observation(env: Env, *, meter=None) -> Observation:
     """Never act on the map behind the submission spinner."""
-    obs = env.client.observe()
+    def read(period=0):
+        if period:
+            gap = _poll_gap(obs, period)
+            time.sleep(gap)
+            if meter is not None:
+                meter["poll_sleep_ms"] += gap * 1000
+        result = env.client.observe()
+        if meter is not None:
+            meter["captures"] += 1
+            durations = getattr(result, "read_ms", None)
+            if isinstance(durations,dict):
+                for name, value in durations.items():
+                    if name in ("grab","ocr","info","widgets","scene","atlas") and type(value) in (int,float):
+                        meter[name] = meter.get(name,0.) + value
+                meter["samples"] = meter.get("samples",0) + 1
+        return result
+
+    if meter is not None:
+        meter.update(captures=0, poll_sleep_ms=0.)
+    obs = read()
     if getattr(env, "mode", None) != "live":
         return obs
     panel_reads = 0
@@ -1620,11 +1651,18 @@ def _settled_observation(env: Env) -> Observation:
             raw = obs.see.raw or ""
             # Zoom and marker animations can draw one false link. Try a
             # fresh image once instead of immediately opening every node.
-            if (not grid_rechecked and attempt < 60 and "画面上像有连线、但整层版型" in raw
+            if (not grid_rechecked and attempt < 60
+                    and ("画面上像有连线、但整层版型" in raw or (
+                         "画面上不明显、按整层版型" in raw and "173px" not in raw
+                         # A missing balance or node already triggers its
+                         # own fresh observation below. Do not add one.
+                         and not ("地图网格:" in raw and ("未知节点@" in raw or
+                                  ("行动力" in raw and not re.search(r"源石锭\s*\d+", raw))))
+                         and re.search(r"补上的[^\n]{0,64}连线[12]条",raw)))
                     and "画面外还有0个" in raw and "已选节点:" not in raw
                     and "移动方式面板" not in raw and "出发前往" not in raw):
                 grid_rechecked = True
-                obs = env.client.observe()
+                obs = read()
                 continue
             # A fading loot button can look like the first operator. Read
             # again without dragging. Persistent overlap stays UNKNOWN.
@@ -1632,15 +1670,13 @@ def _settled_observation(env: Env) -> Observation:
                     and "# scene=rogue_recruit " in raw
                     and "可招募: 直接离开 Lv" in raw and "直接离开@" in raw):
                 recruit_fade_reads += 1
-                time.sleep(.08)
-                obs = env.client.observe()
+                obs = read(.08)
                 continue
             if "# scene=rogue_team_transition" in raw or "事件页被弹窗遮挡" in raw:
                 if panel_reads >= 4 or attempt >= 60:
                     raise EngineError("两层界面仍重叠，未点击")
                 panel_reads += 1
-                time.sleep(.10)
-                obs = env.client.observe()
+                obs = read(.10)
                 continue
             # A toast can mask the sell tab or appear as a phantom SKU.
             broken = ("当前装载的加工品已损毁" in raw
@@ -1652,9 +1688,8 @@ def _settled_observation(env: Env) -> Observation:
                             re.search(r"(?:零件箱已超载|商品已刷新)@1[01]\d\d,1[0-5]\d\b", raw)))))):
                 if shop_reads >= len(shop_delays) or attempt >= 60:
                     raise EngineError("零件提示仍遮挡商店，未点击商品")
-                time.sleep(shop_delays[shop_reads])
+                obs = read(shop_delays[shop_reads])
                 shop_reads += 1
-                obs = env.client.observe()
                 continue
             # A mode switch can hide the player itself in the top-right
             # corner. In that case arkinfo has no grid or AP field at all.
@@ -1665,8 +1700,7 @@ def _settled_observation(env: Env) -> Observation:
                 if panel_reads >= 5 or attempt >= 60:
                     raise EngineError("移动提示仍遮挡当前位置，未移动。")
                 panel_reads += 1
-                time.sleep(.12)
-                obs = env.client.observe()
+                obs = read(.12)
                 continue
             # Reread a sparse transition before spending a full unknown-page
             # wait. Never tap SKIP without an independently identified page.
@@ -1679,8 +1713,7 @@ def _settled_observation(env: Env) -> Observation:
                       and re.search(r"\btexts=1\s+[^\s@]{1,12}@(?:[5-9]\d\d),5[6789]\d\s*\Z", raw))
             if panel_reads < (5 if splash else 2) and attempt < 60 and ("地图画面没读出节点(过场" in raw or sparse or splash):
                 panel_reads += 1
-                time.sleep(.10)
-                obs = env.client.observe()
+                obs = read(.10)
                 continue
             # Unloading a part already says "徒步" but the toast can obscure
             # AP. A fresh frame is enough; never substitute the last AP count.
@@ -1690,8 +1723,7 @@ def _settled_observation(env: Env) -> Observation:
                     and re.search(r"右上提示[:：][^\n|]*(?:已卸下|已切换|徒步跋涉模式|已损毁)", raw)
                     and "已选节点:" not in raw and "移动方式面板开着" not in raw):
                 panel_reads += 1
-                time.sleep(0.12)
-                obs = env.client.observe()
+                obs = read(.12)
                 continue
             # A cropped switch toast can turn a mounted part into a false
             # walk reading with a plausible but wrong AP. Re-read before
@@ -1707,8 +1739,7 @@ def _settled_observation(env: Env) -> Observation:
                     if panel_reads >= 3 or attempt >= 60:
                         raise EngineError("切换提示仍遮挡行动力，未按徒步读数移动")
                     panel_reads += 1
-                    time.sleep(0.12)
-                    obs = env.client.observe()
+                    obs = read(.12)
                     continue
             # The movement toast can last longer than the first verify read.
             # Prefer a few fresh frames to a second open/close cycle. The normal
@@ -1720,8 +1751,7 @@ def _settled_observation(env: Env) -> Observation:
                         and pending.data.get("stage") == "closing" and pending.data.get("hud_waited")
                         and not pending.data.get("reverified")):
                     panel_reads += 1
-                    time.sleep(0.12)
-                    obs = env.client.observe()
+                    obs = read(.12)
                     continue
             # Retry if the independent life crops did not reach agreement.
             if (panel_reads < 3 and attempt < 60 and "地图网格:" in raw
@@ -1729,20 +1759,20 @@ def _settled_observation(env: Env) -> Observation:
                     and any(196 <= t.x <= 213 and 36 <= t.y <= 51
                             and re.fullmatch(r"1?\d",t.t) for t in getattr(obs.see,"texts",()))):
                 panel_reads += 1
-                obs = env.client.observe()
+                obs = read()
                 continue
             # When the 11/10 counter overlaps the inventory icon, one frame
             # can lose the numerator or append the icon to the appraisal.
             if (panel_reads < 4 and "零件超载" in raw and "# info: 零件箱:" in raw
                     and attempt < 60):
                 panel_reads += 1
-                obs = env.client.observe()
+                obs = read()
                 continue
             if (panel_reads < 2 and attempt < 60 and "# info: 商店=" in raw
                     and "零件箱超载" in raw and not re.search(r"零件箱\d+/\d+", raw)):
                 # The moving red background may wash out the slash (12/11).
                 panel_reads += 1
-                obs = env.client.observe()
+                obs = read()
                 continue
             if broken or ("零件箱" in raw and "右上提示: 零件已丢弃" in raw):
                 intro = _unobstructed_event_intro(obs.see)
@@ -1750,9 +1780,8 @@ def _settled_observation(env: Env) -> Observation:
                     return obs
                 last_intro = (attempt, intro) if intro else None
                 if banner_reads < len(banner_delays) and attempt < 60:
-                    time.sleep(banner_delays[banner_reads])
+                    obs = read(banner_delays[banner_reads])
                     banner_reads += 1
-                    obs = env.client.observe()
                     continue
                 if "# info: 商店=" in raw:
                     raise EngineError("零件提示仍遮挡商店，未点击商品")
@@ -1765,13 +1794,13 @@ def _settled_observation(env: Env) -> Observation:
                          or re.search(r"(?:未知的(?:诡秘|凶戾)){2,}@", raw))
                     and "已选节点:" not in raw):
                 panel_reads += 1
-                obs = env.client.observe()
+                obs = read()
                 continue
             if (panel_reads < 2 and attempt < 60 and "地图网格:" in raw and "○" in raw
                     and "已选节点:" not in raw and "移动方式面板开着" not in raw
                     and _transient_map_blank(getattr(env, "state", None), obs.see)):
                 panel_reads += 1
-                obs = env.client.observe()
+                obs = read()
                 continue
             if panel_reads < 4 and attempt < 60 and "肉鸽编队 " in raw and "开始行动@" in raw:
                 from .parse import parse_formation
@@ -1780,7 +1809,7 @@ def _settled_observation(env: Env) -> Observation:
                     # One frame may miss a name under a skill icon. Never
                     # merge frames or infer the missing operator from level.
                     panel_reads += 1
-                    obs = env.client.observe()
+                    obs = read()
                     continue
             inferred = "画面上不明显、按整层版型(" in raw and re.search(r"(?:节点[1-9]\d*个|连线[1-9]\d*条):",raw)
             # The panel edge may look like an isolated empty cell. Never
@@ -1789,7 +1818,7 @@ def _settled_observation(env: Env) -> Observation:
             if (panel_reads < 3 and "已选节点:" in raw and attempt < 60
                     and (inferred or stray or "基本吻合:" in raw or "最接近的版型也有" in raw)):
                 panel_reads += 1
-                obs = env.client.observe()
+                obs = read()
                 continue
             return obs
         signal = os.environ.get("RHODES_LLM_STOP")
@@ -1797,8 +1826,7 @@ def _settled_observation(env: Env) -> Observation:
             raise EngineError("仍在提交反馈，未重发上一步。请等游戏响应后继续。")
         if attempt == 0 and env.printer:
             env.printer("游戏正在提交反馈，等待响应，期间只读画面。")
-        time.sleep(feedback_delays[attempt] if attempt < len(feedback_delays) else 1.5)
-        obs = env.client.observe()
+        obs = read(feedback_delays[attempt] if attempt < len(feedback_delays) else 1.5)
 
 
 def _fresh_recruit_splash(env: Env, page: Page, st: RunState) -> bool:
@@ -1905,7 +1933,8 @@ def _recover_single_life(env, page, raw):
 
 def observe_and_classify(env: Env) -> tuple[Observation, Page]:
     start = time.perf_counter()
-    obs = _settled_observation(env)
+    meter = {}
+    obs = _settled_observation(env, meter=meter)
     captured = time.perf_counter()
     parse = _try_import("parse")
     if env.classifier is not None:
@@ -1933,7 +1962,12 @@ def observe_and_classify(env: Env) -> tuple[Observation, Page]:
     env.last_obs, env.last_page = obs, page
     if hasattr(env, "read_times"):
         env.read_times.append({"capture_ocr_settle_ms": round((captured-start)*1000,1),
+                               "captures": meter["captures"],
+                               "poll_sleep_ms": round(meter["poll_sleep_ms"],1),
                                "parse_ms": round((time.perf_counter()-captured)*1000,1)})
+        if meter.get("samples") == meter["captures"]:
+            env.read_times[-1].update({key+"_ms":round(meter[key],2)
+                                       for key in ("grab","ocr","info","widgets","scene","atlas") if key in meter})
     return obs, page
 
 
@@ -1956,7 +1990,7 @@ def step(env: Env, *, _retry: bool = False) -> StepOutcome:
             for delay in (.10, .20, .40, .80, 1.2, 1.5):
                 if page.kind != previous:
                     break
-                time.sleep(delay)
+                time.sleep(_poll_gap(obs, delay))
                 obs, page = observe_and_classify(env)
             if page.kind == previous:
                 raise EngineError("确认后页面仍未切换，保留现场，不重复购买或招募")

@@ -2655,6 +2655,13 @@ def skill_check(env: Any, out: StepOutcome) -> None:
         pass
 
 
+def _notify_player_battle() -> None:
+    """Release an optional waiting client without changing battle ownership."""
+    notify = getattr(sys.modules.get("guide.decisions"), "finish_wait", None)
+    if notify is not None:
+        notify("player_battle")
+
+
 def through_battle(env: Any, out: StepOutcome, settings: BattleSettings, *, sleep=time.sleep, clock=time.time
                    ) -> WaitResult:
     """Hand-off note → recorder → read-only wait → recorder grace/stop → bookkeeping (battle_mode 'user'), or the
@@ -2667,6 +2674,7 @@ def through_battle(env: Any, out: StepOutcome, settings: BattleSettings, *, slee
         if ar is not None and ar.kind == "autoreplay_handover":
             # A partially automated fight must not enter the human recorder or training set.
             _emit(env, "[handover] " + ar.message)
+            _notify_player_battle()
             res = wait_battle(env, settings, None, sleep=sleep, clock=clock)
             after_battle(env.state, res)
             _save(env)
@@ -2703,6 +2711,7 @@ def through_battle(env: Any, out: StepOutcome, settings: BattleSettings, *, slee
             _ctx_hook(env, "finish", sess, None)
         return WaitResult("not_waited", "只在 --live 下等待战斗（offline/fixture/dry-run 画面不会变）", page)
     try:
+        _notify_player_battle()
         res = wait_battle(env, settings, sess, initial=page, sleep=sleep, clock=clock, battle_seen=feature)
     except BaseException:                            # Ctrl+C / crash: never leave a recorder behind
         stop_recorder(env, sess, settings, grace=False, sleep=sleep, clock=clock)

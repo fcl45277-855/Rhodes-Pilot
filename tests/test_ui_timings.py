@@ -18,6 +18,26 @@ class UITimings(TestCase):
     def write(self, *rows):
         self.log.write_text("".join(json.dumps(row)+"\n" for row in rows),encoding="utf-8-sig")
 
+    def test_strict_offline_recheck_exit_status(self):
+        from scripts import benchmark_rogue_ui as bench
+        from unittest.mock import patch
+        cfg = self.root/"local.json"
+        cfg.write_text("{}", encoding="utf8")
+        argv = ["benchmark","--config",str(cfg),"--screens",str(self.root)]
+        for strict, issue in ((True,None),(True,"invalid"),(True,"differences"),
+                              (False,"differences"),(False,"info_errors")):
+            counts = {k:int(k==issue) for k in ("invalid","differences","info_errors")}
+            with self.subTest(strict=strict,issue=issue), patch.object(
+                    bench.sys,"argv",argv+(["--strict"] if strict else [])), patch.object(
+                    bench,"measure",return_value=dict(counts=counts)) as run, redirect_stdout(io.StringIO()):
+                if issue=="info_errors" or (issue and strict):
+                    with self.assertRaises(SystemExit) as error:
+                        bench.main()
+                    self.assertEqual(error.exception.code,1)
+                else:
+                    bench.main()
+                self.assertEqual(run.call_args.args[0].recheck,strict)
+
     def test_per_capture_per_step_and_no_wall_clock_subtraction(self):
         self.write(dict(step=9,page=dict(kind="map"),t="2000-01-01T00:00:00",
                         timing_ms=dict(reads=[dict(capture_ocr_settle_ms=100,parse_ms=2),
@@ -49,6 +69,23 @@ class UITimings(TestCase):
         self.assertEqual(data["dispatch_to_input"]["p50"], 41)
         self.assertEqual(data["proposal_save"]["p50"], 12)
         self.assertEqual(data["reply_to_dispatch"]["n"], 2)
+
+    def test_recognition_subtotals_are_not_extra_read_time(self):
+        from guide.latency import report
+        rows = [dict(step=1,page=dict(kind="map"),timing_ms=dict(reads=[
+                    dict(capture_ocr_settle_ms=100,parse_ms=2,grab_ms=19,ocr_ms=38,info_ms=33,
+                         poll_sleep_ms=7,captures=2)])),
+                dict(step=2,page=dict(kind="map"),timing_ms=dict(reads=[
+                    dict(capture_ocr_settle_ms=80,parse_ms=1)]))]
+        self.write(*rows)
+        data = timing.summarize(self.log)["total"]["metrics"]
+        self.assertEqual(data["step_read"]["p50"],91.5)
+        result = report(rows)
+        self.assertEqual(result["counts"]["overlay_rechecks"],1)
+        for key, ms in (("grab",19),("ocr",38),("info",33)):
+            self.assertEqual(data[key]["p50"],ms)
+            self.assertEqual(data[key]["n"],1)
+            self.assertEqual(result["ms"]["map"][key]["median"],ms)
 
     def test_unknown_old_and_partial_measurements_are_not_zeros(self):
         self.write(dict(step=1,exec=dict(ms=0)),dict(step=2,timing_ms=dict(reads=[])),

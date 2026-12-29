@@ -100,6 +100,7 @@ $py = "$env:USERPROFILE/.arkfast/venv/Scripts/python.exe"
 & $py -B -X utf8 scripts/benchmark_rogue_ui.py --limit 12 --seed 41
 & $py -B -X utf8 scripts/benchmark_rogue_ui.py --limit 12 --seed 41 --native
 & $py -B -X utf8 scripts/benchmark_rogue_ui.py --recheck
+& $py -B -X utf8 scripts/benchmark_rogue_ui.py --strict --seed 77
 ```
 
 `--native` 仅对本次基准禁用可选 OCR，保留其余新代码。长期关闭用 `scripts/setup_fast_ocr.py --disable`，单次进程可设 `ARKFAST_FAST_OCR=0`。模型变更、尺寸不适合或加速识别失败会回到原识别。战斗钟与不确定的数字保留原读取路径。基准默认用本机截图，也可指定 `--screens <目录>` 和 `--roster <头像目录>`。不连接控制器。
@@ -124,6 +125,10 @@ python -B -X utf8 scripts/evaluate_node_prediction.py --templates $tpl --session
 | 指标 | 含义 |
 | --- | --- |
 | `capture`、`parse`、`step_read` | 每次取图识别和等待，每次解析，以及本步多次读取总耗时 |
+| `grab`、`ocr`、`info` | 取帧、识别文字、分析局面。含多次取帧时按一次读图内的所有帧累计 |
+| `widgets`、`scene`、`atlas` | 匹配控件的额外用时、页面分类、前台准备诊断样本的时间 |
+| `overlay_rechecks`、`poll_sleep` | 每次读图内部额外取帧次数和轮询休眠毫秒数，均已计入读图过程 |
+| `capture_to_request`、`answer_to_input` | 本步开始到发布请求、收到答复到首次请求控制器操作 |
 | `guide` | 本步检索攻略的时间 |
 | `proposal_save` | 在发出动作前保存本轮决定，保留故障恢复证据 |
 | `reply_to_dispatch` | 助手收到模型决定至调用客户端，含复核和存档 |
@@ -132,3 +137,11 @@ python -B -X utf8 scripts/evaluate_node_prediction.py --templates $tpl --session
 | `exec` | 脚本整体执行时间，含操作后的等待 |
 
 旧服务、没有发出输入的操作和不完整记录缺少相关字段。缺测不计零。客户端和服务需在同一台机器上。计时从控制器接收请求前取样，不能证明游戏已经执行成功。
+
+### 验证等待和识别
+
+地图镜头变动时，脚本比较连续截图中的人物位置、行动力、控件和数字。已知的招募、事件、购物、战利品界面会核对各自的控件和可操作区域。翻页动画、遮挡或提交提示仍在时继续等待。快速检查只决定何时结束等待，选项、费用、箱内剩余次数和实际点击目标仍要从最新画面核对。
+
+`--strict` 会对每张图复读并比较局面、资源和动作。无效图片、解析异常或两次结果不同会返回非零状态。相同结果只代表可重复性，新增识别还应与原图逐项比对。报告中 `read_and_parse` 是本地单帧读图到解析完成的时间，排除了客户端传输、模拟器截图、模型判断和游戏动画。
+
+离线回放默认使用随项目提供的藏品和零件图标。需要复现自己的图标识别时，可显式加 `--icons "$env:USERPROFILE/.arkfast/cache/item_icons"`。该目录只读，乱序测试也不会保存学习样本。实机交换页仅在相邻两帧的列表、图标和选中名称能互相印证时才学习新图标。

@@ -109,6 +109,10 @@ class InMemoryDispatch(TestCase):
             client.post("see")
             self.assertTrue(links[0].isdigit())
             self.assertEqual(links, [links[0], links[0], None])
+            client.post("quiet; parts")
+            client.post("see")
+            self.assertTrue(links[3].isdigit())
+            self.assertEqual(links[3], links[4])
             self.assertIsNone(client.run("quiet; see").first_input_at)
             self.assertEqual(arkd._input_meter.first,0)
             fake.controller.post_click.assert_called_once_with(640,600)
@@ -123,6 +127,127 @@ class Clock:
 
     def sleep(self, duration):
         self.now += duration
+
+
+@skipUnless(find_spec("cv2") and find_spec("numpy"), "recognition libraries required")
+class NamedButtonWait(TestCase):
+    def setUp(self):
+        import numpy as np
+        self.clock = Clock()
+        self.img = np.zeros((720,1280,3), np.uint8)
+        self.hit = (700,400,"确认招募",1)
+        self.e = NS(frame=self.img, dirty=False, frozen=None, cfg={"find_timeout":.5},
+                    tap=Mock(), cap=Mock(return_value=self.img))
+        self.runner = arkd.Runner(self.e)
+        timer = patch.object(arkd,"time",self.clock)
+        timer.start()
+        self.addCleanup(timer.stop)
+
+    def test_missed_label_and_skip_icon_poll_at_the_start_interval(self):
+        calls = []
+        def detect(*args, **kwargs):
+            calls.append(self.clock.now)
+            self.clock.sleep(.063)
+            return self.hit if len(calls)==2 else None
+        self.runner.probe = detect
+        self.assertEqual(self.runner.locate(arkd.Target("确认招募")), self.hit)
+        self.assertAlmostEqual(calls[1]-calls[0], .08)
+        calls.clear()
+        self.e.widget = detect
+        self.e.ocr = Mock(return_value=[])
+        self.runner._single_wait = True
+        self.runner.do_widget("skip", [])
+        self.assertAlmostEqual(calls[1]-calls[0], .08)
+        self.e.ocr.assert_called_once()
+        self.e.tap.assert_called_once_with(700,400)
+
+    def test_slow_ocr_counts_towards_stability_but_still_takes_another_image(self):
+        for age in (.02,.12):
+            self.e._capture_tick = (id(self.img), self.clock.now)
+            self.clock.sleep(age)
+            start = self.clock.now
+            self.assertEqual(self.runner.steady(arkd.Target("确认招募"), self.hit), self.hit)
+            self.assertAlmostEqual(self.clock.now-start, max(0., .07-age))
+        self.assertEqual(self.e.cap.call_count, 2)
+
+    def test_faded_label_cannot_be_tapped_at_the_old_offset(self):
+        def erase():
+            self.img[399:401,699:701] = 0  # very small mean difference
+        self.e.cap = erase
+        for optional in (True,False):
+            self.img[399:401,699:701] = 250
+            self.runner.locate = Mock(side_effect=[(700,460,"确认招募",1),None])
+            self.runner.probe = Mock(return_value=None)
+            cmd = ["确认招募+0,60","nowait"]
+            if optional:
+                self.assertIn("skip", self.runner.do_tap(cmd, optional=True))
+            else:
+                with self.assertRaisesRegex(arkd.Fail,"disappeared"):
+                    self.runner.do_tap(cmd)
+        self.e.tap.assert_not_called()
+
+    def test_moving_label_is_followed_until_stable_only(self):
+        def animate():
+            self.img[:] = 255-self.img
+        self.e.cap = animate
+        self.runner.locate = Mock(return_value=self.hit)
+        moved = (728,420,"确认招募",1)
+        self.runner.probe = Mock(return_value=moved)
+        self.runner.do_tap(["确认招募", "nowait"])
+        self.e.tap.assert_called_once_with(728,420)
+        self.assertEqual(self.runner.probe.call_count, 2)
+        self.runner.probe = Mock(side_effect=[moved,self.hit]*3)
+        self.assertIsNone(self.runner.steady(arkd.Target("确认招募"), self.hit, max_s=.22))
+
+
+@skipUnless(find_spec("cv2") and find_spec("numpy"), "recognition libraries required")
+class ItemPixels(TestCase):
+    def test_channel_bounds_match_reductions_even_on_sliced_and_empty_crops(self):
+        import numpy as np
+        rng = np.random.default_rng(245)
+        frame = rng.integers(0, 256, (148, 250, 3), dtype=np.uint8)
+        for sample in (frame, frame[4:49, 101:206], frame[::2, ::-1], frame[:0],
+                       frame[:1, :1], frame.astype(np.int16)-129, frame[..., :2]):
+            lo, hi = arkinfo._channel_bounds(sample)
+            np.testing.assert_array_equal(lo, sample.min(axis=2))
+            np.testing.assert_array_equal(hi, sample.max(axis=2))
+            self.assertEqual(lo.dtype, sample.dtype)
+            self.assertEqual(hi.dtype, sample.dtype)
+
+    def test_price_components_keep_only_valid_glyphs_including_high_ids(self):
+        import numpy as np
+        labels = np.arange(400, dtype=np.int32).reshape(20,20)
+        for keep in ([16], [6, 260, 399], [1, 3, 17, 321]):
+            mask = arkinfo._glyph_mask(labels, 400, keep)
+            self.assertEqual(mask.dtype, np.uint8)
+            np.testing.assert_array_equal(mask, np.isin(labels, keep))
+
+    def test_summary_preserves_thresholds_and_edges_before_morphology(self):
+        import cv2
+        import numpy as np
+        frame = np.random.default_rng(17).integers(0, 256, (720,1280,3), dtype=np.uint8)
+        frame[190, 255:261] = [[120,0,0],[121,0,0],[150,150,150],[151,151,151],
+                               [200,140,200],[200,139,200]]
+        for sample in (frame, frame[:350,:580]):
+            hi, lo = sample.max(axis=2).astype(np.int16), sample.min(axis=2).astype(np.int16)
+            expected = ((hi > 120) & ((hi-lo > 60) | (lo > 150))).astype(np.uint8)
+            expected[:, :255] = expected[:, 1165:] = expected[:190] = expected[665:] = 0
+            with patch.object(cv2, "morphologyEx", wraps=cv2.morphologyEx) as close:
+                arkinfo.summary_cells(sample)
+            np.testing.assert_array_equal(close.call_args.args[0], expected)
+        self.assertEqual(arkinfo.summary_cells(frame[:150]), [])
+
+    def test_tile_black_threshold_applies_to_all_three_channels(self):
+        import numpy as np
+        frame = np.full((218,550,3), 70, dtype=np.uint8)
+        frame[54:154, 46:146] = (25, 25, 25)
+        for index in range(3):
+            start = 173 + index * 120
+            frame[54:154, start:start+100] = (0, 0, 0)
+            frame[54:154, start:start+100, index] = 26
+        roi = (23, 17, 506, 186)
+        self.assertEqual(arkinfo._dark_tiles(frame, roi), [(96,103)])
+        self.assertEqual(arkinfo._dark_tiles(frame.astype(np.int16), roi), [(96,103)])
 
 
 @skipUnless(find_spec("cv2") and find_spec("numpy"), "recognition libraries required")
@@ -417,6 +542,105 @@ class FreshFrames(TestCase):
                 arkflow._box_pause(NS(e=self.e, breathe=clock.sleep), self.img, .6)
                 self.assertAlmostEqual(clock.now, expected)
 
+    def _map_frame(self, panel=False):
+        f = self.img.copy()
+        f[650:670,925:956] = 225
+        if panel:
+            f[543:563,1150:1185] = 230
+        else:
+            f[503:513,45:64] = 250
+            f[566:576,45:63] = 250
+        return f
+
+    def test_map_wait_requires_visible_controls_stable_camera_ap_and_prices(self):
+        import numpy as np
+        panel = self._map_frame(True)
+        tpl = np.random.default_rng(213).integers(0,255,(28,18),dtype=np.uint8)
+        self.e._gray_tpl["marker", 1.] = tpl
+        panel[304:332,471:489] = tpl[:,:,None]
+        words = [dict(t=t,s=.98) for t in ("行动力", "零件箱", "指挥等级")]
+        bare = self._map_frame()
+        with patch.dict(sys.modules, arkinfo=arkinfo):
+            target = arkd.Runner._map_target
+            pick = ["quiet","tap 530,344","ready 3"]
+            self.assertEqual(target((bare,words),pick),"node")
+            self.assertEqual(target((bare,words),["quiet","tap 55,573","ready 3"]),"map")
+            self.assertIsNone(target((panel,words),pick))
+            self.assertIsNone(target((bare,words),["quiet","tap 1194,550","ready 8"]))
+            self.assertIsNone(target((bare,words),pick+["see"]))
+            self.assertIsNone(target((bare,words+[dict(t="出发前往",s=1)]),pick))
+            self.assertEqual(target((panel,words+[dict(t="步行前往",s=1)]),
+                                    ["quiet","tap 40,420","ready 3"]),"map")
+        with patch.object(arkinfo,"ap_read",return_value=("4",True,[])) as ap:
+            key = arkinfo.map_wait_key(self.e,panel,"node")
+            self.assertEqual(key,("4",471,304))
+            self.assertEqual(arkinfo.map_wait_key(self.e,panel,"node",key),key)
+            self.assertIsNone(arkinfo.map_wait_key(self.e,bare,"node",key))
+            for shift in (-4,-1,1,4):
+                moved = panel.copy()
+                moved[300:336] = np.roll(panel[300:336],shift,axis=1)
+                self.assertIsNone(arkinfo.map_wait_key(self.e,moved,"node",key))
+            for changed in (("5",True,[]),("4",False,[]),None):
+                ap.return_value = changed
+                self.assertIsNone(arkinfo.map_wait_key(self.e,panel,"node",key))
+        self.assertTrue(arkd.Runner._map_text_still(panel,panel,"node"))
+        for y,x in [(40,220),(31,1210),(682,771),(548,1156)]:
+            other = panel.copy()
+            other[y,x] = 120
+            self.assertFalse(arkd.Runner._map_text_still(panel,other,"node"))
+
+    def test_close_box_only_shortens_matching_map_return(self):
+        bare = self._map_frame()
+        origin = ("4",bare[646:715,743:1256].copy())
+        for case in ("ok","cap","button","ap","incomplete","other"):
+            clock = Clock()
+            def capture():
+                new = bare.copy()
+                new[350:580,430:830] = int(clock.now*200)
+                if case=="cap" or (case=="incomplete" and self.e.cap.call_count%2):
+                    new[677,782] = 32
+                if case=="button":
+                    new[:,0:80] = 0
+                return new
+            self.e.cap = Mock(side_effect=capture)
+            with self.subTest(case=case), patch.object(arkflow,"time",clock), patch.object(
+                    arkinfo,"ap_read",return_value=("5" if case=="ap" else "4",True,[])):
+                last = arkflow._box_pause(NS(e=self.e,breathe=clock.sleep),self.img,.5,
+                                          origin=None if case=="other" else origin)
+                self.assertAlmostEqual(clock.now,.27 if case=="ok" else .5)
+                self.assertEqual(last is not None,case=="ok")
+
+    def test_map_wait_does_not_fall_through_to_generic_shortcut(self):
+        for case in ("valid","camera","unreadable","wrong","feedback","loading"):
+            clock = Clock()
+            e = self.e
+            e.frozen, e.dry, e.dp_clock, e.pre_tap = None, False, None, self._map_frame()
+            panel = self._map_frame(True)
+            panel[155:487,185:895] = 114
+            e.cap = Mock(return_value=panel)
+            e.widget = Mock(return_value=case=="loading")
+            def labels(frame, roi):
+                if roi[0]==700:
+                    return "正在提交反馈" if case=="feedback" else ""
+                if roi[0]==1122:
+                    return "" if case=="unreadable" else "行动力"
+                return "无法抵达" if case=="wrong" else "步行前往"
+            e.ocr_line = labels
+            r = arkd.Runner(e)
+            r._rogue_terminal = r._fast_ready = True
+            r._map_destination = "node"
+            r.breathe = clock.sleep
+            with self.subTest(case=case), patch.dict(sys.modules,arkinfo=arkinfo), patch.object(
+                    arkd,"time",clock), patch.object(arkinfo,"map_wait_key",
+                    return_value=None if case=="camera" else ("4",540,250)) as key:
+                ms,why = r.wait_ready(max_s=.39)
+                if case=="valid":
+                    self.assertEqual(why,"ready")
+                    self.assertLess(ms,390)
+                    self.assertGreaterEqual(key.call_count,3)
+                else:
+                    self.assertEqual(why,"timeout")
+
     def test_just_settled_frame_only_reaches_the_immediate_linked_observation(self):
         clock = Clock()
         clock.time = clock.perf_counter
@@ -454,6 +678,42 @@ class FreshFrames(TestCase):
                     reader.run("see")
                     self.assertEqual(statuses, [why != "valid", True])
             self.assertEqual(e.stats["ready_frame"], 1)
+
+    def test_identical_new_capture_may_reuse_menu_analysis_once(self):
+        e = self.e
+        e.dry,e.frozen,e.dirty,e.dp_clock,e.tipped = False,None,True,None,set()
+        e.words = None
+        e._ocr_raw = Mock(return_value=[dict(t="购买",n="购买",x=1150,y=126,w=45,h=23,s=.98)])
+        e.scene = Mock(return_value="rogue_run")
+        e.widgets = Mock(return_value=[])
+        def capture():
+            e.frame,e.dirty,e.words = self.img.copy(),False,None
+            return e.frame
+        e.cap = Mock(side_effect=capture)
+        def read(cmd="see"):
+            r = arkd.Runner(e)
+            r.atlas = Mock()
+            return r.run(cmd)
+        with patch.dict(sys.modules,arkinfo=arkinfo), patch.object(
+                arkinfo,"info",return_value=["商店=诡意行商"]) as parse:
+            self.assertIn("商店=",read())
+            self.assertIn("商店=",read())
+            self.assertEqual((e.cap.call_count, parse.call_count), (2,1))
+            read()
+            self.assertEqual(parse.call_count,2)
+            self.img[20,243,2] ^= 1
+            read()
+            self.assertEqual(parse.call_count,3)
+            read("quiet")
+            read()
+            self.assertEqual(parse.call_count,4)
+            e.widgets.return_value = ["loading@410,60"]
+            read()
+            self.assertEqual(parse.call_count,5)
+            self.assertEqual(e.stats["menu_recheck"],1)
+        for line in ("地图网格:","失与得·交换页","希望=?","右上提示:","正在提交反馈","遮挡"):
+            self.assertFalse(arkd.Runner._static_details("rogue_run",["商店=秘境行商",line]))
+        self.assertFalse(arkd.Runner._static_details("in_battle",["战利品:"]))
 
     def test_terminal_tap_preserves_loading_and_feedback_checks(self):
         clock = Clock()
@@ -509,6 +769,89 @@ class FreshFrames(TestCase):
         shimmer[291,647] = 216
         shimmer[33,333,0] += 48
         self.assertFalse(arkd.Runner._stable_controls(frame, shimmer))
+
+    def test_new_capture_invalidates_grey_image_even_if_buffer_was_reused(self):
+        self.e.frozen = None
+        self.e.controller = Mock()
+        self.e.controller.post_screencap.return_value.get.return_value = self.img
+        old = self.e.gray(self.e.cap())
+        self.img[65, 224] = 255
+        new = self.e.gray(self.e.cap())
+        self.assertEqual(old[65,224], 0)
+        self.assertEqual(new[65,224], 255)
+
+    def test_trailing_particle_needs_exact_aligned_second_node_name(self):
+        w = dict(t="作战：", x=653, y=540, w=55, h=25, s=.86)
+        def read(*words):
+            return arkinfo._punctuated_node(self.e, self.img, words, 673, 517, 1.713, 1200)
+        with patch.object(arkinfo, "_rogue_names", return_value=(set(), {"作战", "紧急作战"})), \
+                patch.object(arkinfo, "_cached_ocr", return_value="作战") as line:
+            self.assertEqual(read(w), "作战")
+            self.assertEqual(line.call_args.args[2], (648,542,50,28))
+            for args in [(w,w), (dict(w, s=.6),), (dict(w, x=691),), (dict(w, t="交战："),),
+                         (dict(w, t="紧急作战："),), (dict(w, t="作战"),)]:
+                self.assertIsNone(read(*args))
+            line.return_value = "作战："
+            self.assertIsNone(read(w))
+
+    def test_short_line_hint_is_positive_only_and_failure_retries_natively(self):
+        r = arkd.Runner(self.e)
+        fast = self.e.fast_ocr = Mock()
+        fast.label_hint.side_effect = ["确认购买", "购买", RuntimeError("offline")]
+        self.e.ocr_line = Mock(return_value="完整读数")
+        for expect in ("确认购买", "完整读数", "完整读数", "完整读数"):
+            self.assertEqual(r._preview_line(self.img,(926,475,116,35),("确认购买",)), expect)
+        self.assertEqual(fast.label_hint.call_count, 3)
+        self.assertEqual(self.e.ocr_line.call_count, 3)
+
+    def test_scroll_wait_is_bound_to_the_correct_list(self):
+        target = arkd.Runner._scroll_target
+        def words(*labels):
+            return [dict(t=t,s=.96,x=152,y=491,w=97,h=26) for t in labels]
+        wb = words("确认招募","放弃","把券存下来")
+        wm = words("指挥等级", "直接耗尽", "选择移动方式")
+        we = words("目标生命值","指挥等级","零件箱","桑尼的邀请")
+        for w in we[:3]:
+            w["y"] = 10
+        ws = words("目标生命值","指挥等级","零件箱","出售","购买","售卖")
+        for labels in (we, ws):
+            labels[2].update(x=746, y=653)
+        for cmd,labels,kind in (("swipe 1060,550 1060,300",wm,"movement"),
+                                ("drag 1100,380 500,380",wb,"stored"),("drag 500,380 1100,380",wb,"stored"),
+                                ("swipe 1040,500 1040,250",we,"options"),("swipe 800,520 800,300",ws,"goods")):
+            script = ["quiet",cmd,"ready 2"]
+            self.assertEqual(target(labels,script),kind)
+            self.assertIsNone(target(labels+words("确定这么做？"),script))
+            self.assertIsNone(target(labels,script + ["tap 100,100"]))
+            self.assertIsNone(target(labels,script[1:]))
+            self.assertIsNone(target(labels[:-1],script))
+            if kind in ("options", "goods"):
+                moved = [dict(w, x=502) if w["t"] == "零件箱" else w for w in labels]
+                self.assertIsNone(target(moved,script))
+
+    def test_scrolled_shop_event_and_roster_must_stop_changing(self):
+        for dest, moving in (("stored",(200,230)), ("options",(203,241)), ("goods",(183,110))):
+            with self.subTest(dest=dest):
+                img = self.img + 70
+                img[180:240, 472:813] = 200
+                other = img.copy()
+                other[moving] = 0
+                self.assertTrue(arkd.Runner._opening_still(img, other, dest))
+                other[203,770,1] = 163
+                self.assertFalse(arkd.Runner._opening_still(img, other, dest))
+                other[203,770,1] = 200
+                other[657,1145,0] = 95
+                self.assertFalse(arkd.Runner._opening_still(img, other, dest))
+
+    def test_movement_ignores_only_background_not_ap_or_uses(self):
+        img = self.img.copy()
+        other = img.copy()
+        other[175,430,2] = 237
+        self.assertTrue(arkd.Runner._opening_still(img,other,"movement"))
+        for point in ((60,1210), (221,937), (565,1200), (403,895)):
+            trial = other.copy()
+            trial[point] = 241
+            self.assertFalse(arkd.Runner._opening_still(img,trial,"movement"))
 
     def test_recruit_list_wait_ignores_only_background(self):
         for case in ("fast","wrong","changed_digit","feedback","generic","squads","squads_moving","squads_wrong"):

@@ -7,11 +7,13 @@ Keep MAA available for small regions, ambiguous digits and unsupported images.
 from __future__ import annotations
 
 import hashlib
+from functools import lru_cache
 import json
 import math
 import os
 from pathlib import Path
 import sys
+import threading
 
 BASE = Path(__file__).resolve().parents[2] / ".runtime" / "fastocr"
 BATCH = 6
@@ -20,6 +22,20 @@ DETECT = (960, 544)
 PANEL_ROI = (810, 100, 470, 480)
 VERSION = 2
 PORTRAITS = 64
+
+
+@lru_cache(maxsize=1)
+def _input_table():
+    """Exactly the original float32 expression for each possible input byte."""
+    import numpy as np
+    return np.arange(256, dtype=np.float32) * (2/255) - 1
+
+
+def _normalized(data):
+    # Converting a padded 6x2048 batch to float and then doing two full
+    # arithmetic passes allocates up to 3 large intermediates on every page.
+    import cv2
+    return cv2.LUT(data.reshape(-1, data.shape[-1]), _input_table()).reshape(data.shape)
 
 
 def signature(model, cache):
@@ -88,6 +104,8 @@ class FastOCR:
         self.detector_path = model / "det.onnx"
         self.recognizers = {}
         self.digit_recognizer = None
+        self._model_locks = {key: threading.Lock() for key in (*WIDTHS, "digits", "panel")}
+        self._preparing = False
         # A lookup preserves float32 preprocessing exactly for all 256 byte values.
         self.lut = ((np.arange(256, dtype=np.float32)[:, None, None] - np.float32([.485, .456, .406])*255)
                     / (np.float32([.229, .224, .225])*255))
@@ -95,6 +113,42 @@ class FastOCR:
         self.cache = {}
         self.portraits = None
         self._disabled_portraits = not (cache / "portraits.onnx").exists()
+
+    def _load_shape(self, key):
+        """Publish a session only after DirectML successfully built that exact shape."""
+        with self._model_locks[key]:
+            if key == "digits":
+                if self.digit_recognizer is None:
+                    self.digit_recognizer = _session(self.ort, self.model, self.device, (1, 320))
+            elif key == "panel":
+                if self.panel_detector is None:
+                    self.panel_detector = _session(self.ort, self.detector_path, self.device, (1, 480, 480))
+            elif key not in self.recognizers:
+                self.recognizers[key] = _session(self.ort, self.model, self.device, (BATCH, key))
+
+    def prepare_ui(self):
+        """Compile common models during device startup. No capture or inference.
+
+        One worker, no queue ahead of an unrelated foreground read. A failed
+        warm-up leaves the normal on-demand path and its fallback intact.
+        """
+        from concurrent.futures import ThreadPoolExecutor
+        if self._preparing:
+            return
+
+        def prepare():
+            for key in (320, 640, "digits", 1152, 2048, "panel"):
+                try:
+                    self._load_shape(key)
+                except Exception:
+                    return
+
+        pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ui-shapes")
+        try:
+            pool.submit(prepare)
+            self._preparing = True
+        finally:
+            pool.shutdown(wait=False)
 
     def portrait_bounds(self, entries, queries):
         """Upper bounds only. Exact OpenCV comparisons still decide the name."""
@@ -150,7 +204,7 @@ class FastOCR:
         detector, shape, scale = self.detector, DETECT, self.scale
         if (w0, h0) == PANEL_ROI[2:]:
             if self.panel_detector is None:
-                self.panel_detector = _session(self.ort, self.detector_path, self.device, (1, 480, 480))
+                self._load_shape("panel")
             detector, shape, scale = self.panel_detector, (480, 480), np.float32([480/w0, 480/h0])
         small = cv2.LUT(cv2.resize(frame, shape), self.lut)
         prob = detector(np.ascontiguousarray(small.transpose(2, 0, 1)[None]))[0][0, 0]
@@ -203,8 +257,8 @@ class FastOCR:
             tile = cv2.rotate(tile, cv2.ROTATE_90_COUNTERCLOCKWISE)
         return (x, y, x1-x, y1-y), tile
 
-    def digits(self, tile):
-        """High-confidence UI counters only. No rotation, fitting a long line, or extracting substrings."""
+    def _short_line(self, tile, max_chars, confidence):
+        """A complete, short CTC sequence. Never return a substring."""
         import numpy as np
         import cv2
         if tile.ndim != 3 or tile.shape[2] != 3 or tile.dtype != np.uint8:
@@ -213,33 +267,56 @@ class FastOCR:
         if min(h, w) < 8 or h > 160 or w > 256 or 48*w > 320*h or np.ptp(tile) < 16:
             return None
         if self.digit_recognizer is None:
-            self.digit_recognizer = _session(self.ort, self.model, self.device, (1, 320))
+            self._load_shape("digits")
         dx = math.ceil(48*w/h)
         data = np.full((1, 3, 48, 320), 127, dtype=np.uint8)
         data[0, :, :, :dx] = cv2.resize(tile, (dx, 48)).transpose(2, 0, 1)
-        idx, score = self.digit_recognizer(data.astype("float32")*(2/255)-1)
+        idx, score = self.digit_recognizer(_normalized(data))
         if (idx.shape != (1, 40, 1) or idx.shape != score.shape or not np.isfinite(score).all()
                 or idx.min() < 0 or idx.max() >= len(self.keys)):
             raise ValueError("invalid UI digit recognizer output")
         keep = idx != 0
         keep[:, 1:] &= idx[:, 1:] != idx[:, :-1]
         ids = idx[keep]
-        if not 1 <= len(ids) <= 3 or score[keep].min() < .98:
+        if not 1 <= len(ids) <= max_chars or score[keep].min() < confidence:
             return None
         value = "".join(self.keys[i] for i in ids)
-        return value if value.isascii() and value.isdigit() and len(value) == len(ids) else None
+        return value if len(value) == len(ids) else None
+
+    def digits(self, tile):
+        """High-confidence UI counters only. No rotation or fitting a long line."""
+        value = self._short_line(tile, 3, .98)
+        return value if value and value.isascii() and value.isdigit() else None
+
+    def fraction(self, tile):
+        """Only for independently checked crops of the HP fraction in the top bar."""
+        value = self._short_line(tile, 5, .98)
+        if not value or not value.isascii():
+            return None
+        hp, _, cap = value.partition("/")
+        if (hp.isdigit() and cap.isdigit() and len(hp) <= 2 and len(cap) <= 2
+                and not hp.startswith("0") and not cap.startswith("0") and int(hp) <= int(cap)):
+            return value
+        return None
+
+    def label_hint(self, tile, expected):
+        """Only an exact positive hint for a read-only transition probe."""
+        if not expected or any(not s or len(s) > 8 for s in expected):
+            return None
+        text = self._short_line(tile, max(map(len, expected)), .98)
+        return text if text in expected else None
 
     def _decode(self, samples, width):
         import numpy as np
         import cv2
         if width not in self.recognizers:
-            self.recognizers[width] = _session(self.ort, self.model, self.device, (BATCH, width))
+            self._load_shape(width)
         for start in range(0, len(samples), BATCH):
             chunk = samples[start:start+BATCH]
             batch = np.full((BATCH, 3, 48, width), 127, dtype=np.uint8)
             for j, (_, tile, dx) in enumerate(chunk):
                 batch[j, :, :, :dx] = cv2.resize(tile, (dx, 48)).transpose(2, 0, 1)
-            idx, score = self.recognizers[width](batch.astype("float32")*(2/255)-1)
+            idx, score = self.recognizers[width](_normalized(batch))
             if (idx.shape != score.shape or idx.shape[0] != BATCH or idx.shape[2] != 1
                     or not np.isfinite(score).all() or idx.min() < 0 or idx.max() >= len(self.keys)):
                 raise ValueError("invalid text recognizer output")
@@ -253,6 +330,7 @@ class FastOCR:
 
     def read(self, img):
         """A changed pixel or a different effective recognition width invalidates reuse."""
+        import numpy as np
         if img.shape not in ((720, 1280, 3), (480, 470, 3)) or img.dtype.name != "uint8":
             return None
         crops = [r for p in self._boxes(img) if (r := self._crop(img, p)) is not None]
@@ -267,7 +345,9 @@ class FastOCR:
                 return None
             for box, tile in chunk:
                 dx = min(limit, math.ceil(48 * tile.shape[1] / tile.shape[0]))
-                key = (box, width, dx, tile.shape, tile.tobytes())
+                # A slice of the BGR frame is usually strided. Let NumPy
+                # copy rows in bulk instead of walking individual bytes.
+                key = (box, width, dx, tile.shape, np.ascontiguousarray(tile).tobytes())
                 keys.append((box, key))
                 if key in self.cache:
                     found[key] = self.cache[key]

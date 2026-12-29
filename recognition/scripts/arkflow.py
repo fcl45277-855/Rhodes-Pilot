@@ -917,7 +917,28 @@ def _box_gap(cols, have):
     return None
 
 
-def _box_pause(r, before, limit):
+def _box_origin(e, frame, words):
+    """Bare map only. A shop, panel or ambiguous count keeps the normal close wait."""
+    if (not getattr(e, "dry", True) and getattr(e, "dp_clock", None) is None
+            and getattr(e, "frozen", None) is None and _map_box_count(words)[0] is not None
+            and {"零件箱", "指挥等级", "行动力"} <= {w["t"] for w in words if w.get("s",0) >= .84}
+            and arkinfo.map_controls(frame) == "map"):
+        ap = arkinfo.ap_read(frame)
+        if ap and ap[1]:
+            return ap[0], frame[646:715,743:1256].copy()
+
+
+def _box_returned(frame, origin):
+    """Require the map toolbar, AP and the original capacity/roster bar."""
+    import cv2
+    if arkinfo.map_controls(frame) != "map":
+        return False
+    ap = arkinfo.ap_read(frame)
+    return bool(ap and ap[1] and ap[0] == origin[0]
+                and cv2.minMaxLoc(cv2.absdiff(origin[1],frame[646:715,743:1256]).reshape(-1))[1] <= 5)
+
+
+def _box_pause(r, before, limit, *, origin=None):
     """Return the second of two identical post-transition samples, or require a new capture."""
     if before is None or not hasattr(r.e, "cap"):
         r.breathe(limit)
@@ -929,12 +950,22 @@ def _box_pause(r, before, limit):
     original = before[140:615, 335:1260].copy()
     end = time.perf_counter() + limit
     previous = None
+    returned = False
+    started = None
     while (remaining := end - time.perf_counter()) > 0:
-        delay = .18 if previous is None else .09
+        delay = .18 if started is None else max(.015, .09 - (time.perf_counter() - started))
         r.breathe(min(delay, remaining))
         if remaining <= delay:
             break
+        started = time.perf_counter()
         frame = r.e.cap()
+        if origin is not None:
+            # The live map keeps animating after the drawer is closed.
+            # Two matches merely advance to a fresh, full-screen check.
+            matches = _box_returned(frame, origin)
+            if returned and matches:
+                return frame
+            returned = matches
         current = frame[140:615, 335:1260]
         if previous is not None and np.array_equal(previous, current):
             delta = cv2.absdiff(original, current)
@@ -990,6 +1021,7 @@ def rogue_parts(r, args):
     frame, words, box = look()
     was_open = box is not None
     hud_have, hud_cap = _map_box_count(words)
+    origin = _box_origin(e, frame, words) if not was_open else None
     sale_names = _sale_box_names(words, hud_have) if not was_open else None
     totals = arkinfo._part_totals(words)
     counts_match = True
@@ -1065,7 +1097,15 @@ def rogue_parts(r, args):
         fold = next((d for d in words if d["t"] == "收起" and arkinfo._cy(d) > 660), None)
         if fold is not None:
             e.tap(int(arkinfo._cx(fold)), int(arkinfo._cy(fold)) - 12)
-            closed = look(_box_pause(r, frame, .5))[2] is None
+            stable = _box_pause(r, frame, .5, origin=origin)
+            final, labels, remaining_box = look(stable)
+            closed = (remaining_box is None and arkinfo._box_word(labels) is None
+                      and not any(w["t"] == "收起" and arkinfo._cy(w) > 660 for w in labels))
+            if (closed and origin is not None and final is stable and _box_returned(final, origin)
+                    and _map_box_count(labels) == (hud_have, hud_cap)
+                    and any(w["t"] == "行动力" and w["x"] > 1070 for w in labels)
+                    and not any(re.search("提交|反馈|加载", w["t"]) for w in labels)):
+                r._box_return = final
     cnt = Counter((name, value or None) for name, value in rows)
     okn = have is None or len(names) == have
     r.say(f"parts {len(names)}件" + (f" (零件箱写 {have}/{cap}" + (" ✓" if okn else ", 数目对不上: 再 `ark parts` 一次或打开零件箱 see 核对") + ")" if have is not None else "")
@@ -1418,7 +1458,7 @@ def _scout_marker_frame(e, initial, panel):
     return new, buttons, model
 
 
-def scout_collect(r, todo, close=True, *, initial=None, stats=None, overview=False):
+def scout_collect(r, todo, close=True, *, initial=None, stats=None, overview=False, flexible=False):
     """Tap each node of `todo` (nodes of a map model read with NO panel open) and read its panel.
     -> [(node, panel info | None, why it failed, last tap point)].  Shared by `scout` and `ark rogue`'s map read.
 
@@ -1465,12 +1505,19 @@ def scout_collect(r, todo, close=True, *, initial=None, stats=None, overview=Fal
             raise FlowFail("侦察时出现待打的战斗，保留出发面板。")
         if m2 is None:
             return None
+        return point(n, m2, panel_expected or _panel_open(w2))
+
+    def point(n, m2, opened):
         hx, hy = m2["here"]
         step = arkinfo.ROGUE_STEP * (m2.get("zoom") or 1.0)
         i, j = n["ij"]
         hit = next((x for x in m2["nodes"] if tuple(x["ij"]) == (i, j)), None)
         x, y = (hit["x"], hit["y"]) if hit else (int(round(hx + i * step)), int(round(hy + j * step)))
-        return x, y, panel_expected or _panel_open(w2)
+        return x, y, opened
+
+    def obstructed(x, y, opened):
+        return (y > 612 or y < 100 or x < 55 or x > (815 if opened else 1255)
+                or arkinfo._map_blocked(x, y, 820 if opened else arkinfo.MAP_RIGHT))
 
     def fits(n, info):
         lab = n["label"]
@@ -1507,7 +1554,8 @@ def scout_collect(r, todo, close=True, *, initial=None, stats=None, overview=Fal
         return pos
 
     out, prev_sig, prev_label = [], None, None
-    for n in todo:
+    queue = list(todo) if flexible else todo
+    for index, n in enumerate(queue):
         info, why, at = None, "", None
         # Consecutive battles can be read without an extra close + recenter.
         # A generic event title or a changed cost is never evidence of a new battle.
@@ -1524,6 +1572,25 @@ def scout_collect(r, todo, close=True, *, initial=None, stats=None, overview=Fal
                 _scout_measure(stats, "wait", time.sleep, 0.4)
                 continue
             x, y, was_open = pos
+            # In an unsigned survey, an open panel can hide the planned
+            # node. Read another visible target on this very same capture
+            # before closing. Never reuse a stale panel, skip a node or
+            # change a signed request's order. Each panel still needs its
+            # own matching, different title.
+            if (flexible and was_open and not attempt and not switch and out and out[-1][1]
+                    and obstructed(x, y, True) and _same_scout_frame(e, current)
+                    and current[2].get("zoom") == 1.0):
+                for alt in range(index+1, len(queue)):
+                    other = queue[alt]
+                    if other.get("inferred") or other["label"] == prev_label:
+                        continue
+                    pos = point(other, current[2], True)
+                    if obstructed(*pos):
+                        continue
+                    queue.insert(index, queue.pop(alt))
+                    n, (x, y, was_open) = other, pos
+                    stats["visible_first"] += 1
+                    break
             if x > 815 and was_open:                      # under the open panel: close it (tap bare map) and look again
                 close_panel()
                 why = "节点在面板下面, 先关了面板"
@@ -1531,7 +1598,7 @@ def scout_collect(r, todo, close=True, *, initial=None, stats=None, overview=Fal
             # With a panel open the camera also follows the chosen node: a node at the bottom of the map can end up
             # under the bottom bar (live 11-13 F3: 未知的凶戾 at 538,544 was tapped at 457,660 — on the bar, three
             # scouts in a row).  Never tap outside the map area: close the panel so the map goes back, look again.
-            off_map = y > 612 or y < 100 or x < 55 or x > 1255 or arkinfo._map_blocked(x, y, 820 if was_open else arkinfo.MAP_RIGHT)
+            off_map = obstructed(x, y, was_open)
             if off_map and was_open:
                 close_panel()
                 why = "开着面板时镜头把这个节点移到了底栏 / 顶栏那边, 先关了面板"
@@ -1593,7 +1660,7 @@ def scout_collect(r, todo, close=True, *, initial=None, stats=None, overview=Fal
         out.append((n, info, why, at))
     if close:
         close_panel()
-    return out
+    return _scout_restore(todo, out) if flexible else out
 
 
 def _survey_zone(e, words, model, args):
@@ -1752,7 +1819,7 @@ def rogue_scout(r, args):
     stats = Counter(setup=(time.perf_counter()-t0)*1000)
     targets = todo if focus else _scout_order(todo)
     rows = scout_collect(r, targets, close=False, initial=(frame, words, model), stats=stats,
-                         overview=bool(focus and "overview" in args))
+                         overview=bool(focus and "overview" in args), flexible=not focus)
     # The last panel needs the same camera check as an intermediate one.
     # Count full-frame recognition toward the camera wait here as well.
     origin = model if not panel_at_start and model.get("zoom") == 1.0 and not model.get("position_only") else None
@@ -1795,6 +1862,7 @@ def rogue_scout(r, args):
           f"({stats['close_count']}次) | 直接使用刚核对的地图 {stats['shared']}次"
           f" | 关闭前复用整帧 {stats['close_shared']}次 | 镜头提前归位 {stats['restore_early']}次"
           f" | 等待归位重读 {stats['restore_retry']}次 | 归位前跳过重复建图 {stats['restore_moving']}次"
+          f" | 先读可见节点 {stats['visible_first']}次"
           f" | 双帧定位 {stats['marker']:.0f}({stats['marker_ok']}/{stats['marker_count']}次)")
     if focus:
         # The pilot also knows which entries require labels only. Do not
@@ -2237,7 +2305,7 @@ def rogue_mapscan(r, args):
                 targets.append(n)
             if not targets:
                 continue
-            rows = scout_collect(r, _scout_order(targets), initial=initial)
+            rows = scout_collect(r, _scout_order(targets), initial=initial, flexible=True)
             for n, info, _, _ in _scout_restore(targets, rows):
                 attempts.setdefault(n["ij"], []).append((n["x"], n["y"]))
                 if not info:

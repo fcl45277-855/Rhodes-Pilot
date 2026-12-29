@@ -55,6 +55,22 @@ class StateFormat(unittest.TestCase):
                 self.assertTrue(result.ok)
                 self.assertEqual(transport.open.call_args.args[0].data, script.encode("utf-8"))
 
+    def test_read_breakdown_cannot_survive_a_missing_or_invalid_header(self):
+        from contextlib import nullcontext
+        from unittest.mock import Mock, patch
+        from bfpilot import arkclient
+        client = arkclient.ArkClient("live", T.LIVE_PORT, live_flag=True)
+        reply = Mock()
+        reply.read.return_value = b"# scene=unknown texts=0\n# total 44ms"
+        with patch.object(client,"_opener") as transport:
+            transport.open.return_value = nullcontext(reply)
+            reply.headers = {"X-Rhodes-Read-Us": "12123,20000,4000,80,2,99"}
+            self.assertEqual(client.observe().read_ms,
+                             dict(grab=12.123,ocr=20.,info=4.,widgets=.08,scene=.002,atlas=.099))
+            for bad in (None,"1,12","1,2,3,4,5,6,7","-1,2,3,4,5,6","1,2,3,4,5,999999999",True):
+                reply.headers = {} if bad is None else {"X-Rhodes-Read-Us":bad}
+                self.assertIsNone(client.observe().read_ms)
+
     def test_visible_dispatch_labels_do_not_create_selectable_cards(self):
         from bfpilot import parse
         sp = parse.parse_squad_pick([

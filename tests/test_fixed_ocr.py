@@ -26,6 +26,14 @@ class Conditions(unittest.TestCase):
         self.assertFalse(read(f,460,184))
         cv2.circle(f,(460,184),15,(10,175,230),1)
         self.assertTrue(read(f,460,184))
+        f[184:186,452] = 255
+        self.assertTrue(read(f,460,184))
+        f[183,452] = 255
+        self.assertFalse(read(f,460,184))
+        f[183:186,452] = 0
+        f[184,453] = 255
+        self.assertFalse(read(f,460,184))
+        f[184,453] = 0
         f[180:191,466:468] = 245
         self.assertFalse(read(f,460,184))
         f[180:191,466:468] = 0
@@ -85,6 +93,57 @@ class Conditions(unittest.TestCase):
 
 @unittest.skipUnless(find_spec("cv2") and find_spec("numpy"), "recognition libraries required")
 class ImagePaths(unittest.TestCase):
+    def test_batch_normalization_is_bit_exact_including_padding(self):
+        import numpy as np
+        data = np.arange(256, dtype=np.uint8).repeat(3).reshape(1, 3, 16, 16)
+        expected = data.astype("float32")*(2/255)-1
+        np.testing.assert_array_equal(expected, fastocr._normalized(data))
+
+    def test_background_warmup_and_first_read_share_only_the_same_shape(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Lock, Event
+        f = fastocr.FastOCR.__new__(fastocr.FastOCR)
+        f.model, f.detector_path, f.device, f.ort = "rec", "det", 1, object()
+        f.recognizers, f.panel_detector, f.digit_recognizer = {}, None, None
+        f._model_locks = {k:Lock() for k in (*fastocr.WIDTHS, "digits", "panel")}
+        f._preparing = False
+        started, gate, done = Event(), Event(), Event()
+        def compile_model(api, path, device, dims):
+            if dims == (fastocr.BATCH, 320):
+                started.set()
+                if not gate.wait(4):
+                    raise AssertionError("background warm-up blocked the caller")
+            if path == "det":
+                done.set()
+            return dims
+        with patch.object(fastocr, "_session", side_effect=compile_model) as build:
+            f.prepare_ui()
+            try:
+                self.assertTrue(started.wait(3))
+                f.prepare_ui()
+                f._load_shape("digits")
+                self.assertEqual(f.digit_recognizer, (1, 320))
+            finally:
+                gate.set()
+            with ThreadPoolExecutor(2) as workers:
+                list(workers.map(f._load_shape, [320, 640]))
+            self.assertTrue(done.wait(4))
+            f._load_shape("panel")
+            self.assertEqual(set(f.recognizers), set(fastocr.WIDTHS))
+            self.assertEqual(build.call_count, len(fastocr.WIDTHS) + 2)
+
+    def test_complete_hp_and_dialog_lines_never_use_substrings(self):
+        f = fastocr.FastOCR.__new__(fastocr.FastOCR)
+        f._short_line = Mock()
+        for value in (None, "3", "3/2", "4/5/6", "0/9", "3/0", "９/９", "03/6", "1/199", "1/9x"):
+            f._short_line.return_value = value
+            self.assertIsNone(f.fraction(self.frame))
+        f._short_line.return_value = "3/18"
+        self.assertEqual(f.fraction(self.frame), "3/18")
+        f._short_line.return_value = "确认购买"
+        self.assertIsNone(f.label_hint(self.frame, ("购买",)))
+        self.assertEqual(f.label_hint(self.frame, ("确认购买",)), "确认购买")
+
     def setUp(self):
         import numpy as np
         self.frame = np.zeros((720, 1280, 3), dtype=np.uint8)
@@ -206,6 +265,12 @@ class ImagePaths(unittest.TestCase):
             (dict(sure=False), [line("是否跳过剧情")], False),
             (dict(sure=False), [line("编辑零件箱"), line("行动力", .7)], False),
             (dict(sure=False), [line("通过步数"), line("通过层数")], True),
+            (dict(sure=False), [line("本次作战"), line("·完美的战术")], True),
+            (dict(sure=False), [line("本次作战·完美的战术")], False),
+            (dict(sure=False), [line("快捷编队"), line("编队上限", .75)], False),
+            (dict(sure=False), [line("快捷编队"), line("编队上限")], True),
+            (dict(sure=False, sel=True), [line("快捷编队"), line("编队上限")], False),
+            (dict(sure=False, speed=2), [line("本次作战"), line("完美的战术")], False),
             (dict(sure=True), [line("通过步数"), line("通过层数")], False),
             (dict(sure=False, paused=True), [line("OPERATION"), line("ISW-NO")], False),
             (dict(sure=False), [line("确认"), line("取消")], False),

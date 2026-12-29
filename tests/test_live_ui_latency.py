@@ -134,6 +134,32 @@ class PositionGuard(TestCase):
         self.assertIn("确认购买", self.r.do_wait(["确认购买","3"]))
         self.assertEqual(self.r.probe.call_count, 2)
 
+    def test_floor_entry_wait_needs_all_live_markers_with_periodic_full_probe(self):
+        for case in ("ready","clock","unrelated","no_digit","uncertain","loading","feedback","no_header"):
+            with self.subTest(case=case):
+                e = self.e
+                e.dp_clock = {} if case == "clock" else None
+                e._floor_splash = case != "unrelated"
+                e.cap = Mock(return_value=self.img)
+                e.tap = Mock()
+                e.widget = Mock(return_value=case=="loading")
+                e.ocr_line = Mock(side_effect=lambda f,roi: {
+                    1122:"行动力",350:"" if case=="no_header" else "指挥等级",
+                    700:"正在提交反馈" if case=="feedback" else ""}[roi[0]])
+                self.r.breathe = Mock()
+                self.r.probe = Mock(return_value=(1150,93,"行动力",1))
+                digit = None if case=="no_digit" else ("7",case!="uncertain",[])
+                with patch.dict(sys.modules, {"arkinfo": arkinfo}), patch.object(arkinfo,"ap_read",return_value=digit):
+                    self.assertIn("行动力", self.r.run("quiet; wait 行动力 15"))
+                self.assertFalse(e._floor_splash)
+                if case=="ready":
+                    self.r.probe.assert_not_called()
+                    e.cap.assert_called_once()
+                else:
+                    self.r.probe.assert_called_once()
+                    self.assertEqual(e.cap.call_count, 0 if case in ("clock","unrelated") else 3)
+                e.tap.assert_not_called()
+
     def test_unique_card_and_change_in_one_channel(self):
         self.assertEqual(self.r.probe(self.target)[:2], (633, 183))
         self.e.cap.assert_called_once()

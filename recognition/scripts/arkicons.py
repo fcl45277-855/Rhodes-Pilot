@@ -227,7 +227,7 @@ def _accept(lib, res):
     return {"name": top if ok else None, "or": close if ok else [], "score": round(sc, 3), "margin": round(margin, 3), "best": top}
 
 
-LEARN_DIR = os.path.expanduser("~/.arkfast/cache/item_icons")
+LEARN_DIR = os.path.join(os.environ.get("ARKFAST_HOME") or os.path.expanduser("~/.arkfast"), "cache", "item_icons")
 LEARN_MAX = 6                             # pictures kept per name
 
 
@@ -235,6 +235,8 @@ def learn(name, kind, crop):
     """Keep a picture of an item whose name the game itself just printed (the 失与得 page writes the selected item's
     name): <LEARN_DIR>/<kind>__<name>__<n>.png, added to the library in memory at once.  Nothing is kept when the
     library already knows this very picture (score >= 0.97) or LEARN_MAX pictures of the name are there."""
+    if os.environ.get("ARKFAST_OFFLINE"):
+        return False
     import cv2
     import re
     t = thumb(crop)
@@ -245,6 +247,12 @@ def learn(name, kind, crop):
         v = _vec(t)
         idx = [i for i, n in enumerate(lib["names"]) if n == name]
         if idx and float((lib["mat"][idx] @ v).max()) >= 0.97:
+            return False
+        # A near-exact, contradictory exemplar is more likely to be a
+        # shifted list or stale selection than a new spelling for this icon.
+        current = identify(crop, lib, (kind,))
+        if (current and current["name"] and current["name"] != name
+                and current["score"] >= .97):
             return False
     os.makedirs(LEARN_DIR, exist_ok=True)
     safe = re.sub(r'[\/:*?"<>|]', "_", name)
@@ -264,13 +272,14 @@ def _learned():
     """[(name, kind, thumb)] of the pictures learn() kept."""
     import cv2
     out = []
-    if not os.path.isdir(LEARN_DIR):
+    folder = os.environ.get("ARKFAST_ICON_DIR") if os.environ.get("ARKFAST_OFFLINE") else LEARN_DIR
+    if not folder or not os.path.isdir(folder):
         return out
-    for f in sorted(os.listdir(LEARN_DIR)):
+    for f in sorted(os.listdir(folder)):
         p = f[:-4].split("__")
         if len(p) != 3 or not f.endswith(".png"):
             continue
-        img = cv2.imdecode(np.fromfile(os.path.join(LEARN_DIR, f), dtype=np.uint8), cv2.IMREAD_COLOR)
+        img = cv2.imdecode(np.fromfile(os.path.join(folder, f), dtype=np.uint8), cv2.IMREAD_COLOR)
         t = thumb(img) if img is not None else None
         if t is not None:
             out.append((p[1], p[0], t))

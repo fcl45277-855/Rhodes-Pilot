@@ -134,6 +134,32 @@ class ScoutIntervals(TestCase):
         self.assertEqual(self.stats["shared"], 1)
         self.assertEqual(len(self.panels), 2)
 
+    def test_full_survey_reads_visible_neighbor_before_recenter_without_mixing_results(self):
+        # The second planned tile is behind the panel. The third one's
+        # panel moves the camera far enough to expose it.
+        todo = [node("不期而遇"), node("曲折密道", 5), node("羽瞰点", 2)]
+        for x in (500, 390, 290):
+            self.view(x, button="无法抵达" if x < 500 else None, position_only=x < 500)
+        self.details = [detail(t) for t in ("不期而遇", "羽瞰点", "曲折密道")]
+        with patch.object(flow, "_close_node_panel", side_effect=AssertionError):
+            rows = self.collect(todo, flexible=True)
+        self.assertEqual(self.taps, [(601,345), (592,345), (795,345)])
+        self.assertEqual([r[0]["ij"] for r in rows], [(1,0), (5,0), (2,0)])
+        self.assertEqual([r[1]["name"] for r in rows], ["不期而遇", "曲折密道", "羽瞰点"])
+        self.assertEqual([r[3] for r in rows], [self.taps[i] for i in (0,2,1)])
+        self.assertEqual(self.stats["visible_first"], 1)
+
+    def test_flexible_read_never_substitutes_an_occluded_or_same_label_panel(self):
+        todo = [node("不期而遇"), node("曲折密道", 5), node("不期而遇", 2), node("羽瞰点", 4,-2)]
+        self.view()
+        self.view(390, button="无法抵达")
+        self.details = [detail("不期而遇")]
+        with patch.object(flow, "_close_node_panel", side_effect=flow.FlowFail("恢复视角")):
+            with self.assertRaisesRegex(flow.FlowFail,"恢复视角"):
+                self.collect(todo, flexible=True)
+        self.assertEqual(self.taps, [(601,345)])
+        self.assertFalse(self.stats["visible_first"])
+
     def test_expired_dirty_and_superseded_captures_are_rejected(self):
         for kind in ("expired", "dirty", "superseded"):
             with self.subTest(kind=kind):

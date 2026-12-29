@@ -29,6 +29,9 @@ def measure(args):
     if args.native:
         os.environ["ARKFAST_FAST_OCR"] = "0"
     os.environ.pop("ARKFAST_ROSTER_DIR", None)
+    os.environ.pop("ARKFAST_ICON_DIR", None)
+    if args.icons:
+        os.environ["ARKFAST_ICON_DIR"] = str(args.icons.resolve())
     if args.roster:
         os.environ["ARKFAST_ROSTER_DIR"] = str(args.roster.resolve())
     sys.path[:0] = [str(ROOT/"recognition/scripts"), str(ROOT/"blackflow/pilot_live")]
@@ -78,8 +81,10 @@ def measure(args):
             counts["info_errors"] += 1
         page = parse.classify(parse.parse_see(raw))
         end = time.perf_counter()
-        return page, ((parsed-start)*1000, engine.last_timing["ocr"]*1000,
-                      engine.last_timing["info"]*1000, (end-parsed)*1000)
+        phases = engine.last_timing
+        return page, ((parsed-start)*1000, phases["ocr"]*1000, phases["info"]*1000,
+                      (end-parsed)*1000, phases["widgets"]*1000, phases["scene"]*1000,
+                      (end-start)*1000)
 
     def observed(page):
         from bfpilot import llm_decision
@@ -128,7 +133,7 @@ def measure(args):
         values = np.percentile(samples, [50, 95], axis=0).round(2)
         return dict(n=len(samples), p50=values[0].tolist(), p95=values[1].tolist())
 
-    return dict(ms=["dump", "ocr", "info", "parse"], backend=engine.ocr_device,
+    return dict(ms=["dump", "ocr", "info", "parse", "widgets", "scene", "read_and_parse"], backend=engine.ocr_device,
                 fast_adapter=backend, fast_still_active=engine.fast_ocr is not None,
                 fast_ocr_calls=engine.stats.get("ocr_fast", 0),
                 fast_digits=engine.stats.get("fast_digits", 0), counts=counts,
@@ -141,18 +146,23 @@ def main():
     p.add_argument("--config", type=Path, default=default/"config.json", help="本机识别配置")
     p.add_argument("--screens", type=Path, default=default/"atlas", help="本机截图目录")
     p.add_argument("--roster", type=Path, help="可选的本地头像样本目录，只读")
+    p.add_argument("--icons", type=Path, help="可选的本地藏品和零件图标样本目录，只读")
     p.add_argument("--limit", type=int, default=0, help="最多读多少张，0 为全部")
     p.add_argument("--seed", type=int, help="用相同随机种子复现顺序")
     p.add_argument("--native", action="store_true", help="仅本次进程关闭可选的固定尺寸 OCR")
     p.add_argument("--recheck", action="store_true", help="模拟连续收到相同画面，另报第二次读图耗时及局面差异")
+    p.add_argument("--strict", action="store_true", help="同时复读，遇到无效图片、解析异常或局面差异时返回非零状态")
     args = p.parse_args()
+    args.recheck = args.recheck or args.strict
     if args.limit < 0:
         p.error("截图数量不能为负数")
-    if not args.config.is_file() or not args.screens.is_dir() or (args.roster and not args.roster.is_dir()):
-        p.error("请核对识别配置、截图和头像目录")
+    if (not args.config.is_file() or not args.screens.is_dir() or (args.roster and not args.roster.is_dir())
+            or (args.icons and not args.icons.is_dir())):
+        p.error("请核对识别配置、截图、图标和头像目录")
     data = measure(args)
     print(json.dumps(data, ensure_ascii=False, indent=2))
-    if data["counts"]["info_errors"]:
+    counts = data["counts"]
+    if counts["info_errors"] or (args.strict and (counts["invalid"] or counts["differences"])):
         raise SystemExit(1)
 
 

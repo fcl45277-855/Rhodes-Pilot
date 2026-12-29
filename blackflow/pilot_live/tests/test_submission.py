@@ -7,9 +7,50 @@ from bfpilot import engine, parse
 
 
 class SubmissionTests(unittest.TestCase):
+    @patch("bfpilot.engine.time.sleep")
+    def test_slow_observations_do_not_pay_the_poll_interval_twice(self, sleep):
+        overlay = SimpleNamespace(see=SimpleNamespace(raw="# scene=rogue_team_transition"), ms=83)
+        instant = SimpleNamespace(see=SimpleNamespace(raw="# scene=rogue_team_transition"), ms=225)
+        clear = SimpleNamespace(see=SimpleNamespace(raw="快捷编队"))
+        self.env.client.observe.side_effect = [overlay, instant, clear]
+        meter = {}
+        self.assertIs(engine._settled_observation(self.env, meter=meter), clear)
+        self.assertEqual(meter["captures"], 3)
+        self.assertAlmostEqual(meter["poll_sleep_ms"], 29)
+        self.assertEqual(sleep.call_count, 2)
+        self.env.client.run.assert_not_called()
+        for unknown in (None, -1, 0, True, "90", float("nan")):
+            self.assertEqual(engine._poll_gap(SimpleNamespace(ms=unknown), .1), .1)
+
     def setUp(self):
         self.busy = SimpleNamespace(see=SimpleNamespace(raw="总估价@549,663  正在提交反馈至神经.@823,664"))
         self.env = SimpleNamespace(mode="live", client=Mock(), printer=None)
+
+    @patch("bfpilot.engine.time.sleep")
+    def test_unconfirmed_small_map_link_is_observed_once_without_an_input(self, sleep):
+        raw = "画面上不明显、按整层版型补上的(已计入网格): 连线1条\n画面外还有0个"
+        a = SimpleNamespace(see=SimpleNamespace(raw=raw),read_ms={"grab":3.1,"info":8.2})
+        b = SimpleNamespace(see=SimpleNamespace(raw="完整网格"),read_ms={"grab":1.2,"info":2.8})
+        self.env.client.observe.side_effect = [a,b,a,a]
+        meter = {}
+        self.assertIs(engine._settled_observation(self.env,meter=meter),b)
+        self.assertAlmostEqual(meter["grab"],4.3)
+        self.assertEqual(meter["info"],11.)
+        self.assertEqual(meter["samples"],2)
+        self.assertIs(engine._settled_observation(self.env),a)
+        self.assertEqual(self.env.client.observe.call_count,4)
+        for text in ("移动方式面板","出发前往","已选节点:","173px"):
+            c = SimpleNamespace(see=SimpleNamespace(raw=raw+text))
+            self.env.client.observe.side_effect = [c]
+            self.assertIs(engine._settled_observation(self.env),c)
+        for text in ("行动力2","未知节点@552,236"):
+            c = SimpleNamespace(see=SimpleNamespace(raw=raw+" 地图网格: "+text))
+            self.env.client.observe.reset_mock()
+            self.env.client.observe.side_effect = [c]*5
+            self.assertIs(engine._settled_observation(self.env),c)
+            self.assertEqual(self.env.client.observe.call_count,5)
+        sleep.assert_not_called()
+        self.env.client.run.assert_not_called()
 
     @patch("bfpilot.engine.time.sleep")
     def test_wait_for_shop_without_resending(self, sleep):

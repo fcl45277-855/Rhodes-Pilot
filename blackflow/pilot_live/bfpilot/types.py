@@ -283,6 +283,7 @@ class Observation:
     frame: Optional[str] = None                        # offline frame path / fixture frame path
     t: float = 0.0                                     # time.time() when observed
     ms: int = 0
+    read_ms: Optional[dict[str, float]] = None         # optional, local recognition timings only
 
 # ----------------------------------------------------------------------------------------------------------
 # HUD
