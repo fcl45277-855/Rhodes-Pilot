@@ -1,12 +1,8 @@
-# Rhodes Pilot | From daily chores to BlackFlow runs
+# Rhodes Pilot | AI decision-making for BlackFlow in Arknights
 
-Give an MCP agent a single instruction to schedule base shifts, recruit twice, visit friends, repeat 1-7 three times and collect rewards. Preview the exact MAA queue before playing. Use `connect_maa`, `maa_catalog`, `maa_daily`, `maa_queue` and `maa_operation` for setup, task discovery, execution and verification. See the [MAA examples](docs/maa.md) in Chinese.
+**Is a shop worth triggering a hunt?** Rhodes Pilot reads the map, compares connected routes and weighs available moves, parts and collectible opportunities against your target ending. An MCP agent can choose routes, handle events, shop and recruit. Combat stays with the player except for approved first-floor replays that match the current conditions.
 
-```powershell
-python -X utf8 rhodes.py daily --parts startup base recruit friends mail awards --recruit-times 2 --stage 1-7 --count 3 --plan
-```
-
-Rhodes Pilot helps you choose a route through BlackFlow in Arknights. It can also handle daily tasks on MuMu for Windows. The game interface and the guide notes are in Chinese. You can try the guide search and route planner without an emulator.
+The game interface and guide notes are in Chinese. You can try the guide search and route planner without an emulator.
 
 ## Try it offline
 
@@ -42,3 +38,11 @@ To use a coding agent, open this folder in the agent and ask it to follow [AGENT
 On the first floor, Rhodes Pilot automatically plays battles that match an approved plan. It checks the stage variant, operators, skills and crate layout. You take over if a check fails or the run reaches floor two. Recording is off by default.
 
 See [the Chinese guide](README.md) for examples and [third-party notices](THIRD_PARTY_NOTICES.md) before distributing a copy.
+
+## Daily tasks
+
+Give an MCP agent a single instruction to schedule base shifts, recruit twice, visit friends, repeat 1-7 three times and collect rewards. Preview the exact MAA queue before playing. Use `connect_maa`, `maa_catalog`, `maa_daily`, `maa_queue` and `maa_operation` for setup, task discovery, execution and verification. See the [MAA examples](docs/maa.md) in Chinese.
+
+```powershell
+python -X utf8 rhodes.py daily --parts startup base recruit friends mail awards --recruit-times 2 --stage 1-7 --count 3 --plan
+```

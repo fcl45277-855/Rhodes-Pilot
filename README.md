@@ -1,27 +1,14 @@
-# Rhodes Pilot｜从清日常到闯黑流树海，一句话调度 MAA
+# Rhodes Pilot｜明日方舟「黑流树海」AI 自动决策助手
 
-> “基建换班，公招两次，去好友家收信用。刷三次 1-7，再领邮件和任务奖励。别购物，别吃药。”
+> **再走一步就会触发追猎。为了这家诡意行商，值得吗？**
 
-把 Rhodes Pilot 接到支持 MCP 的 Agent，就可以这样安排《明日方舟》日常。Agent 把要求拆成一份 MAA 队列，先列出要做的事，再按授权执行。跑「沉沦者的黑流树海」时，Agent 会结合攻略、地图连线、行动力和零件选路。第一层可回放已授权的匹配打法，第二层起战斗交给你。
+Rhodes Pilot 会在《明日方舟》「沉沦者的黑流树海」里自动选路。AI 读取整层地图的节点和连线，结合剩余行动力、手里的零件和目标结局，比较绕路进店、探索未知节点和直接出层的收益。
 
-[安装与排错](使用说明.md) · [MAA 任务指南](docs/maa.md) · [Agent 操作手册](AGENTS.md) · [六章黑流攻略](knowledge/integrated/README.md) · [English](README.en.md)
+拿到新零件、遇到居民，或者商店刷新后，AI 会根据新局面重新决策。你可以回看它为什么走这条路、花了多少锭、放弃了哪些拿藏品的机会。
 
-## 先看 Agent 会做什么
+**选路、事件、购物和招募**可以交给 Agent。第一层只自动回放已授权且条件匹配的打法，其余战斗由你接手。
 
-在项目根目录用 Python 3.11+ 运行这条命令，可生成上面那句话对应的任务单。无需安装 MAA，也不会启动游戏。
-
-```powershell
-python -X utf8 rhodes.py daily --parts startup base recruit friends mail awards --recruit-times 2 --stage 1-7 --count 3 --plan
-```
-
-| 想做什么 | Agent 可用的工具 |
-| --- | --- |
-| 连接 MuMu，确认 MAA 能用 | `connect_maa` 检查 MaaCore、ADB、资源和识别环境 |
-| 清日常、刷指定关 | `maa_daily` 自选 9 类事项，可附加限次数代理。默认不刷图、不吃药、不碎石 |
-| 找到本机支持的任务，按顺序执行 | `maa_catalog` 查节点，`maa_queue` 编排任务，`maa_operation` 查进度、执行作业和核验结果 |
-| 开一把黑流，随时查看选择理由 | `blackflow` 启动探索，`game_actions` 读取候选和攻略，`audit_run` 复盘 |
-
-实机需要 Windows、MuMu、中文游戏客户端和本机 MAA。先看[接入示例](docs/maa.md)，确认资源消耗再开始。
+[看看 AI 怎么选路](#看一条实际算出来的路线) · [把这一局交给模型](#把这一局交给模型) · [安装与排错](使用说明.md) · [六章黑流攻略](knowledge/integrated/README.md) · [English](README.en.md)
 
 ## 先试一把，不用开模拟器
 
@@ -129,6 +116,25 @@ python -X utf8 rhodes.py context --file examples/map1.txt --squad 文明开化�
 | 黑流树海 | 从主页导航到肉鸽，按分队和结局选路线、招募、事件、藏品和零件，处理商店和银行 | 各分队的规则详略不同，探索中可以暂停或接管 |
 | 战斗回放 | 按关卡版本、实际用到的干员、精英化、技能和箱位匹配打法 | 一层默认开启回放，录制默认关闭。没有匹配打法或看不清时交给玩家 |
 | 新的页面操作 | 用 JSON 写明每步操作前后应该看到什么 | 遇到陌生页面就停下。结果没看清的动作，恢复后也不会自动再点一次 |
+
+## 也可以把日常交给 Agent
+
+> “基建换班，公招两次，去好友家收信用。刷三次 1-7，再领邮件和任务奖励。别购物，别吃药。”
+
+在项目根目录用 Python 3.11+ 运行这条命令，可生成上面那句话对应的任务单。无需安装 MAA，也不会启动游戏。
+
+```powershell
+python -X utf8 rhodes.py daily --parts startup base recruit friends mail awards --recruit-times 2 --stage 1-7 --count 3 --plan
+```
+
+| 想做什么 | Agent 可用的工具 |
+| --- | --- |
+| 连接 MuMu，确认 MAA 能用 | `connect_maa` 检查 MaaCore、ADB、资源和识别环境 |
+| 清日常、刷指定关 | `maa_daily` 自选 9 类事项，可附加限次数代理。默认不刷图、不吃药、不碎石 |
+| 找到本机支持的任务，按顺序执行 | `maa_catalog` 查节点，`maa_queue` 编排任务，`maa_operation` 查进度、执行作业和核验结果 |
+| 开一把黑流，随时查看选择理由 | `blackflow` 启动探索，`game_actions` 读取候选和攻略，`audit_run` 复盘 |
+
+实机需要 Windows、MuMu、中文游戏客户端和本机 MAA。先看[接入示例](docs/maa.md)，确认资源消耗再开始。
 
 ## 想改策略，从这里开始
 
