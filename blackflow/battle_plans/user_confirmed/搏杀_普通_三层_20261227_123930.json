@@ -1,0 +1,302 @@
+{
+  "stage": "搏杀",
+  "stage_id": "ro6_duel_1",
+  "floor": 3,
+  "variant": "normal",
+  "node_kind": "狭路相逢",
+  "initial_dp": 20,
+  "elite": {
+    "机械师": 2
+  },
+  "box_layout": "empty",
+  "checked_slots": [],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "搏杀.20261227-1239.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 3
+  },
+  "minimum_elite": {
+    "机械师": 2
+  },
+  "levels": {
+    "机械师": 90
+  },
+  "skill_names": {
+    "机械师": "工程学十字星"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "沙盘β",
+      "散轶诗简",
+      "断杖-新典训",
+      "高卢银行支票",
+      "生命之水",
+      "悲伤的红",
+      "童趣玩偶",
+      "蓝色丝巾",
+      "鸭力板",
+      "种植者保单",
+      "探测先锋"
+    ],
+    "collectibles_hud_count": 11,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "散轶诗简": "【召唤物】的部署费用-5、生命值+30%、攻击力+30%，并且不再消耗部署位",
+      "断杖-新典训": "立即进阶一个【术师】干员（不消耗希望），并使其：攻击时降低目标5点法术抗性（最多降低25）",
+      "高卢银行支票": "所有干员的初始技力+12",
+      "生命之水": "初始技力+3，所有攻击和受击回复的技能每2.5秒回复1点技力",
+      "悲伤的红": "零件箱中每有1个零件，所有干员的生命和攻击力+8%",
+      "童趣玩偶": "敌人被晕眩、冻结、束缚时，每秒受到2000点法术伤害",
+      "蓝色丝巾": "希望+2，可携带干员+1",
+      "鸭力板": "源石锭+6，诡意行商和秘境行商节点直接揭露视野",
+      "种植者保单": "若我方干员在5秒内未受到伤害，则获得最大生命20%的屏障",
+      "探测先锋": "完成“追猎”作战后叠加1层并使下个区域初始行动力-1，每层使“猎犬proto”的生命和攻击力+20%"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 2,
+    "shield": 0,
+    "duel": {
+      "kind": "duel",
+      "enemy_slot": "right",
+      "selection": "预备环节将机械师拖到右侧角兽前，向上定向，点击开始战斗。仅机械师进入对决。",
+      "gestures": [
+        1,
+        2,
+        3
+      ],
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "utopia": {
+      "name": "易碎同盟",
+      "phase": "晚期",
+      "effect": "我方单位部署后损失70%生命值（每个单位退场前只会生效一次）",
+      "policy": "激进",
+      "policy_effect": "途经受实托邦影响的节点时生命-1",
+      "cleared": false
+    },
+    "area": "血色空脉",
+    "parts_before_move": [
+      "报废轮子",
+      "标准引擎",
+      "结构性原理",
+      "血橙",
+      "多生苔藓",
+      "霜晶树",
+      "涂装佩洛"
+    ],
+    "parts_after_activation": [
+      "报废轮子",
+      "标准引擎",
+      "结构性原理",
+      "血橙",
+      "多生苔藓",
+      "霜晶树",
+      "涂装佩洛"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 7,
+    "entry_part": null,
+    "travel": "原始娱乐应战",
+    "activated_parts": [],
+    "part_effects": {
+      "报废轮子": "装载后能够移动至直线2格内任意节点（可移动1次）",
+      "标准引擎": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "结构性原理": "装载后能够移动至任意节点（可移动3次）",
+      "血橙": "进入非战斗节点时估价+2",
+      "多生苔藓": "获得时立刻获得3个<枯苔藓球>，获得零件时估价+1",
+      "霜晶树": "每次完美作战后估价+4，非完美作战后自身损坏",
+      "涂装佩洛": "装载加工品移动至得偿所愿节点时，获得1个随机收藏品"
+    },
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "buff_note": "沙盘β部署费加3。散轶诗简令召唤费用减5且不占部署位，结构性原理8费。支票和生命之水增加15初始技力。悲伤的红按七件零件加56%攻血，机械师面板攻击808到1260。种植者保单五秒未受伤后给20%屏障。易碎同盟为地图状态，48帧机械师生命8443/8443，未将地图提示直接算作已扣血。霜晶树完美战斗后估价43到47。"
+  },
+  "note": "三层单人对决，仅学习。机械师向右部署，右邻格放结构性原理向右，随即开三技能。没有撤退或停技。",
+  "timing": "触发按120减屏幕倒计时秒数记录。费用钟为当前费用加累计已花减20，15个读数均比倒计时差值少1秒。另存实际触控时间。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        2,
+        12
+      ],
+      "trigger": {
+        "time": 6
+      },
+      "gestures": [
+        6,
+        7
+      ],
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "wall_offset_s": 12.815,
+      "direction": "right",
+      "min_dp": 25,
+      "remaining_s": 114,
+      "observed_dp": 25,
+      "dp_clock": 5,
+      "paid_before": 0,
+      "confirm_offset_s": 13.591
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        2,
+        13
+      ],
+      "trigger": {
+        "time": 20
+      },
+      "gestures": [
+        8,
+        9
+      ],
+      "frames": [
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "wall_offset_s": 20.499,
+      "owner": "机械师",
+      "direction": "right",
+      "min_dp": 8,
+      "remaining_s": 100,
+      "observed_dp": 14,
+      "dp_clock": 19,
+      "paid_before": 25,
+      "confirm_offset_s": 21.215
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        2,
+        12
+      ],
+      "trigger": {
+        "time": 21
+      },
+      "gestures": [
+        10,
+        11
+      ],
+      "frames": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "wall_offset_s": 22.095,
+      "note": "工程学十字星。第48帧技能就绪，随后结构性原理向右冲锋，没有再部署其他人。",
+      "remaining_s": 99,
+      "observed_dp": 7,
+      "dp_clock": 20,
+      "paid_before": 33,
+      "confirm_offset_s": 22.679
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "charge",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "frames": [
+        49,
+        50,
+        51,
+        52
+      ],
+      "note": "从机械师右侧向对手冲锋。"
+    },
+    {
+      "kind": "opponent_defeat",
+      "frames": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        67
+      ],
+      "note": "唯一对手变黑消失，倒计时停在1分29秒，出现胜利标志。"
+    }
+  ],
+  "preparation": {
+    "kind": "duel",
+    "enemy_slot": "right",
+    "selection": "预备环节将机械师拖到右侧角兽前，向上定向，点击开始战斗。仅机械师进入对决。",
+    "gestures": [
+      1,
+      2,
+      3
+    ],
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "speed_change": {
+    "gestures": [
+      5
+    ],
+    "frames": [
+      19,
+      20,
+      21
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        4
+      ],
+      "frames": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "reason": "狭路相逢过场时点场地右侧，只有机械师卡，未部署。"
+    }
+  ]
+}

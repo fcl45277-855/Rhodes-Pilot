@@ -1,0 +1,188 @@
+{
+ "_meta": {
+  "area": "knowledge_baihui_series",
+  "date": "2026-11-11",
+  "why": "用户 2026-11-11 19:10「学习这个视频，这三个最好都学」：柏喙攻略组 黑流树海三期（合集「鹅组肉鸽攻略」）逐条对照脚本后的缺口。已有的规则（A/B/C 一层图、零件价值图、M-23 一层黄店、M-RN-34/35、C-42、AU-130、node_steps、corn_rule、forward_step 决策表等）不重复；这里只放新增的 3 条估值行（M-BH-01..03）、4 条提醒（RN-BH-01..04）、数据和冲突记录。代码：bfpilot/policy_nodes.py _baihui_vars（natural_value_total / unknown_nodes_count / high_value_node_seen）+ _route_nodes_row 认 M-BH- 前缀（不抬高更早的 set 0）。测试 tests/test_v08_baihui_series.py。",
+  "sources": [
+   "knowledge/sources/BV17a3G6FE6p_柏喙攻略组_入门基础机制.md（4:28 保姆级入门；transcripts/BV17a3G6FE6p.txt）",
+   "knowledge/sources/BV1PTGc6rEUS_柏喙攻略组_保姆级路线规划与节点权衡.md（6:02 保姆级运营；transcripts/BV1PTGc6rEUS.txt）",
+   "knowledge/sources/BV1dEHe6CEWg_柏喙攻略组_N15职业队运营.md（20:42 N15 职业队运营；transcripts/BV1dEHe6CEWg.txt）",
+   "三篇笔记的「补学 2026-11-11」节（帧：N15 0:36 开局支援卡、0:48 抓位图、4:28 2:07 移动方式面板 / 2:55 留存弹窗 0/3）"
+  ],
+  "wins_over_this_guide": "用户规则（35/36/94/95/96/97/98/99、用户固定技能、不招黑键 / 异客（金乌例外）、从不放弃、不用源石 / 合成玉、战斗用户自己打）和「金乌冲突时以金乌为准」（97）。输的条目记在 conflicts C-BH-*。"
+ },
+ "merge": {
+  "hope": {
+   "stored_ticket_hope": {
+    "discount": false,
+    "rule": "存下的招募券到险路尽头（DLC1 起安全的角落血管也行）兑换时，希望消耗不打折（「与界园不同，使用存储的券时……希望不会有所减免」）→ 存券只解决「这张券现在没人可招 / 希望不够」，不省希望；能不能招按招募页实际显示的希望（C-06）",
+    "cap_seen": 3,
+    "cap_note": "留存弹窗写「已留存 0/3」（4:28 2:55 帧）；代码按弹窗读到的 kept/cap 判断满了没有（policy_ops.decide_ticket_keep），这里只记数",
+    "cite": "柏喙 BV17a3G6FE6p 2:52–3:05（字幕 + 2:55 帧）；自在道爷 decisions L404「存的券不吃职业队折扣」（C-OSR-05 第二个来源）",
+    "data_only": true
+   }
+  },
+  "start": {
+   "support_costs_seen": {
+    "空间租赁": "消耗 6 源石锭，零件箱容量 +2",
+    "林间代步": "获得 1 件加工品",
+    "巢寄生": "零件箱容量 −1，获得 1 件稀有收藏品",
+    "page_note": "开局「选择支援」页标题下写「你的上一次探索突破了至少两层图腾，这一次可以获得更多支援」",
+    "cite": "柏喙 BV1dEHe6CEWg 0:36 帧（N15）",
+    "data_only": true,
+    "rank_unchanged": "排序仍按 start.support_rank（金乌：天马 > 零件箱+2 > …，C-BH-01）"
+   }
+  },
+  "route_hints": {
+   "baihui_series": {
+    "doc": "柏喙三期逐条对照结果（2026-11-11）。covered = 已有规则；added = 本 overlay；lost = 被用户 / 金乌规则覆盖（见 conflicts C-BH-*）",
+    "covered": [
+     "一层不追猎、诡意行商必进、出店留钱 20（R-F / #75）",
+     "一层 A/B/C 图（route_hints.floor1_templates，AU-05）",
+     "一层前两个诡秘 ≈ 不期 + 得偿，第三个诡秘 → 小径 / 黄店（node_steps.rules、M-01、thresholds.floor1_cash_if_3_secrets）",
+     "二层 秘境行商 > 据点 > 紧急 > 流窜居民 > 普通（node_value.2）；一层进过黄店二层降分（M-23）",
+     "二层先行一步：主 C 和机械师都精二才在二层开三结局（special_nodes.forward_step.decision；6:02 与 N15 两版的折中）",
+     "三层 狭路 = 误入奇境 > 秘境 > 紧急（node_value.3）；狭路爆仓也走（没有对狭路的箱满扣分）；三结局三层顺路先行一步（M-10）",
+     "三层 boss：铁腕迷思可追、狂热敬虔问用户、光荣远征推金条（hunt_policy.3）；阿消推金条（operator_tiers）",
+     "四层 误入奇境 > 狭路 > 秘境 > 据点 > 紧急 > 先行一步（node_value.4）；四层不追猎（hunt_policy.4）",
+     "五层 狭路 = 误入奇境 > 秘境 > 紧急 / 据点 > 不期（node_value.5）；单沙盘预留 3 行动力（C-42）",
+     "六层：命运所指用加工品跳过（AU-130）、boss 四周固定有诡意行商（floor6_III_fixed）、六层追猎 = 关底（hunt_policy.6）、攻速概念体不吃追猎（hunt_policy.costs）",
+     "不期池耗尽（M-RN-34 / M-RN-22 / encounter_pool）；二进黄店不盲踩（M-RN-35 用户开关）",
+     "零件价值图（part_value.immediate_*）；进阶不叠玉米 → 多招少进阶（hope.corn_rule）；小八界只剩 1 个未知诡秘 = 定向（items.小八界）",
+     "失落之钥升 10 级拿 50 锭（RN 失落之钥行）；失与得 16 锭藏钓铁锤（swap_advice 金乌行）；涂装阿戈尔带进失与得 / 打占着失与得的居民（special_nodes.loss_gain、residents）",
+     "节点步数表（node_steps，路标表与黑蓑并集）；流窜居民不进商店 / 尽头（residents，data_only：ark 不给居民轨迹）",
+     "UI：留存弹窗 已留存 n/3（parse / decide_ticket_keep）、直接耗尽永不点（H-03）"
+    ],
+    "added": [
+     "M-BH-01",
+     "M-BH-02",
+     "M-BH-03",
+     "RN-BH-01",
+     "RN-BH-02",
+     "RN-BH-03",
+     "RN-BH-04",
+     "hope.stored_ticket_hope",
+     "start.support_costs_seen"
+    ],
+    "lost": [
+     "C-BH-01",
+     "C-BH-02",
+     "C-BH-07",
+     "C-BH-08",
+     "C-BH-09",
+     "C-BH-10"
+    ]
+   }
+  }
+ },
+ "append": {
+  "node_value.modifiers": [
+   {
+    "id": "M-BH-01",
+    "if": "floor==5 and target_ending=='I'",
+    "node": "strange_merchant",
+    "set_min": 80,
+    "note": "只打一结局：五层额外的高优先级举措 = 去诡意行商兑换战斗力（仍低于秘境行商 85 / 狭路 / 奇境 90）",
+    "cite": "柏喙 BV1dEHe6CEWg 18:32–18:40",
+    "verified": false
+   },
+   {
+    "id": "M-BH-02",
+    "if": "floor==3 and natural_value_total>60",
+    "node": "strange_merchant",
+    "set_min": 66,
+    "note": "三层自然物总价值 >60 锭：可以走诡意行商卖货发育（排在紧急 65 之上、秘境 85 之下；店里由 R-SH-01 卖）",
+    "cite": "柏喙 BV1PTGc6rEUS 3:42；BV1dEHe6CEWg 13:5x（出树洞后诡意行商卖自然物）",
+    "var_source": "natural_value_total = 已知估价的自然物之和（policy_nodes._baihui_vars，下界）",
+    "verified": false
+   },
+   {
+    "id": "M-BH-02b",
+    "if": "floor==5 and natural_value_total>300",
+    "node": "strange_merchant",
+    "set_min": 66,
+    "note": "五层自然物价值很高仍可走诡意行商卖货；门槛与店里 R-SH-22（五层估价 >300 卖一部分）一致，免得走过去什么都不卖（用户 36 不浪费节点）",
+    "cite": "柏喙 BV1PTGc6rEUS 4:58；thresholds.valuation_sell_part_on_floor5",
+    "verified": false
+   },
+   {
+    "id": "M-BH-03",
+    "if": "floor==2 and unknown_nodes_count>=5 and not high_value_node_seen",
+    "node": "lookout",
+    "set_min": 85,
+    "note": "二层满屏未知诡秘 / 未知凶戾、看不到秘境行商 / 据点 / 先行一步：探查优先级提到最高，先去羽瞰点（仍低于看得见的秘境行商 100 / 先行一步 90）",
+    "cite": "柏喙 BV1PTGc6rEUS 3:07–3:12",
+    "var_source": "unknown_nodes_count / high_value_node_seen（policy_nodes._baihui_vars）",
+    "verified": false
+   }
+  ],
+  "route_hints.reminders": [
+   {
+    "id": "RN-BH-01",
+    "if": "floor==4",
+    "note": "四层一步一步往前走、别乱跳：直接传到地图中路会把资源分在两侧，更费加工品",
+    "cite": "柏喙 BV1dEHe6CEWg 15:31–15:38"
+   },
+   {
+    "id": "RN-BH-02",
+    "if": "floor==3 and wonderland_on_map",
+    "note": "树洞别太早进：先保证战力（职业队以外战力不足慎入）；进过一次黄店后自然物还能在树洞里涨价；实托邦效果不利时避开鬼图，实在不行右上角退出",
+    "cite": "柏喙 BV1dEHe6CEWg 8:50–8:58、12:09–12:11；评论 佬克来了"
+   },
+   {
+    "id": "RN-BH-03",
+    "if": "floor==5 and target_ending=='III'",
+    "note": "打五层结局关前留一件加工品带去六层，免得六层走不到诡意行商（R-F-53 已留最后一个轮子）",
+    "cite": "柏喙 BV1dEHe6CEWg 19:09–19:13"
+   },
+   {
+    "id": "RN-BH-04",
+    "if": "floor in [2,3,4] and plan_second_secret_visit",
+    "note": "二进秘境行商：没有特殊加工品时两次进店要 2 点行动力，提前留好；黄店里不能取钱，进店前先打几场作战凑现金；第一次多买便宜自然物和一次性加工品（一次性件放开用、触发白模类概念体），回店再买高价值件",
+    "cite": "柏喙 BV1dEHe6CEWg 10:33–11:10"
+   }
+  ],
+  "route_hints.visit_order.rules": [
+   {
+    "if": "floor==3 and wonderland_on_map",
+    "first": [
+     "secret_merchant",
+     "battles"
+    ],
+    "then": "wonderland",
+    "why": "树洞别太早：先保证战力，黄店后自然物还能在洞里涨价",
+    "live": "提醒 RN-BH-02（不改路线）",
+    "verified": false,
+    "cite": "柏喙 BV1dEHe6CEWg 8:50；评论 佬克来了"
+   }
+  ],
+  "data_only_keys.keys": [
+   "hope.stored_ticket_hope",
+   "start.support_costs_seen",
+   "route_hints.baihui_series"
+  ],
+  "conflicts": [
+   "C-BH-01 开局支援：柏喙 BV1dEHe6CEWg 0:33「零件箱 +2（空间租赁，6 锭）是本作性价比最高，强襁褓天马也可」vs 金乌 BV1xhHu6bEy3「天马 > 零件箱+2 > 骏鹰」（97 C-OSR-08）→ 金乌胜，start.support_rank 不改",
+   "C-BH-02 开局三人：柏喙 BV1dEHe6CEWg 1:06 万金油「机械师 + 医疗阿米娅 + 梅」vs 用户开局（start.opening_trio 远程战术 维什戴尔 + 机械师 + 阿米娅，94 结局计划开局）/ 金乌鹿开 → 用户 / 金乌胜，不加开局表",
+   "C-BH-03 一层诡意行商刷新：BV1PTGc6rEUS「不刷新」/ BV1dEHe6CEWg「最多 1 次」vs 现规则 1 次（C-13；文明开化 profile 按金乌 0 次）→ 不改（N15 版与现规则一致）",
+   "C-BH-04 一层出店留钱：BV1PTGc6rEUS 16 锭 vs BV1dEHe6CEWg / 阿泽40K / 金乌 20 锭 → 20 不改（同组新版也是 20）",
+   "C-BH-05 二层先行一步开三结局：BV1PTGc6rEUS「二层别开（三层高价值节点会被削弱节点替换）」vs BV1dEHe6CEWg「职业队走到就开，越早越好」→ 现决策表「主 C 和机械师都精二才在二层开」不改",
+   "C-BH-06 五层单沙盘探命运所指：BV1PTGc6rEUS 留 2 行动力 vs BV1dEHe6CEWg 留 3 → 现 3（C-42）不改，N15 版支持现值；「真的选第二项先退出、留全图传送」仍按 C-42 不指望退出",
+   "C-BH-07 三结局削弱：BV1dEHe6CEWg 9:17「无效验尸 + 交全部锭的不期（三层身上钱最少时交，实战 6 锭）+ 交 2 个便宜自然物的失与得」vs 金乌只打无效验尸（97 C-EV-05，weakeners_priority=[无效验尸]）→ 金乌胜；倾囊资助的时机只记在 events.泪之聚落 when=cash minimal（原有）",
+   "C-BH-08 一层取钱技巧（钱不够买悲伤的红：取钱买下、出店用溢出行动力再进店再取，BV1dEHe6CEWg 4:25）vs 用户 H-02 永不存取前瞻性投资 → 用户胜，不实现（C-SH-28 已记）",
+   "C-BH-09 霜晶树 SL（狭路眼看要漏怪时退出游戏重进保住霜晶树，BV1dEHe6CEWg 2:5x）vs 用户规则「战斗用户自己打、从不放弃」+ 脚本不退游戏 → 不实现；hunt_policy.frost_guard（持霜晶树先卖或不追猎）不变",
+   "C-BH-10 误入奇境里实托邦效果太差 → 右上角退出（BV1PTGc6rEUS 3:30、BV1dEHe6CEWg 8:54）vs 用户 95 按雾色进、36 不浪费节点 → 不加自动退出；events_all 树洞行已写「右上角可以退出」，提醒 RN-BH-02 只给人看",
+   "C-BH-11 六层带 >50 锭进不期会出紧急鸭本 / 传奇团伙（BV1PTGc6rEUS 5:42、BV1dEHe6CEWg）vs M-25「六层不期 71% 是货从口出，别为鸭本多走不期」→ 不改",
+   "C-BH-12 笼控器：柏喙两期「前期卖 16 锭当启动资金，或留着触发黑诞 / 红苔 / 愈创之心」vs 凉笙 / 金乌留着 → 不改（原有）",
+   "C-BH-13 二层绝不盲踩诡秘（BV1dEHe6CEWg 5:44）vs R-F-63 盲走 → 原 C-RN-32，默认 R-F-63，用户开关 plan_second_secret_visit 时 M-RN-35 生效（本 overlay 加 RN-BH-04 提醒）",
+   "C-BH-14 新手开局（BV17a3G6FE6p 0:23–1:04：特勤分队 + 先锋狙击特种 / 先锋辅助特种，借助战望 + 桃金娘，第三人梅或波登可）只针对 N0–3 → 与用户分队规则（specs/USER_SQUAD_RULE.md）和我方难度无关，不加",
+   "C-BH-15 四层追猎：BV1PTGc6rEUS「没拿追忆不追猎」（拿了可考虑）vs hunt_policy.4 allow=false → 更保守的现规则不改",
+   "C-BH-16 三层 boss 狂热敬虔：BV1PTGc6rEUS / BV1dEHe6CEWg「可以追猎（不必刻意）」vs hunt_policy.3 ask_user_if（C-26：4 源说冰冷流亡不打）→ 不改，仍问用户",
+   "C-BH-17 存券的希望：BV17a3G6FE6p 3:00–3:05「存的券用时希望不减免」= 自在道爷「不吃职业队折扣」（C-OSR-05「折扣差待验证」的第二个来源）→ 记 hope.stored_ticket_hope.discount=false；R-R-02 存券规则不改（招募页显示的希望为准）"
+  ],
+  "open_questions": [
+   "Q-BH-01 HUD 底栏「总估价」（flags.appraisal_hud）是否只算自然物？是的话 natural_value_total 可以直接用它；现在只用已知估价的自然物求和（下界），M-BH-02 / 02b 只在估价读到时生效",
+   "Q-BH-02 BV1dEHe6CEWg 0:48 / BV1PTGc6rEUS 0:35 DLC0 抓位图 360p 头像只认出一部分（凛御银灰、赤刃明霄陈、斩业星熊、凯尔希·思衡托、维什戴尔、阿消 [推断]、安洁莉娜 [推断]），登录后 1080p 可以补全；不影响脚本（operator_tiers 按 DLC1 共识）"
+  ]
+ }
+}

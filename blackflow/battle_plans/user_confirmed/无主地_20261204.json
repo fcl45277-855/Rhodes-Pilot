@@ -1,0 +1,211 @@
+{
+  "stage": "无主地",
+  "stage_id": "ro6_n_2_2",
+  "variant": "normal",
+  "dated_plan": "无主地.20261204-1359.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 3,
+    "桃金娘": 1,
+    "卡达": 2,
+    "褐果": 2
+  },
+  "speed": "2X",
+  "timing": "按每次实际松手或按键时刻，在前后两次战中费用钟读数之间插值（秒）。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "桃金娘",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 3.4
+      },
+      "direction": "up"
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "time": 22.0
+      },
+      "direction": "left"
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "桃金娘",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 22.7
+      }
+    },
+    {
+      "n": 4,
+      "type": "stage_device",
+      "operator": "罗德岛临时雇员",
+      "tile": [
+        5,
+        5
+      ],
+      "trigger": {
+        "time": 28.5
+      },
+      "direction": "left"
+    },
+    {
+      "n": 5,
+      "type": "stage_device",
+      "operator": "罗德岛临时雇员",
+      "tile": [
+        5,
+        4
+      ],
+      "trigger": {
+        "time": 39.7
+      },
+      "direction": "left"
+    },
+    {
+      "n": 6,
+      "type": "retreat",
+      "operator": "桃金娘",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 43.2
+      }
+    },
+    {
+      "n": 7,
+      "type": "stage_device",
+      "operator": "罗德岛临时雇员",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 61.2
+      },
+      "direction": "left"
+    },
+    {
+      "n": 8,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "time": 84.4
+      }
+    },
+    {
+      "n": 9,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 85.9
+      },
+      "direction": "left",
+      "owner": "机械师"
+    },
+    {
+      "n": 10,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        5,
+        2
+      ],
+      "trigger": {
+        "time": 93.0
+      },
+      "direction": "down"
+    },
+    {
+      "n": 11,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 98.4
+      },
+      "direction": "down",
+      "vacated_by": "罗德岛临时雇员"
+    },
+    {
+      "n": 12,
+      "type": "deploy",
+      "operator": "桃金娘",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 152.8
+      },
+      "direction": "left"
+    },
+    {
+      "n": 13,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 154.3
+      }
+    },
+    {
+      "n": 14,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 161.3
+      },
+      "direction": "left",
+      "owner": "机械师",
+      "previous_summon_gone": true
+    },
+    {
+      "n": 15,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "time": 163.3
+      }
+    }
+  ]
+}

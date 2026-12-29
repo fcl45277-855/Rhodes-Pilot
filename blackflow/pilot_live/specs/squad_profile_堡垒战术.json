@@ -1,0 +1,1128 @@
+{
+ "squad": "堡垒战术分队",
+ "squad_key": "堡垒战术",
+ "abbr": "FT",
+ "game_id": "rogue_6_band_9",
+ "version": "2026-11-11",
+ "date": "2026-11-11",
+ "tier": "第二档（手册02 §2.2；DLC1 最强职业队：虎杖 BV1a4xB6bEho、柠檬 BV1cVge6ZExa；D0：沧溟 BV1axap6iEU8 半步夯、玄鲸语 BV17ShG6jESF 顶级）",
+ "authority": "用户规则（policy_overlays 35/36/94/95/96/97/98/99、H-xx、USER_SQUAD_RULE）> 金乌（97：金乌与别的攻略 / 用户规则冲突时金乌胜，用户 2026-11-11 20:00）> 结局计划 squad_selection.json ending_plans.II/III + pilot_specs_pending/endings_squads.json（复核定稿 2026-11-11） > 手册02 §2.3/§2.4/§5、03 §3/§4（芝士卷、玄鲸语、猫柳、虎杖、沧溟、柠檬、自在道爷、安辰罗生评论）；游戏数据 blackflow.db rc_squads band_9 / rc_tickets",
+ "doc": "堡垒战术分队专属策略（用户 2026-11-11 18:55「让堡垒分队能够应用到所有的攻略和学到的视频内容」「全部写到脚本里面」）。加载方式：分队名含「堡垒战术」→ profiles.profile_for 仍给「通用」（所有通用代码路径不变），profiles.sub_profile_for 再给「堡垒战术」，PolicyData 按 base → squad_profile_通用 → 本文件 叠加（policy_common.PolicyData.sub_key = '堡垒战术'）。键的排法照 squad_profile_多边贸易.json；没写的键一律走默认 / 通用。合并后受保护键（投资、直接耗尽、源石、战斗开始、user_fixed 技能、生命门槛）由 profiles.enforce_protected 还原。人读版：specs/squad_profile_堡垒战术.md。标 inferred / [推断] / 单源 / 待验证 的不要当硬规则。",
+ "completeness": "中：开局、抓位、结局Ⅱ/Ⅲ boss 多源（ending_plans 6 票方案一、号角鸽 / 妹抖鸦 / 冰八八冰永控、金乌Ⅱ/Ⅲ连打）；逐层只有结局计划的 floor_rules + 默认策略，DLC1 没有专讲堡垒逐层运营的视频（猫柳 N15 结局Ⅰ速通是 D0）；我方实战只有第 6 局（N8 一层输，开局被改成稳扎稳打 + 精一维什戴尔、ark 自动战斗）和第 14 局（N10 进行中）。",
+ "overlay": {
+  "activate_if": "'堡垒战术' in squad",
+  "parent": "通用",
+  "when": "选择分队确认后（state.squad_name 含「堡垒战术」）、选择支援之前生效；新一局开始时撤销。叠在 squad_profile_通用 之上（通用先合并，本文件后合并，同键本文件胜）",
+  "merge_rules": [
+   "dict → 递归合并",
+   "list / 标量 → 整体替换",
+   "键名以 '+' 结尾 → 追加到同名列表末尾（去掉 '+'）",
+   "值为 null → 删除原键"
+  ],
+  "targets": {
+   "opening.combo": "start.recruit_combo_by_squad.堡垒战术",
+   "opening.trio": "start.opening_trio.堡垒战术 (整体替换)",
+   "node_value_modifiers+": "node_value.modifiers（追加在 U-EA-01 之后；条件都带 '堡垒战术' in squad；不碰 emergency_aid，用户 98 的封顶不受影响）",
+   "policy_overrides.<dotted.path>": "policy_data 同名路径：squad_recruit_plan（新键，policy_ops.score_recruit / _score_promotion 读）、route_hints.reminders+、formation_templates.squad_rows.<关>+、endings.<Ⅱ/Ⅲ>.fortress_boss_toolkit、relic_tiers.conditional+",
+   "floors.<n>.node_value_overrides": "全空 = 不动（逐层分值走默认 + 用户 overlay）"
+  }
+ },
+ "unlock": "合计至少 5 名重装或辅助干员完成游戏结局（rc_squads band_9 unlock_cond_desc；大日升仙 BV1HLKn6LE7p）—— 已解锁（第 6、14 局使用）。只有一档，没有生命游戏升级。",
+ "effect": {
+  "text": "招募和进阶 4 星以上的【重装】或【辅助】干员时希望降低 2 点和 1 点，首次招募时为直升状态，并更容易购买到相应职业的招募券（rc_squads band_9 usage 原文）",
+  "numbers": {
+   "classes": [
+    "重装",
+    "辅助"
+   ],
+   "rarity": "4★+（TIER_4,5,6）",
+   "recruit": -2,
+   "promote": -1,
+   "direct_upgrade": {
+    "limit": 1,
+    "pr": 1.0,
+    "note": "limited_direct_upgrade limit=1：整局只有第一个本家 4★+ 招募是直升（能不能留着不用：手册03 待验证 #3，龙哥评论 1 票）"
+   },
+   "mechanic_hope": "重装券招机械师 0 希望 = 招募精通天赋 −4 + 堡垒 −2，且首招直升精二（安辰罗生评论 BV1YRNf6MEE8；第 6 局实测 0；手册03 §3.3 L1979）",
+   "jiushen_hope": "酒神 6★ 辅助 4 希望（芝士卷 BV17aK166Euy 0:12 画面）",
+   "shop_slots": "诡意行商 pool_recruit_2（第二券位）和 pool_shop_upgrade_1（进阶 / 典训位）都换成 pool_recruit_double_2 → 堡垒协议招募券（重装或辅助；画面价 5 锭，阿泽40K BV1cd4A62EGv P12–P14 单帧）；所以堡垒的绿店不出新典训（rc_squads change_shop_slot_pool）",
+   "tickets": {
+    "堡垒协议招募券": "招募一个重装或辅助干员（可存券）",
+    "精英堡垒招募券": "重装或辅助，所有干员招募时直接直升",
+    "精英堡垒限定招募券": "5★ 及以下重装或辅助，直升（rc_tickets double_2 / double_2_vip / 5star_double_2_vip）"
+   },
+   "start": "开局希望 6、锭 8（所有难度，rc_difficulties）；N13/N15 的非初始五 / 六星 +1 不影响开局招募（玄鲸语、自在道爷）"
+  }
+ },
+ "when_to_pick": [
+  {
+   "rule": "结局Ⅱ / Ⅲ：★★★，默认首选（不可用时 → 远程战术 → 多边*（要鳍）→ 踏足 → 开拓者）。",
+   "cite": "squad_selection SEL-04、ending_plans.II/III、fallback_order；手册02 §2.3 L1301、裁定 #87；endings_squads EC-03"
+  },
+  {
+   "rule": "结局Ⅰ：★★，远程战术之后的第一备选（有猫柳 N15 一结局录像，多边没有）。",
+   "cite": "endings_squads EC-02；猫柳 BV1GQK66HEaA"
+  },
+  {
+   "rule": "结局Ⅳ：✗ 不用（职业队要钱要腿不行）。",
+   "cite": "手册02 §2.3、裁定 #87"
+  },
+  {
+   "rule": "用户说要「胡」/ 追高藏：不默认（虎杖「道中无敌，上限差一些」；职业队均约 60 藏 vs 贸易队 90）→ SEL-08 多边先。",
+   "cite": "虎杖 BV1a4xB6bEho；手册02 L116（评论口径 D0）；squad_selection SEL-08"
+  },
+  {
+   "rule": "速刷 / 刷投资（泥萌、応为的堡垒直升机械师刷法）不用：主动退局违反用户规则「永不放弃本局」，存取投资违反 H-02。",
+   "cite": "泥萌 BV15aNZ6NE89；応为 BV1yahH6UE3q；POLICY §14 拒绝清单 C-PL1..8；H-02"
+  }
+ ],
+ "opening": {
+  "support_rank": [],
+  "support_notes": [
+   "空间租赁必拿（职业队 8 格箱 +2；通用 squad_effects.堡垒战术.support.must / GN-F-05）；有强襁褓天马时天马同档；其余按默认 start.support_rank（金乌胜：骏鹰 > 林间代步，overlay 97 C-OSR-08）。",
+   "不选：退行补偿、巢寄生、高难九头蛇（手册02 §4.3）。"
+  ],
+  "combo": "坚不可摧",
+  "combo_order": [
+   {
+    "combo": "坚不可摧",
+    "tickets": "重装 / 医疗 / 术师",
+    "why": "重装券 0 希望招机械师并吃掉唯一一次直升 = 开局精二机械师（S2、+2 零件箱、结构性原理，「一个精二鹿删前三层很多图」）；医疗券留 6 希望给天猫（精一就强，结局Ⅱ主奶装置、Ⅲ挡三阶段起飞）；术师卡达 0 希望。希望 6 → 0，三个人都是计划核心或零成本。",
+    "cite": "ending_plans.II/III combo / first_recruits；玄鲸语 1:38；安辰罗生评论；虎杖 0:38；号角鸽重辅开局（芝士卷热评 213 赞）"
+   },
+   {
+    "combo": "取长补短",
+    "tickets": "近卫 / 辅助 / 医疗",
+    "why": "没有坚不可摧时的最后手段：辅助券酒神 4 希望（第一个本家 → 直升精二）+ 罗小黑 0（能自奶）+ 褐果 0；之后重装券 / 协议券再 0 希望招正式机械师（精一）。排第二：仍有奶、仍有直升核心。",
+    "cite": "ending_plans.II combo「取长补短（酒神直升，最后手段）」、III「酒神直升 4 + 罗小黑 + 褐果」；芝士卷 BV17aK166Euy；猫柳 BV1GQK66HEaA（辅助券酒神直升）"
+   },
+   {
+    "combo": "稳扎稳打",
+    "tickets": "重装 / 术师 / 狙击",
+    "why": "机械师 0 直升 + 卡达 0 + 梅 0，留 6 希望第一战后招天猫 / 酒神。排第三：没有医疗券，一层没奶；绝不开精一维什戴尔 6 希望（第 6 局一层就输）。",
+    "cite": "ending_plans.II/III「绝不重复第 6 局的稳扎稳打 + 精一维什戴尔」；decisions §5 第 6 局；通用 GN-C 堡垒 + 稳扎稳打"
+   },
+   {
+    "combo": "灵活部署",
+    "tickets": "先锋 / 辅助 / 特种",
+    "why": "只在前三个都没有时：酒神 4 直升 + 桃金娘 + 阿消（都 0 希望）。",
+    "cite": "通用 squad_effects.堡垒战术.opening_trio.灵活部署"
+   }
+  ],
+  "trio": [
+   {
+    "ticket": "重装",
+    "pick": [
+     "机械师"
+    ],
+    "hope": 0,
+    "note": "第一个本家 4★+ → 吃直升精二，S2",
+    "cite": "squad_selection ending_plans.II/III first_recruits"
+   },
+   {
+    "ticket": "医疗",
+    "pick": [
+     "凯尔希·思衡托"
+    ],
+    "hope": 6,
+    "note": "精一就强；留 6 希望给她",
+    "cite": "squad_selection ending_plans.II/III first_recruits"
+   },
+   {
+    "ticket": "术师",
+    "pick": [
+     "卡达"
+    ],
+    "hope": 0,
+    "note": "0 希望；页面第一页没有就往右翻找，别花希望招别人（凯尔希要 6）",
+    "cite": "squad_selection ending_plans.II/III first_recruits"
+   }
+  ],
+  "trio_note": "与 policy_overlays/94_opening_from_ending_plans.json 完全一致（第 14 局开局修复）；94 是唯一写死开局的地方，本文件只重复写一遍以便 profile 单独生效。",
+  "recruit_order_on_page": "先点核心：机械师 → 天猫 → 卡达（R-S-13；幸运饼干「给最先招的两人」的 bug 已修，顺序只算零成本保险，芝士卷热评）",
+  "direct_guard": "第一个本家（重装 / 辅助）4★+ 招募只能是直升目标：坚不可摧 / 稳扎稳打 = 机械师；取长补短 / 灵活部署 = 酒神；深海色、古米、蛇屠箱、角峰绝不能先招（通用 squad_effects.堡垒战术.direct_guard；policy_opening 直升保护 CC-GN-01）",
+  "temp_mechanic": "坚不可摧 / 稳扎稳打已正式招了机械师 → 临时机械师（后备精通）同名用不了（金乌 BV1CH3Z6YEn7「自己招了机械师就用不了临时机械师」；Q-05 待验证，GN-F-11 开局记录）；取长补短 / 灵活部署 → 第一战就用掉，之后重装券招正式机械师（芝士卷 0:45、手册 #76）。猫柳「卸下留到结局」只在结局Ⅰ低藏速通（start.temp_mechanic low_relic_speedrun）。",
+  "hope_plan": "开局 6 → 0（机械师 0 + 天猫 6 + 卡达 0）。之后的希望：天猫精二 → 一张主 C 六星（火陈；Ⅲ 也可维什戴尔）→ 星熊 / 遥（堡垒 −2 后约 4 希望）→ 灵知（Ⅱ）；不够就存券（ending_plans.II/III hope）。"
+ },
+ "floors": {
+  "1": {
+   "phase": "起步",
+   "goal": "能到尽头的前提下打满 2–3 战、不追猎；保目标生命（猫柳：护盾和生命全留给结局）；Ⅱ 在诡意行商买沙盘β；出店 ≥20 锭；不取投资。",
+   "order": [
+    "第一战：3 人、无精二主 C 时不进炮手图（灌水贤者），必须打就全放草丛格（GN-F-01 / small_team_skip；第 6 局教训）",
+    "诡意行商：Ⅱ 第一页见到沙盘β（1 锭）就买、只买一个（#67）；Ⅲ 买 ≥90 分藏品和 12 锭档血量藏（悲伤的红 / 湖中神盾 / 猎犬咖啡 =「一击线」）；第二券位是堡垒协议招募券（约 5 锭，单源）",
+    "打满 2–3 战（M-03）",
+    "出口：险路尽头（存券兑券）；Ⅲ 不拿谒日之祈（与信标互斥）"
+   ],
+   "node_value_overrides": {},
+   "hunt": "never（默认 hunt_policy；ending_plans 一层「不追猎」）",
+   "hunt_policy": null,
+   "notes": [
+    "临时机械师：坚不可摧已有正式机械师 → 用不了（见 opening.temp_mechanic）",
+    "猫柳 N15：一层所有关卡（含紧急）都有 2 人摆完挂机的固定解；宝箱怪会起身 / 反伤，小心（结局Ⅰ速通，D0）",
+    "芝士卷：最差路线「一战一商店一不期」也照打，演示下限局"
+   ],
+   "cite": "endings_squads.II/III floor_rules 一层；猫柳 BV1GQK66HEaA 0:24–2:10；芝士卷 BV17aK166Euy 0:14；decisions §5 第 6 局"
+  },
+  "2": {
+   "phase": "定型",
+   "goal": "三步内找黄店；先行一步送精一六星（天猫 / 星熊 / 火陈）精二；指挥升到 3 级；Ⅲ 视战力决定信标在二层拿还是三层。",
+   "order": [
+    "黄店：种子、≥2 玉米、≥2 移动件 + 1 全图飞",
+    "先行一步：「探索树的内部」送天猫 / 火陈精二（下一层回来）；Ⅲ 且机械师和第二个主力都精二、战力富余 → 「尝试探索树的源头」派卡达拿信标（#61 条件式）",
+    "指挥 <3 时普通作战提到 55（M-FT-01，同远程 M-RN-09）",
+    "居民据点只在生命 ≥8（H-06）",
+    "线人：已有 β 就选「独立探险家」，不拿 α（Ⅱ）"
+   ],
+   "node_value_overrides": {},
+   "hunt": "never",
+   "hunt_policy": null,
+   "notes": [
+    "拿了信标三层敌人 +20% 生命、二层树洞输了整局结束（Ⅲ）",
+    "猫柳（结局Ⅰ速通）：二层目标只打 1 场、不触发追猎、白模狗值得买 → 只用于结局Ⅰ，Ⅱ/Ⅲ 按指挥 3 级（FT-C06）"
+   ],
+   "cite": "endings_squads.II/III floor_rules 二层；Benren #58（指挥 3 级）；猫柳 2:15–4:48"
+  },
+  "3": {
+   "phase": "过 boss",
+   "goal": "先看 boss；精二主 C + 生命 ≥8 再进 boss（R-F-23）；狭路二档 = 树洞 > 黄店 > 紧急；圆石技艺不碰；打不过的普通图绕开。",
+   "order": [
+    "看 boss（狂热敬虔：两路都挡、维什戴尔 S3 必须开；铁腕迷思见 96 简报）",
+    "狭路（二档）/ 树洞（误入奇境，按雾色 + ≥3 次全向移动门槛，95）",
+    "黄店",
+    "紧急（稳就打）",
+    "Ⅲ：还没拿信标就在这层先行一步拿（M-10，最晚四层结束前）"
+   ],
+   "node_value_overrides": {},
+   "hunt": "never",
+   "hunt_policy": null,
+   "notes": [
+    "猫柳：狭路「能打就打，属于白送」；有食人魔加远程的普通图绕开",
+    "猫柳「应急助力 / 先行一步 / 安全的角落遇到无脑吃」→ 应急助力按用户 98 封顶（FT-C05），其余两个按默认分"
+   ],
+   "cite": "endings_squads.II/III floor_rules 三层；猫柳 5:24–5:36"
+  },
+  "4": {
+   "phase": "发育",
+   "goal": "Ⅱ：补齐 斩业星熊、火陈（先行一步精二）、遥、灵知、回费先锋（桃金娘 / 凛御银灰）；留 ≥1 全图飞。Ⅲ：误入奇境 > 狭路 > 黄店 > 据点（生命 ≥8）> 不期 ≈ 紧急；持信标顺路打「无效验尸」。",
+   "order": [
+    "误入奇境 / 狭路（默认 95 / 90）",
+    "黄店",
+    "Ⅱ：先行一步送火陈 / 星熊精二（M-FT-02 提到 70，下一层回来）",
+    "Ⅲ：无效验尸（金乌胜：只打这一个削弱，不去不期 / 失与得上供，overlay 97 C-EV-05）",
+    "失与得「复原文明」只交 2 个垃圾自然物；源私钥别交给愈创之心（Ⅲ）"
+   ],
+   "node_value_overrides": {},
+   "hunt": "never",
+   "hunt_policy": null,
+   "notes": [
+    "沧溟：「再抓斩业星熊踹飞四五层」",
+    "应急助力：Ⅲ 且六星 <4 时四、五层各走一次（98 的明确例外 M-RN-38）"
+   ],
+   "cite": "endings_squads.II/III floor_rules 四层；沧溟 BV1axap6iEU8 1:32；overlay 97 / 98"
+  },
+  "5": {
+   "phase": "决战前（Ⅱ boss / Ⅲ 永无安宁）",
+   "goal": "Ⅱ：留 3 行动力 + 1 全图飞找 3 个命运所指，五层的事先做完再进真节点；Ⅲ：带信标打永无安宁（我方生命 −40%）。",
+   "order": [
+    "商店 / 树洞 / 狭路先做完",
+    "Ⅱ：假节点「好奇心与死」选「这是什么戏法？」；真节点「窥视箱中」选「保护证据，查缴那些机器！」（endings.II.floor5 已有）",
+    "Ⅱ：进 boss 前卖恋心草；白模鸟 / 涂装黎博利在命运所指不生效，不买",
+    "Ⅲ：白模鸟 / 涂装 / 全图飞大件留到六层"
+   ],
+   "node_value_overrides": {},
+   "hunt": "never",
+   "hunt_policy": null,
+   "cite": "endings_squads.II/III floor_rules 五层；endings.II.floor5；手册06 §1.1"
+  },
+  "6": {
+   "phase": "Ⅲ 畸症",
+   "goal": "调谐仪式交削弱（至少湮没光明）→ 清商店 → 用加工品进 boss（白模鸟生效）。",
+   "order": [
+    "入口调谐仪式「我有一些头绪」交削弱（源私钥可顶替任一件）",
+    "先清商店再走不期，最后 1 行动力是进 boss 的那一步（99）",
+    "紧急「命运共享 / 同域共存」跳过",
+    "进 boss 前卖恋心草；主打法 = 金乌伤害线（PW-III-01，金乌胜）；走永控备选时才把酒神技能换 S1（只限畸症，用户批准）",
+    "金乌：商店买完现金 ≥30 → 存 30 锭进前瞻性投资（C-SH-09，H-02 唯一例外，只存不取）"
+   ],
+   "node_value_overrides": {},
+   "hunt": "never",
+   "hunt_policy": null,
+   "cite": "endings_squads.III floor_rules 六层；skill_prefs.ending_exceptions；overlay 97 C-SH-09"
+  }
+ },
+ "node_value_modifiers+": [
+  {
+   "id": "M-FT-01",
+   "if": "'堡垒战术' in squad and target_ending in ['II','III'] and floor==2 and command_level<3",
+   "node": "battle",
+   "set_min": 55,
+   "note": "堡垒打Ⅱ/Ⅲ：二层打到指挥 3 级才招得起下一张六星（和远程 M-RN-09 同款；M-08 生命 ≤7 / M-RN-15 的 0 不会被抬高）",
+   "cite": "endings_squads.II floor_rules 二层「指挥升到 3 级」；Benren BV1MLtM6VE79（R2 #58）"
+  },
+  {
+   "id": "M-FT-02",
+   "if": "'堡垒战术' in squad and target_ending=='II' and floor==4 and forward_step_useful",
+   "node": "forward_step",
+   "set_min": 70,
+   "inferred": true,
+   "note": "Ⅱ 四层发育：先行一步送火陈 / 星熊精二（五层回来，赶得上命运所指）；70 低于误入奇境 / 狭路 / 黄店 / 据点（序数换算，推断）",
+   "cite": "endings_squads.II floor_rules 四层「火陈（先行一步精二）」、promotions；第 12 局三层派予愿安洁莉娜四层回来精二"
+  }
+ ],
+ "policy_overrides": {
+  "squad_recruit_plan": {
+   "doc": "堡垒战术分队招募 / 进阶计划（policy_ops.squad_plan_entry）：bonus = 同档里先招（只是加分，不越过主规则）；score = 抓位表没写或表条件不成立时仍按这个分招（只给结局计划点名的人）；promote = 进阶分（排在主 C / 机械师之后，高于普通 T0/T1 的 60）。if 用 build_vars；不认识的变量 = 不成立。永不抓名单（黑键 / 异客 …）不受影响（只有 97 的金乌 recruit_allow 能放开）。",
+   "profile": "堡垒战术",
+   "ops": {
+    "凯尔希·思衡托": {
+     "id": "FT-20",
+     "if": "target_ending in ['II','III']",
+     "bonus": 4,
+     "promote": 100,
+     "why": "Ⅱ主奶装置 / Ⅲ挡三阶段起飞",
+     "promote_why": "机械师之后第一个精二（ending_plans promotions）",
+     "cite": "ending_plans.II/III promotions；抓位总表 L107；玄鲸语"
+    },
+    "赤刃明霄陈": {
+     "id": "FT-20",
+     "if": "target_ending in ['II','III']",
+     "bonus": 4,
+     "promote": 95,
+     "why": "Ⅱ方案一 [6,5]↑ S3 / Ⅲ伤害线主 C",
+     "promote_why": "Ⅱ/Ⅲ主 C（先行一步或希望）",
+     "cite": "ending_plans.II/III promotions；柠檬 BV1cVge6ZExa（二结局源阶方正下方 [6,5]）"
+    },
+    "斩业星熊": {
+     "id": "FT-20",
+     "if": "target_ending in ['II','III']",
+     "bonus": 4,
+     "promote": 90,
+     "why": "Ⅱ方案一 [7,5]↑ 锁血 / Ⅲ最后部署堵左门（堡垒 −2）",
+     "promote_why": "四层前后精二",
+     "cite": "ending_plans.II/III；沧溟 BV1axap6iEU8；柠檬"
+    },
+    "灵知": {
+     "id": "FT-21",
+     "if": "target_ending=='II'",
+     "score": 72,
+     "bonus": 4,
+     "promote": 85,
+     "why": "结局Ⅱ方案一 灵知 / 遥 [5,4]/[7,4] 脆弱 + S3（没有凛御银灰也要；堡垒 −2）",
+     "promote_why": "Ⅱ key_operators_required 灵知精二",
+     "cite": "ending_plans.II key_operators_required；芝士卷 BV17aK166Euy（灵知精二核心）；沧溟；金乌 BV11pNo6HEfh Ⅱ阵容有灵知"
+    },
+    "遥": {
+     "id": "FT-20",
+     "if": "target_ending in ['II','III']",
+     "bonus": 4,
+     "promote": 85,
+     "why": "Ⅱ方案一 [5,4]/[7,4] / Ⅲ三阶段群奶（堡垒 −2）",
+     "promote_why": "四层前后精二",
+     "cite": "ending_plans.II/III；猫柳（精二遥之后不需要别的医疗，结局Ⅰ）；玄鲸语"
+    },
+    "阿消": {
+     "id": "FT-20",
+     "if": "target_ending=='II'",
+     "bonus": 4,
+     "why": "Ⅱ方案二 阿消 S2 [9,1] 控洛伦茨（4★ 0 希望备用控制）",
+     "cite": "ending_plans.II boss_notes 方案二；小鬼卡比 BV16VKt6fExD"
+    },
+    "酒神": {
+     "id": "FT-20",
+     "if": "target_ending=='III'",
+     "bonus": 3,
+     "why": "Ⅲ永控备选核心（畸症 S1，用户批准；主打法改金乌伤害线 PW-III-01 后 +6→+3），辅助券优先给他；精一就够、不花希望进阶（R-R-21）",
+     "cite": "endings_squads.III promotions；号角鸽 BV19fgU6pEiq；妹抖鸦 BV1CYtv6yEs3"
+    },
+    "圣聆初雪": {
+     "id": "PW-III-01",
+     "if": "target_ending=='III'",
+     "bonus": 4,
+     "why": "Ⅲ主打法 = 金乌伤害线（初雪 S2；用户「冲突时以金乌为准」，2026-11-11 wiring）",
+     "cite": "金乌 BV11pNo6HEfh；97 C-BB-05；overlay 46 PW-III-01"
+    },
+    "乌啾": {
+     "id": "FT-20",
+     "if": "target_ending=='III'",
+     "bonus": 3,
+     "why": "Ⅲ迷彩躲激光（乌啾 S2，暴雨账号 E0）",
+     "cite": "endings_squads.III key_operators；手册06 §5.4"
+    },
+    "桃金娘": {
+     "id": "FT-20",
+     "if": "target_ending in ['II','III']",
+     "bonus": 2,
+     "why": "回费先锋（Ⅱ开局左下 [2,7] / Ⅲ [8,5]）",
+     "cite": "ending_plans.II boss_plan；endings_squads.III boss_notes"
+    }
+   }
+  },
+  "route_hints.reminders+": [
+   {
+    "id": "FT-R1",
+    "if": "'堡垒战术' in squad and floor==1 and target_ending=='II'",
+    "note": "堡垒Ⅱ一层：诡意行商第一页见到沙盘β（1 锭）就买、只买一个；打满 2–3 战不追猎；出店 ≥20 锭；不取投资",
+    "cite": "endings_squads.II floor_rules 一层；#67"
+   },
+   {
+    "id": "FT-R2",
+    "if": "'堡垒战术' in squad and floor==1 and target_ending=='III'",
+    "note": "堡垒Ⅲ一层：打满 2–3 战、指挥 3 级；买 ≥90 分藏品和 12 锭档血量藏（悲伤的红 / 湖中神盾 / 猎犬咖啡）；出店 ≥20 锭；不拿谒日之祈（与信标互斥）",
+    "cite": "endings_squads.III floor_rules 一层"
+   },
+   {
+    "id": "FT-R3",
+    "if": "'堡垒战术' in squad and floor==2 and target_ending in ['II','III']",
+    "note": "堡垒二层：三步内找黄店（种子、≥2 玉米、≥2 移动件 + 1 全图飞）；先行一步送天猫 / 星熊 / 火陈精二；指挥升到 3 级；居民据点只在生命 ≥8",
+    "cite": "endings_squads.II/III floor_rules 二层"
+   },
+   {
+    "id": "FT-R4",
+    "if": "'堡垒战术' in squad and floor==2 and target_ending=='III' and not has_beacon",
+    "note": "堡垒Ⅲ信标：机械师和第二个主力都精二、战力富余 → 先行一步「尝试探索树的源头」派卡达拿信标；否则「探索树的内部」送天猫 / 火陈精二，信标留到三层（最晚四层结束前，#61）",
+    "cite": "endings_squads.III floor_rules 二层；手册 #61"
+   },
+   {
+    "id": "FT-R5",
+    "if": "'堡垒战术' in squad and floor==3",
+    "note": "堡垒三层：先看 boss；精二主 C、生命 ≥8 再进；狭路二档 = 树洞 > 黄店 > 紧急；圆石技艺不碰；打不过的普通图绕开（猫柳：食人魔 + 远程）",
+    "cite": "endings_squads 三层；猫柳 BV1GQK66HEaA 5:24–5:36"
+   },
+   {
+    "id": "FT-R6",
+    "if": "'堡垒战术' in squad and floor==4 and target_ending=='II'",
+    "note": "堡垒Ⅱ四层（发育层）：补齐 斩业星熊、火陈（先行一步精二）、遥、灵知、回费先锋（桃金娘 / 凛御银灰）；留 ≥1 全图飞",
+    "cite": "endings_squads.II floor_rules 四层"
+   },
+   {
+    "id": "FT-R7",
+    "if": "'堡垒战术' in squad and floor==4 and target_ending=='III'",
+    "note": "堡垒Ⅲ四层：误入奇境 > 狭路 > 黄店 > 据点（生命 ≥8）> 不期 ≈ 紧急；持信标顺路打「无效验尸」拿湮没光明（金乌：只打无效验尸，不去不期 / 失与得上供）；源私钥别交给愈创之心",
+    "cite": "endings_squads.III floor_rules 四层；overlay 97 C-EV-05"
+   },
+   {
+    "id": "FT-R8",
+    "if": "'堡垒战术' in squad and floor==5 and target_ending=='II'",
+    "note": "堡垒Ⅱ五层：留 3 行动力 + 1 全图飞找 3 个命运所指；商店 / 树洞 / 狭路先做完；真节点「窥视箱中」选「保护证据，查缴那些机器！」；白模鸟 / 涂装在Ⅱ不生效，不买；进 boss 前卖恋心草",
+    "cite": "endings_squads.II floor_rules 五层；endings.II.floor5"
+   },
+   {
+    "id": "FT-R9",
+    "if": "'堡垒战术' in squad and floor==5 and target_ending=='III'",
+    "note": "堡垒Ⅲ五层：带信标打永无安宁（我方生命 −40%，部署同结局Ⅰ）；白模鸟 / 涂装 / 全图飞大件留到六层",
+    "cite": "endings_squads.III floor_rules 五层"
+   },
+   {
+    "id": "FT-R10",
+    "if": "'堡垒战术' in squad and floor==6 and target_ending=='III'",
+    "note": "堡垒Ⅲ六层：调谐仪式「我有一些头绪」交削弱（至少湮没光明，源私钥可顶一件）；先清商店再走不期；紧急「命运共享 / 同域共存」跳过；用加工品进 boss（白模鸟生效）；进 boss 前卖恋心草；畸症主打法金乌伤害线（PW-III-01），走永控备选才把酒神换 S1",
+    "cite": "endings_squads.III floor_rules 六层；skill_prefs.ending_exceptions"
+   }
+  ],
+  "formation_templates.squad_rows.混沌源阶理论+": [
+   {
+    "ops": [
+     "凛御银灰",
+     "伊内丝"
+    ],
+    "text": "金乌版（N15 地质Ⅱ+Ⅲ连打，BV11pNo6HEfh）：凛御银灰 + 伊内丝站蓝门右侧 [9,1]/[10,1] 打刚出生在左上 [3,1]~[4,1] 的洛伦茨（不控也行），4 奶 + 灵知 2 轮装置打死源阶方；boss 死后全屏爆炸会把人炸进再部署 → 先清两侧机甲、留低费再部署清约 40 个粒素（坐标推断）"
+   },
+   {
+    "ops": [
+     "凯尔希·思衡托",
+     "赤刃明霄陈",
+     "斩业星熊"
+    ],
+    "text": "堡垒方案一（6 票）：回费先锋左下 [2,7] → 斩业星熊 → 清中下十字路口 → 天猫先放右组 [9,3] → 火陈 [6,5]↑、星熊 [7,5]↑、灵知 / 遥 [5,4]/[7,4] → 等天猫 S3 → 先清两侧小怪 → 打倒洛伦茨 → 火陈、星熊、天猫、灵知同开 S3；火陈扛不住爆炸就开星熊锁血；洛伦茨复活后天猫用战术锚点换到左组 [3,3]。约 2 轮（ending_plans.II）"
+   },
+   {
+    "ops": [
+     "阿消"
+    ],
+    "text": "堡垒方案二：阿消 S2 在 [9,1] 朝右控洛伦茨（地板冒蓝光时开、洛伦茨每次复活马上开）；天猫 + 灵知 + 遥 奶 3–4 轮；不在蓝门格上控它，绝不往前推（ending_plans.II boss_notes；小鬼卡比 BV16VKt6fExD）"
+   }
+  ],
+  "formation_templates.squad_rows.畸症+": [
+   {
+    "ops": [
+     "赤刃明霄陈",
+     "圣聆初雪"
+    ],
+    "text": "主打法 = 金乌版伤害线（BV11pNo6HEfh；PW-III-01 金乌胜）：火陈 + 初雪（S2）+ 维什戴尔（S3）+ 异客（97 JW-RC-01 可招）输出、4 奶（天猫 / 纯烬 / 末药 / 凯尔希）硬吃；主战场左上 [3,1]~[5,2]，boss 拖在左侧 [2,3]~[3,4]；桃金娘开局 [8,5] 回费后撤；金乌带了湮没光明 + 击坠神明两件削弱（坐标推断）"
+   },
+   {
+    "ops": [
+     "酒神",
+     "遥",
+     "机械师",
+     "斩业星熊"
+    ],
+    "text": "堡垒永控（备选，用户批准酒神 S1 只限畸症，仍可用）：boss 开始移动后按 酒神 S1 → 遥 →（暴雨 / 乌啾迷彩）→ 机械师 → 斩业星熊 部署；酒神 S1 束缚把 boss 钉在右上 [9,1]–[10,1] 或左上路口 [2,1]–[5,3]；一阶段 boss 升空后撤右上高台的人；三阶段起飞 天猫阻挡 + 酒神麻痹；机械师血量最高吃灾厄之口（星熊此时不开技能）；十字火打最后部署的两个；酒神 S1 专 0 → 要攻速 / 技力藏续杯（ending_plans.III）"
+   },
+   {
+    "ops": [
+     "机械师"
+    ],
+    "text": "卡耗子：151 s 从左下 [2,6] 单独出的第 15 只鼠让被奶着的重装（≈[4,7]，奶 [4,6]/[6,6]）一直挡着 → 第 3 波永不出；别打它；机械师开 S2 时离它远点；走卡耗子不带犬植浆 / 天师锦囊 / 浮空藏（endings_squads.III boss_notes）"
+   }
+  ],
+  "endings.II.fortress_boss_toolkit": "堡垒Ⅱ：方案一（6 票）天猫 + 火陈 [6,5]↑ S3 + 星熊 [7,5]↑ 锁血 + 灵知 / 遥 [5,4]/[7,4]，约 2 轮；方案二 阿消 S2 [9,1] 控洛伦茨 + 天猫 / 灵知 / 遥 奶 3–4 轮；金乌版：凛御银灰 + 伊内丝 [9,1]/[10,1] 打出生的洛伦茨、4 奶 + 灵知；洛伦茨进门 −30 + 持续真伤，目标生命 <31 必输；N14 起易伤期每秒 −100 → 高难偏方案一（ending_plans.II；金乌 BV11pNo6HEfh）",
+  "endings.III.fortress_boss_toolkit": "堡垒Ⅲ：主 = 金乌伤害线 火陈 S3 + 初雪 S2 + 维什戴尔 S3（+异客，97 JW-RC-01）+ 4 奶（PW-III-01，冲突时以金乌为准）；备选 = 酒神 S1 永控 + 卡耗子（用户批准 S1，只限畸症）；兜底 = 生吃（目标生命 + 护盾 ≥ 31 + 剩余漏怪数）。天猫挡三阶段起飞，机械师（S2）血量最高吃灾厄之口，星熊最后下（ending_plans.III；金乌 BV11pNo6HEfh）",
+  "relic_tiers.conditional+": [
+   {
+    "relic": "犬植浆",
+    "tier": "skip",
+    "if": "'堡垒战术' in squad and target_ending=='III'",
+    "id": "FT-L1",
+    "note": "Ⅲ卡耗子：犬植浆的迷彩会让第 15 只鼠不被挡住（排在最后 → 覆盖 must）",
+    "cite": "endings_squads.III promotions「走卡耗子时不带犬植浆 / 天师锦囊 / 浮空藏」；endings.III.never"
+   },
+   {
+    "relic": "活玫瑰",
+    "tier": "good",
+    "if": "'堡垒战术' in squad and target_ending=='II'",
+    "id": "FT-L2",
+    "inferred": true,
+    "note": "Ⅱ多奶装置：治疗和生命回复 +20%（金乌Ⅱ 13 人扛爆炸靠加血 / 加奶藏）",
+    "cite": "金乌 BV11pNo6HEfh 编队 / 藏品亮点（单源，推断）"
+   },
+   {
+    "relic": "急救药箱",
+    "tier": "good",
+    "if": "'堡垒战术' in squad and target_ending=='II'",
+    "id": "FT-L3",
+    "inferred": true,
+    "note": "Ⅱ全屏爆炸：生命 +35%",
+    "cite": "金乌 BV11pNo6HEfh 藏品亮点（单源，推断）"
+   }
+  ]
+ },
+ "conditional_overrides": [],
+ "vars": {},
+ "vars_doc": {
+  "squad": "分队名（页面读数）；本文件所有条件都带 '堡垒战术' in squad",
+  "target_ending": "目标结局（state）",
+  "command_level": "指挥等级（HUD）",
+  "forward_step_useful": "policy_nodes map vars：有人可以送去先行一步精二",
+  "has_beacon": "持怦然信标"
+ },
+ "shops": {
+  "buy_priority_by_floor": {
+   "1": "诡意行商：Ⅱ 沙盘β（第一页见到就买，1 锭，只买一个）→ Ⅲ ≥90 分藏品 / 12 锭血量藏（悲伤的红 / 湖中神盾 / 猎犬咖啡）→ 其余按默认 floor1_priority；第二券位是堡垒协议招募券（约 5 锭，单源）：希望够招本家六星时买（GN-F-06，data_only）；不取投资（H-02）",
+   "2": "秘境行商：种子、≥2 玉米、≥2 移动件 + 1 全图飞（endings_squads 二层）；猫柳：先培育种子再买易升值种子和必要移动件，白模狗值得买（结局Ⅰ）",
+   "3-5": "默认 + 用户 35（进店要有钱，钱差一点卖和移动无关的零件）；Ⅱ必买：沙盘β、黑夜披肩、天猫用的回血 / 攻速 / 技力藏、加生命 / 护盾藏；Ⅲ：补充子弹类（机械师 S2）、攻速 / 技力藏（酒神 S1 续杯：50 攻速 / 支柱 / 勤奋 / 任意技力藏）、12 锭血量藏",
+   "6": "Ⅲ：先清商店再走不期；金乌 C-SH-09 存 30 锭（只存不取）"
+  },
+  "dianxun": "堡垒的绿店进阶 / 典训位换成了协议券（rc_squads）→ 别指望绿店新典训；Ⅲ 典训：医者-新典训给乌啾、铁卫-新典训给古米（endings_squads.III promotions）",
+  "sell_rules": [
+   "非多边贸易：「同店卖 3 件 +8」不适用（通用 shops.sell_rules）",
+   "Ⅱ/Ⅲ 进 boss 前卖恋心草"
+  ],
+  "refresh": "default（R-SH-13）"
+ },
+ "events": {
+  "see": "默认 events；堡垒不改事件选项",
+  "summary": {
+   "先行一步（未涉足之树）": "Ⅱ：「探索树的内部」送天猫 / 火陈 / 星熊精二；Ⅲ：条件式拿信标（「尝试探索树的源头」派卡达，按文字点）",
+   "命运所指（Ⅱ五层）": "假：「这是什么戏法？」；真：「保护证据，查缴那些机器！」（endings.II）",
+   "线人（Ⅱ）": "已有 β → 「独立探险家」，不拿 α（双沙盘加费作用于召唤物）",
+   "泪之聚落 / 失与得上供（Ⅲ）": "金乌胜：不去，只打无效验尸（97 C-EV-05）",
+   "调谐仪式（Ⅲ六层）": "「我有一些头绪」交削弱"
+  }
+ },
+ "ops": {
+  "pick_overrides": {
+   "重装": "机械师（开局直升）→ 斩业星熊（三层起，堡垒 −2）→ 古米（Ⅲ卡耗子、铁卫-新典训）→ 暴雨（Ⅲ，账号 E0 → 降分）；黍只在Ⅳ（operator_tiers）",
+   "辅助": "Ⅱ：灵知（没有银灰也要，FT-21）、遥；Ⅲ：酒神（永控核心，辅助券优先）→ 遥；深海色只当低星（不能吃直升）",
+   "医疗": "天猫（开局）→ 乌啾（Ⅲ）；夜莺（Ⅱ/Ⅲ 低藏）按默认",
+   "近卫": "赤刃明霄陈（Ⅱ/Ⅲ主 C）；罗小黑只在取长补短开局",
+   "术师": "卡达（开局 0 希望，Ⅲ派去树的源头）；圣聆初雪（Ⅲ伤害线，能精二时）",
+   "狙击": "维什戴尔（Ⅲ伤害线；存券到能精二，R-R-02）",
+   "特种": "阿消（Ⅱ方案二，4★ 0 希望）；不中途抓望（沙盘让棋子 4–7 费，ending_plans.II promotions）",
+   "先锋": "桃金娘（回费）；凛御银灰四层起（#99：前三层不在六星先锋上花希望）"
+  },
+  "promotion": [
+   "机械师（开局直升）→ 天猫（二层先行一步或希望）→ 火陈 → 星熊 → 灵知 / 遥（squad_recruit_plan promote 100/95/90/85；排在主 C / 机械师之后）",
+   "酒神、新约能天使精一就够，不花希望进阶（R-R-21 E1_STRONG；芝士卷「酒神精一就发力」）",
+   "派去「树的源头」的人回来不精二 → 只派卡达等 0 希望低星（Ⅲ）"
+  ],
+  "skills": "H-12 user_fixed：维什戴尔 S3、酒神 S2（畸症 S1 例外）、圣聆初雪 S2、机械师 S2（金乌 jinwu_exceptions 的关卡例外照 97）；其余 default_others（天猫 / 火陈 结局 S3、阿消 S2、遥 S3、灵知 S2、桃金娘 S1）",
+  "never": "黑键、异客（97 JW-RC-01：Ⅲ 且有火陈 / 初雪 / 维什戴尔时异客可招）；应急雇佣不雇异客"
+ },
+ "items_relics": {
+  "must": [
+   "沙盘β（Ⅱ，只一个）",
+   "黑夜披肩（Ⅱ，地面干员首击 300%）",
+   "悲伤的红 / 湖中神盾 / 猎犬咖啡（Ⅲ 12 锭档血量藏）",
+   "湮没“光明”（Ⅲ，无效验尸）"
+  ],
+  "situational": [
+   "攻速 / 技力藏（Ⅲ酒神 S1 续杯）",
+   "补充子弹类（机械师 S2）",
+   "活玫瑰 / 急救药箱（Ⅱ加奶加血，推断）"
+  ],
+  "avoid": [
+   "犬植浆 / 天师锦囊 / 浮空藏（Ⅲ卡耗子线）",
+   "白模鸟 / 涂装黎博利（Ⅱ不生效）",
+   "谒日之祈（Ⅲ与信标互斥）",
+   "第二个沙盘（Ⅱ双盘加费作用于召唤物）"
+  ],
+  "note": "2026-11-11 wiring CC-FT-03：本表进藏品打分（policy_loot.sub_profile_relic_tiers，带Ⅱ/Ⅲ 的行只在该结局生效；优先级同 relic_tiers.conditional）。原注：藏品打分的 live 部分只有 relic_tiers.conditional+（FT-L1..L3）；其余是交接 / 复盘文字（policy_loot.profile_relic_tiers 只读 T0 profile，CC-FT-03）"
+ },
+ "ending": {
+  "targets": [
+   {
+    "ending": "II",
+    "rating": "★★★",
+    "default": true,
+    "note": "boss 混沌源阶理论：方案一（6 票）/ 方案二（阿消）/ 金乌版（银灰 + 伊内丝）；目标生命 ≥55 才可生吃兜底（1 票），<31 必输；沙盘只拿一个（β）"
+   },
+   {
+    "ending": "III",
+    "rating": "★★★",
+    "default": true,
+    "note": "boss 畸症：主 = 金乌伤害线（火陈 S3 / 初雪 S2 / 维什戴尔 S3 + 4 奶，PW-III-01 金乌胜）；备 = 酒神 S1 永控 + 卡耗子（用户批准 S1，只限畸症）；兜底 = 生吃 ≥31 + 漏怪数；信标二 / 三层条件式拿、最晚四层"
+   },
+   {
+    "ending": "I",
+    "rating": "★★",
+    "default": false,
+    "note": "远程之后的备选；猫柳 N15 酒神开公式：酒神 / 望 / 遥 / 火陈 / 星熊 + 4 个应急六星存到结局，14 藏五层不打"
+   },
+   {
+    "ending": "IV",
+    "rating": "✗",
+    "default": false,
+    "note": "职业队不打Ⅳ（#87）"
+   }
+  ],
+  "boss_prep": "formation_templates.endings / endings_by_stage（默认）+ 本文件的 squad_rows / fortress_boss_toolkit（交接文字）",
+  "plans": "squad_selection.json ending_plans.II/III（选分队报告里引用）；pilot_specs_pending/endings_squads.json"
+ },
+ "rules": [
+  {
+   "id": "FT-01",
+   "phase": "选队",
+   "when": "选分队",
+   "condition": "target_ending in ['II','III']",
+   "action": "Ⅱ/Ⅲ 默认堡垒战术；Ⅰ 远程之后第一备选；Ⅳ 不用；要「胡」时多边先。",
+   "priority": 1,
+   "cite": "SEL-04、SEL-08、#87、EC-02",
+   "status": "live（squad_selection）"
+  },
+  {
+   "id": "FT-02",
+   "phase": "全程",
+   "when": "分队确认后",
+   "condition": "'堡垒战术' in squad",
+   "action": "加载 通用 + 本文件（sub-profile 叠加）；PolicyData.profile_key 仍是「通用」，sub_key = 堡垒战术。",
+   "priority": 1,
+   "cite": "用户 2026-11-11 18:55",
+   "status": "live（CC-FT-01）"
+  },
+  {
+   "id": "FT-03",
+   "phase": "支援",
+   "when": "选择支援",
+   "condition": "'堡垒战术' in squad",
+   "action": "空间租赁必拿（天马同档）；其余默认（金乌：骏鹰 > 林间代步）。",
+   "priority": 2,
+   "cite": "通用 GN-03 / GN-F-05；手册02 §4.3；97 C-OSR-08",
+   "status": "live（通用 overlay）"
+  },
+  {
+   "id": "FT-04",
+   "phase": "开局",
+   "when": "选择招募组合",
+   "condition": "'堡垒战术' in squad",
+   "action": "坚不可摧 > 取长补短 > 稳扎稳打 > 灵活部署（理由见 opening.combo_order）。",
+   "priority": 1,
+   "cite": "ending_plans.II/III combo；通用 squad_effects.堡垒战术.combo_order",
+   "status": "live（start.recruit_combo_by_squad + combo_order）"
+  },
+  {
+   "id": "FT-05",
+   "phase": "开局",
+   "when": "初始招募（坚不可摧）",
+   "condition": "'堡垒战术' in squad",
+   "action": "重装券 → 机械师 0 希望（直升精二 S2）；医疗券 → 凯尔希·思衡托 6；术师券 → 卡达 0，第一页没有就往右翻，不花希望招别人（不招圣聆初雪 6）。",
+   "priority": 1,
+   "cite": "ending_plans.II/III first_recruits；overlay 94；第 14 局",
+   "status": "live（94 + opening.trio）"
+  },
+  {
+   "id": "FT-06",
+   "phase": "开局",
+   "when": "第一个本家 4★+",
+   "condition": "'堡垒战术' in squad and not direct_target_done",
+   "action": "直升只给机械师（取长补短 / 灵活部署 = 酒神）；深海色、古米、蛇屠箱、角峰不先招。",
+   "priority": 1,
+   "cite": "rc_squads limited_direct_upgrade limit=1；通用 direct_guard；芝士卷",
+   "status": "live（policy_opening 直升保护）"
+  },
+  {
+   "id": "FT-07",
+   "phase": "开局",
+   "when": "临时机械师",
+   "condition": "'堡垒战术' in squad",
+   "action": "已正式招机械师 → 临时机械师同名用不了（待验证）；没招 → 第一战用掉；只有结局Ⅰ低藏速通才留到结局（猫柳）。",
+   "priority": 2,
+   "cite": "金乌 BV1CH3Z6YEn7；芝士卷 0:45；#76；猫柳",
+   "status": "live（start.temp_mechanic）+ 待验证 Q-05"
+  },
+  {
+   "id": "FT-08",
+   "phase": "一层",
+   "when": "第一战",
+   "condition": "team_size<=3 and not has_e2_carry",
+   "action": "不进灌水贤者（炮手图），必须打就全放草丛。",
+   "priority": 1,
+   "cite": "第 6 局；GN-F-01",
+   "status": "live（small_team_skip）"
+  },
+  {
+   "id": "FT-09",
+   "phase": "一层",
+   "when": "诡意行商",
+   "condition": "target_ending=='II'",
+   "action": "沙盘β 第一页见到就买（1 锭），只买一个。",
+   "priority": 1,
+   "cite": "endings.II.in_run；#67；芝士卷（商店 1 锭买）",
+   "status": "live（endings.II / shop）+ 提示 FT-R1"
+  },
+  {
+   "id": "FT-10",
+   "phase": "一层",
+   "when": "诡意行商",
+   "condition": "target_ending=='III'",
+   "action": "买 ≥90 分藏品和 12 锭档血量藏；不拿谒日之祈。",
+   "priority": 2,
+   "cite": "endings_squads.III 一层",
+   "status": "提示 FT-R2（藏品分走默认 relic_tiers）"
+  },
+  {
+   "id": "FT-11",
+   "phase": "二层",
+   "when": "节点分",
+   "condition": "target_ending in ['II','III'] and floor==2 and command_level<3",
+   "action": "普通作战 set_min 55，打到指挥 3 级。",
+   "priority": 2,
+   "cite": "endings_squads.II 二层；Benren #58",
+   "status": "live（M-FT-01）"
+  },
+  {
+   "id": "FT-12",
+   "phase": "二层",
+   "when": "先行一步",
+   "condition": "target_ending in ['II','III']",
+   "action": "送精一六星（天猫 / 星熊 / 火陈）精二归来；Ⅲ 战力富余时派卡达拿信标，否则三层拿。",
+   "priority": 2,
+   "cite": "endings_squads.II/III 二层；#61",
+   "status": "live（默认 forward_step + M-10）+ 提示 FT-R3/R4"
+  },
+  {
+   "id": "FT-13",
+   "phase": "三层",
+   "when": "进 boss 前",
+   "condition": "floor==3",
+   "action": "精二主 C、生命 ≥8；狭路二档；打不过的普通图绕开。",
+   "priority": 1,
+   "cite": "R-F-23；endings_squads 三层；猫柳",
+   "status": "live（thresholds）+ 提示 FT-R5"
+  },
+  {
+   "id": "FT-14",
+   "phase": "四层",
+   "when": "节点分",
+   "condition": "target_ending=='II' and floor==4 and forward_step_useful",
+   "action": "先行一步 set_min 70（送火陈 / 星熊精二，五层回来）。",
+   "priority": 3,
+   "cite": "endings_squads.II 四层（推断分值）",
+   "status": "live（M-FT-02）"
+  },
+  {
+   "id": "FT-15",
+   "phase": "四层",
+   "when": "Ⅲ 削弱",
+   "condition": "target_ending=='III'",
+   "action": "只打无效验尸（金乌胜），不去不期 / 失与得上供。",
+   "priority": 1,
+   "cite": "overlay 97 C-EV-05",
+   "status": "live（endings.III.weakeners_priority）"
+  },
+  {
+   "id": "FT-16",
+   "phase": "五层",
+   "when": "Ⅱ",
+   "condition": "target_ending=='II' and floor==5",
+   "action": "留 3 行动力 + 1 全图飞；先做完五层的事；真节点选「保护证据」；白模鸟不买。",
+   "priority": 1,
+   "cite": "endings.II.floor5；endings_squads.II 五层",
+   "status": "live（endings.II）+ 提示 FT-R8"
+  },
+  {
+   "id": "FT-17",
+   "phase": "六层",
+   "when": "Ⅲ",
+   "condition": "target_ending=='III' and floor==6",
+   "action": "交削弱、清商店、加工品进 boss；畸症主打法金乌伤害线，走永控备选时酒神 S1。",
+   "priority": 1,
+   "cite": "endings_squads.III 六层；skill_prefs.ending_exceptions",
+   "status": "live（endings.III / battleflow.skill_for）+ 提示 FT-R10"
+  },
+  {
+   "id": "FT-18",
+   "phase": "全程",
+   "when": "应急助力",
+   "condition": "'堡垒战术' in squad",
+   "action": "按用户 98 封顶 5，只有攻略明确的三种情况（Ⅲ 四五层六星 <4 等）保留原分；猫柳「无脑吃」不采用。",
+   "priority": 1,
+   "cite": "overlay 98 U-EA-01",
+   "status": "live（不改）"
+  },
+  {
+   "id": "FT-19",
+   "phase": "全程",
+   "when": "商店 / 行动力 / 节点",
+   "condition": "'堡垒战术' in squad",
+   "action": "用户 35（进店要有钱）/ 36（不浪费节点）/ 95（误入奇境按攻略进）/ 99（耗光行动力再进出口）全部照旧，本文件不碰这些键。",
+   "priority": 1,
+   "cite": "overlays 35/36/95/99",
+   "status": "live（不改）"
+  },
+  {
+   "id": "FT-20",
+   "phase": "招募",
+   "when": "招募页",
+   "condition": "target_ending in ['II','III']",
+   "action": "结局计划点名的人同档先招：天猫 / 火陈 / 星熊 / 遥 +4、Ⅱ 阿消 +4、Ⅲ 酒神 +6 / 乌啾 +3、桃金娘 +2。",
+   "priority": 2,
+   "cite": "ending_plans.II/III key_operators / promotions",
+   "status": "live（squad_recruit_plan bonus，policy_ops.score_recruit）"
+  },
+  {
+   "id": "FT-21",
+   "phase": "招募",
+   "when": "招募页（辅助）",
+   "condition": "target_ending=='II'",
+   "action": "灵知没有凛御银灰也招（72 分），表条件不成立时按计划分。",
+   "priority": 2,
+   "cite": "ending_plans.II key_operators_required；芝士卷；金乌Ⅱ阵容",
+   "status": "live（squad_recruit_plan score）"
+  },
+  {
+   "id": "FT-22",
+   "phase": "进阶",
+   "when": "进阶页",
+   "condition": "target_ending in ['II','III']",
+   "action": "主 C / 机械师之后：天猫 100 → 火陈 95 → 星熊 90 → 灵知 / 遥 85；酒神不进阶（精一就够）。",
+   "priority": 2,
+   "cite": "ending_plans.II/III promotions；R-R-21",
+   "status": "live（squad_recruit_plan promote，policy_ops._score_promotion）"
+  },
+  {
+   "id": "FT-23",
+   "phase": "招募",
+   "when": "永不抓",
+   "condition": "'堡垒战术' in squad",
+   "action": "黑键 / 异客不招（Ⅲ 金乌伤害线例外 JW-RC-01）；不中途抓望（Ⅱ 沙盘加费）。计划行不能放开永不抓名单。",
+   "priority": 1,
+   "cite": "R-R-10；97 JW-RC-01；ending_plans.II promotions",
+   "status": "live（squad_plan_entry 先查 never_names）"
+  },
+  {
+   "id": "FT-24",
+   "phase": "技能",
+   "when": "招募 / 交接",
+   "condition": "'堡垒战术' in squad",
+   "action": "维什戴尔 S3、酒神 S2（畸症 S1）、圣聆初雪 S2、机械师 S2（金乌关卡例外照 97）；本文件不写 skill_prefs。",
+   "priority": 1,
+   "cite": "H-12；skill_prefs.user_fixed / ending_exceptions / jinwu_exceptions",
+   "status": "live（受保护键）"
+  },
+  {
+   "id": "FT-25",
+   "phase": "交接",
+   "when": "编队页",
+   "condition": "混沌源阶理论 / 畸症",
+   "action": "按队伍里的人输出堡垒方案行（金乌版排第一）和 boss 工具箱一行。",
+   "priority": 2,
+   "cite": "ending_plans.II/III；金乌 BV11pNo6HEfh；97 briefing_first",
+   "status": "live（formation_templates.squad_rows+、endings.*.fortress_boss_toolkit）"
+  },
+  {
+   "id": "FT-26",
+   "phase": "藏品",
+   "when": "Ⅲ",
+   "condition": "target_ending=='III'",
+   "action": "犬植浆 skip（卡耗子）。",
+   "priority": 2,
+   "cite": "endings_squads.III promotions",
+   "status": "live（relic_tiers.conditional+ FT-L1）"
+  },
+  {
+   "id": "FT-27",
+   "phase": "全程",
+   "when": "投资 / 源石",
+   "condition": "'堡垒战术' in squad",
+   "action": "不取前瞻性投资（只有金乌六层存 30）；不花源石 / 合成玉；战斗由用户亲手打。",
+   "priority": 1,
+   "cite": "H-02、H-04；97 C-SH-09",
+   "status": "live（受保护键）"
+  }
+ ],
+ "code_changes": [
+  {
+   "id": "CC-FT-01",
+   "title": "sub-profile 叠加加载",
+   "where": "bfpilot/profiles.py（SUB_PROFILES、sub_profile_for、build_overlay(sub=)）+ policy_common.PolicyData.sync / derive_vars",
+   "what": "分队名含堡垒战术 → 通用 + 本文件；profile_key 仍是「通用」，sub_key / ctx.vars.squad_sub_profile = 堡垒战术",
+   "serves": [
+    "FT-02"
+   ],
+   "status": "done 2026-11-11",
+   "tests": "tests/test_v08_profile_fortress.py"
+  },
+  {
+   "id": "CC-FT-02",
+   "title": "招募 / 进阶计划",
+   "where": "bfpilot/policy_ops.py squad_plan_entry、score_recruit、_score_promotion",
+   "what": "读 pd.squad_recruit_plan.ops：bonus 加分、score 兜底、promote 进阶分；永不抓名单先查",
+   "serves": [
+    "FT-20",
+    "FT-21",
+    "FT-22",
+    "FT-23"
+   ],
+   "status": "done 2026-11-11",
+   "tests": "tests/test_v08_profile_fortress.py"
+  },
+  {
+   "id": "CC-FT-03",
+   "title": "sub-profile 的 items_relics 进藏品打分",
+   "where": "bfpilot/policy_loot.profile_relic_tiers",
+   "what": "现在只读 T0 profile；堡垒的藏品偏好暂时只走 relic_tiers.conditional+",
+   "serves": [
+    "FT-26"
+   ],
+   "status": "done 2026-11-11 wiring（policy_loot.sub_profile_relic_tiers；tests/test_v08_pending_wiring.py）"
+  },
+  {
+   "id": "CC-FT-04",
+   "title": "绿店堡垒协议招募券",
+   "where": "bfpilot/policy_shop（券类购买）",
+   "what": "协议券当本家券（约 5 锭）：希望够招本家六星时买（GN-F-06）",
+   "serves": [
+    "shops.buy_priority_by_floor.1"
+   ],
+   "status": "done 2026-11-11 wiring（policy_shop._protocol_ticket_score + shops.protocol_tickets；价格仍单源）"
+  },
+  {
+   "id": "CC-FT-05",
+   "title": "Ⅲ 二层信标条件",
+   "where": "policy_events 先行一步",
+   "what": "机械师 + 第二主力都精二、战力富余 → 树的源头派卡达；现在只有 M-10（三、四层）和 FT-R4 提示",
+   "serves": [
+    "FT-12"
+   ],
+   "status": "done 2026-11-11 wiring（special_nodes.forward_step.beacon_floor2_gate：战力富余 = mech_e2 and e2_count>=2 and not power_short；派卡达）"
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "FT-C01",
+   "topic": "首招直升给谁",
+   "primary": "ending_plans：坚不可摧 → 机械师直升；取长补短 → 酒神直升（最后手段）",
+   "others": "芝士卷热评（174 赞）：直升留给精二灵知 / 机械师，酒神精一招；猫柳：辅助券首招酒神直升",
+   "adopted": "ending_plans（直升 limit=1、能否保留待验证 03#3）"
+  },
+  {
+   "id": "FT-C02",
+   "topic": "开局第二人",
+   "primary": "天猫 6 希望（玄鲸语、安辰罗生、号角鸽评论、ending_plans）",
+   "others": "自在道爷：0 费机械师 + 维什戴尔；芝士卷：酒神 + 罗小黑；第 14 局实际招了圣聆初雪（脚本错误）",
+   "adopted": "天猫（94 已修）"
+  },
+  {
+   "id": "FT-C03",
+   "topic": "临时机械师",
+   "primary": "#76 / 芝士卷：第一战用掉",
+   "others": "猫柳：卸下留到结局（结局Ⅰ低藏速通）；金乌：自己招了机械师就用不了临时机械师",
+   "adopted": "已招正式机械师 → 用不了（待验证 Q-05）；结局Ⅰ低藏速通才留"
+  },
+  {
+   "id": "FT-C04",
+   "topic": "沙盘时机",
+   "primary": "ending_plans / #67：一层诡意行商第一页见到沙盘β就买",
+   "others": "芝士卷：结局前置四层再拿、商店 1 锭买",
+   "adopted": "ending_plans（β 只在一到三层绿店出，1 锭；只买一个）"
+  },
+  {
+   "id": "FT-C05",
+   "topic": "应急助力",
+   "primary": "用户 98：尽量少走，封顶 5",
+   "others": "猫柳：三层起无脑吃、雇来的六星存到结局",
+   "adopted": "用户规则（猫柳不是金乌）；98 的三种例外保留"
+  },
+  {
+   "id": "FT-C06",
+   "topic": "二层打几场",
+   "primary": "ending_plans：指挥升到 3 级",
+   "others": "猫柳（结局Ⅰ速通）：二层只打 1 场",
+   "adopted": "Ⅱ/Ⅲ 按 ending_plans（M-FT-01）；猫柳只用于结局Ⅰ"
+  },
+  {
+   "id": "FT-C07",
+   "topic": "先锋",
+   "primary": "#99：前三层不在六星先锋上花希望；回费先锋桃金娘",
+   "others": "猫柳：速通不抓先锋，抓就凛御银灰；芝士卷：精一凛御银灰",
+   "adopted": "默认 #99；凛御银灰四层起（operator_tiers）"
+  },
+  {
+   "id": "FT-C08",
+   "topic": "辅助一抓（灵知 vs 酒神）",
+   "primary": "operator_tiers：灵知要有凛御银灰且不是Ⅲ；没银灰 → 酒神（柠檬）",
+   "others": "ending_plans.II 方案一要灵知精二；金乌Ⅱ阵容有灵知、没有酒神",
+   "adopted": "Ⅱ：灵知不看银灰（FT-21）；Ⅲ：酒神（永控）"
+  },
+  {
+   "id": "FT-C09",
+   "topic": "Ⅱ控洛伦茨",
+   "primary": "方案一（6 票）不专门控；方案二阿消 S2 [9,1]",
+   "others": "金乌：凛御银灰 + 伊内丝 [9,1]/[10,1] 在出生点打倒；酒神 S1 束缚（号角鸽）与用户 S2 规则冲突",
+   "adopted": "交接金乌版排第一（97 briefing_first 规则），再方案一、方案二；酒神 S1 不用于Ⅱ"
+  },
+  {
+   "id": "FT-C10",
+   "topic": "Ⅲ主打法",
+   "primary": "ending_plans：酒神 S1 永控（用户批准 S1，只限畸症）",
+   "others": "金乌 BV11pNo6HEfh：伤害线 + 4 奶 + 两件削弱，没有酒神 / 遥",
+   "adopted": "2026-11-11 wiring PW-III-01（用户「冲突时以金乌为准」）：主 = 金乌伤害线；酒神 S1 永控 + 卡耗子保留为备选（ending_exceptions 不动）；兜底生吃。原裁定：97 只放开了异客（C-BB-05），主 = 永控，交接金乌线排第一"
+  },
+  {
+   "id": "FT-C11",
+   "topic": "斩业星熊几层招",
+   "primary": "operator_tiers：floor>=3",
+   "others": "endings_squads.III hope：前三层可花在遥 / 星熊（堡垒 −2 约 4 希望）",
+   "adopted": "默认 floor>=3（没有给出二层就招的来源理由）"
+  }
+ ],
+ "unknowns": [
+  "堡垒首招直升能不能留着不用、是不是只对六星（手册03 待验证 #2 #3；我方乌啾未直升、蕾缪安 Lv90）。",
+  "开局已正式招了机械师时，后备精通的临时机械师还送不送、能不能用（Q-05）。",
+  "堡垒协议招募券的价格（阿泽40K 单帧 5 锭）和它在绿店出现的层数。",
+  "DLC1 没有专讲堡垒逐层运营的视频：一到六层除结局计划外都是默认策略，没有堡垒专属节点分来源。",
+  "我方没有堡垒通关记录（第 6 局一层输、第 14 局进行中）；Ⅱ / Ⅲ 都没打过。",
+  "Ⅲ 主打法：金乌胜规则是否要把伤害线提成主打法（97 没翻；需要用户定）。",
+  "Ⅱ 结局 boss 的金乌站位、Ⅲ 的伤害线站位都是逐帧推断（±1 格）。",
+  "活玫瑰 / 急救药箱对Ⅱ的价值只来自金乌一局的藏品栏（推断）。"
+ ],
+ "sources": [
+  {
+   "id": "ending_plans",
+   "up": "复核定稿",
+   "title": "squad_selection.json ending_plans.II/III；pilot_specs_pending/endings_squads.json/.md",
+   "role": "primary"
+  },
+  {
+   "id": "BV17aK166Euy",
+   "up": "五十块芝士卷（龙哥）",
+   "title": "重辅开局先抓酒神（D0，N15）",
+   "files": [
+    "knowledge/sources/BV17aK166Euy_五十块芝士卷_龙哥重辅开局先抓酒神饼干.md"
+   ]
+  },
+  {
+   "id": "BV17ShG6jESF",
+   "up": "玄鲸语",
+   "title": "N15 分队排名（D0）：堡垒顶级，机械师 + 天猫",
+   "files": [
+    "knowledge/sources/BV17ShG6jESF_玄鲸语_N15分队排名.md"
+   ]
+  },
+  {
+   "id": "BV1GQK66HEaA",
+   "up": "猫柳KEE",
+   "title": "N15 堡垒低藏速通一结局（D0）",
+   "files": [
+    "knowledge/sources/BV1GQK66HEaA_猫柳KEE_N15低藏速通一结局.md"
+   ]
+  },
+  {
+   "id": "BV1a4xB6bEho",
+   "up": "虎杖-悠悠",
+   "title": "DLC1 主要分队排行：重辅最强职业队",
+   "files": [
+    "knowledge/sources/BV1a4xB6bEho_虎杖-悠悠_主要分队排行.md"
+   ]
+  },
+  {
+   "id": "BV1axap6iEU8",
+   "up": "沧溟北渡",
+   "title": "分队盖棺定论（D0）：堡垒半步夯",
+   "files": [
+    "knowledge/sources/BV1axap6iEU8_沧溟北渡_分队盖棺定论.md"
+   ]
+  },
+  {
+   "id": "BV1cVge6ZExa",
+   "up": "柠檬味の小小猪",
+   "title": "N15 抓位：重辅第一职业队（#87）",
+   "files": [
+    "knowledge/sources/BV1cVge6ZExa_柠檬味の小小猪_N15抓位重辅第一职业队.md"
+   ]
+  },
+  {
+   "id": "BV11pNo6HEfh",
+   "up": "金乌___",
+   "title": "N15 二三结局连打（地质调查，阵容 / boss 逐帧）",
+   "files": [
+    "knowledge/sources/BV11pNo6HEfh_金乌_N15二三结局连打.md"
+   ]
+  },
+  {
+   "id": "BV1YRNf6MEE8",
+   "up": "有精二就能杀攻略组（评论 安辰罗生）",
+   "title": "堡垒双开希望账：机械师 0 + 天猫 6",
+   "files": [
+    "knowledge/sources/BV1YRNf6MEE8_有精二就能杀攻略组_望加应急助力保下限.md"
+   ]
+  },
+  {
+   "id": "BV1Uc3J6YESY",
+   "up": "自在道爷",
+   "title": "重辅 0 费机械师 + 维什戴尔；一层追猎血夜回魂重辅开局",
+   "files": [
+    "knowledge/blackflow_playbook.md L123",
+    "knowledge/stages/42_追猎-1层-血夜回魂.md"
+   ]
+  },
+  {
+   "id": "manual02",
+   "up": "—",
+   "title": "融合总手册 02 §2.2–§2.4、§5（L1228–L1521）、03 §3.3（L1979）",
+   "files": [
+    "knowledge/黑流树海_融合总手册.md",
+    "knowledge/integrated/02_分队与开局.md",
+    "knowledge/integrated/03_抓位与养成.md"
+   ]
+  },
+  {
+   "id": "rc_squads",
+   "up": "游戏数据",
+   "title": "blackflow.db rc_squads band_9 buffs_json / rc_tickets double_2",
+   "files": [
+    "blackflow/blackflow.db"
+   ]
+  },
+  {
+   "id": "runs",
+   "up": "我方",
+   "title": "第 6 局（N8 一层输）、第 14 局（N10 Ⅱ，进行中）",
+   "files": [
+    "knowledge/blackflow_decisions.md §5"
+   ]
+  }
+ ]
+}

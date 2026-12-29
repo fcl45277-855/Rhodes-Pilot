@@ -1,0 +1,600 @@
+{
+  "stage": "木本玉米",
+  "stage_id": "ro6_n_2_6",
+  "floor": 2,
+  "variant": "normal",
+  "initial_dp": 20,
+  "elite": {
+    "机械师": 2,
+    "维什戴尔": 2,
+    "诺威尔": 1,
+    "卡达": 2
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      1,
+      4
+    ],
+    [
+      4,
+      3
+    ]
+  ],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "木本玉米.20261227-1224.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "维什戴尔": 3,
+    "诺威尔": 2,
+    "卡达": 2
+  },
+  "minimum_elite": {
+    "机械师": 2,
+    "维什戴尔": 2,
+    "诺威尔": 1,
+    "卡达": 2
+  },
+  "levels": {
+    "机械师": 90,
+    "维什戴尔": 90,
+    "诺威尔": 70,
+    "卡达": 60
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "维什戴尔": "爆裂黎明",
+    "诺威尔": "生命不息",
+    "卡达": "同步索敌攻击"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "沙盘β",
+      "散轶诗简",
+      "断杖-新典训",
+      "高卢银行支票",
+      "生命之水",
+      "悲伤的红",
+      "童趣玩偶",
+      "蓝色丝巾",
+      "鸭力板"
+    ],
+    "collectibles_hud_count": 9,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "散轶诗简": "【召唤物】的部署费用-5、生命值+30%、攻击力+30%，并且不再消耗部署位",
+      "断杖-新典训": "立即进阶一个【术师】干员（不消耗希望），并使其：攻击时降低目标5点法术抗性（最多降低25）",
+      "高卢银行支票": "所有干员的初始技力+12",
+      "生命之水": "初始技力+3，所有攻击和受击回复的技能每2.5秒回复1点技力",
+      "悲伤的红": "零件箱中每有1个零件，所有干员的生命和攻击力+8%",
+      "童趣玩偶": "敌人被晕眩、冻结、束缚时，每秒受到2000点法术伤害",
+      "蓝色丝巾": "希望+2，可携带干员+1",
+      "鸭力板": "源石锭+6，诡意行商和秘境行商节点直接揭露视野"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 2,
+    "shield": 0,
+    "utopia": null,
+    "area": "甜美的伤口",
+    "parts_before_move": [
+      "标准引擎",
+      "结构性原理",
+      "血橙",
+      "多生苔藓",
+      "霜晶树",
+      "白模鸟",
+      "涂装佩洛"
+    ],
+    "parts_after_activation": [
+      "标准引擎",
+      "结构性原理",
+      "血橙",
+      "多生苔藓",
+      "霜晶树",
+      "涂装佩洛"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 6,
+    "entry_part": "标准引擎",
+    "travel": "加工品",
+    "activated_parts": [
+      "白模鸟"
+    ],
+    "part_effects": {
+      "标准引擎": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "结构性原理": "装载后能够移动至任意节点（可移动3次）",
+      "血橙": "进入非战斗节点时估价+2",
+      "多生苔藓": "获得时立刻获得3个<枯苔藓球>，获得零件时估价+1",
+      "霜晶树": "每次完美作战后估价+4，非完美作战后自身损坏",
+      "白模鸟": "装载加工品移动至作战节点时，本次战斗我方单位攻击速度+50，战斗后获得1个随机收藏品（可激活1次）",
+      "涂装佩洛": "装载加工品移动至得偿所愿节点时，获得1个随机收藏品"
+    },
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "buff_target": {
+      "断杖-新典训": "卡达"
+    },
+    "buff_note": "沙盘β费用加3。散轶诗简降低召唤费5、攻血加30%且不占部署位。断杖进阶卡达并附减法抗。支票和生命之水共加15初始技力。白模鸟本场加50攻速，战后另领种植者保单。悲伤的红每件零件加8%攻血，战前7件、战后6件，未实测叠加值。童趣玩偶每秒对晕眩、冻结或束缚目标造成2000法伤。"
+  },
+  "note": "二层普通，仅学习。两次撤走维什戴尔的魂灵之影，先给诺威尔、再给卡达让位。第一次爆裂黎明手动停技，第二次不手动停。",
+  "timing": "费用钟按动作附近费用加累计已花减20计算。末两步费用封顶，记录20杀及触摸秒数，不推算溢出费用。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "time": 5
+      },
+      "gestures": [
+        5,
+        6
+      ],
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "wall_offset_s": 6.869,
+      "note": "首发机械师在蓝门上方。原摘要把召唤物的格子和方向重复分给了机械师。",
+      "direction": "left",
+      "min_dp": 25,
+      "observed_kills": 0,
+      "dp_before": 25,
+      "paid_before": 0,
+      "confirm_offset_s": 7.877
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        2,
+        5
+      ],
+      "trigger": {
+        "time": 30
+      },
+      "gestures": [
+        7,
+        8
+      ],
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "wall_offset_s": 20.233,
+      "owner": "机械师",
+      "direction": "down",
+      "min_dp": 8,
+      "observed_kills": 1,
+      "dp_before": 25,
+      "paid_before": 25,
+      "confirm_offset_s": 20.809
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "time": 32
+      },
+      "gestures": [
+        9,
+        10
+      ],
+      "frames": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "wall_offset_s": 22.081,
+      "note": "协防术式，机械师和结构性原理同时出现屏障。",
+      "observed_kills": 1,
+      "dp_before": 19,
+      "paid_before": 33,
+      "confirm_offset_s": 22.513
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 40
+      },
+      "gestures": [
+        14,
+        15
+      ],
+      "frames": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "wall_offset_s": 28.101,
+      "direction": "down",
+      "min_dp": 27,
+      "observed_kills": 2,
+      "dp_before": 27,
+      "paid_before": 33,
+      "confirm_offset_s": 29.301
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 47
+      },
+      "gestures": [
+        16,
+        17
+      ],
+      "frames": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "wall_offset_s": 32.317,
+      "note": "爆裂黎明第一次开启，清除右侧盾与墙。",
+      "observed_kills": 3,
+      "dp_before": 7,
+      "paid_before": 60,
+      "confirm_offset_s": 32.801
+    },
+    {
+      "n": 6,
+      "type": "stop_skill",
+      "operator": "维什戴尔",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 64
+      },
+      "gestures": [
+        18,
+        19
+      ],
+      "frames": [
+        49,
+        50,
+        51,
+        52,
+        53
+      ],
+      "wall_offset_s": 41.445,
+      "note": "再点维什戴尔和技能键，第51帧仍在施放，第52帧收翼。",
+      "observed_kills": 5,
+      "dp_before": 24,
+      "paid_before": 60,
+      "confirm_offset_s": 41.949
+    },
+    {
+      "n": 7,
+      "type": "retreat",
+      "operator": "魂灵之影",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 101
+      },
+      "gestures": [
+        20,
+        21
+      ],
+      "frames": [
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "wall_offset_s": 60.253,
+      "owner": "维什戴尔",
+      "origin": "automatic_summon",
+      "note": "选中时9杀，撤退面板显示10杀，给诺威尔让位。",
+      "observed_kills": 10,
+      "dp_before": 61,
+      "paid_before": 60,
+      "confirm_offset_s": 60.953
+    },
+    {
+      "n": 8,
+      "type": "deploy",
+      "operator": "诺威尔",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 103
+      },
+      "gestures": [
+        22,
+        23
+      ],
+      "frames": [
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "wall_offset_s": 61.665,
+      "direction": "left",
+      "min_dp": 23,
+      "observed_kills": 10,
+      "dp_before": 63,
+      "paid_before": 60,
+      "confirm_offset_s": 63.121
+    },
+    {
+      "n": 9,
+      "type": "skill",
+      "operator": "诺威尔",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 106
+      },
+      "gestures": [
+        24,
+        25
+      ],
+      "frames": [
+        83,
+        84,
+        85,
+        86
+      ],
+      "wall_offset_s": 64.617,
+      "note": "生命不息，第85帧出现蓝光和绿色治疗数字。",
+      "observed_kills": 10,
+      "dp_before": 43,
+      "paid_before": 83,
+      "confirm_offset_s": 65.037
+    },
+    {
+      "n": 10,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 150
+      },
+      "gestures": [
+        26,
+        27
+      ],
+      "frames": [
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "wall_offset_s": 86.917,
+      "note": "第二次爆裂黎明，补充右下方魂灵之影。",
+      "observed_kills": 19,
+      "dp_before": 87,
+      "paid_before": 83,
+      "confirm_offset_s": 87.397
+    },
+    {
+      "n": 11,
+      "type": "retreat",
+      "operator": "魂灵之影",
+      "tile": [
+        2,
+        6
+      ],
+      "trigger": {
+        "kills": 20
+      },
+      "gestures": [
+        28,
+        29
+      ],
+      "frames": [
+        164,
+        165,
+        166,
+        167,
+        168
+      ],
+      "wall_offset_s": 119.921,
+      "owner": "维什戴尔",
+      "origin": "automatic_summon",
+      "note": "撤走第一次开技生成的下方魂灵之影，给卡达让位。",
+      "observed_kills": 20,
+      "dp_capped": true,
+      "dp_before": 99,
+      "paid_before": 83,
+      "confirm_offset_s": 120.509
+    },
+    {
+      "n": 12,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        2,
+        6
+      ],
+      "trigger": {
+        "kills": 20
+      },
+      "gestures": [
+        30,
+        31
+      ],
+      "frames": [
+        167,
+        168,
+        169,
+        170,
+        171
+      ],
+      "wall_offset_s": 121.149,
+      "direction": "left",
+      "min_dp": 21,
+      "observed_kills": 20,
+      "dp_capped": true,
+      "dp_before": 99,
+      "paid_before": 83,
+      "confirm_offset_s": 122.489
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        3,
+        6
+      ],
+      "frames": [
+        36,
+        37,
+        38
+      ],
+      "note": "部署天赋"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        4,
+        7
+      ],
+      "frames": [
+        42,
+        43,
+        47
+      ],
+      "note": "第一次爆裂黎明"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        6
+      ],
+      "frames": [
+        42,
+        43,
+        47
+      ],
+      "note": "第一次爆裂黎明，自动摘要漏记"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        3,
+        7
+      ],
+      "frames": [
+        119,
+        120,
+        121
+      ],
+      "note": "第二次爆裂黎明"
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      1
+    ],
+    "frames": [
+      0,
+      1,
+      2
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        2,
+        3,
+        4
+      ],
+      "frames": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "reason": "点击卡达预览，随后改选机械师。期间没有放人。"
+    },
+    {
+      "gestures": [
+        11,
+        12,
+        13
+      ],
+      "frames": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "reason": "点卡达卡片查看技能，未部署，卡片仍在。"
+    }
+  ]
+}

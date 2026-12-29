@@ -1,0 +1,102 @@
+{
+ "_meta": {
+  "area": "vod_learning",
+  "added": "2026-11-13 20:35",
+  "rules": [
+   "VOD-ECON-GS-01",
+   "VOD-ECON-BUY-01",
+   "VOD-ECON-WB-01",
+   "VOD-ECON-CP-01"
+  ],
+  "source": "knowledge/收藏品方法_VOD综合_2026-11-13.md §1 M1 / M2 / M4 / M6, §2 实现清单 1–6（幻术杯 青岛萌香 BV1aqWa66EUV 多边贸易予愿 203 藏；血狼破军 BV1y2xh6aEHY；金乌 BV1xhHu6bEy3）; 用户 2026-11-13「总结他们为什么能获得这么多收藏品，把方法和所有你认为有价值的策略全部分享给主session，让它写入到脚本里面」",
+  "approved": "用户 2026-11-13 上面那句（写进脚本）；追猎当出口 VOD-HX-HUNT-01 不做（等用户）",
+  "code": "policy_nodes.strange_goal_active / strange_goal_money / strange_goal_plan（decide_map 提交本层规划时，在 VOD-XL-RS-01 据点目标之后）、user_priority_bonus 的收藏品进度部分（collect_checkpoint_bonus）; policy_shop._next_shop_reserve（本层后面有目标诡意行商时黄店留到进店目标）、_spend_down_16 / _strange_ahead（最后一家诡意行商 16 锭档也买）、funding_capacity(exclude_cats)",
+  "keeps": "不花源石 / 至纯源石 / 合成玉；不用材料提货券；不取前瞻性投资；生命 ≤7 不进居民据点；不主动追猎（规划用同一个请求：出口 / 追猎 / 最后一步进出口的规则不变，只给诡意行商加搜索分）；一次性喷气背包不飞商店（同一个请求的 item_never / exit_only 不变）；招募顺序照用户（买券不改招谁）；临时机械师不算正式；文明开化 二~四层不进诡意行商（shops.strange_merchant.visit_by_floor / CIV-70）时目标关闭",
+  "decisions_2026_11_13": {
+   "frost_tree_f1_3": "保留 MB-20（二三层不买霜晶树；昀屿 0:43:56 / 真人 9:10 / 幻天冥 8:39 三个攻略来源；非完美作战就碎、作战由用户打）。BV1aqWa66EUV 比赛一次 12→50 与 MB-20 冲突，单例，不采用。",
+   "civ_green_shop_goal": "保留 CIV-70（金乌优先于其他作者，用户 11-11 20:00 作者优先级）：文明开化 VOD-ECON-GS-01 只从五层起生效（或 power_short 例外）。",
+   "decided_by": "VOD 学习 session 按用户作者优先级（用户 > 金乌 > 其他）裁定，未改变现有行为"
+  }
+ },
+ "merge": {
+  "route_hints": {
+   "strange_shop_goal": {
+    "id": "VOD-ECON-GS-01",
+    "enabled": true,
+    "floors": [
+     3,
+     4,
+     5
+    ],
+    "mode": "soft_required",
+    "max_value_loss": 0.2,
+    "search_bonus": 500,
+    "cash_target": 50,
+    "cash_target_by_profile": {
+     "多边贸易": 80
+    },
+    "min_cash": 25,
+    "strange_buys_naturals_from_floor": 4,
+    "presell_at_secret": true,
+    "text": "三~五层每层排一家诡意行商（买空）；进店现金目标 ≥50（多边贸易 ≥80）；不够时先去秘境行商卖自然物 / 零件再进；现金 + 可卖 <25 且没有能先卖货的黄店时不强求",
+    "note": "软目标（VOD-XL-RS-01 同样的做法）：带诡意行商的最好路线得分 ≥ 不带的 80% 才强制带上，否则照原路线并在理由 / 清单里写明。钱 = 现金 + policy_shop.funding_capacity（三层诡意行商不收自然物 → 三层只算非自然物零件 + 玉米）；先卖货的路线 = 诡意行商 gated 在本层没去过的秘境行商后面（route gated）。规划用同一个请求（禁止 / 追猎 / 出口 / 行动力保留 / 喷气背包只飞出口等都不变），只有诡意行商（和已排进的据点）加搜索分，选中的路线去掉搜索分重算",
+    "cite": "收藏品方法_VOD综合_2026-11-13 §1 M1 / §2-1；青岛萌香 BV1aqWa66EUV 三层 19→32、四层 54→77、五层 80→99（每层带 50–153 锭进绿店）；run 25 三~五层 0 次诡意行商"
+   }
+  },
+  "shops": {
+   "strange_merchant": {
+    "spend_down_last_shop": {
+     "id": "VOD-ECON-BUY-01",
+     "enabled": true,
+     "floors": [
+      3,
+      4,
+      5
+     ],
+     "max_price": 16,
+     "min_score": 10,
+     "ap_proxy_max": 1,
+     "rule": "三~五层本层最后一家诡意行商（本层规划后面没有别的诡意行商；不知道规划时行动力 ≤1）：16 锭档藏品不再被「钱 ≥340 才买 16 锭档」(R-SH-21) 压到 40 分，按收藏品数量优先的分数（8 锭 > 12 > 16，便宜的先买）买到预留线为止；持玉米时 2–4 锭的券排在藏品后面（VOD-XL2-SH-01 原有分数）。先卖后买（R-SH-10）原有。评级表 skip / 负面藏品不动",
+     "cite": "收藏品方法_VOD综合_2026-11-13 §1 M1「先卖 → 8 锭档 → 12 → 16（冲数量，13.5 锭 ≈ 1 藏）→ 券」；解说(幻术杯) BV1aqWa66EUV 1:00:49「得把钱花完」；N9+ 过层扣 10% 现金"
+    }
+   }
+  },
+  "macro_plan": {
+   "passive_parts": {
+    "白模鸟": {
+     "id": "VOD-ECON-WB-01",
+     "trigger": [
+      "BATTLES"
+     ],
+     "bonus": 25,
+     "once": true,
+     "if": "count('白模鸟')>=2 or (target_ending!='I' and target_ending!='III' and target_ending!='IV')",
+     "cites": [
+      "收藏品方法_VOD综合_2026-11-13 §1 M4「白模鸟 / 白模狗（黄店 4 锭）各 +1，买下用加工品进节点立刻触发」",
+      "rc_scrap: 装载加工品移动至作战节点时获得 1 个随机收藏品（可激活 1 次）"
+     ],
+     "note": "白模狗原有（非作战 +25）。白模鸟：用加工品进作战触发 = 1 藏。结局Ⅰ / Ⅲ / Ⅳ 要留 1 只给 boss / 熄日（R-F-23 / iv_speed_concept / concept_kept_for_boss）→ 只有第 2 只起才加分；concept_kept_for_boss 时 no_item_into 照旧不让加工品进普通作战"
+    }
+   }
+  },
+  "vod_economy": {
+   "collect_checkpoints": {
+    "id": "VOD-ECON-CP-01",
+    "enabled": true,
+    "profile": "多边贸易",
+    "targets": {
+     "3": 30,
+     "4": 50,
+     "5": 80
+    },
+    "bonus": {
+     "strange_merchant": 20,
+     "wonderland": 15,
+     "narrow": 10
+    },
+    "rule": "多边贸易（收藏品数量优先）：本层层末收藏品目标 三层 30 / 四层 50 / 五层 80；当前收藏品（HUD 数）还没到本层目标 → 诡意行商 +20、误入奇境 +15、狭路相逢 +10（加在节点分上，和 user_priority 同一处：不浪费节点上限 / 安全规则清零的节点不加，也加进未知诡秘的候选平均）。狭路相逢选三档原有（总是打）",
+    "cite": "收藏品方法_VOD综合_2026-11-13 §0（青岛萌香 层末 38 / 77 / ~99；run 25 6 / 8 / 9）、§2-5"
+   }
+  }
+ }
+}

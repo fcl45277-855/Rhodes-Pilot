@@ -1,0 +1,1044 @@
+{
+  "_meta": {
+    "area": "user_rules",
+    "added": "2026-11-11 20:10",
+    "source": "本地策略规则",
+    "why": "本地策略规则",
+    "rules_20261112": [
+      "本地策略规则",
+      "本地策略规则",
+      "本地策略规则",
+      "本地策略规则",
+      "本地策略规则"
+    ],
+    "rules_20261113": [
+      "本地策略规则"
+    ]
+  },
+  "merge": {
+    "user_rules": {
+      "auto_replay": [
+        {
+          "stage": "灌水贤者",
+          "stage_id": "ro6_n_1_4",
+          "variant": "normal",
+          "plan_file": "灌水贤者_机械师卡达_20261224.json",
+          "require_ops": [
+            "机械师",
+            "卡达"
+          ],
+          "skills": {
+            "机械师": 2,
+            "卡达": 2
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "灌水贤者.20261224-2141.json",
+          "enabled": false,
+          "opening_playbook": true,
+          "cards": {
+            "3": "结构性原理",
+            "6": "结构性原理",
+            "9": "结构性原理"
+          }
+        },
+        {
+          "stage": "灌水贤者",
+          "stage_id": "ro6_n_1_4",
+          "variant": "normal",
+          "plan_file": "灌水贤者_双箱_20261227.json",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "褐果"
+          ],
+          "skills": {
+            "机械师": 2,
+            "卡达": 2,
+            "褐果": 1
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "灌水贤者.20261227-0817.json",
+          "enabled": false,
+          "opening_playbook": true,
+          "cards": {
+            "2": "结构性原理",
+            "7": "结构性原理"
+          },
+          "features": [
+            "箱位4,7",
+            "箱位1,3"
+          ],
+          "box_layout": "灌水贤者_普通箱4,7+刺箱1,3",
+          "approved_layouts": [
+            "灌水贤者_普通箱4,7+刺箱1,3"
+          ]
+        },
+        {
+          "stage": "猎犬病原",
+          "stage_id": "ro6_n_1_1",
+          "variant": "normal",
+          "plan_file": "猎犬病原_精一机械师_20261227.json",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "褐果"
+          ],
+          "skills": {
+            "机械师": 2,
+            "卡达": 2,
+            "褐果": 1
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "猎犬病原.20261227-0830.json",
+          "enabled": false,
+          "opening_playbook": true,
+          "cards": {
+            "6": "结构性原理"
+          }
+        },
+        {
+          "stage": "遗忘时间",
+          "variant": "normal",
+          "opening": "洁开",
+          "opening_note": "杰哥开 = 洁开：予愿安洁莉娜开局（R-S-12 洁精一 S2 + 深海色 + 冬时）。不限分队名（用户这局是远程战术分队），按编队里有没有打法用到的干员匹配",
+          "require_ops": [
+            "予愿安洁莉娜",
+            "深海色"
+          ],
+          "squad_names": null,
+          "plan_file": "遗忘时间.json",
+          "step_triggers": {
+            "1": {
+              "time": 9.0,
+              "note": "开局费用够就放（录像 0:09；费用计时 18 费在 0:08 才够）"
+            },
+            "2": {
+              "time": 20.0,
+              "note": "费用够就放（录像 0:20）"
+            },
+            "3": {
+              "time": 35.0,
+              "note": "录像 0:35 召唤物卡离栏"
+            },
+            "4": {
+              "kills": 2,
+              "note": "第二个敌人掉进坑里（击杀到 2）→ 开技能，没好就重试"
+            },
+            "5": {
+              "ready": true,
+              "note": "第二次技能一好就开"
+            }
+          },
+          "cards": {
+            "3": "召唤物"
+          },
+          "cards_note": "深海色的触手：部署栏只有这一张召唤物卡，用 ark 的通用名 召唤物（不靠认名字）",
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "用户 2026-11-11 20:00/20:05; battle_plans/遗忘时间.json user_confirmed; 19:54 胜利 18/18 漏 0",
+          "skills": {
+            "予愿安洁莉娜": 2
+          },
+          "enabled": false,
+          "manual_by_preference": true
+        },
+        {
+          "stage": "急不可耐",
+          "enabled": false,
+          "variant": "normal",
+          "opening": "冬时开",
+          "opening_note": "冬时开 + 洁（用户 2026-11-12）；按编队里有没有 予愿安洁莉娜 + 冬时 匹配",
+          "require_ops": [
+            "予愿安洁莉娜",
+            "冬时"
+          ],
+          "squad_names": null,
+          "plan_file": "急不可耐.json",
+          "step_triggers": {},
+          "cards": {},
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "battle_plans/急不可耐.json user_confirmed; 录像 20261112-085847_急不可耐 15/15 漏 0",
+          "skills": {
+            "予愿安洁莉娜": 2,
+            "冬时": 2
+          },
+          "timing_note": "用户 2026-11-12：按费用钟时间放干员 / 开技能（battle_plans/user_confirmed/急不可耐.json）",
+          "manual_by_preference": true
+        },
+        {
+          "stage": "灌水贤者",
+          "variant": "normal",
+          "opening": "冬时开",
+          "opening_note": "冬时开 + 洁；按编队里有没有 予愿安洁莉娜 + 冬时 匹配",
+          "require_ops": [
+            "予愿安洁莉娜",
+            "冬时"
+          ],
+          "squad_names": null,
+          "plan_file": "灌水贤者.json",
+          "cards": {},
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "battle_plans/user_confirmed/灌水贤者.json; 录像 20261112-221243 / 20261112-225014",
+          "skills": {
+            "予愿安洁莉娜": 2,
+            "冬时": 1
+          },
+          "timing_note": "洁 S2 三次都是好了就开；冬时 0:26 上 0:44 撤",
+          "enabled": false,
+          "manual_by_preference": true
+        },
+        {
+          "stage": "无主地",
+          "variant": "normal",
+          "opening": "冬时开",
+          "opening_note": "洁 + 深海色 + 豆苗 + 冬时 都在编队里才用",
+          "require_ops": [
+            "予愿安洁莉娜",
+            "深海色",
+            "豆苗",
+            "冬时"
+          ],
+          "squad_names": null,
+          "plan_file": "无主地_冬时开.json",
+          "cards": {},
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "battle_plans/user_confirmed/无主地_冬时开.json; 录像 20261112-232047_无主地",
+          "skills": {
+            "予愿安洁莉娜": 2,
+            "深海色": 1,
+            "冬时": 2
+          },
+          "timing_note": "洁 S2 好了就开（3 次）；深海色 2:22 开 S1",
+          "enabled": false,
+          "manual_by_preference": true
+        },
+        {
+          "stage": "猎犬病原",
+          "stage_id": "ro6_n_1_1",
+          "variant": "normal",
+          "plan_file": "猎犬病原_精二机械师_20261226.json",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "褐果"
+          ],
+          "skills": {
+            "机械师": 2,
+            "卡达": 2,
+            "褐果": 1
+          },
+          "cards": {
+            "5": "结构性原理"
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "猎犬病原.20261226-2108.json",
+          "enabled": false,
+          "opening_playbook": true
+        },
+        {
+          "stage": "猎犬病原",
+          "stage_id": "ro6_n_1_1",
+          "variant": "normal",
+          "plan_file": "猎犬病原_机械师褐果卡达_20261226.json",
+          "require_ops": [
+            "机械师",
+            "褐果",
+            "卡达"
+          ],
+          "skills": {
+            "卡达": 2
+          },
+          "cards": {
+            "6": "结构性原理"
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "猎犬病原.20261226-1750.json",
+          "enabled": false,
+          "opening_playbook": true,
+          "replay_status": "pending"
+        },
+        {
+          "stage": "猎犬病原",
+          "variant": "normal",
+          "opening": "冬时开",
+          "opening_note": "洁 + 深海色 在编队里就用（冬时这局没上）",
+          "require_ops": [
+            "予愿安洁莉娜",
+            "深海色"
+          ],
+          "squad_names": null,
+          "plan_file": "猎犬病原.json",
+          "cards": {},
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "battle_plans/user_confirmed/猎犬病原.json; 录像 20261113-101212_猎犬病原; touch.json",
+          "skills": {
+            "予愿安洁莉娜": 2
+          },
+          "timing_note": "洁 0:08 3,2 右，S2 三次都是好了就开；深海色 0:27 4,1 右",
+          "enabled": false,
+          "manual_by_preference": true
+        },
+        {
+          "stage": "枝头陷阱",
+          "variant": "normal",
+          "opening": "冬时开",
+          "opening_note": "洁 + 冬时 + 深海色 都在编队里才用",
+          "require_ops": [
+            "予愿安洁莉娜",
+            "冬时",
+            "深海色"
+          ],
+          "squad_names": null,
+          "plan_file": "枝头陷阱.json",
+          "cards": {},
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "battle_plans/user_confirmed/枝头陷阱.json（用户 2026-11-12 ~10:45 25/25 漏 0）",
+          "skills": {
+            "予愿安洁莉娜": 2,
+            "冬时": 2
+          },
+          "timing_note": "洁 0:03 下、0:13 开 S2；冬时 0:34（用户 11-13 晚放 5 秒）；深海色 0:59；洁 S2 1:33 / 2:37（按记录的费用钟时间）",
+          "enabled": false,
+          "manual_by_preference": true
+        },
+        {
+          "stage": "灌水贤者",
+          "variant": "normal",
+          "opening": "洁开",
+          "opening_note": "予愿安洁莉娜开局；新实录只部署予愿安洁莉娜（3,6 朝左）+ S2 好了就开 ×3。只给桌面「安洁莉娜开局 · 一层自动战斗」用（opening_playbook），普通手动模式不自动打",
+          "require_ops": [
+            "予愿安洁莉娜"
+          ],
+          "squad_names": null,
+          "plan_file": "灌水贤者_20261203.json",
+          "cards": {},
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "battle_plans/user_confirmed/灌水贤者_20261203.json; battle_plans/灌水贤者.20261203-1905.json; 录像 out/confirmed_20261203/20261203-190559_灌水贤者",
+          "skills": {
+            "予愿安洁莉娜": 2
+          },
+          "timing_note": "0:08 部署予愿安洁莉娜 3,6 朝左；S2 三次都是好了就开（录像 1:15 / 2:11，第一次就绪即开没拍到）",
+          "enabled": false,
+          "opening_playbook": true,
+          "replaces_for_opening": "灌水贤者.json（旧打法保留：user_confirmed/灌水贤者.json 与它的 overlay 条目都不动）",
+          "manual_by_preference": true
+        },
+        {
+          "stage": "遗忘时间",
+          "stage_id": "ro6_n_1_2",
+          "variant": "normal",
+          "plan_file": "遗忘时间_精二机械师_20261227.json",
+          "floor": 1,
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "褐果"
+          ],
+          "skills": {
+            "机械师": 2,
+            "卡达": 2,
+            "褐果": 1
+          },
+          "elite": {
+            "机械师": 2,
+            "卡达": 2,
+            "褐果": 1
+          },
+          "minimum_elite": {
+            "机械师": 2,
+            "卡达": 2,
+            "褐果": 1
+          },
+          "cards": {
+            "2": "结构性原理"
+          },
+          "features": [],
+          "enabled": false,
+          "opening_playbook": true,
+          "box_layout": "empty",
+          "approved_layouts": [
+            "empty"
+          ],
+          "cite": "遗忘时间.20261227-1156.json",
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制"
+        },
+        {
+          "stage": "遗忘时间",
+          "stage_id": "ro6_n_1_2",
+          "variant": "normal",
+          "plan_file": "遗忘时间_双箱_20261226.json",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "褐果"
+          ],
+          "skills": {
+            "机械师": 2,
+            "卡达": 2,
+            "褐果": 2
+          },
+          "cards": {
+            "2": "结构性原理",
+            "7": "结构性原理"
+          },
+          "features": [
+            "普通箱5,4",
+            "普通箱3,7"
+          ],
+          "enabled": false,
+          "opening_playbook": true,
+          "box_layout": "遗忘时间_5,4+3,7",
+          "cite": "遗忘时间.20261226-2006.json",
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "approved_layouts": [
+            "遗忘时间_5,4+3,7"
+          ]
+        },
+        {
+          "stage": "遗忘时间",
+          "variant": "normal",
+          "opening": "机械师开 · 12-04 手打",
+          "opening_note": "文明开化分队 机械师（招募）+ 卡达 + 褐果；按用户 12-04 手打零漏实录重放（两次结构性原理 + 一次撤退 + 卡达 / 机械师 S2 按费用时间）。只给个人零漏重放用（opening_playbook）：编队要同时有这三人，普通手动模式的其他关不变",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "褐果"
+          ],
+          "squad_names": null,
+          "plan_file": "遗忘时间_20261204.json",
+          "cards": {
+            "2": "召唤物",
+            "8": "召唤物"
+          },
+          "cards_note": "结构性原理：部署栏这张卡 ark 读作通用名 召唤物（录像 bar: name 召唤物 / summon_name 结构性原理）",
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "battle_plans/user_confirmed/遗忘时间_20261204.json; battle_plans/遗忘时间.20261204-0952.json; 录像 out/confirmed_20261204/20261204-095208_遗忘时间",
+          "skills": {
+            "机械师": 2,
+            "卡达": 2,
+            "褐果": 2
+          },
+          "timing_note": "0:11.8 机械师 5,1 右；0:33.5 结构性原理 2,7 左；0:36.5 撤退 2,7；0:45.0 卡达 3,2 右；1:08.3 褐果 1,2 上；1:14.7 卡达 S2；1:39.1 机械师 S2；2:07.4 结构性原理 5,3 右；褐果技能不按（S2 只在编队页核对）",
+          "enabled": false,
+          "opening_playbook": true,
+          "keeps": "杰哥版本（洁开，plan_file 遗忘时间.json）条目和 user_confirmed/遗忘时间.json 都不动，适用限制照旧",
+          "manual_by_preference": true
+        },
+        {
+          "stage": "遗忘时间",
+          "variant": "emergency",
+          "opening": "机械师开 · 紧急 · 12-04 手打",
+          "opening_note": "紧急作战、两个随机箱位均为空、机械师/卡达/褐果均带二技能。",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "褐果"
+          ],
+          "squad_names": null,
+          "plan_file": "遗忘时间_紧急_20261204.json",
+          "cards": {
+            "2": "召唤物",
+            "8": "召唤物"
+          },
+          "cards_note": "结构性原理：部署栏这张卡 ark 读作通用名 召唤物（录像 bar: name 召唤物 / summon_name 结构性原理）",
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "20261204-095615_遗忘时间",
+          "skills": {
+            "机械师": 2,
+            "卡达": 2,
+            "褐果": 2
+          },
+          "timing_note": "按紧急实录独立费用钟：机械师先开技能，之后撤回第一只结构性原理。",
+          "enabled": false,
+          "opening_playbook": false,
+          "manual_only": true,
+          "keeps": "杰哥版本（洁开，plan_file 遗忘时间.json）条目和 user_confirmed/遗忘时间.json 都不动，适用限制照旧"
+        },
+        {
+          "stage": "陌生旅伴",
+          "stage_id": "ro6_t_1",
+          "variant": "event_battle",
+          "plan_file": "陌生旅伴_事件_20261204.json",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "褐果"
+          ],
+          "skills": {
+            "机械师": 2,
+            "卡达": 2,
+            "褐果": 1
+          },
+          "cards": {
+            "2": "结构性原理",
+            "7": "结构性原理"
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "20261204-103759_陌生旅伴",
+          "enabled": false,
+          "opening_playbook": false,
+          "manual_only": true
+        },
+        {
+          "stage": "无主地",
+          "stage_id": "ro6_n_2_2",
+          "variant": "normal",
+          "plan_file": "无主地_20261204.json",
+          "require_ops": [
+            "机械师",
+            "桃金娘",
+            "卡达",
+            "褐果"
+          ],
+          "skills": {
+            "机械师": 3,
+            "桃金娘": 1,
+            "卡达": 2,
+            "褐果": 2
+          },
+          "cards": {
+            "9": "结构性原理",
+            "14": "结构性原理"
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "20261204-135940_无主地",
+          "enabled": false,
+          "opening_playbook": true
+        },
+        {
+          "stage": "枝头陷阱",
+          "stage_id": "ro6_n_2_5",
+          "variant": "normal",
+          "plan_file": "枝头陷阱_20261204.json",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "莫菲丝"
+          ],
+          "skills": {
+            "机械师": 3,
+            "卡达": 2,
+            "莫菲丝": 2
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "20261204-141508_枝头陷阱",
+          "enabled": false,
+          "opening_playbook": true
+        },
+        {
+          "stage": "急不可耐",
+          "stage_id": "ro6_e_1_3",
+          "variant": "emergency",
+          "plan_file": "急不可耐_紧急_20261226.json",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "褐果"
+          ],
+          "skills": {
+            "机械师": 1,
+            "卡达": 2,
+            "褐果": 1
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "急不可耐.20261226-1810.json",
+          "enabled": false,
+          "opening_playbook": true,
+          "cards": {
+            "3": "结构性原理",
+            "7": "结构性原理",
+            "13": "结构性原理"
+          }
+        },
+        {
+          "stage": "急不可耐",
+          "stage_id": "ro6_n_1_3",
+          "variant": "normal",
+          "plan_file": "急不可耐_普通_一层_20261228_115527.json",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "诺威尔"
+          ],
+          "skills": {
+            "机械师": 2,
+            "卡达": 1,
+            "诺威尔": 2
+          },
+          "floor": 1,
+          "approved_layouts": [
+            "empty"
+          ],
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "20261228-115527_急不可耐",
+          "enabled": false,
+          "opening_playbook": true,
+          "cards": {
+            "2": "结构性原理",
+            "7": "结构性原理"
+          }
+        },
+        {
+          "stage": "急不可耐",
+          "stage_id": "ro6_n_1_3",
+          "variant": "normal",
+          "plan_file": "急不可耐_20261204.json",
+          "require_ops": [
+            "机械师",
+            "卡达",
+            "褐果"
+          ],
+          "skills": {
+            "机械师": 1,
+            "卡达": 2,
+            "褐果": 1
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "20261204-142839_急不可耐",
+          "enabled": false,
+          "opening_playbook": true,
+          "cards": {
+            "2": "结构性原理",
+            "8": "结构性原理",
+            "11": "结构性原理"
+          }
+        },
+        {
+          "stage": "毛绒游戏",
+          "stage_id": "ro6_c_1_b",
+          "variant": "normal",
+          "plan_file": "毛绒游戏_20261204.json",
+          "require_ops": [
+            "机械师",
+            "凯尔希·思衡托",
+            "梅"
+          ],
+          "skills": {
+            "机械师": 2,
+            "凯尔希·思衡托": 2,
+            "梅": 2
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "20261204-153724_毛绒游戏",
+          "enabled": false,
+          "opening_playbook": true,
+          "cards": {
+            "2": "结构性原理"
+          }
+        },
+        {
+          "stage": "无主地",
+          "stage_id": "ro6_n_2_2",
+          "variant": "normal",
+          "plan_file": "无主地_天猫_20261204.json",
+          "require_ops": [
+            "机械师",
+            "凯尔希·思衡托",
+            "梅",
+            "卡达"
+          ],
+          "skills": {
+            "机械师": 3,
+            "凯尔希·思衡托": 2,
+            "梅": 2,
+            "卡达": 2
+          },
+          "approved": "用户验证的打法样例，执行仍受本地设置和对应关卡条件限制",
+          "cite": "20261204-154330_无主地",
+          "enabled": false,
+          "opening_playbook": true,
+          "cards": {
+            "2": "罗德岛临时雇员",
+            "3": "罗德岛临时雇员",
+            "4": "罗德岛临时雇员",
+            "11": "结构性原理"
+          }
+        }
+      ],
+      "stage_features": {
+        "遗忘时间": [
+          {
+            "name": "刺箱子",
+            "where": "红门(4,7)正下方 3,7",
+            "tile": [
+              3,
+              7
+            ],
+            "xy": [
+              922,
+              322
+            ],
+            "control_xy": [
+              263,
+              322
+            ],
+            "baseline": "baselines/遗忘时间_start.png.npz",
+            "min_diff": 10,
+            "absent_max": 6,
+            "control_max": 4,
+            "data_note": "关卡数据 level_rogue6_1-2 宝箱位 t2 @3,7 随机出 恶笼草/畸变恶笼草/丰饶树冢/箱型恶笼草（也可能不出）；平常局开局那格是空木板（两局开局帧差 0.0）",
+            "calibration": "2026-11-13: 两局普通开局帧 目标差 0.0/0.01、对照(蓝门 3,0)差 0.0；之后部署 / 选中干员镜头偏转时差 13–60，所以只在开局、部署前看一次",
+            "source": "关卡变体对照",
+            "if_present": "没有 features 含 刺箱子 的用户打法 → 开局暂停交给用户；用户打完把打法存成 battle_plans/user_confirmed/遗忘时间_刺箱子.json，并在 auto_replay 加一条 features:[\"刺箱子\"]"
+          },
+          {
+            "name": "箱位5,4",
+            "where": "顶行木道 5,4（敌人主路，红门 5,8 往左第 4 格）",
+            "tile": [
+              5,
+              4
+            ],
+            "xy": [
+              640,
+              177
+            ],
+            "control_xy": [
+              263,
+              322
+            ],
+            "baseline": "baselines/遗忘时间_start.jpg.npz",
+            "min_diff": 10,
+            "absent_max": 6,
+            "control_max": 4,
+            "data_note": "关卡数据 level_rogue6_1-2 隐藏 tokenInsts 组 t1 @5,4：空 850 / 恶笼草 105 / 畸变恶笼草 35 / 丰饶树冢 35 / 箱型恶笼草 15（≈18% 有东西）；组 t2 @3,7 同样（见 刺箱子 一条）；开局即显示",
+            "calibration": "2026-12-04: 6 张普通开局帧（11-11 ×2 / 11-12 / 11-14 / 12-04）+ 12-04 紧急开局帧对基准帧：空格差 0.0，对照差 0.0；11-14 那局 5,4 有真实恶笼草（开局帧差 48.1，之后 3 帧 46–48）。详见 tools/yiwang_box_calibration.json",
+            "source": "关卡变体对照",
+            "if_present": "没有 features 含该物件的用户打法 → 开局暂停交给用户（个人重放：请接手本场战斗）"
+          }
+        ],
+        "猎犬病原": [
+          {
+            "name": "三箱位全空",
+            "for_plans": [
+              "猎犬病原_机械师褐果卡达_20261226.json",
+              "猎犬病原_精二机械师_20261226.json",
+              "猎犬病原_精一机械师_20261227.json"
+            ],
+            "tiles": [
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                2
+              ],
+              [
+                3,
+                5
+              ]
+            ],
+            "layout_points": [
+              [
+                296,
+                154
+              ],
+              [
+                382,
+                154
+              ],
+              [
+                640,
+                300
+              ],
+              [
+                551,
+                216
+              ],
+              [
+                835,
+                290
+              ]
+            ],
+            "layout_limits": [
+              10,
+              13,
+              10,
+              4,
+              12
+            ],
+            "approved_layouts": [
+              "baselines/猎犬病原_无箱.jpg.npz"
+            ],
+            "data_note": "一层普通同帧核实三个空箱位、静态地形和右侧屠夫。精一和精二机械师各用独立记录。"
+          }
+        ],
+        "灌水贤者": [
+          {
+            "name": "箱位4,7",
+            "where": "右上草地 4,7（蓝门 2,7 上面两格）",
+            "tile": [
+              4,
+              7
+            ],
+            "xy": [
+              891,
+              200
+            ],
+            "baseline": "baselines/灌水贤者_start.jpg.npz",
+            "control_xy": [
+              1047,
+              353
+            ],
+            "min_diff": 10,
+            "absent_max": 6,
+            "control_max": 4,
+            "data_note": "关卡数据 level_rogue6_1-4 st_predefines 隐藏宝箱位（boxProb 0.2/0.2）：4,7 = 箱型恶笼草/丰饶树冢/畸变恶笼草/恶笼草；3,7 = 丰饶树冢；1,3 = 箱型恶笼草/恶笼草/畸变恶笼草（行,列 行0在最下，同 battlemap / 打法格子）",
+            "calibration": "2026-12-27 同帧核对三格和高台，4,7普通箱、1,3刺箱、3,7空。等待开场动画，防止漏读晚出现的普通箱。",
+            "source": "关卡变体对照",
+            "if_present": "仅精确匹配双箱和已核对的队伍技能才能切换，否则交接。"
+          },
+          {
+            "name": "箱位3,7",
+            "where": "右侧草地 3,7（予愿安洁莉娜 3,6 的右边）",
+            "tile": [
+              3,
+              7
+            ],
+            "xy": [
+              904,
+              283
+            ],
+            "baseline": "baselines/灌水贤者_start.jpg.npz",
+            "control_xy": [
+              1047,
+              353
+            ],
+            "min_diff": 10,
+            "absent_max": 6,
+            "control_max": 4,
+            "data_note": "关卡数据 level_rogue6_1-4 st_predefines 隐藏宝箱位（boxProb 0.2/0.2）：4,7 = 箱型恶笼草/丰饶树冢/畸变恶笼草/恶笼草；3,7 = 丰饶树冢；1,3 = 箱型恶笼草/恶笼草/畸变恶笼草（行,列 行0在最下，同 battlemap / 打法格子）",
+            "calibration": "2026-12-27 同帧核对三格和高台，4,7普通箱、1,3刺箱、3,7空。等待开场动画，防止漏读晚出现的普通箱。",
+            "source": "关卡变体对照",
+            "if_present": "仅精确匹配双箱和已核对的队伍技能才能切换，否则交接。"
+          },
+          {
+            "name": "箱位1,3",
+            "where": "下排木道 1,3（敌人主路）",
+            "tile": [
+              1,
+              3
+            ],
+            "xy": [
+              462,
+              479
+            ],
+            "baseline": "baselines/灌水贤者_start.jpg.npz",
+            "control_xy": [
+              1047,
+              353
+            ],
+            "min_diff": 10,
+            "absent_max": 6,
+            "control_max": 4,
+            "data_note": "关卡数据 level_rogue6_1-4 st_predefines 隐藏宝箱位（boxProb 0.2/0.2）：4,7 = 箱型恶笼草/丰饶树冢/畸变恶笼草/恶笼草；3,7 = 丰饶树冢；1,3 = 箱型恶笼草/恶笼草/畸变恶笼草（行,列 行0在最下，同 battlemap / 打法格子）",
+            "calibration": "2026-12-27 同帧核对三格和高台，4,7普通箱、1,3刺箱、3,7空。等待开场动画，防止漏读晚出现的普通箱。",
+            "source": "关卡变体对照",
+            "if_present": "仅精确匹配双箱和已核对的队伍技能才能切换，否则交接。"
+          }
+        ],
+        "急不可耐": [
+          {
+            "name": "未授权箱位",
+            "where": "安洁莉娜开局仅限无箱",
+            "for_plans": [
+              "急不可耐.json"
+            ],
+            "layout_points": [
+              [
+                580,
+                480
+              ],
+              [
+                510,
+                169
+              ],
+              [
+                695,
+                235
+              ]
+            ],
+            "layout_limits": [
+              10,
+              7,
+              5
+            ],
+            "approved_layouts": [
+              "baselines/急不可耐_无箱.jpg.npz"
+            ]
+          },
+          {
+            "name": "未授权箱位",
+            "where": "首层仅限无箱，或 5,3 有同款箱且 1,4 为空",
+            "source": "关卡变体对照",
+            "for_plans": [
+              "急不可耐_20261204.json"
+            ],
+            "layout_points": [
+              [
+                580,
+                480
+              ],
+              [
+                510,
+                169
+              ],
+              [
+                695,
+                235
+              ]
+            ],
+            "layout_limits": [
+              10,
+              7,
+              5
+            ],
+            "approved_layouts": [
+              "baselines/急不可耐_无箱.jpg.npz",
+              "baselines/急不可耐_箱1-4.jpg.npz"
+            ],
+            "first_floor_upper_box": [
+              "baselines/急不可耐_箱5-3a.jpg.npz",
+              "baselines/急不可耐_箱5-3b.jpg.npz"
+            ]
+          },
+          {
+            "name": "未授权箱位",
+            "where": "一层普通诺威尔版仅限 1,4 和 5,3 均无箱",
+            "for_plans": [
+              "急不可耐_普通_一层_20261228_115527.json"
+            ],
+            "layout_points": [
+              [
+                580,
+                480
+              ],
+              [
+                510,
+                169
+              ],
+              [
+                695,
+                235
+              ]
+            ],
+            "layout_limits": [
+              10,
+              7,
+              5
+            ],
+            "approved_layouts": [
+              "baselines/急不可耐_无箱.jpg.npz"
+            ]
+          },
+          {
+            "name": "未授权箱位",
+            "where": "一层紧急作战仅限 1,4 和 5,3 均无箱",
+            "for_plans": [
+              "急不可耐_紧急_20261226.json"
+            ],
+            "layout_points": [
+              [
+                580,
+                480
+              ],
+              [
+                510,
+                169
+              ],
+              [
+                695,
+                235
+              ]
+            ],
+            "layout_limits": [
+              10,
+              7,
+              5
+            ],
+            "approved_layouts": [
+              "baselines/急不可耐_无箱.jpg.npz"
+            ]
+          }
+        ],
+        "无主地": [
+          {
+            "name": "录像箱位",
+            "where": "全部随机箱位和静态对照格",
+            "for_plans": [
+              "无主地_20261204.json",
+              "无主地_天猫_20261204.json"
+            ],
+            "layout_points": [
+              [
+                245,
+                406
+              ],
+              [
+                726,
+                177
+              ],
+              [
+                952,
+                499
+              ],
+              [
+                734,
+                322
+              ],
+              [
+                947,
+                387
+              ]
+            ],
+            "layout_limits": [
+              6,
+              6,
+              6,
+              6,
+              5
+            ],
+            "approved_layouts": [
+              "baselines/无主地_无箱.jpg.npz"
+            ]
+          }
+        ],
+        "枝头陷阱": [
+          {
+            "name": "录像箱位",
+            "where": "全部随机箱位和静态对照格",
+            "for_plans": [
+              "枝头陷阱_20261204.json"
+            ],
+            "layout_points": [
+              [
+                405,
+                485
+              ],
+              [
+                681,
+                255
+              ],
+              [
+                846,
+                255
+              ],
+              [
+                507,
+                307
+              ]
+            ],
+            "layout_limits": [
+              6,
+              6,
+              6,
+              5
+            ],
+            "approved_layouts": [
+              "baselines/枝头陷阱_无箱.jpg.npz"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

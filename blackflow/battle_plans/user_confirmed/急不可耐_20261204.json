@@ -1,0 +1,157 @@
+{
+  "stage": "急不可耐",
+  "stage_id": "ro6_n_1_3",
+  "variant": "normal",
+  "dated_plan": "急不可耐.20261204-1429.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 1,
+    "卡达": 2,
+    "褐果": 1
+  },
+  "speed": "2X",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 2.2
+      },
+      "direction": "right"
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 12.8
+      },
+      "direction": "down",
+      "owner": "机械师"
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 25.8
+      },
+      "direction": "right"
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        2,
+        5
+      ],
+      "trigger": {
+        "time": 42.6
+      },
+      "direction": "left"
+    },
+    {
+      "type": "skill",
+      "operator": "褐果",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 46.9
+      },
+      "n": 5
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "褐果",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 52.1
+      }
+    },
+    {
+      "n": 7,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        2,
+        5
+      ],
+      "trigger": {
+        "time": 116.3
+      }
+    },
+    {
+      "n": 8,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 119.9
+      },
+      "direction": "right",
+      "owner": "机械师"
+    },
+    {
+      "type": "retreat",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 139.0
+      },
+      "n": 9
+    },
+    {
+      "n": 10,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        2,
+        5
+      ],
+      "trigger": {
+        "time": 227.6
+      }
+    },
+    {
+      "n": 11,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 233.9
+      },
+      "direction": "right",
+      "owner": "机械师"
+    }
+  ]
+}

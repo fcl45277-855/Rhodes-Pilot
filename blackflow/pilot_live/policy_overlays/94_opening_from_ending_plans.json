@@ -1,0 +1,42 @@
+{
+ "_meta": {
+  "area": "opening_squad_recruit",
+  "added": "2026-11-11 18:50",
+  "source": "第 14 局开局：堡垒战术的术师券招了 圣聆初雪（6 希望），医疗券只剩 0 希望 → 清流；攻略 ending_plans.II/III 是 卡达（0）+ 凯尔希·思衡托（6）。用户：「选初雪开局是攻略的推荐吗」「现在就修」"
+ },
+ "merge": {
+  "start": {
+   "opening_trio": {
+    "堡垒战术": [
+     {
+      "ticket": "重装",
+      "pick": [
+       "机械师"
+      ],
+      "hope": 0,
+      "note": "第一个本家 4★+ → 吃直升精二，S2",
+      "cite": "squad_selection ending_plans.II/III first_recruits"
+     },
+     {
+      "ticket": "医疗",
+      "pick": [
+       "凯尔希·思衡托"
+      ],
+      "hope": 6,
+      "note": "精一就强；留 6 希望给她",
+      "cite": "squad_selection ending_plans.II/III first_recruits"
+     },
+     {
+      "ticket": "术师",
+      "pick": [
+       "卡达"
+      ],
+      "hope": 0,
+      "note": "0 希望；页面第一页没有就往右翻找，别花希望招别人（凯尔希要 6）",
+      "cite": "squad_selection ending_plans.II/III first_recruits"
+     }
+    ]
+   }
+  }
+ }
+}

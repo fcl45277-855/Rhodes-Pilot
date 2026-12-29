@@ -1,0 +1,189 @@
+{
+  "stage": "无主地",
+  "stage_id": "ro6_n_2_2",
+  "variant": "normal",
+  "dated_plan": "无主地.20261204-1543.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 3,
+    "凯尔希·思衡托": 2,
+    "梅": 2,
+    "卡达": 2
+  },
+  "minimum_elite": {
+    "机械师": 2,
+    "凯尔希·思衡托": 1,
+    "梅": 2,
+    "卡达": 1
+  },
+  "speed": "2X",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 12.1
+      },
+      "direction": "left"
+    },
+    {
+      "n": 2,
+      "type": "stage_device",
+      "operator": "罗德岛临时雇员",
+      "tile": [
+        5,
+        5
+      ],
+      "trigger": {
+        "time": 16.8
+      },
+      "direction": "left"
+    },
+    {
+      "n": 3,
+      "type": "stage_device",
+      "operator": "罗德岛临时雇员",
+      "tile": [
+        5,
+        4
+      ],
+      "trigger": {
+        "time": 25.8
+      },
+      "direction": "left"
+    },
+    {
+      "n": 4,
+      "type": "stage_device",
+      "operator": "罗德岛临时雇员",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 35.7
+      },
+      "direction": "left"
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 48.8
+      },
+      "direction": "down",
+      "vacated_by": "罗德岛临时雇员"
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 60.5
+      }
+    },
+    {
+      "n": 7,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 64.1
+      }
+    },
+    {
+      "n": 8,
+      "type": "deploy",
+      "operator": "梅",
+      "tile": [
+        5,
+        2
+      ],
+      "trigger": {
+        "time": 69.7
+      },
+      "direction": "down"
+    },
+    {
+      "n": 9,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        5,
+        4
+      ],
+      "trigger": {
+        "time": 87.4
+      },
+      "direction": "down",
+      "vacated_by": "罗德岛临时雇员"
+    },
+    {
+      "n": 10,
+      "type": "skill",
+      "operator": "梅",
+      "tile": [
+        5,
+        2
+      ],
+      "trigger": {
+        "time": 109.2
+      }
+    },
+    {
+      "n": 11,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "time": 118.9
+      },
+      "direction": "left",
+      "owner": "机械师"
+    },
+    {
+      "n": 12,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 121.7
+      }
+    },
+    {
+      "n": 13,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        5,
+        4
+      ],
+      "trigger": {
+        "time": 122.7
+      }
+    }
+  ]
+}

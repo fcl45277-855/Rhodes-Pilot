@@ -1,0 +1,76 @@
+{
+ "_meta": {
+  "area": "vod_learning 幻术杯 特南辛罗 BV1f7WD6KEWG (多边贸易 机械师开 五星队；三层 boss 险路恶敌「侵占家园」18/37 败北)",
+  "sources": [
+   "pilot_specs_pending/vod_learning/BV1f7WD6KEWG.json",
+   "knowledge/sources/BV1f7WD6KEWG_幻术杯_特南辛罗_多边贸易机械师_vod决策.md"
+  ],
+  "date": "2026-11-14",
+  "tests": "tests/test_v12_vod_tn.py",
+  "code": "policy_shop._f1_dianxun_over_prayer / _hard_line_no_prayer (VOD-TN-OP-01 + BUG-TN-01, buy loop after _macro_reserve_exempt); policy_nodes.boss_power_risk / formal_e2_six_stars / strange_visited_on_floor / boss_risk_plan (VOD-TN-RISK-01, decide_map commit after VOD-ECON-GS-01) + policy_shop.boss_risk_shop / risk_growth_sells (黄店 essential score + 卖成长自然物, sell_list); policy_loot.low_life_now / low_life_natural (VOD-TN-LP-01 + BUG-TN-02, part_value natural) + policy_shop._secret_part_score (恋心草 不买)",
+  "not_done": "VOD-TN-DS-01 / Q-TN-01 (先行一步不派唯一精二主C，碰用户「派遣先行一步 机械师优先」) / Q-QY-01 / VOD-MG-LP-01 等用户",
+  "keeps": "不花源石 / 至纯源石 / 合成玉；不用材料提货券；不取前瞻性投资；生命 ≤7 不进居民据点；不主动追猎；喷气背包只飞 ≥80 / 出口 / boss，不飞商店（规划用同一个请求）；招募顺序照用户；狭路相逢 照打；作战由用户打；二层 prayer_reserve 不变"
+ },
+ "merge": {
+  "vod_tn": {
+   "f1_dianxun_over_prayer": {
+    "id": "VOD-TN-OP-01",
+    "enabled": true,
+    "floors": [
+     1
+    ],
+    "keep_by_profile": {
+     "多边贸易": 2
+    },
+    "rule": "一层：新典训能让队里的正式成员精二（policy_shop._dianxun_score > 0：主C / 在队、没精二的典训对象；应急 / 临时不算）、谒日之祈预留（shops.prayer_reserve 一层）还在时，典训不受谒日之祈预留挡，只守本层硬线：keep_by_profile（多边贸易 2 = 选手 10 锭买 8 剩 2；分队档案一层 10 / 20 两条线按 MB-09 已含「打算一层拿谒日之祈时再加 10」），其他分队用去掉谒日之祈后的硬线（文明开化 CIV-14 20，其余 0）。二层 prayer_reserve 不变（谒日之祈放到二层险路尽头）",
+    "cite": "特南辛罗 BV1f7WD6KEWG 10:37–10:41（10 锭先买 铁卫-新典训 8 → 机械师精二）、19:44（二层尽头买谒日之祈）；解说 12:14「有一个典训的鹿哥还是非常的舒服」；BUG-TN-01（离线 S1x 买不起（10 锭，要留 10））；用户 USER-E2「进三层 boss 前要有精二主C」"
+   },
+   "f3_boss_power_risk": {
+    "id": "VOD-TN-RISK-01",
+    "enabled": true,
+    "floors": [
+     3
+    ],
+    "max_e2_six_star": 1,
+    "max_life_shield": 4,
+    "max_value_loss": 1.0,
+    "search_bonus": 500,
+    "cash_goal": 40,
+    "utopia_fallback": true,
+    "secret_essential_score": 85,
+    "sell_growth": [
+     "霜晶树",
+     "回声玉米",
+     "生逝",
+     "多生苔藓",
+     "恋心草"
+    ],
+    "sell_corn": true,
+    "rule": "三层 boss（险路恶敌）前：正式精二六星 ≤1 个（应急雇佣 / 临时 / support_temp / emergency / 临时机械师 / 先行一步在外都不算）、目标生命 + 护盾 ≤4（生命未知不触发；过期的生命是上限，照算）、本层还没进过诡意行商 → 本层规划先排一家能到的诡意行商（到不了就排理想源），用 VOD-ECON-GS-01 的搜索加分、价值损失容忍 max_value_loss；本层有没去过的秘境行商时先去黄店卖成长自然物（三层绿店不收自然物）；黄店里分数 <secret_essential_score 的东西不买，钱留给绿店（cash_goal）；黄店售卖页把 sell_growth 里的成长自然物全卖（玉米也卖，优先于「留 1 根玉米」和苔藓涨价）。出口 / 追猎 / 喷气背包只飞出口 / 行动力保留 都是同一个请求，不变",
+    "cite": "特南辛罗 BV1f7WD6KEWG 31:57–38:29（AP3 锭10 命2/4 盾2 直接打险路恶敌 18/37 败北）；29:44 / 30:47（霜晶树 ×2 / 玉米 / 生逝 / 苔藓 约 72 锭没卖）；解说 30:40「不留钱进绿店的话，战力会很不够」、30:51「应该先打理想源」、37:37、38:43「三层得去绿店补战力」、41:11「DLC后就是这个三层是必找绿电的」；绵阳 BV1i8Wa6LE4k 两个精二六星三层不进绿店也赢（对照）"
+   },
+   "low_life_naturals": {
+    "id": "VOD-TN-LP-01",
+    "enabled": true,
+    "life_max": 2,
+    "life_shield_max": 4,
+    "values": {
+     "恋心草": 10,
+     "恋家果": 45
+    },
+    "shop_no_buy": [
+     "恋心草"
+    ],
+    "rule": "目标生命 ≤2 或 目标生命 + 护盾 ≤4（过期的生命照算；未知不触发）：2选1 / 丢弃比较里 恋心草 10 分（每次漏怪多扣 1 目标生命）、恋家果 45 分（下一家店就卖，sell_list 「恋家果尽早卖」不变）；黄店不买恋心草。生命充足时照旧（恋心草 25 / 恋家果 15）",
+    "cite": "特南辛罗 BV1f7WD6KEWG 29:01（命2/4 锭5 拿恋家果）、29:42–29:44（黄店卖 锭 4→29）；青云 BV1D9Wb6wEiY 16:31（恋家果 32 拿到就卖）；BUG-TN-02（离线 L3 左 恋心草 25 vs 右 恋家果 15 → 拿 恋心草）"
+   },
+   "confirms_checked": {
+    "VOD-TN-EV-01": "已有：沉寂之屋 多边 生命 <8+2 → 离开（events.沉寂之屋 / VOD-HX-EV-01），测试锁定 4/4 时离开",
+    "VOD-TN-HUNT-01": "已有：险路尽头 说服同伴，不选离开黑池（不是追猎层），测试锁定",
+    "VOD-TN-UT-01": "已有：M-22 储藏室先清理想源（utopia.storage_gate 由用户 21:20 关掉，图标确认后才执行），测试锁定数据",
+    "VOD-TN-SH-01": "已有：R-SH-11 生命 ≤7 卖霜晶树，测试锁定；VOD-TN-RISK-01 另外把其他成长自然物也卖掉",
+    "VOD-TN-M4-01": "已有：白模狗 4 锭（收藏品数量优先，有空格），测试锁定"
+   }
+  }
+ }
+}

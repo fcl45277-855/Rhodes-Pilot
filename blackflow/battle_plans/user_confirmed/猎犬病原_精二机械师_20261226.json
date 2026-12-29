@@ -1,0 +1,128 @@
+{
+  "stage": "猎犬病原",
+  "stage_id": "ro6_n_1_1",
+  "floor": 1,
+  "variant": "normal",
+  "initial_dp": 15,
+  "elite": {
+    "机械师": 2,
+    "卡达": 1,
+    "褐果": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "dated_plan": "猎犬病原.20261226-2108.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1
+  },
+  "minimum_elite": {
+    "机械师": 2,
+    "卡达": 1,
+    "褐果": 1
+  },
+  "levels": {
+    "机械师": 90,
+    "卡达": 60,
+    "褐果": 60
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "卡达": "同步索敌攻击",
+    "褐果": "积微成著"
+  },
+  "require_ops": [
+    "机械师",
+    "卡达",
+    "褐果"
+  ],
+  "speed": "2X",
+  "occupied_slots": [],
+  "timing": "按实录15初费加累计支出校正。装备沙盘β、铁卫-新典训，实际部署需至少满足当场卡费及录像最低费用。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 10.9
+      },
+      "direction": "right",
+      "min_dp": 25
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 21.2
+      }
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        2,
+        2
+      ],
+      "trigger": {
+        "time": 35.8
+      },
+      "direction": "right",
+      "min_dp": 21
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        2,
+        1
+      ],
+      "trigger": {
+        "time": 46.75
+      },
+      "direction": "right",
+      "min_dp": 15
+    },
+    {
+      "n": 5,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 74.6
+      },
+      "direction": "right",
+      "min_dp": 13,
+      "owner": "机械师"
+    }
+  ]
+}

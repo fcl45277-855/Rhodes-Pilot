@@ -1,0 +1,2572 @@
+{
+ "squad": "通用（所有非 T0 分队）",
+ "squad_key": "通用",
+ "abbr": "GN",
+ "game_id": {
+  "远程战术": "rogue_6_band_10",
+  "堡垒战术": "rogue_6_band_9",
+  "破坏战术": "rogue_6_band_11",
+  "突击战术": "rogue_6_band_8",
+  "高台突破": "rogue_6_band_12",
+  "地面突破": "rogue_6_band_13",
+  "本源研修": "rogue_6_band_14",
+  "开拓者": "rogue_6_band_17（蹄）/ band_18（角）/ band_26（睑板）",
+  "踏足遍历": "rogue_6_band_24",
+  "地质调查": "rogue_6_band_21",
+  "后勤": "rogue_6_band_4 / band_5（卵生）",
+  "特勤": "rogue_6_band_3 / band_22（机械师精二后）",
+  "指挥": "rogue_6_band_1 / band_2（分裂）",
+  "团结阵线": "rogue_6_band_23",
+  "矛头": "rogue_6_band_6 / band_7（胎生）"
+ },
+ "version": "2026-11-11",
+ "date": "2026-11-11",
+ "authority": "默认策略（POLICY.md / policy_data.json）为主；分队效果以游戏数据 rc_squads 为准；开局模板来自手册02 §3–§5，人按我方 roster 换",
+ "doc": "用户规则（specs/USER_SQUAD_RULE.md 11-10 19:45）：「单独把 T0 分队各自整理不同策略，其他用同一个通用策略就行」。所以非 T0 分队只有这一份策略：逐层路线、商店、事件全部走默认 POLICY.md / policy_data.json；分队之间只按 squad_effects 表区分开局（直升职业、打折、初始资源、首招组合、支援硬要求）和少量由分队效果直接推出的参数（effect_hooks）。specs/_draft_non_t0/ 里各分队的草稿只当原始笔记，里面不是由分队效果推出的「专属打法」一律不用。键名照 policy_data.json；条件用 state_vars 小表达式；新变量见 new_vars。规则编号 GN-xx，修正项 GN-F-xx。 键的排法照 specs/squad_profile_文明开化.json；规则 GN-xx，修正项 GN-F-xx，冲突 GN-Cxx，代码改动 CC-GN-xx。",
+ "completeness": "开局参数：15 支分队都有（游戏数据 + 我方 roster）；逐层：沿用默认策略 + 本文件的修正项；分队效果直接推出的少量参数写在 squad_effects.*.effect_hooks。",
+ "applies_to": [
+  "远程战术",
+  "堡垒战术",
+  "破坏战术",
+  "突击战术",
+  "高台突破",
+  "地面突破",
+  "本源研修",
+  "开拓者",
+  "踏足遍历",
+  "地质调查",
+  "后勤",
+  "特勤",
+  "指挥",
+  "团结阵线",
+  "矛头"
+ ],
+ "not_applies_to": {
+  "多边贸易": "squad_profile_多边贸易（已点鳍时；只点鳃时按本文件当普通非职业队）",
+  "文明开化": "squad_profile_文明开化（CIV-01 门槛；只为结局Ⅳ）"
+ },
+ "overlay": {
+  "activate_if": "not ('文明开化' in squad) and not ('多边贸易' in squad and lifegame_fin)",
+  "when": "选择分队确认后（state.squad_name 已写入）、选择支援之前生效；新一局开始时撤销",
+  "merge_rules": [
+   "dict → 递归合并",
+   "list / 标量 → 整体替换",
+   "键名以 '+' 结尾 → 追加到同名列表末尾（去掉 '+'）",
+   "值为 null → 删除原键"
+  ],
+  "targets": {
+   "policy_overrides.<dotted.path>": "policy_data 同名路径（按 merge_rules；start.recruit_combo_by_squad / start.opening_trio 是按分队名的表，递归合并只加键）",
+   "node_value_modifiers+": "node_value.modifiers（追加；条件里带分队名，只对该分队生效）",
+   "floors.<n>.node_value_overrides": "node_value.<n>（全空 = 不动）",
+   "vars": "注入 rule_vars / build_vars 的默认值",
+   "squad_effects": "不合并；代码按 squad_key 查（CC-GN-01..03）"
+  }
+ },
+ "unlock": "见 squad_effects.<分队>.unlock",
+ "effect": "见 squad_effects.<分队>.effect / levels（游戏数据原文）",
+ "when_to_pick": [
+  {
+   "rule": "非 T0 分队什么时候选，以 specs/squad_selection.json 为准：结局Ⅰ 远程战术 → 堡垒；Ⅱ/Ⅲ 堡垒战术 → 远程；Ⅳ 在多边（已点鳍）/ 文明（CIV-01）都不可用时用踏足遍历 → 开拓者；其余只在用户点名时。",
+   "cite": "squad_selection.json SEL-04/05、fallback_order（2026-11-11）；USER_SQUAD_RULE.md；pilot_specs_pending/endings_squads.md"
+  },
+  {
+   "rule": "不为「不同分队通关」轮换（手册02 §2.5 作废）。",
+   "cite": "USER_SQUAD_RULE.md"
+  }
+ ],
+ "hope_model": {
+  "doc": "N7–N12 价格；以招募页实际显示为准（POLICY C-06）",
+  "start": {
+   "hope_all_N": 6,
+   "cash_all_N": 8,
+   "life": {
+    "N0": 8,
+    "N1-N9": 6,
+    "N10-N16": 4
+   },
+   "bonus": {
+    "后勤": "+2 希望 +20 锭",
+    "襁褓骏鹰": "+1 希望",
+    "襁褓狗": "+1 希望（能否叠加待验证）"
+   },
+   "cite": "rc_difficulties init_population / init_gold / init_max_hp；手册02 L1460"
+  },
+  "base_prices": {
+   "6★_recruit": 6,
+   "6★_promote": 3,
+   "5★_recruit": 2,
+   "5★_promote": 1,
+   "4★_recruit": 0,
+   "机械师_recruit": 2,
+   "机械师_note": "6 − 招募精通 4 = 2（policy hope.prices_n7）"
+  },
+  "difficulty_surcharge": {
+   "13": "非初始 5★ 招募 +1",
+   "15": "非初始 6★ 招募 +1（开局招募不加）"
+  },
+  "squad_types": {
+   "class": {
+    "squads": [
+     "远程战术",
+     "堡垒战术",
+     "破坏战术",
+     "突击战术"
+    ],
+    "on_class_recruit": -2,
+    "on_class_promote": -1,
+    "rarity": "4★+",
+    "direct_upgrade": {
+     "limit": 1,
+     "who": "第一个招募的本家 4★+（4★ 也算）",
+     "result": "直升精二"
+    },
+    "prices": {
+     "本家6★_首招": "4（直升精二 Lv90）",
+     "本家6★_之后": "招 4 / 进阶 2",
+     "本家5★": "招 0 / 进阶 0",
+     "非本家6★": "招 6 / 进阶 3"
+    },
+    "cite": "rc_squads band_8–11（recruit_cost −2、upgrade_cost −1、limited_direct_upgrade limit 1）；实战4/5（维什戴尔 4 希望直接 Lv90）；手册03 §4.2"
+   },
+   "breakthrough": {
+    "squads": [
+     "高台突破",
+     "地面突破"
+    ],
+    "on_class_recruit": -2,
+    "on_class_promote": 0,
+    "direct_upgrade": null,
+    "prices": {
+     "本家6★": "招 4 / 进阶 3（到精二共 7）",
+     "本家5★": "招 0 / 进阶 1"
+    },
+    "cite": "rc_squads band_12/13（只有 recruit_cost）"
+   },
+   "origin": {
+    "squads": [
+     "本源研修"
+    ],
+    "on_subclass_recruit": -2,
+    "on_subclass_promote": -2,
+    "subclasses": [
+     "本源术师",
+     "本源铁卫",
+     "本源近卫",
+     "巫役"
+    ],
+    "prices": {
+     "本家6★": "招 4 / 进阶 1"
+    },
+    "cite": "rc_squads band_14（recruit_cost_sub_profession / upgrade_cost_sub_profession −2）"
+   },
+   "none": {
+    "squads": [
+     "开拓者",
+     "踏足遍历",
+     "地质调查",
+     "后勤",
+     "特勤",
+     "指挥",
+     "团结阵线",
+     "矛头"
+    ],
+    "prices": "base_prices"
+   }
+  },
+  "mechanic_by_squad": {
+   "堡垒战术": "0（重装 −2，且首招直升精二）",
+   "地面突破": "0（重装 −2，精一，不直升）",
+   "其他": "2"
+  }
+ },
+ "opening_algorithm": [
+  "1. 读选分队页卡片说明 → 定 squad_level（升级档的效果文字不同，见 squad_effects.*.levels.detect）。",
+  "2. 支援：先看 squad_effects.*.support（零件箱 +2 必拿的分队、踏足遍历的林间代步），其余按默认 start.support_rank / support_exceptions。",
+  "3. 招募组合：取 squad_effects.*.combo_order 里第一个出现在页面上的；都没有 → 卡片说明含本分队打折职业且含重装的组合 → 再按 R-S-12 顺序（稳扎稳打 > 坚不可摧）。",
+  "4. 招募顺序：有直升的分队，直升目标必须是本局第一个本家 4★+ 招募；直升目标招到之前，任何本家 4★+（包括 0 希望的四星）都不招（GN-06）。然后招机械师，再招第三人。",
+  "5. 第三人：剩余希望 ≥6 且第三张券能出「精一就能打」的六星（天猫 / 洁 / 酒神）→ 招；否则招 0 希望四星。开局券不能存，没有直升时不招精一维什戴尔 / 圣聆初雪 / 可露希尔（手册02 §5.1 规则 4）。",
+  "6. 临时机械师按 squad_effects.*.temp_mechanic（默认 R-S-16）。",
+  "7. 技能按 H-12（维什戴尔 S3 / 酒神 S2 / 圣聆初雪 S2 / 机械师 S2；精一维什戴尔只有 S1/S2 时建议 S2）。"
+ ],
+ "squad_effects": {
+  "远程战术": {
+   "page_name": "远程战术分队",
+   "game_id": "rogue_6_band_10",
+   "type": "class",
+   "tier_dlc1": "第二档",
+   "ratings": {
+    "I": "★★★",
+    "II": "★★",
+    "III": "★★",
+    "IV": "✗"
+   },
+   "unlock": "合计 5 名医疗 / 狙击干员完成结局 —— 已解锁（实战4、5 使用）",
+   "levels": {
+    "base": "唯一一档"
+   },
+   "effect": "4★+ 医疗 / 狙击：招募 −2、进阶 −1；首次招募直升；更容易买到对应职业券",
+   "discount": {
+    "classes": [
+     "医疗",
+     "狙击"
+    ],
+    "recruit": -2,
+    "promote": -1
+   },
+   "direct_upgrade": {
+    "classes": [
+     "医疗",
+     "狙击"
+    ],
+    "limit": 1,
+    "target_order": [
+     "维什戴尔",
+     "凯尔希·思衡托"
+    ]
+   },
+   "start_resources": {},
+   "shop_slot_change": "诡意行商第二个券位和进阶 / 典训位改出「远程协议招募券」（pool_recruit_double_3）→ 一层绿店 2 张券、没有新典训",
+   "support": {
+    "must": "空间租赁（职业队 8 格箱）",
+    "else": "默认"
+   },
+   "combo_order": [
+    "稳扎稳打",
+    "坚不可摧",
+    "先手必胜"
+   ],
+   "opening_trio": {
+    "稳扎稳打": [
+     {
+      "ticket": "狙击",
+      "pick": "维什戴尔",
+      "hope": 4,
+      "note": "首招直升精二 Lv90，S3"
+     },
+     {
+      "ticket": "重装",
+      "pick": [
+       "机械师",
+       "古米"
+      ],
+      "hope": 2,
+      "note": "没有招募精通（页面没有机械师）→ 古米替机械师（0 希望；抓位总表 L155-156，opening_squad_recruit int 2026-11-11）"
+     },
+     {
+      "ticket": "术师",
+      "pick": [
+       "阿米娅",
+       "卡达"
+      ],
+      "hope": 0,
+      "note": "用户 2026-11-11「用阿米娅」：阿米娅优先（0 希望；第 5、7 局两次通关结局Ⅰ都是她），页面没有阿米娅就招卡达"
+     }
+    ],
+    "坚不可摧": [
+     {
+      "ticket": "医疗",
+      "pick": "凯尔希·思衡托",
+      "hope": 4,
+      "note": "直升精二；维什戴尔之后用狙击券 4 + 进阶 2"
+     },
+     {
+      "ticket": "重装",
+      "pick": [
+       "机械师",
+       "古米"
+      ],
+      "hope": 2,
+      "note": "没有招募精通（页面没有机械师）→ 古米替机械师（0 希望；抓位总表 L155-156，opening_squad_recruit int 2026-11-11）"
+     },
+     {
+      "ticket": "术师",
+      "pick": [
+       "阿米娅",
+       "卡达"
+      ],
+      "hope": 0,
+      "note": "用户 2026-11-11「用阿米娅」管所有远程开局：阿米娅优先，页面没有才卡达（opening_squad_recruit 复核：坚不可摧这张表漏改）"
+     }
+    ],
+    "先手必胜": [
+     {
+      "ticket": "狙击",
+      "pick": "维什戴尔",
+      "hope": 4,
+      "note": "直升"
+     },
+     {
+      "ticket": "先锋",
+      "pick": "桃金娘",
+      "hope": 0
+     },
+     {
+      "ticket": "特种",
+      "pick": "阿消",
+      "hope": 0
+     }
+    ]
+   },
+   "hope_total": 6,
+   "direct_guard": "阿米娅若以医疗身份招（本家 5★）必须排在维什戴尔之后，否则吃掉直升（实战5 用的是术师券 0 希望）",
+   "temp_mechanic": "开局已招正式机械师：会不会再送临时机械师未知（Q-05，GN-F-11）；有精二维什戴尔 → 默认留到二层",
+   "effect_hooks": [
+    {
+     "id": "GN-F-14",
+     "if": "target_ending in ['II','III']",
+     "data_only": true,
+     "verified": false,
+     "what": "远程战术打结局Ⅱ/Ⅲ（只在 endings_squads.md 的 fallback 时）：一层走战斗最多的路线；二层打到指挥 Lv3（下一个六星的门槛）并当场拿先行一步的结局Ⅲ源头",
+     "policy_key": "node_value 二层普通作战（command_level<3 时 +X）/ special_nodes 源头楼层门槛",
+     "reader": "跨区需求 X19（route_nodes）：现规则「二层普通作战只在指挥<3 且有未用六星券」（POLICY L84）、「源头 floor>=3 或二层有精二主 C + 机械师」（POLICY L337）不放宽，单源 D0",
+     "cite": "round2_分队.md 3.6-1（Benren BV1MLtM6VE79，D0 单源）；手册02 L148"
+    }
+   ],
+   "evidence": "实战4（N7，四层据点败叶因暂停失误失败）、实战5（N7，打到五层永无安宁，推断通关）、实战7（N8，用户打，一到五层每战 0 漏，结算「强制重启」= 结局Ⅰ通关）；实战8–11（N9，Claude 打战斗，全输在操作）；实战12（N9，用户打，进行中）",
+   "notes_cross_area": [
+    "一层绿店券顺序：医疗 > 特种 > 先锋；队里没有先锋时给先锋加分（Benren，shop_parts_relics 跨区 chunk 2；data_only，招募顺序仍按用户规则）"
+   ],
+   "selection": "结局Ⅰ默认（squad_selection SEL-04）；Ⅱ/Ⅲ 第一备选（堡垒之后、多边之前，EC-03）",
+   "cite": "POLICY R-S-11；手册02 L1379–L1382、L1517、L1575–L1576；rc_squads band_10"
+  },
+  "堡垒战术": {
+   "page_name": "堡垒战术分队",
+   "game_id": "rogue_6_band_9",
+   "type": "class",
+   "tier_dlc1": "第二档（DLC1 最强职业队）",
+   "ratings": {
+    "I": "★★",
+    "II": "★★★",
+    "III": "★★★",
+    "IV": "✗"
+   },
+   "unlock": "合计 5 名重装 / 辅助干员完成结局 —— 已解锁（实战6 使用）",
+   "levels": {
+    "base": "唯一一档"
+   },
+   "effect": "4★+ 重装 / 辅助：招募 −2、进阶 −1；首次招募直升；更容易买到对应职业券",
+   "discount": {
+    "classes": [
+     "重装",
+     "辅助"
+    ],
+    "recruit": -2,
+    "promote": -1
+   },
+   "direct_upgrade": {
+    "classes": [
+     "重装",
+     "辅助"
+    ],
+    "limit": 1,
+    "target_order": [
+     "机械师",
+     "酒神",
+     "灵知"
+    ]
+   },
+   "start_resources": {},
+   "shop_slot_change": "第二券位 + 进阶 / 典训位 → 堡垒协议招募券（pool_recruit_double_2；画面价 5 锭，单源待验证）",
+   "support": {
+    "must": "空间租赁（职业队 8 格箱）",
+    "else": "默认"
+   },
+   "combo_order": [
+    "坚不可摧",
+    "取长补短",
+    "稳扎稳打",
+    "灵活部署"
+   ],
+   "opening_trio": {
+    "坚不可摧": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 0,
+      "note": "第一个招 → 吃直升 = 精二机械师（结构性原理）"
+     },
+     {
+      "ticket": "医疗",
+      "pick": "凯尔希·思衡托",
+      "hope": 6,
+      "note": "精一就强；N13/N15 加价不算开局"
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0
+     }
+    ],
+    "取长补短": [
+     {
+      "ticket": "辅助",
+      "pick": "酒神",
+      "hope": 4,
+      "note": "第一个本家 → 直升精二（S2）；之后机械师用重装券 0 希望、精一"
+     },
+     {
+      "ticket": "近卫",
+      "pick": "罗小黑",
+      "hope": 0,
+      "note": "能自奶"
+     },
+     {
+      "ticket": "医疗",
+      "pick": "褐果",
+      "hope": 0
+     }
+    ],
+    "稳扎稳打": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 0,
+      "note": "直升精二"
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0
+     },
+     {
+      "ticket": "狙击",
+      "pick": "梅",
+      "hope": 0,
+      "note": "不要精一维什戴尔（6 希望，实战6 一层就输）；留 6 希望，第一战后招酒神 4 + 进阶 2 或天猫 6"
+     }
+    ],
+    "灵活部署": [
+     {
+      "ticket": "辅助",
+      "pick": "酒神",
+      "hope": 4,
+      "note": "直升"
+     },
+     {
+      "ticket": "先锋",
+      "pick": "桃金娘",
+      "hope": 0
+     },
+     {
+      "ticket": "特种",
+      "pick": "阿消",
+      "hope": 0
+     }
+    ]
+   },
+   "hope_total": 6,
+   "direct_guard": "第一个重装 / 辅助招募只能是 机械师 / 酒神 / 灵知；深海色、古米、蛇屠箱、角峰绝不能先招",
+   "temp_mechanic": "坚不可摧 / 稳扎稳打（正式机械师已招）→ GN-F-11；取长补短 / 灵活部署 → 第一战用掉，再用重装券招正式机械师",
+   "effect_hooks": [],
+   "evidence": "实战6（N8）：开局被手动选成稳扎稳打 + 精一维什戴尔 6 希望，一层第一战灌水贤者由 ark 脚本打输（干员没放草丛）→ 开局和打法问题，不算分队本身的失败",
+   "selection": "结局Ⅱ/Ⅲ 默认（squad_selection SEL-04）；Ⅰ 第一备选（远程之后、多边之前，EC-02）",
+   "cite": "手册02 L1374–L1376、L1520；玄鲸语 BV17ShG6jESF；芝士卷 BV17aK166Euy；猫柳 BV1GQK66HEaA；decisions §5 第 6 局；rc_squads band_9"
+  },
+  "破坏战术": {
+   "page_name": "破坏战术分队",
+   "game_id": "rogue_6_band_11",
+   "type": "class",
+   "tier_dlc1": "第三档",
+   "ratings": {
+    "I": "★★",
+    "II": "★",
+    "III": "★★",
+    "IV": "✗"
+   },
+   "unlock": "合计 5 名术师 / 特种干员完成结局（我方是否已解锁：待验证）",
+   "levels": {
+    "base": "唯一一档"
+   },
+   "effect": "4★+ 术师 / 特种：招募 −2、进阶 −1；首次招募直升",
+   "discount": {
+    "classes": [
+     "术师",
+     "特种"
+    ],
+    "recruit": -2,
+    "promote": -1
+   },
+   "direct_upgrade": {
+    "classes": [
+     "术师",
+     "特种"
+    ],
+    "limit": 1,
+    "target_order": [
+     "予愿安洁莉娜",
+     "望",
+     "圣聆初雪",
+     "结城理"
+    ],
+    "note": "以当前玩家实际练度为准"
+   },
+   "start_resources": {},
+   "shop_slot_change": "破坏协议招募券（pool_recruit_double_4）",
+   "support": {
+    "must": "空间租赁",
+    "else": "默认"
+   },
+   "combo_order": [
+    "灵活部署",
+    "先手必胜",
+    "稳扎稳打",
+    "坚不可摧"
+   ],
+   "opening_trio": {
+    "灵活部署": [
+     {
+      "ticket": "特种",
+      "pick": "予愿安洁莉娜",
+      "hope": 4,
+      "note": "直升精二；不和望同出"
+     },
+     {
+      "ticket": "辅助",
+      "pick": "深海色",
+      "hope": 0
+     },
+     {
+      "ticket": "先锋",
+      "pick": "桃金娘",
+      "hope": 0
+     }
+    ],
+    "先手必胜": [
+     {
+      "ticket": "特种",
+      "pick": "予愿安洁莉娜",
+      "hope": 4
+     },
+     {
+      "ticket": "先锋",
+      "pick": "桃金娘",
+      "hope": 0
+     },
+     {
+      "ticket": "狙击",
+      "pick": "梅",
+      "hope": 0
+     }
+    ],
+    "稳扎稳打": [
+     {
+      "ticket": "术师",
+      "pick": "圣聆初雪",
+      "hope": 4,
+      "note": "直升精二，S2（H-12）"
+     },
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 2
+     },
+     {
+      "ticket": "狙击",
+      "pick": "梅",
+      "hope": 0
+     }
+    ],
+    "坚不可摧": [
+     {
+      "ticket": "术师",
+      "pick": "圣聆初雪",
+      "hope": 4
+     },
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 2
+     },
+     {
+      "ticket": "医疗",
+      "pick": "褐果",
+      "hope": 0
+     }
+    ]
+   },
+   "hope_total": "4–6",
+   "direct_guard": "直升目标之前不招 0 希望的术师 / 特种四星（卡达、阿消、砾、暗索）",
+   "temp_mechanic": "default（洁开 / 望开式开局 → 留二层；稳扎稳打已招正式机械师 → GN-F-11）",
+   "effect_hooks": [],
+   "evidence": "无",
+   "selection": "不默认（只在用户点名时）",
+   "cite": "手册02 L1301、L1384、L1521（霍尔海雅，猫猫术 单源）；沧溟 D0「结城理 + 望双保姆」；rc_squads band_11；推断"
+  },
+  "突击战术": {
+   "page_name": "突击战术分队",
+   "game_id": "rogue_6_band_8",
+   "type": "class",
+   "tier_dlc1": "第三档",
+   "ratings": {
+    "I": "未评",
+    "II": "未评",
+    "III": "未评",
+    "IV": "✗",
+    "note": "手册02 §2.3 没有这一行；按职业队裁定 #87 不打Ⅳ"
+   },
+   "unlock": "合计 5 名先锋 / 近卫干员完成结局（我方是否已解锁：待验证）",
+   "levels": {
+    "base": "唯一一档"
+   },
+   "effect": "4★+ 先锋 / 近卫：招募 −2、进阶 −1；首次招募直升",
+   "discount": {
+    "classes": [
+     "先锋",
+     "近卫"
+    ],
+    "recruit": -2,
+    "promote": -1
+   },
+   "direct_upgrade": {
+    "classes": [
+     "先锋",
+     "近卫"
+    ],
+    "limit": 1,
+    "target_order": [
+     "赤刃明霄陈"
+    ],
+    "note": "以当前玩家实际练度为准"
+   },
+   "start_resources": {},
+   "shop_slot_change": "突击协议招募券（pool_recruit_double_1）",
+   "support": {
+    "must": "空间租赁",
+    "else": "默认"
+   },
+   "combo_order": [
+    "取长补短",
+    "坚不可摧",
+    "稳扎稳打"
+   ],
+   "opening_trio": {
+    "取长补短": [
+     {
+      "ticket": "近卫",
+      "pick": "赤刃明霄陈",
+      "hope": 4,
+      "note": "直升精二"
+     },
+     {
+      "ticket": "辅助",
+      "pick": "深海色",
+      "hope": 0
+     },
+     {
+      "ticket": "医疗",
+      "pick": "褐果",
+      "hope": 0
+     }
+    ],
+    "坚不可摧": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 2
+     },
+     {
+      "ticket": "医疗",
+      "pick": "褐果",
+      "hope": 0
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0,
+      "note": "直升留到第一张近卫券（火陈）"
+     }
+    ],
+    "稳扎稳打": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 2
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0
+     },
+     {
+      "ticket": "狙击",
+      "pick": "梅",
+      "hope": 0
+     }
+    ]
+   },
+   "hope_total": "2–4",
+   "direct_guard": "直升前不招桃金娘 / 豆苗 / 罗小黑 / 休谟斯等先锋近卫四星",
+   "temp_mechanic": "default",
+   "effect_hooks": [],
+   "evidence": "无",
+   "selection": "不默认（只在用户点名时）",
+   "cite": "手册02 L1286、L1386；policy operator_tiers 先锋 / 近卫；#99；rc_squads band_8；推断"
+  },
+  "高台突破": {
+   "page_name": "高台突破分队",
+   "game_id": "rogue_6_band_12",
+   "type": "breakthrough",
+   "tier_dlc1": "第三档",
+   "ratings": {
+    "I": "未评",
+    "II": "未评",
+    "III": "未评",
+    "IV": "未评",
+    "note": "手册02 §2.3 没有这一行"
+   },
+   "unlock": "合计 4 名术师 / 狙击 / 医疗 / 辅助干员完成结局（我方：待验证，fixtures 选分队页能看到卡片，是否置灰未确认）",
+   "levels": {
+    "base": "唯一一档"
+   },
+   "effect": "4★+ 术师 / 狙击 / 医疗 / 辅助：招募 −2（无进阶减免、无直升）",
+   "discount": {
+    "classes": [
+     "术师",
+     "狙击",
+     "医疗",
+     "辅助"
+    ],
+    "recruit": -2,
+    "promote": 0
+   },
+   "direct_upgrade": null,
+   "start_resources": {},
+   "shop_slot_change": null,
+   "support": "default",
+   "combo_order": [
+    "坚不可摧",
+    "稳扎稳打",
+    "取长补短"
+   ],
+   "opening_trio": {
+    "坚不可摧": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 2
+     },
+     {
+      "ticket": "医疗",
+      "pick": "凯尔希·思衡托",
+      "hope": 4,
+      "note": "精一"
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0
+     }
+    ],
+    "稳扎稳打": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 2
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0
+     },
+     {
+      "ticket": "狙击",
+      "pick": "梅",
+      "hope": 0,
+      "note": "留 4 希望；不开精一维什戴尔"
+     }
+    ],
+    "取长补短": [
+     {
+      "ticket": "辅助",
+      "pick": "酒神",
+      "hope": 4,
+      "note": "精一"
+     },
+     {
+      "ticket": "近卫",
+      "pick": "罗小黑",
+      "hope": 0
+     },
+     {
+      "ticket": "医疗",
+      "pick": "褐果",
+      "hope": 0
+     }
+    ]
+   },
+   "hope_total": "2–6",
+   "direct_guard": null,
+   "temp_mechanic": "default",
+   "effect_hooks": [
+    {
+     "id": "GN-F-04",
+     "what": "本家六星招 4、进阶 3：维什戴尔 / 圣聆初雪的券先存，希望 ≥7 或二层先行一步能送精二时再招"
+    }
+   ],
+   "evidence": "无",
+   "selection": "不默认（只在用户点名时）",
+   "cite": "rc_squads band_12；手册02 L1265、L1388；玄鲸语 BV17ShG6jESF（D0「大多数分队机械师 + 天猫开局」）；推断"
+  },
+  "地面突破": {
+   "page_name": "地面突破分队",
+   "game_id": "rogue_6_band_13",
+   "type": "breakthrough",
+   "tier_dlc1": "第三档",
+   "ratings": {
+    "I": "未评",
+    "II": "未评",
+    "III": "未评",
+    "IV": "未评",
+    "note": "手册02 §2.3 没有这一行"
+   },
+   "unlock": "合计 4 名先锋 / 近卫 / 重装 / 特种干员完成结局（我方：待验证）",
+   "levels": {
+    "base": "唯一一档"
+   },
+   "effect": "4★+ 先锋 / 近卫 / 重装 / 特种：招募 −2（无进阶减免、无直升）",
+   "discount": {
+    "classes": [
+     "先锋",
+     "近卫",
+     "重装",
+     "特种"
+    ],
+    "recruit": -2,
+    "promote": 0
+   },
+   "direct_upgrade": null,
+   "start_resources": {},
+   "shop_slot_change": null,
+   "support": "default",
+   "combo_order": [
+    "坚不可摧",
+    "灵活部署",
+    "稳扎稳打"
+   ],
+   "opening_trio": {
+    "坚不可摧": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 0,
+      "note": "6 − 4 − 2 = 0，精一（推断，参照堡垒实测 0）"
+     },
+     {
+      "ticket": "医疗",
+      "pick": "凯尔希·思衡托",
+      "hope": 6,
+      "note": "医疗不打折"
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0
+     }
+    ],
+    "灵活部署": [
+     {
+      "ticket": "特种",
+      "pick": "予愿安洁莉娜",
+      "hope": 4,
+      "note": "精一 S2"
+     },
+     {
+      "ticket": "辅助",
+      "pick": "深海色",
+      "hope": 0
+     },
+     {
+      "ticket": "先锋",
+      "pick": "桃金娘",
+      "hope": 0
+     }
+    ],
+    "稳扎稳打": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 0
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0
+     },
+     {
+      "ticket": "狙击",
+      "pick": "梅",
+      "hope": 0,
+      "note": "留 6 希望：第一战后洁 / 火陈 4"
+     }
+    ]
+   },
+   "hope_total": "4–6",
+   "direct_guard": null,
+   "temp_mechanic": "default",
+   "effect_hooks": [],
+   "evidence": "无",
+   "selection": "不默认（只在用户点名时）",
+   "cite": "rc_squads band_13；手册02 L1265、L1388；推断"
+  },
+  "本源研修": {
+   "page_name": "本源研修分队",
+   "game_id": "rogue_6_band_14",
+   "type": "origin",
+   "tier_dlc1": "有分歧（DLC1 虎杖评 NPC，D0 评高 → 取低）",
+   "ratings": {
+    "I": "★★",
+    "II": "★★",
+    "III": "★★★",
+    "IV": "★"
+   },
+   "unlock": "默认开放",
+   "levels": {
+    "base": "唯一一档"
+   },
+   "effect": "4★+ 本源术师 / 本源铁卫 / 本源近卫 / 巫役：招募、进阶 −2；初始携带河谷祭祈（元素爆发增强，选分队页不显示）",
+   "discount": {
+    "subclasses": [
+     "本源术师",
+     "本源铁卫",
+     "本源近卫",
+     "巫役"
+    ],
+    "recruit": -2,
+    "promote": -2
+   },
+   "direct_upgrade": null,
+   "start_resources": {
+    "relics": [
+     "河谷祭祈"
+    ]
+   },
+   "shop_slot_change": null,
+   "support": {
+    "must": "空间租赁（8 格箱）",
+    "else": "默认"
+   },
+   "combo_order": [
+    "取长补短",
+    "坚不可摧"
+   ],
+   "opening_trio": {
+    "取长补短": [
+     {
+      "ticket": "辅助",
+      "pick": "酒神",
+      "hope": 4,
+      "note": "按巫役打折（以招募页为准）；进阶 1 → 精二共 5"
+     },
+     {
+      "ticket": "近卫",
+      "pick": "罗小黑",
+      "hope": 0
+     },
+     {
+      "ticket": "医疗",
+      "pick": "褐果",
+      "hope": 0
+     }
+    ],
+    "坚不可摧": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 2
+     },
+     {
+      "ticket": "医疗",
+      "pick": "褐果",
+      "hope": 0
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0,
+      "note": "留 4：第一战后酒神"
+     }
+    ]
+   },
+   "hope_total": "2–4",
+   "direct_guard": null,
+   "temp_mechanic": "留给难图（糖该）；取长补短没正式机械师 → 默认 R-S-16",
+   "effect_hooks": [],
+   "evidence": "无",
+   "selection": "以当前玩家实际练度为准",
+   "cite": "rc_squads band_14；手册02 L1390–L1395、L1522；糖该 BV1cutT6tETW（D0）；以太像素 BV1gQ3x69Em4",
+   "opening_trio_alt": {
+    "data_only": true,
+    "low_diff": [
+     "酒神",
+     "清流",
+     "芳汀"
+    ],
+    "high_diff": [
+     "机械师",
+     "真言(S2)",
+     "酒神"
+    ],
+    "note": "以当前玩家实际练度为准",
+    "cite": "抓位总表 L150 / L155-156"
+   }
+  },
+  "开拓者": {
+   "page_name": "开拓者分队",
+   "game_id": "rogue_6_band_17（蹄）/ band_18（角）/ band_26（睑板）",
+   "type": "none",
+   "tier_dlc1": "第二档",
+   "ratings": {
+    "I": "★★",
+    "II": "★★",
+    "III": "★★",
+    "IV": "★★★"
+   },
+   "unlock": "生命游戏「蹄」—— 已点（第 12 局 lifegame_nodes.蹄=true）；角 / 睑板未见 → 基础档",
+   "levels": {
+    "蹄": "每进新区域 +1 随机加工品或概念体",
+    "角": "另加开局 1 个加工品",
+    "睑板": "开局改为 1 个稀有加工品 + 旅行绒",
+    "detect": "卡片说明含「稀有的加工品」= 睑板；含「初始携带1个加工品」= 角"
+   },
+   "effect": "每进新区域获得 1 个随机加工品或概念体（满级再加开局稀有加工品 + 旅行绒）",
+   "discount": null,
+   "direct_upgrade": null,
+   "start_resources": {
+    "items": "角：1 个加工品；睑板：1 个稀有加工品 + 旅行绒"
+   },
+   "shop_slot_change": null,
+   "support": {
+    "must": "空间租赁（每层送的件要格子）",
+    "else": "默认"
+   },
+   "combo_order": "非职业队开法（GN-09）",
+   "opening_trio": "GN-09；大纯哥哥 N16「机械师 + 诺威尔」→ 我方诺威尔精零，用褐果",
+   "hope_total": "按开法",
+   "direct_guard": null,
+   "temp_mechanic": "default",
+   "effect_hooks": [
+    {
+     "id": "GN-F-10",
+     "what": "每层末零件箱至少留 2 空格（要用先行一步运人留 3、运机械师留 4），否则下一层送的件浪费",
+     "policy_key": "thresholds.box_free_end_of_floor / box_free_send_operator / box_free_send_mechanic",
+     "value": [
+      2,
+      3,
+      4
+     ],
+     "cite": "手册02 L1351（血条呢 D0）"
+    },
+    {
+     "id": "GN-H-01",
+     "what": "睑板档的旅行绒长期持有（按移动距离涨，背到六层约 100）",
+     "policy_key": "natural_rank_by_floor.dlc1_notes.旅行绒",
+     "cite": "手册01 L875"
+    },
+    {
+     "id": "GN-OBS-01",
+     "what": "开拓者一层诡意行商位置未定 + 每层记送件（观察钩子，路线器已出 RN-R4 提醒）",
+     "data_only": true,
+     "verified": false,
+     "cite": "手册02 待验证#5 里雪；route_nodes RN-R4 跨区 chunk 1"
+    }
+   ],
+   "evidence": "无",
+   "selection": "结局Ⅳ第四备选（多边 / 文明 / 踏足之后）；Ⅰ–Ⅲ 靠后",
+   "cite": "rc_squads band_17/18/26；手册02 L1350–L1356"
+  },
+  "踏足遍历": {
+   "page_name": "踏足遍历分队",
+   "game_id": "rogue_6_band_24",
+   "type": "none",
+   "tier_dlc1": "第二档（虎杖给夯）",
+   "ratings": {
+    "I": "★★",
+    "II": "★★",
+    "III": "★★",
+    "IV": "★★★"
+   },
+   "unlock": "通关任意结局 1 次 —— 已满足（第 7 局结算「强制重启」实证）",
+   "levels": {
+    "base": "唯一一档"
+   },
+   "effect": "用加工品移动后随机揭露 3 处节点；《去踏足》：本区域节点全部揭露时给锭（一到五层 15 / 20 / 30 / 40 / 50，六层约 15，一局约 +170）",
+   "discount": null,
+   "direct_upgrade": null,
+   "start_resources": {
+    "relics": [
+     "《去踏足》"
+    ]
+   },
+   "shop_slot_change": null,
+   "support": {
+    "prefer": "林间代步（加工品开局点亮全图）",
+    "never": [
+     "襁褓骏鹰（前 2 区域全揭露不给《去踏足》的钱）"
+    ],
+    "cite": "start.support_exceptions（已有）；手册02 L1359–L1361"
+   },
+   "combo_order": "非职业队开法（GN-09）",
+   "opening_trio": "GN-09",
+   "hope_total": "按开法",
+   "direct_guard": null,
+   "temp_mechanic": "default",
+   "effect_hooks": [
+    {
+     "id": "GN-F-07",
+     "what": "一层：用 1 件一次性加工品（假肢 / 轮子）能在本层把全部节点揭露时就用（拿 15 锭），覆盖 R-F-56「一层尽量不用加工品」",
+     "cite": "幻天冥 BV1k3W86SEo8；手册02 L1359"
+    },
+    {
+     "id": "GN-H-02",
+     "what": "雾滚草必拿（每揭示一个节点 +1，成核心自然物）",
+     "policy_key": "natural_rank_by_floor.2/3",
+     "cite": "手册02 L1360（幻天冥、阿巴 ×2）"
+    },
+    {
+     "id": "GN-H-03",
+     "what": "N16 这队最怕断腿：多囤常规加工品",
+     "cite": "白甘886 BV1Uent6LEWh；手册02 L1363"
+    }
+   ],
+   "evidence": "无",
+   "selection": "结局Ⅳ：多边（已点鳍）之后第一备选；鳍没点时（2026-11-11 现状）就是结局Ⅳ的实际选择；开局洁开 + 林间代步",
+   "cite": "rc_squads band_24；手册02 L1358–L1366"
+  },
+  "地质调查": {
+   "page_name": "地质调查分队",
+   "game_id": "rogue_6_band_21",
+   "type": "none",
+   "tier_dlc1": "有分歧（DLC1 NPC）",
+   "ratings": {
+    "I": "★",
+    "II": "★★",
+    "III": "★★",
+    "IV": "★"
+   },
+   "unlock": "默认开放",
+   "levels": {
+    "base": "唯一一档"
+   },
+   "effect": "黑流树海笔记：每探访一种新类型节点 +1 层，提高战斗后获得藏品的概率（约 15 层、三层后发力；狭路不触发）",
+   "discount": null,
+   "direct_upgrade": null,
+   "start_resources": {
+    "relics": [
+     "黑流树海笔记"
+    ]
+   },
+   "shop_slot_change": null,
+   "support": {
+    "must": "空间租赁（8 格箱）",
+    "else": "默认"
+   },
+   "combo_order": "非职业队开法（GN-09）",
+   "opening_trio": "GN-09（金乌望开 / 昀屿洁开）",
+   "hope_total": "按开法",
+   "direct_guard": null,
+   "temp_mechanic": "第一战用掉（背包小，机械师 +2 箱重要）；洁开时留到二层",
+   "effect_hooks": [
+    {
+     "id": "M-27",
+     "what": "二层普通作战 set_min 50（policy 已有）"
+    },
+    {
+     "id": "GN-F-08",
+     "what": "三层起作战 / 紧急 / 居民据点 +10；前两层优先走没走过的节点类型叠层",
+     "inferred": true,
+     "cite": "翎樱 BV1HzbX6tEfR、金乌 BV1Aj3y68EV8（节点档：树洞 / 据点 / 狭路 / 不期 > 紧急 > 普通）"
+    }
+   ],
+   "evidence": "无",
+   "selection": "不默认（分歧档，只在用户点名时）",
+   "cite": "rc_squads band_21；手册02 L1368–L1371"
+  },
+  "后勤": {
+   "page_name": "后勤分队",
+   "game_id": "rogue_6_band_4 / band_5（卵生）",
+   "type": "none",
+   "tier_dlc1": "有分歧（DLC1 NPC）",
+   "ratings": {
+    "I": "★★",
+    "II": "★",
+    "III": "★",
+    "IV": "✗"
+   },
+   "unlock": "默认开放；「卵生」N6 免费节点点亮后升级（我方：待验证）",
+   "levels": {
+    "base": "+20 锭 +2 希望",
+    "卵生": "再带多生苔藓（立得 3 枯苔藓球）",
+    "detect": "卡片说明含「多生苔藓」= 卵生档"
+   },
+   "effect": "初始源石锭 +20、希望 +2（N7：28 锭、8 希望）",
+   "discount": null,
+   "direct_upgrade": null,
+   "start_resources": {
+    "cash": 20,
+    "hope": 2,
+    "parts_upgraded": [
+     "多生苔藓",
+     "枯苔藓球 ×3"
+    ]
+   },
+   "shop_slot_change": null,
+   "support": "default",
+   "combo_order": [
+    "坚不可摧"
+   ],
+   "opening_trio": {
+    "坚不可摧": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 2
+     },
+     {
+      "ticket": "医疗",
+      "pick": "凯尔希·思衡托",
+      "hope": 6
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0
+     }
+    ]
+   },
+   "hope_total": 8,
+   "direct_guard": null,
+   "temp_mechanic": "default",
+   "effect_hooks": [
+    {
+     "id": "GN-F-13",
+     "what": "一层诡意行商预算 = 现金 − 20（出层仍 ≥20），玉米 / 种子优先",
+     "policy_key": "thresholds.floor1_exit_cash",
+     "cite": "blackflow.md §6；沧溟 BV1axap6iEU8"
+    },
+    {
+     "id": "GN-H-04",
+     "what": "卵生档：零件箱紧时先卖枯苔藓球；离开黄店没有板藤配合就卖多生苔藓（默认 sell 规则）。不是多边：不为「卖 3 件 +8」买卖"
+    }
+   ],
+   "evidence": "无",
+   "selection": "不默认（只在用户点名、或用户要做解锁局时）",
+   "cite": "rc_squads band_4/5；手册02 L1397、L1523；specs/_draft_non_t0/squad_profile_后勤分队"
+  },
+  "特勤": {
+   "page_name": "特勤分队",
+   "game_id": "rogue_6_band_3 / band_22（机械师精二后）",
+   "type": "none",
+   "tier_dlc1": "第三档",
+   "ratings": {
+    "I": "★★",
+    "II": "★",
+    "III": "★",
+    "IV": "✗"
+   },
+   "unlock": "默认开放；升级条件 = 机械师精二（我方：手册记精一、roster 记精二，冲突待查）",
+   "levels": {
+    "base": "可携带 +2、部署 +2、5 名 3★ 预备干员",
+    "upgraded": "另送机械师",
+    "detect": "卡片说明含「机械师」= 升级档"
+   },
+   "effect": "可携带 +2，同时部署 +2，初始招募五名罗德岛预备干员",
+   "discount": null,
+   "direct_upgrade": null,
+   "start_resources": {
+    "carry": 2,
+    "deploy": 2,
+    "ops": [
+     "预备干员 ×5（3★）"
+    ],
+    "ops_upgraded": [
+     "机械师"
+    ]
+   },
+   "shop_slot_change": null,
+   "support": "default",
+   "combo_order": "非职业队开法（GN-09）；未升级时开局 6 希望不花在精一维什戴尔上",
+   "opening_trio": "未升级 N≥4：鹿开（机械师 2 + 两张 0 希望）；升级后开局券给主 C",
+   "hope_total": "按开法",
+   "direct_guard": null,
+   "temp_mechanic": "default；预备干员 / 临时干员没用掉前同名干员招不到",
+   "effect_hooks": [],
+   "evidence": "实战2、3（N7）都死在三层 boss：三层前没养出精二主 C",
+   "notes_cross_area": [
+    "速刷法（行动力用完进战斗后退出结算 / 四分钟速刷）要主动退出 / 放弃本局，违反用户规则「永不放弃本局」，pilot 不实现，只能由用户自己操作（C-PL5 / C-PL8）"
+   ],
+   "selection": "不默认（squad_never「特勤(未升级)」）；升级后只在用户要刷分 / 速刷时",
+   "cite": "rc_squads band_3/22；手册02 L1399；decisions §5 第 2、3 局"
+  },
+  "指挥": {
+   "page_name": "指挥分队",
+   "game_id": "rogue_6_band_1 / band_2（分裂）",
+   "type": "none",
+   "tier_dlc1": "弱",
+   "ratings": {
+    "I": "★★",
+    "II": "★",
+    "III": "★",
+    "IV": "✗"
+   },
+   "unlock": "默认开放；「分裂」N3 免费节点点亮后升级",
+   "levels": {
+    "base": "目标生命上限 +2，每战后回 1",
+    "分裂": "另：每战后护盾 <5 时 +1",
+    "detect": "卡片说明含「护盾」= 分裂档"
+   },
+   "effect": "目标生命上限 +2，每次战斗结束后额外回复 1 目标生命",
+   "discount": null,
+   "direct_upgrade": null,
+   "start_resources": {
+    "life_max": 2
+   },
+   "shop_slot_change": null,
+   "support": "default",
+   "combo_order": "N≤3：先手必胜（维什戴尔 + 有阻挡清道夫 + 特种）；N≥4：非职业队开法（GN-09）",
+   "opening_trio": "GN-09",
+   "hope_total": "按开法",
+   "direct_guard": null,
+   "temp_mechanic": "default",
+   "effect_hooks": [
+    {
+     "id": "GN-F-12",
+     "what": "生命阈值不放宽（容错只当缓冲）",
+     "inferred": true
+    }
+   ],
+   "evidence": "实战1（N7，一层行动力用光被追猎 —— 路线问题，不是分队）",
+   "selection": "不默认（R-S-06；代码把指挥加进 nevers）",
+   "cite": "rc_squads band_1/2；手册02 L1401；自在道爷 BV1Uc3J6YESY"
+  },
+  "团结阵线": {
+   "page_name": "团结阵线分队",
+   "game_id": "rogue_6_band_23",
+   "type": "none",
+   "tier_dlc1": "弱",
+   "ratings": {
+    "I": "★★",
+    "II": "✗",
+    "III": "✗",
+    "IV": "★"
+   },
+   "unlock": "通关任意结局 1 次（我方：待验证）",
+   "levels": {
+    "base": "唯一一档"
+   },
+   "effect": "应急助力刷新不花锭；似曾相识棋盒：同时部署 +1，每进新区域送一批应急干员（约 3 名）",
+   "discount": null,
+   "direct_upgrade": null,
+   "start_resources": {
+    "relics": [
+     "似曾相识棋盒"
+    ]
+   },
+   "shop_slot_change": null,
+   "support": "default",
+   "combo_order": "非职业队开法（GN-09）",
+   "opening_trio": "GN-09",
+   "hope_total": "按开法",
+   "direct_guard": null,
+   "temp_mechanic": "default；应急 / 临时干员在队时同名干员招不到",
+   "effect_hooks": [
+    {
+     "id": "GN-F-09",
+     "what": "应急助力节点 +15（刷新免费）；只打结局Ⅰ，不拿双沙盘；应急干员不叠玉米",
+     "inferred": true,
+     "cite": "手册02 L1403（w咸瑜、谷雨评论）"
+    }
+   ],
+   "evidence": "无",
+   "selection": "不选（squad_never）；用户点名时只打结局Ⅰ",
+   "cite": "rc_squads band_23；手册02 L1403、L1407"
+  },
+  "矛头": {
+   "page_name": "矛头分队",
+   "game_id": "rogue_6_band_6 / band_7（胎生）",
+   "type": "none",
+   "tier_dlc1": "最弱",
+   "ratings": {
+    "I": "★",
+    "II": "✗",
+    "III": "✗",
+    "IV": "✗"
+   },
+   "unlock": "默认开放；「胎生」N9 后升级（带时光之末）",
+   "levels": {
+    "base": "目标生命变为 1，全体攻 / 防 / 血 +15%",
+    "胎生": "另带时光之末",
+    "detect": "卡片说明含「时光之末」"
+   },
+   "effect": "初始目标生命值变为 1，所有我方单位攻击、防御、生命 +15%",
+   "discount": null,
+   "direct_upgrade": null,
+   "start_resources": {
+    "life": "=1"
+   },
+   "shop_slot_change": null,
+   "support": "default",
+   "combo_order": "非职业队开法（GN-09）",
+   "opening_trio": "GN-09",
+   "hope_total": "按开法",
+   "direct_guard": null,
+   "temp_mechanic": "default",
+   "effect_hooks": [
+    {
+     "id": "GN-F-12",
+     "what": "所有生命阈值失效：只打有把握 0 漏的图，不接扣血事件，不生吃，不跳舞"
+    }
+   ],
+   "evidence": "无",
+   "selection": "不选（squad_never）；「不同分队通关」已不是目标（USER_SQUAD_RULE）",
+   "cite": "rc_squads band_6/7；手册02 L1289、L1405"
+  }
+ },
+ "opening": {
+  "support_rank": [],
+  "support_never": [],
+  "support_exceptions": "见 policy_overrides.start.support_exceptions+ 与 squad_effects.<分队>.support",
+  "support_notes": [
+   "默认 start.support_rank（天马 ≥ 空间租赁 > 林间代步 > 调查预付款 > 未编号物 > 骏鹰），不选退行补偿 / 巢寄生 / 九头蛇。",
+   "零件箱 +2 必拿：职业队（远程 / 堡垒 / 破坏 / 突击）、开拓者、地质调查、本源研修 —— 页面上有空间租赁就不拿调查预付款 / 林间代步（GN-F-05）。踏足遍历例外：林间代步优先。"
+  ],
+  "combo": "squad_effects.<分队>.combo_order[0]（写进 policy_overrides.start.recruit_combo_by_squad）",
+  "combo_alt": "squad_effects.<分队>.combo_order[1:]（CC-GN-02）",
+  "opening_trio": "squad_effects.<分队>.opening_trio[首选组合]（写进 policy_overrides.start.opening_trio）",
+  "opening_choice": {
+   "doc": "没有直升的非职业队（开拓者 / 踏足遍历 / 地质调查 / 特勤 / 指挥 / 团结阵线 / 矛头）用这个开法；policy start.opening_choice 是 data_only，这里补一条难度 / 结局规则",
+   "rules": [
+    {
+     "if": "sandbox==2",
+     "opening": "洁开",
+     "cite": "手册02 L1530 #93"
+    },
+    {
+     "if": "target_ending=='IV' or difficulty>=10",
+     "opening": "洁开",
+     "inferred": true,
+     "cite": "手册02 L1516（望开 N10+、四结局掉价）、L1530（洁开对新手更省轴）"
+    },
+    {
+     "if": "sandbox==0",
+     "opening": "望开",
+     "cite": "#93：0 盘望开"
+    },
+    {
+     "else": "精一鹿开（我方版）",
+     "cite": "#93：综合鹿开"
+    }
+   ],
+   "trios": {
+    "洁开": [
+     {
+      "ticket": "特种",
+      "pick": "予愿安洁莉娜",
+      "hope": 6,
+      "note": "精一 S2"
+     },
+     {
+      "ticket": "辅助",
+      "pick": "深海色",
+      "hope": 0
+     },
+     {
+      "ticket": "先锋",
+      "pick": "桃金娘",
+      "hope": 0,
+      "note": "替冬时"
+     }
+    ],
+    "望开": [
+     {
+      "ticket": "特种",
+      "pick": "望",
+      "hope": 6
+     },
+     {
+      "ticket": "辅助",
+      "pick": "深海色",
+      "hope": 0
+     },
+     {
+      "ticket": "先锋",
+      "pick": "桃金娘",
+      "hope": 0
+     }
+    ],
+    "精一鹿开（我方版）": [
+     {
+      "ticket": "重装",
+      "pick": "机械师",
+      "hope": 2
+     },
+     {
+      "ticket": "医疗",
+      "pick": "褐果",
+      "hope": 0
+     },
+     {
+      "ticket": "术师",
+      "pick": "卡达",
+      "hope": 0,
+      "note": "替布丁；一层第一战避开炮手图"
+     }
+    ],
+    "低星兜底": "policy start.opening_trio.低星兜底（精一阿米娅 + 深海色 + 休谟斯，临时机械师留到二层）"
+   },
+   "never": "一局不同时出望和洁；助战只有洁值得借（AU-105）"
+  },
+  "temp_mechanic": "默认 start.temp_mechanic / R-S-16；分队覆盖见 squad_effects.*.temp_mechanic；开局已招正式机械师时见 GN-F-11",
+  "lifegame": [
+   "生命游戏顺序不因分队改变（postrun DEFAULT_LIFEGAME_PRIORITY）"
+  ],
+  "notes": [
+   "开局希望全难度都是 6（后勤 8）；N13/N15 的加价只算非初始招募。",
+   "有直升的分队，开局三人里的直升目标就是本局主 C；别把它送去先行一步（它已经精二）。"
+  ],
+  "cite": "手册02 §3–§5；POLICY R-S-08..17；rc_squads"
+ },
+ "floors": {
+  "doc": "逐层计划 = 默认策略（POLICY §2、policy_data node_value / modifiers / floor_checklists / hunt_policy / thresholds），原样沿用；fixes 是本文件新增的修正项（GN-F-xx），effect_hooks 只对对应分队生效。",
+  "1": {
+   "phase": "起步",
+   "goal": "能到尽头的前提下打满 3 战（M-03）；有第 3 个诡秘先找黄店 / 小径（M-01）；尽量不用加工品（R-F-56）；行动力 ≤2 只走向出口（R-F-11）；诡意行商必进；出层现金 ≥20",
+   "order": [
+    "能到尽头的前提下打满 3 战（M-03）",
+    "有第 3 个诡秘先找黄店 / 小径（M-01）",
+    "尽量不用加工品（R-F-56）",
+    "行动力 ≤2 只走向出口（R-F-11）",
+    "诡意行商必进",
+    "出层现金 ≥20"
+   ],
+   "node_value_overrides": {},
+   "hunt": "default（hunt_policy.1：N≤15 不追）",
+   "hunt_policy": null,
+   "exit": "default",
+   "ap_plan": "default",
+   "checklist": [
+    "打了 2–3 战",
+    "现金 ≥20",
+    "≥1 移动件",
+    "零件箱空 ≥2"
+   ],
+   "fixes": [
+    "GN-F-01",
+    "GN-F-06"
+   ],
+   "effect_hooks": {
+    "踏足遍历": "GN-F-07",
+    "后勤": "GN-F-13"
+   },
+   "rules": [
+    "GN-11",
+    "GN-13",
+    "GN-14",
+    "GN-17"
+   ],
+   "cite": "POLICY §2；policy_data node_value / modifiers / floor_checklists / hunt_policy；手册01 §5–§6"
+  },
+  "2": {
+   "phase": "找黄店",
+   "goal": "秘境行商 > 先行一步 > 据点 > 紧急 > 流窜居民 > 普通；不走不期；种子种完、玉米 ≥2、腿 ≥2 + 1 全图飞；指挥 3 级；机械师没精二就送先行一步",
+   "order": [
+    "秘境行商 > 先行一步 > 据点 > 紧急 > 流窜居民 > 普通",
+    "不走不期",
+    "种子种完、玉米 ≥2、腿 ≥2 + 1 全图飞",
+    "指挥 3 级",
+    "机械师没精二就送先行一步"
+   ],
+   "node_value_overrides": {},
+   "hunt": "default（never）",
+   "hunt_policy": null,
+   "exit": "default",
+   "ap_plan": "default",
+   "checklist": [
+    "种子种完（R-SH-12 例外）",
+    "玉米 ≥2",
+    "常规腿 ≥2 + 1 全图飞",
+    "主 C 或机械师已 / 将精二",
+    "指挥 3 级",
+    "零件箱留空",
+    "出口定好"
+   ],
+   "fixes": [],
+   "effect_hooks": {
+    "地质调查": "M-27"
+   },
+   "rules": [
+    "GN-11",
+    "GN-15"
+   ],
+   "cite": "POLICY §2；policy_data node_value / modifiers / floor_checklists / hunt_policy；手册01 §5–§6"
+  },
+  "3": {
+   "phase": "过三层 boss",
+   "goal": "狭路二档 = 树洞 > 秘境行商 > 紧急；先保证到 boss 的行动力 / 全图飞；进 boss 前精二主 C、生命 ≥8；用加工品进 boss",
+   "order": [
+    "狭路二档 = 树洞 > 秘境行商 > 紧急",
+    "先保证到 boss 的行动力 / 全图飞",
+    "进 boss 前精二主 C、生命 ≥8",
+    "用加工品进 boss"
+   ],
+   "node_value_overrides": {},
+   "hunt": "default（只铁腕迷思 + 精二主 C）",
+   "hunt_policy": null,
+   "exit": "boss",
+   "ap_plan": "default",
+   "checklist": [
+    "精二主 C",
+    "生命 ≥8",
+    "到 boss 的步数 / 大飞"
+   ],
+   "fixes": [],
+   "effect_hooks": {
+    "地质调查": "GN-F-08"
+   },
+   "rules": [
+    "GN-11",
+    "GN-15"
+   ],
+   "cite": "POLICY §2；policy_data node_value / modifiers / floor_checklists / hunt_policy；手册01 §5–§6"
+  },
+  "4": {
+   "phase": "发育",
+   "goal": "树洞 > 狭路 > 秘境行商 > 据点 > 不期 ≈ 紧急（满足不期门槛后不期优先）；倾向险路小径；不追猎",
+   "order": [
+    "树洞 > 狭路 > 秘境行商 > 据点 > 不期 ≈ 紧急（满足不期门槛后不期优先）",
+    "倾向险路小径",
+    "不追猎"
+   ],
+   "node_value_overrides": {},
+   "hunt": "never",
+   "hunt_policy": null,
+   "exit": "path_exit 优先",
+   "ap_plan": "default",
+   "checklist": [
+    "不期门槛",
+    "给五层留腿和大飞",
+    "结局Ⅲ未拿信标 → 本层找先行一步",
+    "白模鸟留着"
+   ],
+   "fixes": [],
+   "effect_hooks": {
+    "开拓者": "GN-F-10",
+    "地质调查": "GN-F-08"
+   },
+   "rules": [
+    "GN-11",
+    "GN-16"
+   ],
+   "cite": "POLICY §2；policy_data node_value / modifiers / floor_checklists / hunt_policy；手册01 §5–§6"
+  },
+  "5": {
+   "phase": "兑现",
+   "goal": "狭路 = 树洞 > 秘境行商 > 紧急 / 据点 > 不期；boss 前留 2 行动力（结局Ⅱ留 3 + 全图飞）；估价 >300 开始卖",
+   "order": [
+    "狭路 = 树洞 > 秘境行商 > 紧急 / 据点 > 不期",
+    "boss 前留 2 行动力（结局Ⅱ留 3 + 全图飞）",
+    "估价 >300 开始卖"
+   ],
+   "node_value_overrides": {},
+   "hunt": "default",
+   "hunt_policy": null,
+   "exit": "boss",
+   "ap_plan": "default",
+   "checklist": [
+    "结局需要的行动力 / 大飞",
+    "会漏怪的结局前卖恋心草",
+    "坎诺特特快和轮子留给六层"
+   ],
+   "fixes": [],
+   "effect_hooks": {
+    "地质调查": "GN-F-08"
+   },
+   "rules": [
+    "GN-11"
+   ],
+   "cite": "POLICY §2；policy_data node_value / modifiers / floor_checklists / hunt_policy；手册01 §5–§6"
+  },
+  "6": {
+   "phase": "收尾",
+   "goal": "先抢商店（清店）再走不期；最后一点行动力不进商店",
+   "order": [
+    "先抢商店（清店）再走不期",
+    "最后一点行动力不进商店"
+   ],
+   "node_value_overrides": {},
+   "hunt": "default",
+   "hunt_policy": null,
+   "exit": "boss",
+   "ap_plan": "default",
+   "checklist": [],
+   "fixes": [],
+   "effect_hooks": {},
+   "rules": [
+    "GN-11"
+   ],
+   "cite": "POLICY §2；policy_data node_value / modifiers / floor_checklists / hunt_policy；手册01 §5–§6"
+  }
+ },
+ "fixes": [
+  {
+   "id": "GN-F-01",
+   "floor": 1,
+   "gap": "打 / 跳判断不看我方人数（实战6：3 人、18 费开局第一战进灌水贤者，被炮手打光）",
+   "change": "team_size<=3 and not has_e2_carry → 一层第一战把炮手图（灌水贤者）当「跳」，有别的路就绕；必须打时先放草丛格",
+   "status": "needs code（battle_fight_skip.1 加条件）",
+   "cite": "decisions §5 第 6 局教训 1、4；LIVE_RUN_GAPS"
+  },
+  {
+   "id": "GN-F-02",
+   "floor": 0,
+   "gap": "直升保护只有软规则「core first」（R-S-13）",
+   "change": "GN-06 变硬规则：直升目标招到之前不招任何本家 4★+",
+   "status": "needs code（policy_opening 招募顺序）",
+   "cite": "rc_squads limited_direct_upgrade limit=1；手册03 §4.2"
+  },
+  {
+   "id": "GN-F-03",
+   "floor": 0,
+   "gap": "组合缺失时代码只有 堡垒→重装 / 远程→狙击 / 破坏→术师 三条兜底（COMBO_CORE_CLASS_DEFAULT），没有突击 / 高台 / 地面 / 本源 / 后勤",
+   "change": "按 squad_effects.*.combo_order 逐个找；policy start.recruit_combo_by_squad 只给第一项",
+   "status": "data_only → 合并到 start.recruit_combo_by_squad / combo_core_class",
+   "cite": "bfpilot/policy_opening.py L59–L60；LIVE_RUN_GAPS #6"
+  },
+  {
+   "id": "GN-F-04",
+   "floor": 0,
+   "gap": "希望价只建了一套 hope.class_squad_discount",
+   "change": "按 hope_model.squad_types 分职业队 / 突破队 / 本源 / 无折扣；堡垒、地面的机械师 0 希望；后勤开局 +2",
+   "status": "data_only",
+   "cite": "rc_squads band_8–14"
+  },
+  {
+   "id": "GN-F-05",
+   "floor": 0,
+   "gap": "「零件箱 +2 必拿」只有排序没有硬约束（实战6 拿了调查预付款）",
+   "change": "职业队 / 开拓者 / 地质 / 本源：页面上有空间租赁就必拿（有天马时天马同档）",
+   "status": "data_only → start.support_exceptions",
+   "cite": "手册02 L1483；decisions §5 第 6 局"
+  },
+  {
+   "id": "GN-F-06",
+   "floor": 1,
+   "gap": "职业队的诡意行商第二券位和进阶 / 典训位改出协议（双职业）券，一层没有新典训",
+   "change": "职业队一层绿店：协议券当本家券看（约 5 锭，待验证），希望够招本家六星时买；不期待一层买到典训",
+   "status": "data_only",
+   "cite": "rc_squads change_shop_slot_pool；手册01 L816；白甘886 单帧 5 锭"
+  },
+  {
+   "id": "GN-F-07",
+   "floor": 1,
+   "gap": "踏足遍历的全揭露给锭和 R-F-56「一层尽量不用加工品」冲突",
+   "change": "踏足遍历：一层用 1 件一次性加工品能把全部节点揭露时就用",
+   "status": "data_only",
+   "cite": "手册02 L1359"
+  },
+  {
+   "id": "GN-F-08",
+   "floor": 3,
+   "gap": "地质调查三层起作战加分没写（M-27 只管二层）",
+   "change": "地质调查：floor>=3 时 battle / emergency / settlement +10（推断）",
+   "status": "data_only",
+   "cite": "翎樱、金乌节点档（手册02 L1370）"
+  },
+  {
+   "id": "GN-F-09",
+   "floor": 0,
+   "gap": "团结阵线：应急助力刷新免费、同名干员限制没写",
+   "change": "团结阵线：emergency_aid +15；招募前查同名临时干员",
+   "status": "data_only（且团结阵线在 squad_never 里）",
+   "cite": "手册02 L1403"
+  },
+  {
+   "id": "GN-F-10",
+   "floor": 0,
+   "gap": "开拓者「每层末留空 ≥2 / 3 / 4」要保证执行",
+   "change": "开拓者：每层出口前检查 box_free（policy thresholds 已有这三个值）",
+   "status": "live（键已存在）",
+   "cite": "手册02 L1351"
+  },
+  {
+   "id": "GN-F-11",
+   "floor": 1,
+   "gap": "开局已招正式机械师时会不会再送临时机械师、是否冲突（Q-05）",
+   "change": "开局后记录零件 / 支援栏里有没有临时机械师；有就一层第一战用掉（它不能帮正式机械师，也不占人）并写进复盘",
+   "status": "待验证（推断）",
+   "cite": "POLICY R-S-17 / Q-05"
+  },
+  {
+   "id": "GN-F-12",
+   "floor": 0,
+   "gap": "指挥 / 矛头的生命阈值",
+   "change": "指挥：阈值不放宽；矛头：所有生命阈值失效（只在用户点名时会遇到）",
+   "status": "data_only",
+   "cite": "手册02 L1288–L1289"
+  },
+  {
+   "id": "GN-F-13",
+   "floor": 1,
+   "gap": "后勤开局多 20 锭的一层预算没写",
+   "change": "后勤：一层诡意行商预算 = 现金 − 20",
+   "status": "data_only",
+   "cite": "blackflow.md §6；沧溟 BV1axap6iEU8"
+  }
+ ],
+ "node_value_modifiers+": [
+  {
+   "id": "M-GN-01",
+   "if": "'地质调查' in squad and floor>=3",
+   "node": [
+    "emergency",
+    "settlement"
+   ],
+   "add": 10,
+   "inferred": true,
+   "note": "笔记叠层后作战多掉藏（GN-F-08）",
+   "cite": "翎樱 BV1HzbX6tEfR、金乌 BV1Aj3y68EV8；手册02 L1370"
+  },
+  {
+   "id": "M-GN-02",
+   "if": "'团结阵线' in squad",
+   "node": "emergency_aid",
+   "add": 15,
+   "inferred": true,
+   "note": "应急助力刷新免费（GN-F-09）",
+   "cite": "rc_squads band_23；手册02 L1403"
+  }
+ ],
+ "policy_overrides": {
+  "start.recruit_combo_by_squad": {
+   "远程战术": "稳扎稳打",
+   "堡垒战术": "坚不可摧",
+   "破坏战术": "灵活部署",
+   "突击战术": "取长补短",
+   "高台突破": "坚不可摧",
+   "地面突破": "坚不可摧",
+   "本源研修": "取长补短",
+   "后勤": "坚不可摧"
+  },
+  "start.opening_trio": {
+   "远程战术": [
+    {
+     "ticket": "狙击",
+     "pick": "维什戴尔",
+     "hope": 4,
+     "note": "首招直升精二 Lv90，S3"
+    },
+    {
+     "ticket": "重装",
+     "pick": [
+      "机械师",
+      "古米"
+     ],
+     "hope": 2,
+     "note": "没有招募精通（页面没有机械师）→ 古米替机械师（0 希望；抓位总表 L155-156，opening_squad_recruit int 2026-11-11）"
+    },
+    {
+     "ticket": "术师",
+     "pick": [
+      "阿米娅",
+      "卡达"
+     ],
+     "hope": 0,
+     "note": "用户 2026-11-11「用阿米娅」：阿米娅优先（0 希望；第 5、7 局两次通关结局Ⅰ都是她），页面没有阿米娅就招卡达"
+    }
+   ],
+   "堡垒战术": [
+    {
+     "ticket": "重装",
+     "pick": "机械师",
+     "hope": 0,
+     "note": "第一个招 → 吃直升 = 精二机械师（结构性原理）"
+    },
+    {
+     "ticket": "医疗",
+     "pick": "凯尔希·思衡托",
+     "hope": 6,
+     "note": "精一就强；N13/N15 加价不算开局"
+    },
+    {
+     "ticket": "术师",
+     "pick": "卡达",
+     "hope": 0
+    }
+   ],
+   "破坏战术": [
+    {
+     "ticket": "特种",
+     "pick": "予愿安洁莉娜",
+     "hope": 4,
+     "note": "直升精二；不和望同出"
+    },
+    {
+     "ticket": "辅助",
+     "pick": "深海色",
+     "hope": 0
+    },
+    {
+     "ticket": "先锋",
+     "pick": "桃金娘",
+     "hope": 0
+    }
+   ],
+   "突击战术": [
+    {
+     "ticket": "近卫",
+     "pick": "赤刃明霄陈",
+     "hope": 4,
+     "note": "直升精二"
+    },
+    {
+     "ticket": "辅助",
+     "pick": "深海色",
+     "hope": 0
+    },
+    {
+     "ticket": "医疗",
+     "pick": "褐果",
+     "hope": 0
+    }
+   ],
+   "高台突破": [
+    {
+     "ticket": "重装",
+     "pick": "机械师",
+     "hope": 2
+    },
+    {
+     "ticket": "医疗",
+     "pick": "凯尔希·思衡托",
+     "hope": 4,
+     "note": "精一"
+    },
+    {
+     "ticket": "术师",
+     "pick": "卡达",
+     "hope": 0
+    }
+   ],
+   "地面突破": [
+    {
+     "ticket": "重装",
+     "pick": "机械师",
+     "hope": 0,
+     "note": "6 − 4 − 2 = 0，精一（推断，参照堡垒实测 0）"
+    },
+    {
+     "ticket": "医疗",
+     "pick": "凯尔希·思衡托",
+     "hope": 6,
+     "note": "医疗不打折"
+    },
+    {
+     "ticket": "术师",
+     "pick": "卡达",
+     "hope": 0
+    }
+   ],
+   "本源研修": [
+    {
+     "ticket": "辅助",
+     "pick": "酒神",
+     "hope": 4,
+     "note": "按巫役打折（以招募页为准）；进阶 1 → 精二共 5"
+    },
+    {
+     "ticket": "近卫",
+     "pick": "罗小黑",
+     "hope": 0
+    },
+    {
+     "ticket": "医疗",
+     "pick": "褐果",
+     "hope": 0
+    }
+   ],
+   "后勤": [
+    {
+     "ticket": "重装",
+     "pick": "机械师",
+     "hope": 2
+    },
+    {
+     "ticket": "医疗",
+     "pick": "凯尔希·思衡托",
+     "hope": 6
+    },
+    {
+     "ticket": "术师",
+     "pick": "卡达",
+     "hope": 0
+    }
+   ]
+  },
+  "start.combo_core_class": {
+   "破坏战术": "特种",
+   "突击战术": "近卫",
+   "高台突破": "医疗",
+   "地面突破": "重装",
+   "本源研修": "辅助",
+   "后勤": "医疗"
+  },
+  "start.support_exceptions+": [
+   {
+    "if": "squad in ['远程战术','堡垒战术','破坏战术','突击战术','开拓者','地质调查','本源研修']",
+    "prefer": "空间租赁",
+    "note": "零件箱 +2 必拿；有襁褓天马时天马同档（GN-F-05）",
+    "cite": "手册02 L1483"
+   }
+  ],
+  "start.opening_trio.精一鹿开": [
+   {
+    "ticket": "重装",
+    "pick": "机械师",
+    "hope": 2
+   },
+   {
+    "ticket": "医疗",
+    "pick": "褐果",
+    "hope": 0
+   },
+   {
+    "ticket": "术师",
+    "pick": "卡达",
+    "hope": 0,
+    "note": "以当前玩家实际练度为准"
+   }
+  ],
+  "start.opening_trio.洁开": [
+   {
+    "ticket": "特种",
+    "pick": "予愿安洁莉娜",
+    "hope": 6,
+    "note": "精一 S2"
+   },
+   {
+    "ticket": "辅助",
+    "pick": "深海色",
+    "hope": 0
+   },
+   {
+    "ticket": "先锋",
+    "pick": "桃金娘",
+    "hope": 0,
+    "note": "替冬时"
+   }
+  ],
+  "start.opening_choice": {
+   "doc": "没有直升的非职业队（开拓者 / 踏足遍历 / 地质调查 / 特勤 / 指挥 / 团结阵线 / 矛头）用这个开法；policy start.opening_choice 是 data_only，这里补一条难度 / 结局规则",
+   "rules": [
+    {
+     "if": "sandbox==2",
+     "opening": "洁开",
+     "cite": "手册02 L1530 #93"
+    },
+    {
+     "if": "target_ending=='IV' or difficulty>=10",
+     "opening": "洁开",
+     "inferred": true,
+     "cite": "手册02 L1516（望开 N10+、四结局掉价）、L1530（洁开对新手更省轴）"
+    },
+    {
+     "if": "sandbox==0",
+     "opening": "望开",
+     "cite": "#93：0 盘望开"
+    },
+    {
+     "else": "精一鹿开（我方版）",
+     "cite": "#93：综合鹿开"
+    }
+   ],
+   "never": "一局不同时出望和洁；助战只有洁值得借（AU-105）"
+  }
+ },
+ "vars": {
+  "squad_level": null,
+  "direct_target_done": false,
+  "team_size": null
+ },
+ "vars_doc": {
+  "squad_level": "选分队页卡片说明对应的档位（base / upgraded），见 squad_effects.*.levels.detect",
+  "direct_target_done": "职业队的首招直升已经用掉（第一个本家 4★+ 已招）",
+  "team_size": "当前编队可上场人数（不含临时 / 应急干员）",
+  "owns(x)": "我方 roster 有 x（data/accounts/current/roster.json，2026-11-09 OperBox 扫描，scan_complete=true）；无记录 ≠ 一定没有（AGENTS.md），以招募页为准"
+ },
+ "shops": {
+  "buy_priority_by_floor": "default",
+  "sell_rules": [
+   "非多边贸易：「同店卖 3 件 +8」不适用，不为凑 3 件买卖。"
+  ],
+  "refresh": "default（R-SH-13）",
+  "special": []
+ },
+ "events": {
+  "see": "默认 events",
+  "summary": "非 T0 分队不改事件选项"
+ },
+ "ops": {
+  "pick_overrides": {},
+  "promotion": [
+   "有直升的分队：直升目标就是主 C；三层 boss 前精二主 C 的硬规则对没有直升的分队最要紧（二层先行一步送人）。"
+  ],
+  "skills": "H-12"
+ },
+ "items_relics": {
+  "must": [],
+  "avoid": [],
+  "notes": [
+   "默认 relic_tiers / relic_by_ending。"
+  ]
+ },
+ "ending": {
+  "targets": "按 squad_effects.*.ratings；结局Ⅳ不用职业队（#87）",
+  "boss_prep": "default（endings / formation_templates）",
+  "plans": "每结局打法：squad_selection.json ending_plans；完整版 pilot_specs_pending/endings_squads.json / .md（2026-11-11）"
+ },
+ "rules": [
+  {
+   "id": "GN-01",
+   "phase": "全程",
+   "when": "分队确认后",
+   "condition": "not ('文明开化' in squad) and not ('多边贸易' in squad and lifegame_fin)",
+   "action": "用本文件：逐层、商店、事件全走默认；只按 squad_effects 区分开局和 effect_hooks；_draft_non_t0 草稿只当笔记。",
+   "priority": 1,
+   "cite": "USER_SQUAD_RULE.md 11-10 19:45",
+   "status": "data_only（overlay.activate_if）"
+  },
+  {
+   "id": "GN-02",
+   "phase": "选队",
+   "when": "选分队页",
+   "condition": null,
+   "action": "按 squad_effects.*.levels.detect 读卡片说明，定档位，写进开局报告。",
+   "priority": 2,
+   "cite": "rc_squads 各档 usage 文本",
+   "status": "needs code（CC-GN-06）"
+  },
+  {
+   "id": "GN-03",
+   "phase": "开局",
+   "when": "选择支援页",
+   "condition": null,
+   "action": "squad_effects.*.support；职业队 / 开拓者 / 地质 / 本源有空间租赁就必拿；踏足遍历林间代步优先、不选骏鹰；其余默认排序。",
+   "priority": 1,
+   "cite": "手册02 L1476–L1486；POLICY R-S-08/09/10",
+   "status": "live after overlay（start.support_exceptions+）"
+  },
+  {
+   "id": "GN-04",
+   "phase": "开局",
+   "when": "开局招募",
+   "condition": null,
+   "action": "模板里的人按 roster_substitutions 换（布丁→卡达、苏苏洛→褐果、冬时→桃金娘、波登可→梅等）；用卡达时一层第一战避开炮手图。",
+   "priority": 1,
+   "cite": "roster.json（2026-11-09）；policy start.opening_trio.never_in_opening",
+   "status": "live after overlay（start.opening_trio）"
+  },
+  {
+   "id": "GN-05",
+   "phase": "开局",
+   "when": "选择招募组合",
+   "condition": null,
+   "action": "squad_effects.*.combo_order 第一个在页面上的；都没有 → 含本分队打折职业且含重装的组合 → R-S-12 顺序。",
+   "priority": 1,
+   "cite": "GN-F-03；LIVE_RUN_GAPS #6",
+   "status": "live after overlay（recruit_combo_by_squad / combo_core_class）；其余 combo_order needs code（CC-GN-02）"
+  },
+  {
+   "id": "GN-06",
+   "phase": "开局",
+   "when": "初始招募",
+   "condition": "squad_effects[squad].direct_upgrade and not direct_target_done",
+   "action": "先招直升目标（target_order 里第一个能招的）；之前不招任何本家 4★+（含 0 希望四星）。",
+   "priority": 1,
+   "cite": "rc_squads limit=1；手册03 §4.2；实战4/5",
+   "status": "needs code（CC-GN-01）"
+  },
+  {
+   "id": "GN-07",
+   "phase": "开局",
+   "when": "算希望",
+   "condition": null,
+   "action": "按 hope_model（职业队 −2/−1 + 首招直升；突破队只减招募；本源按子职业 −2/−2；后勤 +2；堡垒 / 地面机械师 0）；以招募页显示为准。",
+   "priority": 2,
+   "cite": "hope_model；C-06",
+   "status": "data_only（hope_model）；needs code（CC-GN-03）"
+  },
+  {
+   "id": "GN-08",
+   "phase": "开局",
+   "when": "开局第三人",
+   "condition": null,
+   "action": "剩余希望 ≥6 且第三张券有天猫 / 洁 / 酒神 → 招；否则 0 希望四星；没有直升时不招精一维什戴尔 / 圣聆初雪 / 可露希尔。",
+   "priority": 2,
+   "cite": "手册02 §5.1 规则 2、4；实战3、实战6",
+   "status": "live（policy_opening INITIAL_STRONG / R-R-01）+ data_only"
+  },
+  {
+   "id": "GN-09",
+   "phase": "开局",
+   "when": "没有直升的非职业队选开法",
+   "condition": "squad_effects[squad].direct_upgrade is None",
+   "action": "opening.opening_choice_non_class：双沙盘或结局Ⅳ或 N≥10 → 洁开；0 沙盘 → 望开；其余我方版鹿开；不同时出望和洁。",
+   "priority": 2,
+   "cite": "手册02 L1530 #93、L1516（推断合并）",
+   "status": "data_only（start.opening_choice，CC-GN-02）"
+  },
+  {
+   "id": "GN-10",
+   "phase": "开局",
+   "when": "临时机械师",
+   "condition": null,
+   "action": "squad_effects.*.temp_mechanic，没写就 R-S-16；开局已招正式机械师 → GN-F-11。",
+   "priority": 2,
+   "cite": "POLICY R-S-16/17",
+   "status": "live（start.temp_mechanic）；Q-05 needs code（CC-GN-07）"
+  },
+  {
+   "id": "GN-11",
+   "phase": "全程",
+   "when": "每层",
+   "condition": null,
+   "action": "按默认逐层计划（floors.*.plan）+ fixes + 本分队的 effect_hooks；不另加分队专属打法。",
+   "priority": 1,
+   "cite": "USER_SQUAD_RULE.md；POLICY §2–§7",
+   "status": "live（默认策略）"
+  },
+  {
+   "id": "GN-12",
+   "phase": "一层",
+   "when": "职业队进诡意行商",
+   "condition": "squad in ['远程战术','堡垒战术','破坏战术','突击战术']",
+   "action": "第二券位是协议券、一层没有新典训：希望够招本家六星时买协议券（GN-F-06）。",
+   "priority": 3,
+   "cite": "rc_squads change_shop_slot_pool；手册01 L816",
+   "status": "data_only"
+  },
+  {
+   "id": "GN-13",
+   "phase": "一层",
+   "when": "选作战",
+   "condition": "floor==1 and team_size<=3 and not has_e2_carry",
+   "action": "team_size<=3 and not has_e2_carry → 第一战不进炮手图（灌水贤者），必须打时先放草丛格（GN-F-01）。",
+   "priority": 1,
+   "cite": "decisions §5 第 6 局",
+   "status": "needs code（CC-GN-05）"
+  },
+  {
+   "id": "GN-14",
+   "phase": "一层",
+   "when": "踏足遍历",
+   "condition": "'踏足遍历' in squad",
+   "action": "一层能一件一次性加工品点亮全图就用；雾滚草必拿；不选骏鹰。",
+   "priority": 2,
+   "cite": "手册02 L1359–L1361",
+   "status": "needs code（CC-GN-08）"
+  },
+  {
+   "id": "GN-15",
+   "phase": "二～五层",
+   "when": "地质调查",
+   "condition": "'地质调查' in squad",
+   "action": "空间租赁必拿；临时机械师第一战用掉（洁开除外）；二层 M-27；三层起作战类 +10（推断）。",
+   "priority": 3,
+   "cite": "手册02 L1368–L1371",
+   "status": "live（M-27）+ overlay（M-GN-01）"
+  },
+  {
+   "id": "GN-16",
+   "phase": "全程",
+   "when": "开拓者",
+   "condition": "'开拓者' in squad",
+   "action": "空间租赁必拿；每层末零件箱空 ≥2（运人 3、运机械师 4）；睑板档旅行绒长期持有。",
+   "priority": 2,
+   "cite": "手册02 L1351",
+   "status": "live（thresholds.box_free_*）"
+  },
+  {
+   "id": "GN-17",
+   "phase": "一层",
+   "when": "后勤",
+   "condition": "'后勤' in squad",
+   "action": "坚不可摧双六星（机械师 2 + 天猫 6 + 卡达）；一层预算 = 现金 − 20；卵生档先卖枯苔藓球腾格。",
+   "priority": 2,
+   "cite": "手册02 L1397、L1523",
+   "status": "data_only"
+  },
+  {
+   "id": "GN-18",
+   "phase": "选队",
+   "when": "用户点名了默认不选的分队",
+   "condition": "squad in ['团结阵线','矛头','特勤(未升级)','指挥']",
+   "action": "这些分队默认不选（squad_selection）；用户点名时：团结只打Ⅰ、应急助力 +15；矛头所有生命阈值失效；特勤开局不花 6 希望在精一维什戴尔上；指挥阈值不放宽。",
+   "priority": 1,
+   "cite": "POLICY R-S-06；squad_never；实战1–3",
+   "status": "data_only"
+  }
+ ],
+ "code_changes": [
+  {
+   "id": "CC-GN-01",
+   "title": "直升保护",
+   "where": "bfpilot/policy_opening.py（初始招募顺序）+ policy_ops.score_recruit",
+   "what": "有直升的分队：直升目标没招前，本家 4★+ 一律不招（含 0 希望四星）；直升目标 = squad_effects.<squad>.direct_upgrade.target_order 里第一个出现的",
+   "serves": [
+    "GN-06"
+   ],
+   "tests": "堡垒：页面先出深海色再出机械师 → 先招机械师；远程：阿米娅医疗身份排在维什戴尔后"
+  },
+  {
+   "id": "CC-GN-02",
+   "title": "组合兜底按 combo_order",
+   "where": "bfpilot/policy_opening.py choose_combo",
+   "what": "想要的组合不在页面上时依次试 squad_effects.<squad>.combo_order，再走 combo_core_class，再走 R-S-12；非职业队按 start.opening_choice 选开法",
+   "serves": [
+    "GN-05",
+    "GN-09"
+   ],
+   "tests": "堡垒页面只有 取长补短 / 稳扎稳打 → 取长补短"
+  },
+  {
+   "id": "CC-GN-03",
+   "title": "按分队类型算希望价",
+   "where": "bfpilot/policy_ops.py（hope 价格）",
+   "what": "hope_model.squad_types：职业队 −2/−1 + 首招直升；突破队只减招募；本源按子职业 −2/−2；后勤 +2；堡垒 / 地面机械师 0；以招募页显示为准",
+   "serves": [
+    "GN-07"
+   ],
+   "tests": "高台：天猫 4；地面：机械师 0；本源：酒神 4（若巫役）"
+  },
+  {
+   "id": "CC-GN-04",
+   "title": "零件箱 +2 必拿",
+   "where": "policy_ops.choose_card（支援）",
+   "what": "start.support_exceptions+ 的条件成立且页面有空间租赁 → 选它",
+   "serves": [
+    "GN-03"
+   ],
+   "tests": "第 6 局支援页（调查预付款 / 林间代步 / 空间租赁）→ 空间租赁"
+  },
+  {
+   "id": "CC-GN-05",
+   "title": "一层打 / 跳看人数",
+   "where": "battle_fight_skip.1 条件求值（policy_nodes）",
+   "what": "team_size<=3 and not has_e2_carry → 灌水贤者类炮手图判「跳」",
+   "serves": [
+    "GN-13"
+   ],
+   "tests": "第 6 局一层地图：灌水贤者旁有别的作战 → 绕开"
+  },
+  {
+   "id": "CC-GN-06",
+   "title": "读卡片说明定升级档",
+   "where": "policy_ops.choose_card（分队步骤）",
+   "what": "按 squad_effects.<squad>.levels.detect 匹配卡片说明，写 flags.squad_level（与多边 CC-MB-01、文明 CC-02 同一处）",
+   "serves": [
+    "GN-02"
+   ],
+   "tests": "后勤卵生 / 指挥分裂 / 开拓者睑板 卡片文字"
+  },
+  {
+   "id": "CC-GN-07",
+   "title": "临时机械师记录（Q-05）",
+   "where": "bfpilot/policy_opening.py（进入探索后）",
+   "what": "开局已招正式机械师时，读支援 / 零件栏有没有临时机械师；有就记 flags 并按 GN-F-11 一层第一战用掉",
+   "serves": [
+    "GN-10"
+   ],
+   "tests": "远程开局录像帧"
+  },
+  {
+   "id": "CC-GN-08",
+   "title": "踏足一层全揭露",
+   "where": "bfpilot/route.py",
+   "what": "踏足遍历：一层能用 1 件一次性加工品把剩余节点全揭露时，允许用（覆盖 R-F-56）",
+   "serves": [
+    "GN-14"
+   ],
+   "tests": "一层地图剩 2 个未揭露节点 + 假肢"
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "GN-C01",
+   "topic": "草稿里的分队专属打法",
+   "primary": "specs/_draft_non_t0/ 各分队草稿（逐层专属节点分、商店规则等）",
+   "others": "用户规则：非 T0 只用一份通用策略",
+   "adopted": "只保留由分队效果直接推出的参数（effect_hooks），其余不用"
+  },
+  {
+   "id": "GN-C02",
+   "topic": "鹿开第三人",
+   "primary": "手册 / policy：精一鹿开 = 机械师 + 布丁 + 褐果，不带卡达",
+   "others": "我方 roster 没有布丁",
+   "adopted": "用卡达，一层第一战避开炮手图（GN-04、GN-F-01）"
+  },
+  {
+   "id": "GN-C03",
+   "topic": "非职业队开法",
+   "primary": "#93：0 盘望开、2 盘洁开、综合鹿开",
+   "others": "手册 L1516：望开 N10+、四结局掉价",
+   "adopted": "结局Ⅳ或 N≥10 → 洁开（推断，GN-09）"
+  },
+  {
+   "id": "GN-C04",
+   "topic": "堡垒 + 稳扎稳打 + 维什戴尔",
+   "primary": "自在道爷（D0、N15、机械师练满）推荐过",
+   "others": "实战6 一层就输；维什戴尔非本家只有精一",
+   "adopted": "堡垒不开精一维什戴尔；稳扎稳打时第三人用 0 希望狙击、留希望"
+  },
+  {
+   "id": "GN-C05",
+   "topic": "堡垒直升给谁",
+   "primary": "芝士卷：直升留给机械师 / 灵知，酒神精一就够",
+   "others": "游戏自动给第一个本家招募（猫柳酒神开局直接精二）",
+   "adopted": "由招募顺序决定：坚不可摧先招机械师；取长补短时直升给酒神"
+  },
+  {
+   "id": "GN-C06",
+   "topic": "破坏 / 突击模板人",
+   "primary": "霍尔海雅（猫猫术）/ 克莱门莎（玄鲸语等）",
+   "others": "以当前玩家实际练度为准",
+   "adopted": "按 six_star_tiers_dlc1 取我方最高的本家六星（洁 / 火陈），推断"
+  },
+  {
+   "id": "GN-C07",
+   "topic": "踏足一层用加工品",
+   "primary": "幻天冥：一个假肢点亮全图拿 15",
+   "others": "R-F-56：一层尽量不用加工品",
+   "adopted": "踏足遍历例外（GN-F-07）"
+  },
+  {
+   "id": "GN-C08",
+   "topic": "后勤一层花钱",
+   "primary": "blackflow.md：开局钱直接买玉米 / 种子",
+   "others": "阿泽：一层不花钱",
+   "adopted": "只花超过 20 的部分（GN-F-13）"
+  },
+  {
+   "id": "GN-C09",
+   "topic": "地质临时机械师",
+   "primary": "金乌：第一战用掉",
+   "others": "R-S-16：洁开留到二层",
+   "adopted": "第一战用掉，洁开时留二层"
+  },
+  {
+   "id": "GN-C10",
+   "topic": "本源抓不抓机械师",
+   "primary": "糖该 D0：不抓，用琳琅诗怀雅替代",
+   "others": "默认：机械师第一",
+   "adopted": "我方没有琳琅诗怀雅 → 默认"
+  },
+  {
+   "id": "GN-C11",
+   "topic": "机械师精英化",
+   "primary": "手册 / POLICY：精一 Lv74（未精二 → 特勤未升级）",
+   "others": "roster.json：精二 Lv74",
+   "adopted": "待用户确认；影响特勤是否升级、机械师精二需不需要通关"
+  },
+  {
+   "id": "GN-C12",
+   "topic": "堡垒重辅开局",
+   "primary": "03_抓位与养成 L409 §9（芝士卷 BV17aK166Euy）：酒神精一招、不吃直升（留给灵知），再罗小黑 + 临时机械师，之后精一银灰",
+   "others": "squad_effects.堡垒战术.opening_trio.取长补短[0]：酒神 4 希望第一个本家 → 直升精二；direct_upgrade.target_order [机械师, 酒神, 灵知]",
+   "adopted": "不改：取长补短本来就是最后选项，坚不可摧先招机械师吃直升（GN-C05）"
+  },
+  {
+   "id": "GN-C13",
+   "topic": "后勤开局借助战天猫",
+   "primary": "03_抓位与养成 L410 §9：机械师 + 助战借满潜天猫 + 任意术师；+2 希望可出两个六星",
+   "others": "start.opening_choice.support_borrow「助战只有洁值得借来当开局」（AU-105）；squad_effects.后勤 自己招天猫 6 希望",
+   "adopted": "保持现状（后勤不是默认分队，只在用户点名时用）"
+  },
+  {
+   "id": "GN-C14",
+   "topic": "临时机械师（后备精通）用掉的时机",
+   "primary": "现表：一、二层用掉（取长补短 / 灵活部署第一战用掉；望开 / 洁开留到二层、别留过二层；N1 低藏速通例外 start.temp_mechanic）",
+   "others": "克林霉喵 BV1FbKP6aEdn #7 / 冲突1「留到难关」；猫柳KEE BV1GQK66HEaA #2「堡垒酒神开卸下、留到结局」",
+   "adopted": "不改：机械师在支援位时重装券招不到正式机械师 → 早用的理由更硬（opening_squad_recruit chunk 2）"
+  },
+  {
+   "id": "GN-C15",
+   "topic": "堡垒 取长补短：首招直升给谁",
+   "primary": "squad_effects.堡垒战术.opening_trio.取长补短[0]：酒神第一个本家 → 直升精二",
+   "others": "五十块芝士卷 BV17aK166Euy #2（热评 174 赞）：酒神精一就强，直升如果能保留就留给灵知 / 机械师；猫柳 BV1GQK66HEaA：首招直升能否保留未验证",
+   "adopted": "不改（GN-C12）；招募页若出现「保留直升」类选择 → pilot 不认识这个选项 → 停下问（H-07）；见 unknowns"
+  },
+  {
+   "id": "GN-C16",
+   "topic": "手册02§2.4 各分队非 T0 打法",
+   "primary": "用户 11-10 19:45：非 T0 分队只用一份通用策略",
+   "others": "手册02§2.4 L119-171 逐分队打法",
+   "adopted": "用户规则胜，不逐分队实现（route_nodes C-RN-03）"
+  }
+ ],
+ "unknowns": [
+  "Q-05：开局已招正式机械师时还送不送临时机械师。",
+  "协议招募券价格（单帧 5 锭）。",
+  "职业队首招直升能不能拒绝 / 保留（猫柳酒神开局直接精二 → 似乎不能）。",
+  "选分队页卡片说明是否显示升级档的完整效果（GN-02 依赖它判断生命游戏档位）。",
+  "高台 / 地面 / 破坏 / 突击 / 踏足 / 团结 是否已解锁（踏足、团结要通关过结局：Q-01）。",
+  "突破队、本源的实际希望价（推断值，以招募页为准）。",
+  "以当前玩家实际练度为准",
+  "首招直升能不能保留到后面的招募（芝士卷 BV17aK166Euy / 猫柳 BV1GQK66HEaA）：没录过这种页面；出现时停下问用户（GN-C15）。"
+ ],
+ "sources": [
+  {
+   "id": "rc_squads",
+   "up": "游戏数据",
+   "title": "blackflow.db rc_squads（band_1–27 buffs_json）/ rc_difficulties",
+   "files": [
+    "blackflow/blackflow.db"
+   ],
+   "role": "primary（分队效果、开局资源）"
+  },
+  {
+   "id": "manual02",
+   "up": "—",
+   "title": "融合总手册 02 分队与开局 §2–§7",
+   "files": [
+    "knowledge/黑流树海_融合总手册.md（L1219–L1720）"
+   ],
+   "role": "rulings"
+  },
+  {
+   "id": "decisions5",
+   "up": "我方实战",
+   "title": "blackflow_decisions.md §5 第 1–6 局",
+   "files": [
+    "knowledge/blackflow_decisions.md（L696–L827）"
+   ],
+   "role": "evidence"
+  },
+  {
+   "id": "roster",
+   "up": "我方账号",
+   "title": "roster.json（2026-11-09 OperBox）",
+   "files": [
+    "data/accounts/current/roster.json"
+   ],
+   "role": "account"
+  },
+  {
+   "id": "policy",
+   "up": "pilot",
+   "title": "POLICY.md / policy_data.json（默认策略，只读）",
+   "files": [
+    "blackflow/pilot/POLICY.md",
+    "blackflow/pilot/policy_data.json"
+   ],
+   "role": "default"
+  },
+  {
+   "id": "drafts",
+   "up": "pilot",
+   "title": "非 T0 分队草稿（只当笔记）",
+   "files": [
+    "blackflow/pilot/specs/_draft_non_t0/"
+   ],
+   "role": "notes"
+  }
+ ]
+}

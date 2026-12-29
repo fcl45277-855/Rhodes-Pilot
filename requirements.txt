@@ -1,0 +1,4 @@
+maafw==5.14.3
+numpy>=1.26
+Pillow>=11,<14
+opencv-python-headless>=4.9

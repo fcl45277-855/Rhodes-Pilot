@@ -1,0 +1,241 @@
+{
+ "_meta": {
+  "area": "vod_learning",
+  "added": "2026-11-13 20:30",
+  "covers": {
+   "VOD-HX-EC-03": "成长自然物时作战加分 = 47_macro_plan macro_plan.goods_parts (恋心草 / 霜晶树 / 血蕈 每战估价) + MB2-122 / MR-070 持有时作战不扣分",
+   "VOD-HX-WL-01": "四五层误入奇境 = 95 user_wonderland + 95b +25 + 89g VOD-MG-EV-01 (生命 ≤7 不进)",
+   "VOD-HX-FS-01": "先行一步 机械师 > 有主C时其他精一六星 = policy_ops.forward_step_option (92 USER-FS-MECH) + 89m USER-FS-KEEP-CARRY",
+   "_note": "VOD 学习总交接 2026-11-14 §5 (89o _meta.covers)"
+  },
+  "rules": [
+   "BUG-HX-01",
+   "BUG-HX-02",
+   "BUG-HX-03",
+   "VOD-HX-EC-01",
+   "VOD-HX-EC-02",
+   "VOD-HX-EC-04",
+   "VOD-HX-END-01",
+   "VOD-HX-EV-01",
+   "VOD-HX-EV-02",
+   "VOD-HX-AP-01",
+   "VOD-HX-SUP-01",
+   "VOD-HX-XBJ-01",
+   "USER-LG-2026-11-13",
+   "USER-FS-MECH(文明开化)"
+  ],
+  "source": "幻术杯 青岛萌香 BV1aqWa66EUV（多边贸易 予愿 N16 结局Ⅳ, 203 藏）; spec pilot_specs_pending/vod_learning/BV1aqWa66EUV.json; knowledge/sources/BV1aqWa66EUV_幻术杯_青岛萌香_多边贸易予愿_vod决策.md",
+  "approved": "用户 standing「学到的都写进脚本」; VOD-HX-EC-04 按协调者裁定只限多边贸易 ≥100 锭; 回滚文明 / 失与得 default = 用户 2026-11-13 16:49–16:50; 文明开化 先行一步 机械师优先 = 用户 2026-11-13「Yes, 机械师 first」",
+  "code": "policy_loot.main_c (BUG-HX-01); policy_shop.ripe_natural_sales / ripe_natural_held / sell_list (BUG-HX-02, EC-01, EC-02); policy_events.want_promote_le5star (BUG-HX-03); policy_shop._multitrade_strange_refresh / _no_midgame_refresh / _refresh_choice (EC-04); policy_shop.prayer_reserve / _reserve_base / _reserve_hard (END-01); events.沉寂之屋.pay (EV-01); policy_nodes._wish_forest_hand (EV-02); policy_nodes.bagua_blueprint_risk (XBJ-01); start.support_exceptions + specs/squad_profile_多边贸易.json (SUP-01); policy_nodes.loss_gain_relic_order / _loss_gain_main / loss_gain_swap_page / loss_gain_swap_handoff + engine UNKNOWN 交换页 (USER-LG); policy_ops.forward_step_option (USER-FS-MECH 文明开化)",
+  "not_done": "VOD-HX-HUNT-01（最后 1 火花掉、0 火追猎当出口）: 和用户「不主动追猎 / 四层绝不追猎」冲突，等用户; VOD-HX-AP-01 简易遥控器进相邻狭路: route.py 已经这样规划（ap_bonus +3, 用掉成本 1），只加测试不加规则; 多边一到三层买霜晶树（视频 12→50）: MB-20「二三层不买霜晶树」不改",
+  "keeps": "不花源石 / 至纯源石 / 合成玉；不取前瞻性投资；生命 ≤7 不进居民据点（M-08）；不主动追猎（hunt_policy 偏好的除外）；狭路相逢都打；<50 藏不走灵魂归宿；临时 / 应急机械师不算拥有"
+ },
+ "merge": {
+  "shops": {
+   "multitrade_natural_trade": {
+    "id": "VOD-HX-EC-01",
+    "enabled": true,
+    "profile": "多边贸易",
+    "floors": [
+     3,
+     4,
+     5
+    ],
+    "ripe_min": 30,
+    "ripe_mult": 4,
+    "max_per_kind_per_visit": 1,
+    "items": {
+     "回声玉米": {
+      "buy": 8,
+      "keep_min": 1,
+      "id": "VOD-HX-EC-02",
+      "cites": [
+       "解说(幻术杯) BV1aqWa66EUV 2:08:55",
+       "解说(幻术杯) BV1aqWa66EUV 2:51:06",
+       "青岛萌香 BV1aqWa66EUV 2:08:49–2:09:41"
+      ]
+     },
+     "恋心草": {
+      "buy": 8,
+      "keep_min": 0,
+      "cites": [
+       "青岛萌香 BV1aqWa66EUV 55:46–59:43（恋心草 8→70）",
+       "解说(幻术杯) BV1aqWa66EUV 58:36「换一颗草 杀一颗旧的」"
+      ]
+     },
+     "霜晶树": {
+      "buy": 12,
+      "keep_min": 0,
+      "cites": [
+       "青岛萌香 BV1aqWa66EUV 55:46–59:43（霜晶树 12→50）"
+      ]
+     },
+     "多生苔藓": {
+      "buy": 12,
+      "keep_min": 0,
+      "cites": [
+       "青岛萌香 BV1aqWa66EUV 55:46–59:43（苔藓 12→36）"
+      ]
+     }
+    },
+    "rule": "多边贸易三到五层：售卖页上的成长自然物卖价 ≥30 锭（或 ≥ 买价×4，取低的那条）就卖最高价的那一件，每种每次进店一件；回声玉米至少留 1 根低估价的继续叠券（卖最高的那根）。补买幼苗走原有买入排序（natural_rank_by_floor + multitrade_lovegrass），不另加买入规则。原有卖单（六层清仓、五层恋心草 / 漏怪图、低生命卖霜晶树、白模坎诺特、板藤最后卖、绿店有券要买时玉米等招募后再卖）优先",
+    "cite": "VOD-HX-EC-01 / EC-02 / BUG-HX-02 青岛萌香 BV1aqWa66EUV 55:46–59:43（57→153 锭）、1:14:36、2:07:28–2:10:49、2:40:02、2:50:01（玉米 169/175）；解说 2:08:55、2:51:06"
+   },
+   "multitrade_strange_refresh": {
+    "id": "VOD-HX-EC-04",
+    "enabled": true,
+    "squad": "多边贸易",
+    "floors": [
+     3,
+     4,
+     5
+    ],
+    "cash_min": 100,
+    "max_refresh": 4,
+    "rule": "协调者裁定（2026-11-13）：多边贸易分队、三到五层诡意行商、手上现金 ≥100 锭（绝不取前瞻性投资）、货架没有值得买的 → 最多刷 4 次（每次刷新前现金仍要 ≥100、刷完仍够留预留 + 8）；其他分队照旧按血狼 VOD-XL2-SHOP-02 三到五层不做碰运气的刷新",
+    "cite": "VOD-HX-EC-04 青岛萌香 BV1aqWa66EUV 1:01:13–1:04:50（153→0，刷新 8/12/16）、2:07:28、2:40:02；解说 1:00:49「得把钱花完」；对照 VOD-XL2-SHOP-02 血狼破军 BV1y2xh6aEHY 1:40:20"
+   },
+   "prayer_reserve": {
+    "floors": [
+     1,
+     2
+    ],
+    "floors_note": "VOD-HX-END-01：一层也留 10 锭给险路尽头的谒日之祈（视频一层出黄店只剩 2 锭，尽头买不起，拖到二层）；一层取各分队一层出店线和 10 的较大值（文明开化 20 不变）",
+    "floors_cite": "VOD-HX-END-01 青岛萌香 BV1aqWa66EUV 10:25、30:51；解说 10:27–10:30「可惜现在不能上供 不够」"
+   }
+  },
+  "special_nodes": {
+   "wish": {
+    "multitrade_forest_hand": {
+     "id": "VOD-HX-EV-02",
+     "enabled": true,
+     "profile": "多边贸易",
+     "relic": "林中小手",
+     "box_free_min": 3,
+     "rule": "多边贸易：无人商店第一页有「林中小手」（立得 3 个普通自然物 = 钱）且零件箱空 ≥3 格 → 拿它，不撬桶 / 不拿别的桶；悲伤的红、必拿档、四叶草化石的免费轮子木桶（BUG-XL2-02）仍在它前面",
+     "cite": "VOD-HX-EV-02 青岛萌香 BV1aqWa66EUV 22:15；解说(幻术杯) 22:14–22:19「可以拿小手」"
+    }
+   },
+   "loss_gain": {
+    "user_default": {
+     "id": "USER-LG-2026-11-13",
+     "enabled": true,
+     "order": [
+      "探测先锋",
+      "8锭藏",
+      "用过的失落之钥",
+      "16锭无用藏",
+      "过手藏"
+     ],
+     "keep": [
+      "薄行囊",
+      "悲伤的红",
+      "锈蚀的铁锤"
+     ],
+     "keep_patterns": [
+      "新典训"
+     ],
+     "junk_note": "「无用」= relic_tiers.skip 或 effect_skip（没有对应体系）；8 锭档另收已生效的一次性藏；新典训进阶后的效果一直在，不交；判断不了的藏品不交",
+     "keep_must": true,
+     "keep_good": true,
+     "parts_flag": "loss_gain_parts_ok",
+     "rule": "回滚文明 / 失与得默认：选「复原藏品」，只交一件藏品，按手册01§4.9 顺序（探测先锋 > 8 锭藏（为薄行囊）> 用过的失落之钥 > 16 锭无用藏 > 其他过手 / 一次性已生效藏），换完选「有点可疑」（见好就收），不选「继续赞助」；不选「复原零件」，除非用户要求（flags.loss_gain_parts_ok=true）。交换页 pilot 不点（未知页面），按 ark 的「失与得·交换页(收藏品): 名字@x,y」行告诉用户交哪件、点哪里",
+     "cite": "用户 2026-11-13 16:49–16:50（run 25 F3「这些都很值钱啊，返回上一步」「以后换藏品」「不要再换了，这是好东西」）；手册01§4.9 交换顺序（凉笙 ×2）"
+    }
+   }
+  },
+  "route_hints": {
+   "bagua_blueprint_risk": {
+    "id": "VOD-HX-XBJ-01",
+    "enabled": true,
+    "floors": [
+     3,
+     4,
+     5
+    ],
+    "node_name": "制图桌",
+    "unlit_secret_is_risk": true,
+    "rule": "制图桌出现的层（三到五层）：小八界的落点里有没去过的制图桌，或有没点亮的未知诡秘（可能就是制图桌）→ 不用小八界（落到制图桌会被迫拿走蓝图）；flags.drafting_table_done_f<层>=true 时不再拦",
+    "cite": "VOD-HX-XBJ-01 青岛萌香 BV1aqWa66EUV 33:39；解说(幻术杯) 34:07「这里真不该用小八界」、47:16–47:23「小八界把蓝图害得没了」、1:53:13–1:53:31"
+   }
+  },
+  "vod_hx": {
+   "temp_agency": {
+    "id": "BUG-HX-03",
+    "option": "可靠的中介值得信任",
+    "min_members": 6,
+    "min_members_note": "[推断] 「现在不缺人」= 正式干员 ≥6（events_all hire1 condition）",
+    "rule": "want_promote_le5star：「可靠的中介」写出的职业对里有想要、还没招到的 ≤5★（operator_tiers 五星 first / second / 条件成立、hope.useful_5star），且不缺人（不是 power_short、正式干员 ≥ min_members）→ 2 希望 + 直升；否则默认随机 6★ 临时招募（解说 E12 也倾向这样）。flags.want_promote_le5star 手设优先",
+    "cite": "BUG-HX-03 青岛萌香 BV1aqWa66EUV E12（1:49:35 临时中介所）；events_all hire1"
+   },
+   "remote_into_narrow": {
+    "id": "VOD-HX-AP-01",
+    "status": "already planned",
+    "rule": "简易遥控器（相邻 8 格、0 行动力、移动后 +3 行动力）跳进相邻的狭路相逢：route.py 的 MOVE_ITEMS ap_bonus=3 已经让规划这样走，tests/test_v12_vod_hx.py 锁定",
+    "cite": "VOD-HX-AP-01 青岛萌香 BV1aqWa66EUV 1:42:39（AP 4→7）；解说 1:41:39–1:42:43"
+   },
+   "civ_forward_step_mech": {
+    "enabled": true,
+    "rule": {
+     "if": "mech_in_team and not mech_e2",
+     "option": "尝试探索树的内部",
+     "send": "机械师",
+     "box_free_needed": 3,
+     "cite": "USER-FS-MECH ①机械师（文明开化也先派正式机械师）用户 2026-11-13「Yes, 机械师 first」"
+    },
+    "note": "文明开化 profile 用金乌的先行一步表（二层机械师精一送低星、三四层不进）；用户 2026-11-13「Yes, 机械师 first」→ 有能派的正式机械师（不是临时 / 应急）时先派他，否则照 profile 表。只改页面上派谁和「值得派」判断（forward_step_useful），路线分数不改",
+    "cite": "用户 2026-11-13 Yes, 机械师 first；overlay 92 USER-FS-MECH"
+   }
+  },
+  "events": {
+   "沉寂之屋": {
+    "pay": [
+     {
+      "if": "squad_profile=='多边贸易' and life-2>=8",
+      "option": "付2目标生命",
+      "cite": "VOD-HX-EV-01 青岛萌香 BV1aqWa66EUV 25:59（−2 生命拿笼控器）、59:23（黄店卖 16 锭）；付完仍 ≥8（M-08 生命规则的精神）"
+     },
+     {
+      "if": "squad_profile=='多边贸易'",
+      "option": "离开",
+      "cite": "VOD-HX-EV-01：多边付血后会 ≤7 → 不拿；不花 8 锭那个选项"
+     },
+     {
+      "if": "life-2>=10",
+      "option": "付2目标生命"
+     },
+     {
+      "if": "cash-8>=reserve",
+      "option": "付8锭"
+     },
+     {
+      "else": "离开"
+     }
+    ],
+    "pay_note_hx": "VOD-HX-EV-01：多边贸易付 2 目标生命拿笼控器（二三层黄店卖 16），只在付完仍 ≥8 时；否则离开（不付 8 锭）；其他分队照旧（付完 ≥10 付血 → 现金够付 8 锭 → 离开）"
+   }
+  },
+  "start": {
+   "support_exceptions": [
+    {
+     "if": "squad in ['踏足遍历']",
+     "prefer": "林间代步"
+    },
+    {
+     "if": "difficulty>=16 and squad=='多边贸易'",
+     "prefer": "空间租赁",
+     "cite": "VOD-HX-SUP-01 解说(幻术杯) BV1aqWa66EUV 2:36:24–2:38:20「多两个包…每个浪花稳定都有 20 多块收益」「加工品和二包无非一个保下限一个保上限」；青岛萌香 23:39 零件箱超载 15/14；旧 R-S-09（幻天冥）林间代步被取代"
+    },
+    {
+     "if": "squad=='踏足遍历'",
+     "never": "襁褓骏鹰"
+    },
+    {
+     "if": "plan_ending_IV_prayer_on_floor1 and poor_start",
+     "prefer": "调查预付款"
+    }
+   ],
+   "support_exceptions_note_hx": "VOD-HX-SUP-01（2026-11-13 20:30）：多边贸易 N16 开局支援改为空间租赁（二包），不选林间代步（加工品开）；N≤15 仍按默认排序（襁褓天马 ≥ 空间租赁）。多边 profile（specs/squad_profile_多边贸易.json opening.support_exceptions）同步改"
+  }
+ }
+}

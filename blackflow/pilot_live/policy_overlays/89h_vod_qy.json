@@ -1,0 +1,58 @@
+{
+ "_meta": {
+  "area": "vod_learning 幻术杯 青云_YunQing BV1D9Wb6wEiY (多边贸易 望开 结局Ⅳ 79 藏)",
+  "covers": {
+   "VOD-QY-OP-01": "望开第二种起法 = 用户的开局选择（默认 予愿+冬时+深海色, overlay 92）；召集同伴页 望(进阶) = USER-RR-MAINC-E2；本文件 VOD-QY-EV-01 读「你有N张招募券」",
+   "VOD-QY-ECO-02": "板藤在黄店泵 = policy_data shops.secret_merchant.plank_buy + buy_order_first",
+   "VOD-QY-EV-04": "implemented in 89o vod_handover.portal_sacrifice",
+   "VOD-QY-EV-05": "金色凝滞按状态 (89g + 89o)",
+   "_note": "VOD 学习总交接 2026-11-14 §5 (89o _meta.covers)"
+  },
+  "sources": [
+   "pilot_specs_pending/vod_learning/BV1D9Wb6wEiY.json",
+   "knowledge/sources/BV1D9Wb6wEiY_幻术杯_青云_多边贸易望_vod决策.md"
+  ],
+  "date": "2026-11-14",
+  "tests": "tests/test_v12_vod_qy.py",
+  "code": "state.sync_stored_tickets / dead_end_ticket_count (observe: 招募页 / 存券弹窗 已留存N/3, 干员特别招募 券列表, 险路尽头 你有N张招募券) + policy_nodes._dead_end (页面券数, 每层最多 3 次召集同伴) + policy_ops.decide_special_recruit (占位券) + engine._unexpected_dialog (存券弹窗取消后继续) + parse.parse_recruit (已留存03); policy_nodes.loss_gain_relic_order (vod_qy.loss_gain_tail); policy_shop.corn_keep_n / corn_keep_filter / run_last_floor (vod_qy.corn_keep_last) + plan_funding_sale",
+  "not_done": "Q-QY-01 (存券例外) / Q-QY-02 (换到垃圾藏继续赞助) / VOD-MG-LP-01 (概念体) 等用户；VOD-QY-RT-01 (VOD-ECON-GS-01 四层已覆盖, 只加测试) / VOD-QY-EV-03 (洞中宝 已离开, 只加测试) / BUG-QY-04 (cash_of 已按 状态 兜底；57 锭买不起是宏观规划「出层现金≥50」预留, 不是现金读数) 不改行为",
+  "keeps": "回滚文明只交一件藏品、不交零件、换完有点可疑（用户 2026-11-13 16:50）；招募顺序照用户（存券弹窗取消后回招募页按用户顺序重新决定，存不存券的规则不变）；不花源石 / 至纯源石 / 合成玉；不取前瞻性投资"
+ },
+ "merge": {
+  "vod_qy": {
+   "loss_gain_tail": {
+    "id": "VOD-QY-LG-01",
+    "enabled": true,
+    "bag_step_spent_only": true,
+    "spent_relics": [
+     "林中小手",
+     "囊中骨",
+     "凉拌海草-γ"
+    ],
+    "spent_suffixes": [],
+    "spent_from_floor": {
+     "迷藏": 5
+    },
+    "junk_8_last": true,
+    "rule": "回滚文明 / 失与得 交藏顺序（用户 §4.9 顺序不变：探测先锋 > 薄行囊(交 8 锭藏) > 用过的失落之钥 > 16 锭无用藏 > 其他过手藏 / 一次性已生效；只交一件）：「薄行囊」那一步只交已经生效过的 8 锭一次性藏品（林中小手 / 囊中骨 / 人事部铜印 …）；队伍在用的数值藏（舞者手链 10% 闪避）即使评级表是跳过档也不在这一步交，放到最后。§4.9 尾段：先交已经用过的一次性藏品（数据表 spent_relics：林中小手 / 囊中骨 / 凉拌海草-γ；迷藏五层起），再交没用的 8 锭藏（评级表跳过档 / 没有对应体系）。spent_relics 里的名字优先于评级表 must / good 档（囊中骨是 good、迷藏是 must），但 user_default.keep（薄行囊 / 悲伤的红 / 锈蚀的铁锤）和新典训永不交",
+    "cite": "青云_YunQing BV1D9Wb6wEiY 43:15（交 凉拌海草-γ）、1:36:22（交 迷藏）、2:06:22（交 囊中骨），舞者手链 / 设计师量尺 保留；解说 1:00:30「他有一个舞者手链，还有一个设计师量尺」；BUG-QY-01（pilot 先交舞者手链）；用户 2026-11-13 16:49–16:50 手册01§4.9"
+   },
+   "corn_keep_last": {
+    "id": "VOD-QY-ECO-01",
+    "enabled": true,
+    "keep": 1,
+    "default_last_floor": 6,
+    "profiles": [],
+    "rule": "回声玉米至少留 1 根到本局最后一家店（本局最后一层 = no_wasted_nodes.final_floor.by_ending，没写的结局按六层；最后一层上本层规划后面没有别的商店的那一家）才卖：成熟卖最高的一根（ripe_natural_sales keep_min 1）、板藤喂料、凑钱卖玉米、宏观卖单、六层卖完自然物 都留 1 根；最后一家店照旧「玉米最后卖」。买券叠玉米（VOD-XL2-SH-01）和招谁（用户招募顺序）都不变",
+    "cite": "青云_YunQing BV1D9Wb6wEiY 16:39（二层黄店 回声玉米 8）、1:34:18（五层黄店卖一根 +49）、2:34:09（六层最后一家绿店 出售确认 回声玉米 卖得124锭，招募 54 次）；R-SH-11「玉米最后卖」；余余银 VOD-YY-ECO-01"
+   },
+   "confirms_checked": {
+    "VOD-QY-RT-01": "已有：VOD-ECON-GS-01 strange_goal（三~五层每层一家诡意行商，多边 80 锭目标）；四层（含储藏室实托邦）由 tests/test_v12_vod_qy.py 锁定",
+    "VOD-QY-EV-03": "已有：events.洞中宝 缺 can_fight_next_floor_map 时离开；三层持霜晶树 / 恋心草、只有 1 个精二 → 离开 / 太诡异了 由测试锁定",
+    "VOD-QY-UT-01": "已有：M-22 储藏室（utopia.storage_gate 由用户 21:20 关掉，图标确认后才执行）",
+    "VOD-QY-EV-02": "已有：三重身 floor_tasks_done → 接受它的提议",
+    "BUG-QY-04": "cash_of 页面 / HUD 没有现金时用 状态 ingots（测试锁定）；离线 S8 的『买不起』是 57 锭减去宏观规划「出层现金≥50」预留，不是读数问题"
+   }
+  }
+ }
+}

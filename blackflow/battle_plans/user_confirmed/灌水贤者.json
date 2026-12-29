@@ -1,0 +1,99 @@
+{
+  "stage": "灌水贤者",
+  "variant": "normal",
+  "result_outcome": "win",
+  "skills": {
+    "予愿安洁莉娜": 2,
+    "冬时": 1
+  },
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        6
+      ],
+      "maa": [
+        6,
+        2
+      ],
+      "direction": "left",
+      "trigger": {
+        "time": 9.0
+      },
+      "when": "费用钟 0:09"
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "ready": true
+      },
+      "when": "第1次: 好了就开 (推算 ≈0:21: 第2、3次相隔 56 秒)"
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "冬时",
+      "tile": [
+        3,
+        7
+      ],
+      "maa": [
+        7,
+        2
+      ],
+      "direction": "up",
+      "trigger": {
+        "time": 26.0
+      },
+      "when": "费用钟 0:26 (冬时 S1)；格子 3,7（洁 3,6 的右边，朝上；用户 23:12 纠正，录像读成 4,6 是错的）"
+    },
+    {
+      "n": 4,
+      "type": "retreat",
+      "operator": "冬时",
+      "tile": [
+        3,
+        7
+      ],
+      "trigger": {
+        "time": 44.0
+      },
+      "when": "费用钟 0:44 用户撤退；格子 3,7（洁 3,6 的右边，朝上；用户 23:12 纠正，录像读成 4,6 是错的）"
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "ready": true
+      },
+      "when": "第2次: 好了就开 (录像 ≈1:17)"
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "ready": true
+      },
+      "when": "第3次: 好了就开 (录像 ≈2:13)"
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+ "squad": "突击战术分队",
+ "squad_key": "突击战术",
+ "version": "2026-11-15",
+ "date": "2026-11-15",
+ "tier": "非 T0（用户 11-10：非 T0 分队用通用策略；squad_selection 突击战术 = 不默认，只在用户点名时）；DLC1 幻术杯 pharmarcist（赤刃明霄陈开，BV1npW16tEHp，四层死，层末藏 3 / 6 / 17 / 26）",
+ "authority": "用户规则（policy_overlays 35/36/94/95/96/97/98/99、H-xx、USER_SQUAD_RULE、招募顺序 USER-RR-*）> 金乌（97）> 本文件；本文件只加突击专属的最小数据，其余全部走 squad_profile_通用（squad_effects.突击战术 的折扣 / 直升数据仍在那里）",
+ "doc": "突击战术分队最小 sub-profile（GAP-PH-01，2026-11-14）。加载方式同踏足遍历：分队名含「突击战术」→ profiles.profile_for 仍给「通用」（所有通用代码路径不变），profiles.sub_profile_for 再给「突击战术」叠在通用上（profiles.TUJI_SUB_ON 是模块开关）。",
+ "completeness": "低（骨架）：主C、开局三人的医疗位、两张折扣六星、突击协议券是 live；其余缺口写在 gaps（没接代码）",
+ "overlay": {
+  "activate_if": "'突击战术' in squad",
+  "parent": "通用",
+  "when": "选择分队确认后（state.squad_name 含「突击战术」）生效；新一局开始时撤销。叠在 squad_profile_通用 之上（通用先合并，本文件后合并，同键本文件胜）",
+  "merge_rules": [
+   "dict → 递归合并",
+   "list / 标量 → 整体替换",
+   "键名以 '+' 结尾 → 追加到同名列表末尾（去掉 '+'）",
+   "值为 null → 删除原键"
+  ],
+  "targets": {
+   "opening.opening_trio": "start.sub_opening_trio (整体替换；policy_opening.opening_trio 在通用 squad_effects 的三人表之前读它)",
+   "policy_overrides.<dotted.path>": "squad_recruit_plan（policy_ops.squad_plan_entry；VOD-NR-TJ-01 行键 account_min_elite / lift / direct_only）、shops.protocol_tickets.floors、shops.squad_elite_tickets（policy_shop._squad_elite_ticket_score）",
+   "vars": "main_c（policy_loot.main_c / policy_ops.main_carry 读 ctx.vars.main_c）"
+  }
+ },
+ "effect": {
+  "text": "招募和进阶 4 星以上的【近卫】或【先锋】干员时希望降低 2 点和 1 点，首次招募时为直升状态，并更容易购买到相应职业的招募券",
+  "numbers": {
+   "classes": [
+    "先锋",
+    "近卫"
+   ],
+   "rarity": "4★+",
+   "recruit": -2,
+   "promote": -1,
+   "direct_upgrade_limit": 1
+  },
+  "shop_slot_change": "诡意行商第二券位 → 突击协议招募券（pool_recruit_double_1）",
+  "cite": "blackflow.db rc_squads 突击战术分队 usage / buffs_json（recruit_cost −2、upgrade_cost −1、limited_direct_upgrade limit 1、change_shop_slot_pool）"
+ },
+ "opening": {
+  "opening_trio": {
+   "取长补短": [
+    {
+     "ticket": "近卫",
+     "pick": "赤刃明霄陈",
+     "hope": 4,
+     "note": "直升精二（分队首次招募直升）"
+    },
+    {
+     "ticket": "辅助",
+     "pick": "深海色",
+     "hope": 0
+    },
+    {
+     "ticket": "医疗",
+     "pick": "阿米娅",
+     "hope": 0,
+     "note": "GAP-PH-01：医疗位阿米娅（pharmarcist BV1npW16tEHp 开局 赤刃明霄陈 / 阿米娅 / 深海色）；原通用表是褐果"
+    }
+   ],
+   "坚不可摧": [
+    {
+     "ticket": "重装",
+     "pick": "机械师",
+     "hope": 2
+    },
+    {
+     "ticket": "医疗",
+     "pick": "阿米娅",
+     "hope": 0,
+     "note": "GAP-PH-01：医疗位同取长补短（原褐果）"
+    },
+    {
+     "ticket": "术师",
+     "pick": "卡达",
+     "hope": 0,
+     "note": "直升留到第一张近卫券（火陈）"
+    }
+   ],
+   "稳扎稳打": [
+    {
+     "ticket": "重装",
+     "pick": "机械师",
+     "hope": 2
+    },
+    {
+     "ticket": "术师",
+     "pick": "卡达",
+     "hope": 0
+    },
+    {
+     "ticket": "狙击",
+     "pick": "梅",
+     "hope": 0
+    }
+   ]
+  }
+ },
+ "policy_overrides": {
+  "squad_recruit_plan": {
+   "doc": "突击战术招募计划（policy_ops.squad_plan_entry）：score = 抓位表条件不成立时仍按这个分招（卡面希望已经是分队折扣后的价，游戏自己减 2）；bonus = 同档先招。永不抓名单 / 用户招募顺序（机械师优先、强力六星精二优先、临时招募、免费四星…）不变。",
+   "profile": "突击战术",
+   "ops": {
+    "塔露拉": {
+     "id": "GAP-PH-01",
+     "score": 70,
+     "bonus": 4,
+     "why": "突击战术近卫折扣（−2 希望）：5 希望塔露拉直接招，不存券（第二主C）",
+     "cite": "pharmarcist BV1npW16tEHp 04:18（一层近卫券 5 希望塔露拉）；离线 R01 pilot 存券 = profile 缺口"
+    },
+    "凛御银灰": {
+     "id": "GAP-PH-01",
+     "if": "floor>=4",
+     "score": 70,
+     "bonus": 4,
+     "why": "突击战术先锋折扣（−2 希望）：四层起 5 希望凛御银灰直接招（S2 降费），不为可露希尔存券",
+     "cite": "pharmarcist BV1npW16tEHp 57:55（四层先锋 / 近卫券 5 希望凛御银灰）；离线 R06 pilot 存券 = profile 缺口；一到三层不在六星先锋上花希望（R-R-10）不变"
+    },
+    "可露希尔": {
+     "id": "VOD-NR-TJ-01",
+     "if": "floor<=2",
+     "score": 70,
+     "bonus": 4,
+     "promote": 100,
+     "account_min_elite": 2,
+     "lift": [
+      "R-R-10",
+      "R-R-02"
+     ],
+     "why": "突击战术第二核心：一层先锋券 5 希望可露希尔直接招（不存券、一二层先锋六星例外），二层险路尽头召集同伴用存券进阶",
+     "promote_why": "二层尽头进阶（卡面 2 希望，已是折扣价）；排在主C / 机械师之后",
+     "cite": "x2048x BV1nRWz6GEpy 03:54（可露希尔 5）、24:32（尽头进阶）；账号 op_roster 精二才生效（当前 roster 精零 Lv1 → 不生效）"
+    },
+    "艾丽妮": {
+     "id": "VOD-NR-TJ-01",
+     "if": "floor>=3",
+     "score": 70,
+     "bonus": 4,
+     "account_min_elite": 2,
+     "why": "突击战术近卫折扣：三层起 5 希望艾丽妮直接招",
+     "cite": "以当前玩家实际练度为准"
+    },
+    "银灰": {
+     "id": "VOD-NR-TJ-01",
+     "if": "floor>=4",
+     "score": 70,
+     "bonus": 4,
+     "account_min_elite": 2,
+     "direct_only": true,
+     "why": "精英突击招募券（直升）补直升：银灰",
+     "cite": "x2048x BV1nRWz6GEpy 1:45:25；解说 1:44:30「要补个直升买谁呢…抓银灰吗」"
+    }
+   }
+  },
+  "shops.protocol_tickets.floors": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "shops.squad_elite_tickets": {
+   "doc": "VOD-NR-TJ-01：诡意行商的精英X招募券（直升）。policy_shop._squad_elite_ticket_score（开关 TJ_ELITE_TICKET_ON）：本分队、希望 ≥hope_min、want 里有人没在队里且账号 op_roster 精二 → score（≥ 本家券 72）",
+   "精英突击招募券": {
+    "squad": "突击战术",
+    "hope_min": 5,
+    "score": 75,
+    "account_min_elite": 2,
+    "want": [
+     "银灰",
+     "凛御银灰",
+     "塔露拉",
+     "艾丽妮",
+     "可露希尔"
+    ],
+    "cite": "x2048x BV1nRWz6GEpy 1:45:25（四层 8 锭 → 银灰）；rc_tickets rogue_6_recruit_ticket_double_1_vip「招募一个先锋或近卫干员，所有干员招募时直接就是直升的状态」；hope_min 5 = N16 六星 6+1−2 [推断]"
+   }
+  }
+ },
+ "vars": {
+  "main_c": "赤刃明霄陈"
+ },
+ "vars_doc": {
+  "main_c": "GAP-PH-01：突击战术主C = 赤刃明霄陈（开局直升精二）。没有它时 policy_ops.main_carry 退回维什戴尔 → 一层诡意行商买狙击券（离线 S01）。GAP-FD-05（2026-11-15，E某人QAQ BV1FdWz6rEMd 机械师开）：主C 仍是赤刃明霄陈；她还不是队里的精二时，正式精二机械师算精二主力（policy_ops.e2_carries，开关 GAP_FD05_ON），三层再用 TJ-08 把她精二"
+ },
+ "gaps": [
+  {
+   "id": "TJ-G1",
+   "what": "第二主C链（赤刃明霄陈 + 塔露拉 / 第二个近卫先锋六星）的进阶优先级（squad_recruit_plan promote）",
+   "status": "部分（VOD-NR-TJ-01）：第二核心不止塔露拉——可露希尔（一二层先锋券 5，promote 100）、艾丽妮（三层起近卫 5）、银灰（四层起，只认直升卡）；这三行要 op_roster 精二（account_min_elite 2）才生效，当前 roster 可露希尔精零 Lv1、艾丽妮无记录 → 只有银灰生效"
+  },
+  {
+   "id": "TJ-G2",
+   "what": "回费 / 降费件（晓歌 S1、凛御银灰 S2）在双沙盘时提高",
+   "status": "not_done（双沙盘本来就不拿：VOD-PH-SB-01 / VOD-NA-SB-01）"
+  },
+  {
+   "id": "TJ-G3",
+   "what": "进阶 −1 希望：policy_ops.promote_cost 不认分队折扣（卡面的希望已经是折扣后的价，只有『希望够不够以后精二』的预估偏高 1）",
+   "status": "not_done"
+  },
+  {
+   "id": "TJ-G4",
+   "what": "用户 roster 有没有赤刃明霄陈 / 塔露拉 / 凛御银灰要先看（用户 run 里赤刃明霄陈 Lv80 精一）",
+   "status": "not_done（选分队仍是『只在用户点名时』）"
+  },
+  {
+   "id": "TJ-G5",
+   "what": "结局：手册裁定 #87 职业队不打Ⅳ（squad_effects.突击战术.ratings.IV ✗）",
+   "status": "不改",
+   "counter_example": "VOD-NR-TJ-01：x2048x BV1nRWz6GEpy 突击战术 赤刃明霄陈 打通结局Ⅳ（旧日重燃 4:10:58，116 藏，34 战全胜）——1 局比赛反证，置信低，评级不改"
+  }
+ ],
+ "rules": [
+  {
+   "id": "TJ-01",
+   "phase": "全局",
+   "condition": "'突击战术' in squad",
+   "action": "主C = 赤刃明霄陈（一层诡意行商不为维什戴尔买狙击券）",
+   "cite": "GAP-PH-01",
+   "status": "live"
+  },
+  {
+   "id": "TJ-02",
+   "phase": "开局",
+   "condition": "'突击战术' in squad",
+   "action": "开局三人医疗位 = 阿米娅",
+   "cite": "GAP-PH-01",
+   "status": "live"
+  },
+  {
+   "id": "TJ-03",
+   "phase": "招募",
+   "condition": "'突击战术' in squad",
+   "action": "折扣后的塔露拉 / 凛御银灰（四层起）直接招，不存券",
+   "cite": "GAP-PH-01",
+   "status": "live"
+  },
+  {
+   "id": "TJ-04",
+   "phase": "商店",
+   "condition": "'突击战术' in squad and 希望 ≥4",
+   "action": "突击协议招募券每层都按本家券买（72 分）",
+   "cite": "GAP-PH-01；pharmarcist BV1npW16tEHp 28:31（三层买 2 张）",
+   "status": "live"
+  },
+  {
+   "id": "TJ-05",
+   "phase": "招募",
+   "condition": "'突击战术' in squad and floor<=2 and op_roster 可露希尔精二",
+   "action": "先锋券 5 希望可露希尔直接招（不存券），二层险路尽头进阶（promote 100）",
+   "cite": "VOD-NR-TJ-01；x2048x BV1nRWz6GEpy 03:54 / 24:32",
+   "status": "live（policy_ops.TJ_NR01_ON；当前 roster 精零 → 不触发）"
+  },
+  {
+   "id": "TJ-06",
+   "phase": "招募",
+   "condition": "'突击战术' in squad and floor>=3 and op_roster 艾丽妮精二",
+   "action": "近卫券 5 希望艾丽妮直接招",
+   "cite": "VOD-NR-TJ-01；x2048x BV1nRWz6GEpy 48:00",
+   "status": "以当前玩家实际练度为准"
+  },
+  {
+   "id": "TJ-07",
+   "phase": "商店 / 招募",
+   "condition": "'突击战术' in squad and 希望 ≥5 and 计划六星没招齐",
+   "action": "诡意行商精英突击招募券（8 锭，直升）75 分；直升卡银灰（四层起）按计划招",
+   "cite": "VOD-NR-TJ-01；x2048x BV1nRWz6GEpy 1:45:25",
+   "status": "live（policy_shop.TJ_ELITE_TICKET_ON）；VOD-FD-TJ-03「精二 ≥5 不买」没采纳：E某人QAQ 六层 3:07 希望 5 时买了（011225000 确认弹窗 → 011239000 售罄），五层没买是希望 2 < 5（已有 hope_min）"
+  },
+  {
+   "id": "TJ-08",
+   "phase": "商店",
+   "condition": "'突击战术' in squad and floor==3 and main_c=='赤刃明霄陈' and 她不在队里 and 希望 ≥5 and 现金 − 5（− 折戟-新典训 8，货架上有时）≥ 预留",
+   "action": "诡意行商突击协议招募券招赤刃明霄陈，再买折戟-新典训直接精二（两件各 86 分）；希望 <5 时三层不买这张券",
+   "cite": "VOD-FD-TJ-02；E某人QAQ BV1FdWz6rEMd 41:28 / 42:11（002483000 / 002488000 / 002527000）",
+   "status": "live（policy_shop.WIN_FD_TJ02_ON）"
+  },
+  {
+   "id": "TJ-09",
+   "phase": "全局",
+   "condition": "'突击战术' in squad and 赤刃明霄陈不是队里的精二 and 正式机械师精二",
+   "action": "机械师算精二主力（溯源 / 事件战斗默认、三层 boss 门槛）；主C 仍是赤刃明霄陈",
+   "cite": "GAP-FD-05；E某人QAQ BV1FdWz6rEMd 07:07（一层机械师精二）",
+   "status": "live（policy_ops.GAP_FD05_ON）"
+  }
+ ],
+ "sources": [
+  {
+   "id": "pharmarcist",
+   "title": "第十届幻术杯 pharmarcist 突击战术 赤刃明霄陈",
+   "bv": "BV1npW16tEHp",
+   "role": "primary",
+   "notes": "pilot_specs_pending/vod_learning/BV1npW16tEHp.json；knowledge/sources/BV1npW16tEHp_幻术杯_pharmarcist_突击战术陈_vod决策.md"
+  },
+  {
+   "id": "x2048x",
+   "title": "第十届幻术杯 x2048x 突击战术 赤刃明霄陈（结局Ⅳ，116 藏）",
+   "bv": "BV1nRWz6GEpy",
+   "role": "primary（获胜对照）",
+   "notes": "pilot_specs_pending/vod_learning/BV1nRWz6GEpy.json；knowledge/sources/BV1nRWz6GEpy_幻术杯_x2048x_突击战术陈_结局Ⅳ_vod决策.md"
+  },
+  {
+   "id": "E某人QAQ",
+   "title": "第十届幻术杯 E某人QAQ 突击战术 机械师开（结局Ⅳ 旧日重燃，150 藏，40 战全胜）",
+   "bv": "BV1FdWz6rEMd",
+   "role": "primary（获胜，机械师开）",
+   "notes": "pilot_specs_pending/vod_learning/BV1FdWz6rEMd.json；knowledge/sources/BV1FdWz6rEMd_幻术杯_E某人QAQ_突击战术机械师_旧日重燃_vod决策.md；TJ-08 / TJ-09"
+  }
+ ]
+}

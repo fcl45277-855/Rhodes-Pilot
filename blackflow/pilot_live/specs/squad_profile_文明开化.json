@@ -1,0 +1,2476 @@
+{
+  "squad": "文明开化分队",
+  "squad_key": "文明开化",
+  "abbr": "CIV",
+  "game_id": {
+    "羽毛": "rogue_6_band_15",
+    "顶冠": "rogue_6_band_16",
+    "鸣管": "rogue_6_band_25"
+  },
+  "version": "0.1.1",
+  "date": "2026-11-10",
+  "authority": "金乌___ BV1xhHu6bEy3 为主（冲突以它为准）；北城 BV1Dd4V6xEwV、维云斯 BV1CCJ963Eqv、抱小老虎的伯爵 BV1iVxw6aEgX 为辅；游戏数据 blackflow.db；手册 黑流树海_融合总手册.md（L 行号）",
+  "doc": "文明开化分队策略文件。人读版：knowledge/文明开化_分阶段运营_金乌为主.md；说明：specs/squad_profile_文明开化.md。只写和默认 policy_data.json 不同或必须强调的部分。分队名含「文明开化」时由 overlay 合并进 policy_data（见 overlay）；没写的键一律走默认。条件字符串用 policy_data 的表达式语言（vars + has / has_e2 / holds / utopia）；缺变量 = 未知 → 走保守分支。标 verified:false / [推断] 的不要当硬规则。用户规则 H-01..H-14 一律优先（不取投资、战斗交给用户、技能固定、不自己放弃本局）。",
+  "completeness": "high for 开局 / 一～五层节点优先级 / 追猎 / 商店 / 事件（四个视频 + 手册）；low for 实托邦识别、熄日余径路线（pilot 现在没有这两种节点模型，见 code_changes CC-07 / CC-08）",
+  "overlay": {
+    "activate_if": "'文明开化' in squad",
+    "when": "选择分队确认后（state.squad_name 已写入）、选择支援之前生效；新一局开始时撤销",
+    "merge_rules": [
+      "dict → 递归合并",
+      "list / 标量 → 整体替换",
+      "键名以 '+' 结尾 → 追加到同名列表末尾（去掉 '+'）",
+      "值为 null → 删除原键"
+    ],
+    "targets": {
+      "opening.support_rank": "start.support_rank",
+      "opening.support_never": "start.support_never",
+      "opening.support_exceptions": "start.support_exceptions",
+      "opening.support_rank_variants": "start.support_rank_variants (新键, data_only)",
+      "opening.combo": "start.recruit_combo_by_squad.文明开化",
+      "opening.opening_trio": "start.opening_trio.文明开化",
+      "opening.opening_choice": "start.opening_choice (整体替换)",
+      "floors.<n>.node_value_overrides": "node_value.<n> (递归合并)",
+      "floors.<n>.hunt_policy": "hunt_policy.<n> (递归合并)",
+      "node_value_modifiers+": "node_value.modifiers (追加)",
+      "policy_overrides.<dotted.path>": "policy_data 同名路径（按 merge_rules）",
+      "vars": "注入 rule_vars / build_vars 的默认值（state.flags 和页面读数优先）"
+    }
+  },
+  "unlock": "生命游戏「羽毛」解锁（rogue_6_band_15 unlock_cond_desc）；顶冠（5 点）、鸣管（3 点）升级。只有鸣管才 +4 藏并提高追猎后下一层的实托邦率（手册02§2.1 L1274 裁定）。我方账号点到哪一档：待验证。",
+  "effect": {
+    "羽毛": "消除实托邦理想源后 +2 行动力、+1 随机藏品",
+    "顶冠": "+2 行动力、+2 藏品；不受实托邦·方针影响（ban_buff immediate_cost_on_weather_step）",
+    "鸣管": "+2 行动力、+4 藏品；不受方针影响；通过追猎进入下一区域时触发实托邦概率增加（区域末战额外奖励 rogue_6_bad_weather_force）",
+    "spawn_note": "实托邦只在下一层有紧急节点时刷；文明开化二层起下一层理论 100%，实测 Ⅱ 75.16% / Ⅲ 99.92% / Ⅳ 94.08% / Ⅴ–Ⅵ 100%（lubiao，手册 L567）",
+    "strength_by_utopia_count": {
+      "0": "拉完了",
+      "1": "NPC",
+      "2": "人上人",
+      "3": "顶级",
+      "4-5": "夯",
+      "avg_per_run": 4.5,
+      "cite": "沧溟 + 血狼（L1291）；里雪 UFJq（L1327）"
+    },
+    "cite": "blackflow.db rc_squads rogue_6_band_15 / 16 / 25"
+  },
+  "when_to_pick": [
+    {
+      "rule": "默认不选。USER_SQUAD_RULE：选最容易通关、最容易胡的分队。文明开化与多边贸易并列第一档但方差最大，且每层多一场追猎战、三层还有圆石邦（都要用户亲手打）。",
+      "cite": "specs/USER_SQUAD_RULE.md；手册02§1 L1244、§2.2 L1284"
+    },
+    {
+      "rule": "选它的前提（全部满足，或用户点名）：target_ending=='IV'；生命游戏点到鸣管；机械师能精二（保密等级 ≥1 + 通关任意结局）；用户已熟悉二三层追猎图和三层圆石技艺（flags.civ_ready=true）。",
+      "cite": "手册02 L1228、L1274、L1416、L1671；金乌 0:45–0:48、11:27–11:39；评论「没精二机械师大概率死在二层」"
+    },
+    {
+      "rule": "目标结局：Ⅳ ★★★、Ⅱ / Ⅲ ★★、Ⅰ ★。金乌 / 北城的双沙盘 + 二四连打 + 生命蓝图是自加难度刷分，只在用户点名时做。",
+      "cite": "手册02§2.3 L1303；金乌 0:34–0:42；北城 0:10–0:22"
+    },
+    {
+      "rule": "缺干员、没有机械师 → 玩商店队（多边贸易）；没练过全追猎 → 先玩踏足遍历。",
+      "cite": "维云斯 BV1CCJ963Eqv 简介"
+    }
+  ],
+  "opening": {
+    "support_rank": [
+      "襁褓天马",
+      "空间租赁",
+      "襁褓骏鹰",
+      "林间代步",
+      "调查预付款",
+      "襁褓巨龙",
+      "未编号物",
+      "襁褓金乌",
+      "襁褓白泽"
+    ],
+    "support_rank_why": {
+      "襁褓天马": "金乌 1:29「天马是断档最强的」；北城 1:59 同；伯爵 3:58 天马或二包",
+      "空间租赁": "金乌 1:31「其次就是二包开」（−6 锭、零件箱 +2）；北城 1:52–1:59 第二（天马大于零件箱）；伯爵 3:58「天马或者二包开」并列第一（他 4:08「开局 +2 包」说的是鹿开 = 机械师自带 +2 箱，不是这个支援）",
+      "襁褓骏鹰": "金乌 1:36–1:39「二层能稳定透视黄店的（襁褓骏鹰）是比加工品开要略强一点的」（单源，AU-146）",
+      "林间代步": "金乌 1:33「加工品开局其实不算特别稳定」；北城 2:00 加工品 > 八块",
+      "调查预付款": "金乌 1:41「最后啥也没有的话就只能选八块了」",
+      "襁褓巨龙": "金乌没提；清风 ×1「文明开化钱紧、要保二层实托邦时可选」（手册 L1484）→ 放在 8 锭之后 [推断]",
+      "未编号物 / 襁褓金乌 / 襁褓白泽": "没有文明开化来源，沿用默认相对顺序"
+    },
+    "support_never": [
+      "退行补偿",
+      "巢寄生",
+      "襁褓九头蛇"
+    ],
+    "support_exceptions": [],
+    "support_rank_variants": [
+      {
+        "if": "plan_prayer_floor1 and cash_poor_start",
+        "rank": [
+          "襁褓天马",
+          "调查预付款",
+          "空间租赁",
+          "襁褓骏鹰",
+          "林间代步",
+          "襁褓巨龙",
+          "未编号物",
+          "襁褓金乌",
+          "襁褓白泽"
+        ],
+        "note": "打算一层就付 10 锭谒日之祈的穷开局：8 锭可能比 −6 锭 +2 箱好（但不超过天马）",
+        "verified": false,
+        "data_only": true,
+        "cite": "维云斯 3:12–3:16；手册02§4.3 L1486"
+      }
+    ],
+    "support_example": "金乌 1:37 画面：调查预付款 / 林间代步 / 巢寄生 → 选林间代步",
+    "combo": "坚不可摧",
+    "combo_alt": [
+      {
+        "if": "opening=='洁开'",
+        "combo": "灵活部署"
+      }
+    ],
+    "opening_trio": [
+      {
+        "ticket": "重装",
+        "pick": "机械师",
+        "hope": 2,
+        "note": "精一鹿开；伯爵 4:26–4:30：打完第一战约 8 希望，出其他强力六星或精二机械师（重装券 + 1 希望）都够；两者同时 [推断]。三人名单出自北城 1:07 / 伯爵 4:02，金乌只说「精一鹿开」"
+      },
+      {
+        "ticket": "术师",
+        "pick": "布丁",
+        "hope": 0
+      },
+      {
+        "ticket": "医疗",
+        "pick": [
+          "褐果",
+          "苏苏洛"
+        ],
+        "hope": 0,
+        "note": "不带卡达（灌水贤者紧急会漏）；默认褐果：苏苏洛在紧急高压图基本上位替代褐果（褐果只用前两层，元素损伤图如黑色逆流更好），但苏苏洛开局有概率死在一层紧急灌水贤者 → 用户点名或页面没有褐果时才苏苏洛（金乌 BV1S8Jd6ZEyq 核心结论 1 / 补充 P41-80 评论）；苏苏洛按接收者实际练度"
+      }
+    ],
+    "opening_choice": {
+      "doc": "文明开化：默认精一鹿开（金乌本视频双盘局仍推荐鹿开）；洁开只在借到洁或抽不到机械师时用",
+      "rules": [
+        {
+          "if": "user_borrow_jie or not mech_available",
+          "opening": "洁开"
+        },
+        {
+          "else": "精一鹿开"
+        }
+      ],
+      "fallback": "没抽到机械师 / 主 C → 低星兜底（精一阿米娅 + 深海色 + 休谟斯），临时机械师留到二层",
+      "conflict": "手册 #93（金乌 BV1V8af6zE57 简介）：0 盘望开、2 盘洁开、综合鹿开；北城 1:06–1:34 鹿开或洁开",
+      "data_only_variants": [
+        {
+          "if": "not mech_available and wang_e2_ready",
+          "opening": "望开",
+          "note": "清风常入梦 N16 望开（灵活部署，特种券 6 希望拿望 + 桃金娘）；只记录，rules 不读（默认仍鹿开，CIV-C21 / C-OSR-36）",
+          "cite": "knowledge/sources/BV1tZnJ6oExW_清风常入梦_文明开化N16全追猎二四连打.md 抓位与开局 6:28"
+        }
+      ],
+      "cite": "金乌 BV1xhHu6bEy3 1:00–1:12；北城 1:06–1:34；手册02§5.2 L1514–L1515、L1530"
+    },
+    "temp_mechanic": "鹿开 → 第一战用掉临时机械师（没用掉前重装券招不到正式机械师）；洁开 → 留到二层难图，别留过二层（R-S-16，手册 L1016）",
+    "lifegame": [
+      "鸣管（必需）",
+      "颊囊 ×2（开局 2 颗种子，刷襁褓）",
+      "眼睛 / 育儿袋按默认顺序"
+    ],
+    "cite": "金乌 1:00–1:42；北城 1:52–2:00；伯爵 3:58–4:36；手册02§4–§5"
+  },
+  "floors": {
+    "1": {
+      "phase": "起步",
+      "goal": "4 张券（3 战 + 追猎）、尽早精二机械师、≥20 锭进二层",
+      "order": [
+        "打满仗（紧急 > 普通）",
+        "得偿 / 不期顺路就走（不期多拿钱少扣钱）",
+        "诡意行商小额（4–8 锭、不刷新）",
+        "最后 1 点行动力进作战 → 追猎"
+      ],
+      "node_value_overrides": {
+        "battle": 70,
+        "emergency": 75,
+        "encounter": 50,
+        "wish": 45,
+        "path_exit": 20
+      },
+      "hunt": "prefer",
+      "hunt_policy": {
+        "allow": "'文明开化' in squad and has('机械师')",
+        "prefer": true,
+        "hunt_value": 60,
+        "disable_ap_low_only_to_exit": true,
+        "final_check": "has('维什戴尔') or has('克莱门莎') or has('予愿安洁莉娜') or has('凯尔希·思衡托') or has('酒神') or has('斩业星熊') or has('赤刃明霄陈') or has('凛御银灰') or has('灵知') or has('可露希尔') or has('圣聆初雪') or has('望') or win_civ and has('塔露拉')",
+        "final_check_win_note": "WIN-CIV-01（2026-11-15 赢家全收；血狼破军 BV1y2xh6aEHY 文明开化 塔露拉开 赢）：塔露拉也算金乌最低阵容里的精一六星（win_civ = policy_events.WIN_CIV_TALULAH_ON）；allow 仍要 has('机械师')",
+        "final_check_note": "花最后一点行动力前检查金乌最低阵容（精一机械师 + 一个精一六星）；不成立 → 改走险路尽头正常出层（CIV-11）",
+        "legs_guard": "legs==0 → 维云斯方案③：进尽头直接出层（N<16 尽头还给 1 件 N 加工品 = 腿）（CIV-12）",
+        "guard": "三层 boss 前主 C 精二（原 AU-30 护栏保留）；原「下一层必须有紧急节点才追」是机制说明不是可判断的条件（进层前看不到），文明开化照追",
+        "cite": "金乌 1:49–2:05；手册01§3.2 L674 / L680、02§2.4 L1319（6 票）；伯爵 8:04–9:28；维云斯 0:35–1:58",
+        "xh005_floor1_sun_pact": {
+          "id": "VOD-JW-XH-005",
+          "squad": "文明开化",
+          "floor": 1,
+          "ending": "IV",
+          "move_item_uses_min": 3,
+          "cash_min": 30,
+          "cash_source": "cash_on_hand",
+          "max_value_loss": 0.15,
+          "max_value_loss_note": "「顺手」：必经尽头的追猎路线得分比不强求尽头的路线低 >15% 就不强求（照旧）；15% 借用 VOD-JW-XH-002 的同一比例 [推断]",
+          "then": "本层偏好追猎时：路线把最近的险路尽头当必经停靠点（hunt_requires，不当出口），进去付 10 锭拿谒日之祈，再「离开黑池」（Q-RN-09 dead_end_leave_allowed）回本层地图继续耗行动力进追猎；最近的尽头排不进 → 依次试本层其他尽头；都排不出来或得分低 >max_value_loss → 去掉必经点照旧（尽头仍是可选停靠点，不触发 IT3-7 改走出口）",
+          "else": "不满足 → 一层照旧（CIV-13 可选停靠点；二层 MR-012 / CIV-26 必拿）",
+          "move_item_uses_note": "移动件剩余次数 = map_vars move_item_uses（携带的所有非随机移动件 uses_left 之和，不含小八界；与 legs_guard 同一个量）",
+          "thresholds_note": "推断：金乌只说「腿非常多」没给数；≥3 次移动、现金 ≥30（10 锭结局 + 20 锭进二层，只算手上现金，绝不取前瞻性投资）；用户 2026-11-13 「Yes, add it」按原样批准",
+          "cite": "金乌 BV1xhHu6bEy3 3:24 屏幕字「一层腿如果非常多 可以顺手把结局拿了 再进追猎」；2:30「保证至少有20块进到二层」；MR-012；VOD-JW-XH-005"
+        }
+      },
+      "exit": "追猎。险路尽头只在拿谒日之祈（Ⅳ，拿完 ≥20 锭）时进去，拿完退出事件、不出层（CIV-13）；险路小径 / 三重身不当出口",
+      "ap_plan": "全部花在节点上；最后 1 点进一个作战节点（战后归零 → 追猎）；永不按「直接耗尽行动力」（H-03）",
+      "checklist": [
+        "打了 ≥3 战",
+        "现金 ≥20",
+        "机械师已 / 将精二",
+        "至少 1 件腿留给二层找黄店",
+        "笼控器带去二层黄店卖 16",
+        "零件箱留空 ≥2"
+      ],
+      "rules": [
+        "CIV-10",
+        "CIV-11",
+        "CIV-12",
+        "CIV-13",
+        "CIV-14",
+        "CIV-15",
+        "CIV-16",
+        "CIV-17"
+      ]
+    },
+    "2": {
+      "phase": "滚雪球（金乌：最最重要）",
+      "goal": "清邦（+2 火 +4 藏）、清小居民（约 +20 锭）、找黄店补腿、扩零件箱、机械师精二、Ⅳ线拿到谒日之祈",
+      "order": [
+        "理想源（邦）",
+        "居民据点：先清小居民（流窜居民）再打据点",
+        "安全的角落（必走）",
+        "先行一步（机械师已精二才走）",
+        "紧急（维云斯「肯定要打」；金乌没给排位，位置 [推断]）",
+        "失与得（有薄葬草才去）",
+        "得偿（实在没节点走且有 4 锭）",
+        "不期绝不走；诡意行商不进"
+      ],
+      "node_value_overrides": {
+        "utopia_source": 98,
+        "settlement": 85,
+        "wandering_resident": 80,
+        "safe_corner": 80,
+        "emergency": 75,
+        "forward_step": 40,
+        "emergency_aid": 45,
+        "loss_gain": 25,
+        "wish": 25,
+        "strange_merchant": 10,
+        "battle": 30,
+        "encounter": 0
+      },
+      "hunt": "prefer",
+      "hunt_policy": {
+        "allow": "'文明开化' in squad and (has_e2('机械师') or has_e2('望') or has_e2('维什戴尔') or has_e2('克莱门莎') or has_e2('予愿安洁莉娜') or has_e2('凯尔希·思衡托') or has_e2('赤刃明霄陈') or has_e2('斩业星熊') or has_e2('圣聆初雪') or (win_civ and win_civ_e2_count>=1))",
+        "allow_win_note": "WIN-CIV-01：win_civ_e2_count = policy_ops.e2_carries（精二 机械师 / 主C / T0–T1 六星，临时 / 应急不算；血狼 塔露拉）",
+        "prefer": true,
+        "hunt_value": 60,
+        "disable_ap_low_only_to_exit": true,
+        "require_before_hunt": "target_ending!='IV' or holds('谒日之祈')",
+        "require_note": "Ⅳ线：谒日之祈没拿 → 路线必须先进险路尽头付 10 锭（四层尽头拿不到，二层是最后机会），拿完退出事件再追（CIV-26）",
+        "else": "没有任何精二 → 不追，走险路尽头出层并报告用户（金乌最低阵容：二层任一精二）",
+        "lineup_conflict": "伯爵 4:52：一、二层追猎「精二机械师或者精一机械师 + 上述干员」即可，比手册 L680 引的金乌「二层任一精二」宽；脚本取严的",
+        "cite": "伯爵 9:30「二层开始就是无脑追猎」；手册01§3.2 L680（金乌最低阵容，非本视频）；逐晓（清二层邦至少双精二，L1319）；金乌 4:50–4:55「可以稳过二层全部追猎」只是先行一步的前提"
+      },
+      "exit": "追猎（谒日之祈先拿）",
+      "ap_plan": "全部花掉；断腿时先空走到黄店再回头打邦 / 紧急（明光子）",
+      "checklist": [
+        "邦清了（或已报告没邦）",
+        "小居民清了",
+        "黄店进了：补腿、卖笼控器、种子种掉",
+        "安全的角落拿了零件箱 +1",
+        "机械师精二",
+        "Ⅳ：谒日之祈到手"
+      ],
+      "rules": [
+        "CIV-20",
+        "CIV-21",
+        "CIV-22",
+        "CIV-23",
+        "CIV-24",
+        "CIV-25",
+        "CIV-26",
+        "CIV-27",
+        "CIV-28"
+      ]
+    },
+    "3": {
+      "phase": "攻坚（金乌：最最最重要；维云斯：三层邦当真正的 boss）",
+      "goal": "拿下三层邦；左边做完后剩 2–4 火去余径挖矿",
+      "order": [
+        "狭路相逢（二档）",
+        "秘境行商（买白模鸟）",
+        "安全的角落",
+        "探邦视野 → 打邦（不盲踩，迷雾除外；圆石按三选一）",
+        "余径：两战 + 一个安全的角落，多的火走得偿",
+        "追猎"
+      ],
+      "node_value_overrides": {
+        "narrow": 95,
+        "secret_merchant": 92,
+        "utopia_source": 90,
+        "safe_corner": 75,
+        "emergency": 65,
+        "emergency_aid": 60,
+        "wish": 40,
+        "loss_gain": 30,
+        "battle": 30,
+        "wonderland": 40,
+        "forward_step": 20,
+        "strange_merchant": 10,
+        "encounter": 5
+      },
+      "hunt": "prefer",
+      "hunt_policy": {
+        "allow": "'文明开化' in squad and (has_e2('机械师') or has_e2('望') or has_e2('维什戴尔') or has_e2('克莱门莎') or has_e2('予愿安洁莉娜') or has_e2('凯尔希·思衡托') or has_e2('赤刃明霄陈') or has_e2('斩业星熊') or has_e2('圣聆初雪') or (win_civ and win_civ_e2_count>=1)) and boss!='狂热敬虔'",
+        "never_if": null,
+        "ask_user_if": "boss=='狂热敬虔' or (boss=='光荣远征' and not (has('酒神') or has('凯尔希·思衡托'))) (狂热敬虔：追猎是冰冷流亡，手册04§5.3 4 源建议不打，C-26；光荣远征没有酒神 / 天猫 → 先问（赤金厄运要他们，route_nodes 跨区 chunk 1）)",
+        "prefer": true,
+        "hunt_value": 60,
+        "disable_ap_low_only_to_exit": true,
+        "note": "文明开化三层所有 boss 都追（光荣远征也追）；最低阵容 = 精二机械师基本单过；R-F-23 三层 boss 硬规则（精二主 C、生命 ≥8）照样适用（追猎 = boss 异格）；boss 不知道时不追（保守）",
+        "cite": "金乌 7:14「走完就直接追猎」；手册01§3.2 L675 / L680"
+      },
+      "exit": "追猎",
+      "ap_plan": "左边先做完（狭路、黄店、安全的角落、打邦）；金乌 7:01–7:03：这时「一般还剩 2–4 火」——是描述，不是要预留的门槛。Ⅳ线把剩下的火用在余径（只能用加工品飞进去：优先融雪 / 方向盘 / 喷气，结构性原理尽量不动，保次数到五层）",
+      "remnant": "两战 + 一个安全的角落；多的火走得偿；然后追猎（金乌 7:08–7:14）。门槛参考：左半边清完、有多个移动件、藏品 30+（凉笙 L992）",
+      "checklist": [
+        "狭路打了",
+        "黄店进了",
+        "邦清了或按三选一处理",
+        "余径挖了",
+        "精二主 C、生命 ≥8",
+        "结构性原理次数保住"
+      ],
+      "rules": [
+        "CIV-30",
+        "CIV-31",
+        "CIV-32",
+        "CIV-33",
+        "CIV-34",
+        "CIV-35",
+        "CIV-36",
+        "CIV-37",
+        "CIV-38",
+        "CIV-39"
+      ]
+    },
+    "4": {
+      "phase": "收割（金乌：最最最最重要）",
+      "goal": "不期里的湖中仙女、五火（沉重的契约 +5）、追忆（愈创之心）；余径挖矿",
+      "order": [
+        "清邦",
+        "左边：不期全走、树洞、黄店（据点可拆可不拆；安全的角落 / 狭路可走可不走）",
+        "右边：余径挖矿（留 3–4 火）",
+        "最后一步：余径不期（制图桌拿珍贵藏品 / 可能出追忆）",
+        "追猎"
+      ],
+      "node_value_overrides": {
+        "encounter": 85,
+        "wonderland": 90,
+        "secret_merchant": 85,
+        "utopia_source": 90,
+        "settlement": 50,
+        "wandering_resident": 55,
+        "safe_corner": 45,
+        "narrow": 55,
+        "emergency": 55,
+        "emergency_aid": 40,
+        "loss_gain": 50,
+        "wish": 45,
+        "forward_step": 15,
+        "strange_merchant": 10,
+        "battle": 25,
+        "remnant": 75
+      },
+      "hunt": "prefer",
+      "hunt_policy": {
+        "allow": "'文明开化' in squad and ((has_e2('机械师') + has_e2('望') + has_e2('维什戴尔') + has_e2('克莱门莎') + has_e2('予愿安洁莉娜') + has_e2('凯尔希·思衡托') + has_e2('赤刃明霄陈') + has_e2('斩业星熊') + has_e2('圣聆初雪') + has_e2('酒神') + has_e2('灵知') + has_e2('凛御银灰')) >= 2 or (win_civ and win_civ_e2_count>=2))",
+        "prefer": true,
+        "hunt_value": 60,
+        "disable_ap_low_only_to_exit": true,
+        "lineup_gate_proposed": "six_star_count>=4 and has('维什戴尔')",
+        "lineup_gate_proposed_note": "route_nodes 跨区 chunk 1 提议（AU-32 口径）；与金乌「≥2 个精二即追」冲突、会关掉文明开化四层大部分追猎 → 不生效（data_only），等用户裁定（INTEGRATION_REPORT 冲突表）",
+        "note": "金乌最低阵容：四层要成型阵容（这里用「≥2 个精二」近似 [推断]）；不满足 → 默认四层规则（小径优先）并报告",
+        "cite": "手册01§3.2 L676 / L680；北城 6:20「右边结束直接进行追猎」"
+      },
+      "exit": "追猎",
+      "ap_plan": "左边做完后留 3–4 火给右边（北城 6:13）；最后一步走余径不期（金乌 8:28）",
+      "remnant": "挖矿；最后一步余径不期（金乌：保证蓝图出率 + 道中不太难 + 可能出追忆）——我们不打蓝图，制图桌选珍贵藏品",
+      "checklist": [
+        "不期门槛：≥4 锭、生命 ≥10",
+        "五火选 +5（减半后生命仍 ≥10）",
+        "愈创之心拿追忆",
+        "给五层留腿和大飞",
+        "结构性原理还剩 ≥1 次",
+        "约 50 锭（传奇团伙，可选）"
+      ],
+      "benchmark": "金乌：四层末不进店已有 50–70 藏（观众 30–55）",
+      "rules": [
+        "CIV-40",
+        "CIV-41",
+        "CIV-42",
+        "CIV-43",
+        "CIV-44",
+        "CIV-45",
+        "CIV-46"
+      ]
+    },
+    "5": {
+      "phase": "兑现（金乌：最重要但最没办法）",
+      "goal": "五火、清店、Ⅳ前置（大红按钮放最后一火）",
+      "order": [
+        "左边：黄店、树洞、不期（走到五火和仙女都出现为止）",
+        "右边：余径挖矿 + 余径诡意行商 + 清店",
+        "大红按钮 = 最后一点行动力（之后余径消失、加工品用一次就坏）",
+        "痛苦将息（追猎）或 boss"
+      ],
+      "node_value_overrides": {
+        "utopia_source": 90,
+        "wonderland": 90,
+        "secret_merchant": 90,
+        "encounter": 80,
+        "strange_merchant": 70,
+        "emergency_aid": 60,
+        "loss_gain": 50,
+        "emergency": 50,
+        "settlement": 50,
+        "wish": 45,
+        "battle": 25,
+        "narrow": 20,
+        "safe_corner": 0,
+        "remnant": 75
+      },
+      "hunt": "conditional",
+      "hunt_policy": {
+        "allow": true,
+        "prefer_if": "target_ending!='II'",
+        "note": "伯爵：不打Ⅱ时五层走追猎拿六层实托邦；梦马君热评 264 赞「别碰痛苦将息」（C-32）；AU-32 阵容门槛 six_star_count>=4 and has_e2_carry 仍需代码",
+        "cite": "伯爵 11:54–12:32；AU-32"
+      },
+      "exit": "Ⅳ线：大红按钮（灰坑 → 祭日之契）放最后一火 → 痛苦将息 / boss",
+      "ap_plan": "右边留 4–5 火（北城二四连打口径）；只打Ⅳ时右边 = 余径挖矿 + 余径绿店 + 大红按钮",
+      "checklist": [
+        "五火找到了",
+        "结构性原理还剩 ≥1 次（二四连打 2 次）",
+        "加工品次数够六层用才按大红按钮",
+        "会漏怪的结局前卖恋心草",
+        "坎诺特特快、一个轮子留给六层"
+      ],
+      "rules": [
+        "CIV-50",
+        "CIV-51",
+        "CIV-52",
+        "CIV-53",
+        "CIV-54",
+        "CIV-55",
+        "CIV-56"
+      ]
+    },
+    "6": {
+      "phase": "结算",
+      "goal": "清店、熄日",
+      "order": [
+        "先清店再走不期",
+        "最后一点行动力不进商店"
+      ],
+      "node_value_overrides": {},
+      "hunt": "default",
+      "hunt_policy": {},
+      "exit": "熄日（结局Ⅳ）",
+      "ap_plan": "默认",
+      "checklist": [
+        "带 200+ 锭（玉米多时）搬空六层绿店（北城 7:11）",
+        "进熄日前卖恋心草",
+        "生吃门槛：目标生命 + 护盾 ≥ 31 + 剩余漏怪"
+      ],
+      "rules": [
+        "CIV-60",
+        "CIV-61",
+        "CIV-62"
+      ]
+    }
+  },
+  "node_value_modifiers+": [
+    {
+      "id": "M-CIV-01",
+      "if": "'文明开化' in squad and floor==2 and has_e2('机械师') and forward_step_useful",
+      "node": "forward_step",
+      "set_min": 75,
+      "note": "机械师已精二 → 二层先行一步送精一六星（金乌 4:47–5:04）",
+      "cite": "金乌 BV1xhHu6bEy3 4:47"
+    },
+    {
+      "id": "M-CIV-02",
+      "if": "'文明开化' in squad and floor==2 and holds('薄葬草')",
+      "node": "loss_gain",
+      "set_min": 60,
+      "note": "薄葬草 → 高级自然物 / 启动资金",
+      "cite": "金乌 5:13–5:16；维云斯 4:38–5:13；北城 3:44"
+    },
+    {
+      "id": "M-CIV-03",
+      "if": "'文明开化' in squad and floor in [2, 3, 4] and power_short",
+      "node": "strange_merchant",
+      "set_min": 60,
+      "note": "道中战力实在不够才进绿店补",
+      "var_source": "power_short = user flag 或代码派生（CC-02）",
+      "cite": "金乌 10:42–10:44"
+    },
+    {
+      "id": "M-CIV-04",
+      "if": "'文明开化' in squad and floor==3 and utopia_ghost_pending",
+      "node": [
+        "emergency_aid",
+        "strange_merchant"
+      ],
+      "set_min": 65,
+      "note": "圆石邦打不过 → 应急助力 / 绿店补战力（三选一的①）",
+      "var_source": "CC-07",
+      "cite": "金乌 6:29–6:37；北城 4:18"
+    },
+    {
+      "id": "M-CIV-05",
+      "if": "'文明开化' in squad and floor==3 and utopia_source_stage=='圆石技艺' and (has_e2('机械师') + has_e2('望') + has_e2('维什戴尔') + has_e2('克莱门莎') + has_e2('予愿安洁莉娜') + has_e2('凯尔希·思衡托') + has_e2('赤刃明霄陈') + has_e2('斩业星熊') + has_e2('圣聆初雪') + has_e2('酒神') + has_e2('灵知') + has_e2('凛御银灰')) >= 4",
+      "node": "utopia_source",
+      "set": 90,
+      "note": "M-17 先把三层圆石理想源置 0；有 4 个精二六星（维云斯门槛）时恢复。维云斯只是判断这套「应该有机会打」，那局的邦最后不是圆石（6:34「可惜不是紧急原石」）→ 单源估计、没实测",
+      "verified": false,
+      "cite": "维云斯 6:23–6:34"
+    },
+    {
+      "id": "M-CIV-06",
+      "if": "'文明开化' in squad and floor==4 and cash>=4 and life>=10",
+      "node": "encounter",
+      "set": 85,
+      "note": "四层不期全走（覆盖 M-06 / M-07）",
+      "cite": "金乌 8:03–8:11"
+    },
+    {
+      "id": "M-CIV-07",
+      "if": "'文明开化' in squad and floor==4 and (cash<4 or life<10)",
+      "node": "encounter",
+      "set": 35,
+      "inferred": true
+    },
+    {
+      "id": "M-CIV-08",
+      "if": "'文明开化' in squad and floor==5 and seen_heavy_contract and seen_lake_fairy",
+      "node": "encounter",
+      "set": 35,
+      "note": "五火和仙女都出过就不再多走不期",
+      "var_source": "CC-09 seen_event 标记",
+      "cite": "金乌 8:46–8:53"
+    },
+    {
+      "id": "M-CIV-09",
+      "if": "'文明开化' in squad and floor==5 and adjacent_to_start and narrow_ok_user",
+      "node": "narrow",
+      "set_min": 60,
+      "verified": false,
+      "note": "北城：五层狭路只在贴脸时打、选三档（可能出果腹）；与金乌「五层不去狭路」冲突 → 用户同意才开",
+      "cite": "北城 6:30–6:37"
+    },
+    {
+      "id": "M-CIV-10",
+      "if": "'文明开化' in squad and life<=7",
+      "node": "utopia_source",
+      "set": 0,
+      "note": "同 M-08（理想源是紧急作战）"
+    },
+    {
+      "id": "M-CIV-11",
+      "if": "'文明开化' in squad and floor==2 and legs<1 and not visited_secret_merchant_this_floor",
+      "node": [
+        "utopia_source",
+        "emergency"
+      ],
+      "add": -20,
+      "verified": false,
+      "note": "断腿时先空走到黄店再回头打（打掉邦会把紧急变成小居民收益）",
+      "cite": "明光子（手册01 L558）"
+    }
+  ],
+  "policy_overrides": {
+    "shops.strange_merchant.floor1_priority": [
+      "悲伤的红",
+      "迷藏",
+      "铁卫-新典训(机械师未精二)",
+      "招募券/新典训(为精二主C)",
+      "猎犬咖啡",
+      "鸡尾酒针",
+      "失落之钥",
+      "四叶草化石",
+      "薄行囊",
+      "鸭力板",
+      "基础物联终端",
+      "移动件(没腿时)"
+    ],
+    "shops.strange_merchant.floor1_never": [
+      "至宝指环",
+      "竞技场贵宾券"
+    ],
+    "shops.strange_merchant.floor1_refresh_max": 0,
+    "shops.strange_merchant.floor1_spend_max": 8,
+    "shops.strange_merchant.floor1_spend_note": "金乌 2:22–2:30：一层诡意行商绝不刷新，通常只花 4–8 锭（一张券或一个典训），至少 20 锭进二层。必买藏品（悲伤的红、迷藏）只在买完仍 ≥20 锭时买——金乌「买了藏品要多取钱」在用户不取钱规则（H-02）下做不到。spend_max 需要代码（CC-11）",
+    "shops.strange_merchant.floor1_refresh_exception": {
+      "if": "battles_done<=1 and legs==0 and stored_tickets==0",
+      "do": "刷新 1 次找机械师精二的券",
+      "default_enabled": false,
+      "verified": false,
+      "cite": "维云斯 2:58–3:05"
+    },
+    "shops.strange_merchant.visit_by_floor": {
+      "1": "进（固定），小额",
+      "2": "不进",
+      "3": "不进；power_short 或圆石邦打不过时进去补",
+      "4": "不进；power_short 时进去补",
+      "5": "钱够就清空（含余径诡意行商）",
+      "6": "清空",
+      "cite": "金乌 10:24–10:44；伯爵 11:54–12:32"
+    },
+    "shops.strange_merchant.floor1_never_note": "C-24：金乌 + 北城「前期不买贵宾」2 票 vs #84 1 票 → 文明开化不买",
+    "shops.strange_merchant.floor1_power_relic": {
+      "id": "VOD-JW-XH-004",
+      "items": [
+        "猎犬咖啡",
+        "鸡尾酒针"
+      ],
+      "cash_left_min": 20,
+      "score": 87,
+      "spend_cap_exempt": true,
+      "note": "一层绿店有猎犬咖啡 / 鸡尾酒针（12 锭）且 现金 − 价格 ≥20（只算手上现金，绝不取前瞻性投资 H-02）→ 买，排在 8 锭 N 档藏（支援雾机）和普通招募券之前、不计入 floor1_spend_max；不满足就照旧（只买一张券）。分 87：低于 悲伤的红 / 迷藏 / 铁卫-新典训，高于 招募券(86)",
+      "cite": "金乌 BV1xhHu6bEy3 2:39-2:58（实拍 24 锭买猎犬咖啡；「咖啡和鸡尾酒针是仅次于红的战力藏」）；MR-022「不取投资时买完仍 ≥20 锭才买藏品」；用户 2026-11-13 批准 VOD-JW-XH-004"
+    },
+    "shops.secret_merchant.seed_keep_one_if": "False",
+    "shops.secret_merchant.floor2_targets.corn_min": 0,
+    "shops.secret_merchant.civ_notes": [
+      "二层：补腿（一层留下的腿就是用来找黄店的）、卖笼控器 16 锭、种子全种（不要沃土 → 不为红苔留种子）",
+      "三层：狭路之后先进；圆石邦 / 鬼图前买白模鸟（伯爵 10:52–11:32；金乌 6:36）",
+      "四、五层：黄店在左边路线里进，很难找（地图大）；五层起只买行动力和移动件，现金留给绿店",
+      "清店时先用完刷新次数，再卖估价 >50 的自然物，让白模坎诺特一起触发（伯爵 14:34）"
+    ],
+    "events.呼吸的红苔": {
+      "floors": [
+        2,
+        3,
+        4
+      ],
+      "rules": [
+        {
+          "else": "离开"
+        }
+      ],
+      "note": "文明开化：持笼控器也不交（+30 锭但下一层沃土会顶掉实托邦），也不种种子换沃土；「沃土和三层赤金的收益都远远小于 2 火 4 藏」",
+      "cite": "金乌 10:11–10:17；凉笙 / Zackrein ×3（手册 L1322）"
+    },
+    "events.沉寂之屋": {
+      "floors": [
+        1,
+        2,
+        3
+      ],
+      "default": "拿笼控器",
+      "pay": [
+        {
+          "if": "floor==2 and target_ending=='I' and win_silent and life>=6 and shield>=2 and box_free>=1 and not holds_cage and cash-8<reserve",
+          "option": "付2目标生命",
+          "cite": "沉寂之屋实录 BV1iaW16HEoT，生命6到4。二层留钱买移动件，笼控器可在黄店卖16锭"
+        },
+        {
+          "if": "floor<=2 and life-2>=10",
+          "option": "付2目标生命"
+        },
+        {
+          "if": "floor<=2 and cash-8>=reserve",
+          "option": "付8锭"
+        },
+        {
+          "if": "floor<=2 and target_ending=='I' and box_free>=1 and not holds_cage and cash>=reserve and cash>=8",
+          "option": "付8锭",
+          "cite": "一结局前两层留格拿笼控器，黄店卖16锭"
+        },
+        {
+          "else": "离开"
+        }
+      ],
+      "inferred": true,
+      "note": "一、二层拿来在黄店卖 16 锭当启动资金；三层不拿",
+      "cite": "金乌 10:07–10:22；手册01§7.2 L1111"
+    },
+    "events.沉重的契约": {
+      "floors": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": "+2行动力(免费)",
+      "alt": [
+        {
+          "if": "floor>=4 and life/2>=10",
+          "option": "一半目标生命 → +5",
+          "inferred": true,
+          "note": "五火：金乌「五火是一定要找到的」；文明开化的行动力全进余径挖矿，所以不要求「差 ≥3 行动力」"
+        }
+      ],
+      "cite": "金乌 8:08、8:51；手册01§7.2 L1120"
+    },
+    "events.愈创之心": {
+      "floors": [
+        4
+      ],
+      "rules": [
+        {
+          "if": "holds_cage",
+          "option": "+5行动力"
+        },
+        {
+          "if": "want_recollection and ap>=3 and has_precious_items",
+          "option": "3行动力换追忆"
+        },
+        {
+          "if": "want_recollection and only_cheap_items",
+          "option": "随机2件加工品换追忆"
+        },
+        {
+          "else": "离开"
+        }
+      ],
+      "note": "文明开化默认要追忆（本层地图和行动力刷新，重进后 9 行动力）；包里留廉价引擎当挡箭牌；has_precious_items / only_cheap_items 需要代码（CC-10）",
+      "cite": "金乌 8:11；手册01§7.2 L1134"
+    },
+    "events.制图桌": {
+      "floors": [
+        3,
+        4,
+        5
+      ],
+      "default": "拿珍贵藏品",
+      "never": [
+        "生命蓝图"
+      ],
+      "timing": "第一次遇到就拿（生命蓝图一直占一个有效不期名额，鸽子）；金乌「四层余径最后一步走空岛不期保证蓝图出率」只对打蓝图的人成立",
+      "cite": "手册01 L1092、L1142、L4344；金乌 8:28–8:34"
+    },
+    "events.大红按钮": {
+      "floors": [
+        5
+      ],
+      "default": "这个按钮是做什么用的?",
+      "when": "floor5 last AP",
+      "gate": "加工品次数和步数够六层用才按（祭日之契后余径消失、加工品移动一次就损毁、不触发果腹 / 复得之轮）",
+      "cite": "伯爵 11:54–12:32；游戏数据 rogue_6_relic_final_8；手册 L1140"
+    },
+    "events._gate_by_floor": {
+      "1": {
+        "rule": "顺路就走；多拿钱少扣钱",
+        "if": "cash>=4",
+        "cite": "金乌 2:07–2:11"
+      },
+      "2": {
+        "rule": "绝不走",
+        "if": "False",
+        "cite": "金乌 5:42–5:46；北城 3:28–3:38"
+      },
+      "3": {
+        "rule": "不走（已知跳舞例外；最多两个筛追忆；挡住要探的节点时例外）",
+        "if": "known_dance",
+        "cite": "金乌 7:23–7:38；北城 5:11–5:17"
+      },
+      "4": {
+        "rule": "全走（仙女、五火、追忆）",
+        "if": "cash>=4 and life>=10",
+        "cite": "金乌 8:00–8:11"
+      },
+      "5": {
+        "rule": "走到五火和仙女都出现为止",
+        "if": "cash>=4 and not (seen_heavy_contract and seen_lake_fairy)",
+        "cite": "金乌 8:46–8:53"
+      },
+      "6": {
+        "rule": "默认（先清店再走不期）"
+      },
+      "data_only": true,
+      "note": "policy_nodes._encounter_ok 现在把二层写死为 False、三层写死为只走跳舞；四、五层靠 node_value + M-CIV 修正；五层「看过」标记需要代码（CC-09）"
+    },
+    "special_nodes.safe_corner.visit": "一～三层见到就进（金乌 4:44「前三层看到安全屋是一定要走的」）；四层可走可不走；五层不走",
+    "special_nodes.safe_corner.pick2_rank": [
+      {
+        "option": "高级配给券",
+        "if": "floor==3 and not (has_e2('机械师') or has_e2('望') or has_e2('维什戴尔') or has_e2('克莱门莎') or has_e2('予愿安洁莉娜') or has_e2('凯尔希·思衡托') or has_e2('赤刃明霄陈') or has_e2('圣聆初雪') or (win_civ and win_civ_e2_count>=1))",
+        "win_note": "WIN-CIV-01 血狼 BV1y2xh6aEHY E08：精二塔露拉 → 整理行囊，不拿配给券",
+        "note": "三层 boss / 追猎前必须有精二（R-F-23 硬规则）；维云斯那局就是安全的角落精二了机械师（5:46）"
+      },
+      {
+        "option": "+2行动力",
+        "if": "floor>=4",
+        "note": "金乌 7:56：四层图大节点多，容量选项可能不如 2 火 [推断读法]"
+      },
+      {
+        "option": "零件箱+1",
+        "note": "金乌 4:25：野人前三层行动力充足，容量 +1 最强；连拿三次 ≈ 一个行囊"
+      },
+      {
+        "option": "+2行动力"
+      },
+      {
+        "option": "高级配给券",
+        "note": "金乌「再次一档的进阶干员」"
+      },
+      {
+        "option": "目标生命上限+3",
+        "if": "life<=7"
+      },
+      {
+        "option": "+3希望"
+      },
+      {
+        "option": "目标生命上限+3"
+      },
+      {
+        "option": "可携带+1"
+      }
+    ],
+    "special_nodes.safe_corner.civ_conflict": "C-14 / CIV-71：金乌 + 北城 + 伯爵 都把零件箱 +1 放前面；裁定 #73（主 C 未精二 → 配给券；行动力紧 → +2 火）和 awsdf9「中档跳过」不用于文明开化",
+    "special_nodes.forward_step.decision": [
+      {
+        "if": "floor==2 and mech_e2 and has_e1_6star",
+        "option": "尝试探索树的内部",
+        "send": "精一六星",
+        "box_free_needed": 3,
+        "note": "金乌 4:47–5:04：鹿哥已精二、能稳过二层全部追猎 → 把维什戴尔这类精一六星送去，为三层鬼图做准备（best_e1_six_star 已排除洁——「洁不送」出自手册 L1810 / L2070，不是金乌）；北城 3:47–3:50 同：保证有干员能打二层追猎时二层先行一步送人"
+      },
+      {
+        "if": "target_ending=='III' and not has_beacon and floor>=3",
+        "option": "尝试探索树的源头",
+        "send": "低星或临时外援"
+      },
+      {
+        "if": "floor==2 and not mech_e2 and box_free>=3",
+        "option": "尝试探索树的内部",
+        "send": "低星",
+        "box_free_needed": 3,
+        "note": "伯爵 9:30–10:52：都还精一时别送强卡；送一个二层追猎用不上的低星换 +2 希望 + 1 加工品 [推断]"
+      },
+      {
+        "else": "休息",
+        "gives": "+2希望"
+      }
+    ],
+    "special_nodes.forward_step.civ_note": "三、四层基本不进（金乌 5:01–5:04）；与 R-N-01「机械师没精二 → 送机械师」冲突：文明开化每层末要打追猎，送走机械师等于二层追猎没他",
+    "special_nodes.loss_gain.relic_swap_order": [
+      "16锭无用藏(钓数值藏/锈蚀的铁锤)",
+      "用过的失落之钥",
+      "探测先锋(猎犬多时)",
+      "薄行囊(北城循环：换掉后再拿叠零件箱)",
+      "其他过手藏"
+    ],
+    "special_nodes.loss_gain.civ_note": "金乌 5:16–5:28：不要用 8 锭垃圾藏复读找行囊，用没数值的 16 锭垃圾藏换数值藏（有机会出铁锤）；二层只在有薄葬草时去；三层只在概念体店 + 持涂装阿戈尔时去（北城 5:17）；五层两个失与得带两条阿戈尔 +8 藏（北城 6:44，「必定」待验证）",
+    "natural_rank_by_floor.2": [
+      "板藤",
+      "恋心草",
+      "生逝",
+      "回声玉米",
+      "霜晶树",
+      "雾滚草",
+      "血橙",
+      "血蕈",
+      "无缘果",
+      "多生苔藓",
+      "浪花",
+      "旅行绒"
+    ],
+    "natural_rank_by_floor.3": [
+      "板藤",
+      "恋心草",
+      "生逝",
+      "回声玉米",
+      "霜晶树",
+      "无缘果",
+      "多生苔藓",
+      "旅行绒",
+      "浪花"
+    ],
+    "natural_rank_by_floor.4": [
+      "板藤",
+      "恋心草",
+      "生逝",
+      "回声玉米",
+      "霜晶树",
+      "多生苔藓",
+      "旅行绒"
+    ],
+    "natural_rank_by_floor.5": [
+      "板藤",
+      "恋心草",
+      "生逝",
+      "回声玉米",
+      "霜晶树",
+      "多生苔藓"
+    ],
+    "natural_rank_by_floor.civ_notes": {
+      "rank": "金乌画面结论：板藤 > 恋心草 > 葡萄（生逝）> 玉米 ≥ 树（霜晶树）；最推荐恋心草和生逝（10:46–11:26）",
+      "恋心草": "最强但带多了容易暴毙（每株让每次漏怪多扣 1）；作战不稳最多 2 个、否则 4 个；进结局 / 会漏怪的图前卖（AU-62）",
+      "生逝": "成长快于玉米；每次移动 −1 锭 → 谒日之祈还没付、现金紧时先别拿（手册 L1321）",
+      "回声玉米": "不能大量囤积、刷商店时 ≈ 霜晶树（只是不会碎）；后期钱多再多搞",
+      "votes": "金乌 + 伯爵 2 票（文明开化口径）vs 手册玉米 5 票（多为商店队口径）→ 文明开化按金乌（C-27）",
+      "cite": "金乌 10:46–11:26；伯爵 13:36；手册01§4.7 L880、L888–L890",
+      "dlc1_2026-12-03": "凉笙 25:19–26:01：二三层 恋心草 >> 生逝 ≥ 玉米 ≈ 霜晶树（种子种出的树 > 玉米 > 要买的树）；雾滚草 / 血橙 / 血蕈 4 锭过渡，包空时买，养到三层约 10 锭；浪花劣质；薄葬草、种荚不作发育。学集裁判09 4:22–5:01：苔藓黄店增值完就卖、涨价太慢；雾滚草 / 血橙 / 血蕈最晚三层黄店卖、不当终端；无缘果还行；旅行绒二三十锭就卖 → 二层表加血蕈 / 无缘果、苔藓降到过渡物之后；三层表不再买雾滚草（overlay 89t VOD-CIV-JD-11/12 卖出）。四五层持锈蚀的铁锤时玉米最优先（VOD-CIV-LS-08，凉笙 46:10–46:52）"
+    },
+    "operator_tiers.术师": [
+      {
+        "op": "真言",
+        "tier": "cond",
+        "if": "floor>=4 or holds_any(['黄金平原','第一法则','断杖']) or has('酒神') or holds('皇家利口酒')",
+        "note": "伯爵：术师只拿真言、藏品好了的后期"
+      },
+      {
+        "op": "圣聆初雪",
+        "tier": "cond",
+        "if": "can_e2_now and floor<=3 and not (has_e2('机械师') or has_e2('望') or has_e2('维什戴尔') or has_e2('克莱门莎') or has_e2('予愿安洁莉娜'))",
+        "note": "伯爵：文明开化里是「希望小偷」；只作穷局兜底（三层前一个精二都没有，金乌 BV1V8af6zE57）；用时 S2"
+      },
+      {
+        "op": "妮芙",
+        "tier": "cond",
+        "if": "skill_or_element_relics"
+      },
+      {
+        "op": "布丁",
+        "tier": "low"
+      },
+      {
+        "op": "卡达",
+        "tier": "low",
+        "note": "0 希望过渡（开局三人里不带）"
+      }
+    ],
+    "cross_class_order": [
+      "机械师(精二)",
+      "维什戴尔(精二)",
+      "克莱门莎",
+      "予愿安洁莉娜",
+      "凯尔希·思衡托",
+      "酒神",
+      "斩业星熊",
+      "赤刃明霄陈",
+      "凛御银灰",
+      "灵知"
+    ],
+    "hope.store_ticket_exceptions": [
+      {
+        "op": "维什戴尔",
+        "if": "floor<=2 and mech_e2",
+        "do": "可以先招精一，计划二层先行一步送她精二",
+        "verified": false,
+        "data_only": true,
+        "cite": "金乌 4:52–4:58 [推断]"
+      }
+    ],
+    "relic_tiers.civ_note": "金乌 2:45–3:10：必买只有悲伤的红和迷藏；猎犬咖啡、鸡尾酒针是「可以看情况」买的、「仅次于红的战力藏」；失落之钥 / 四叶草化石是发育藏；至宝指环 / 竞技场贵宾券不买（北城 2:40 同）。这里不再把鸡尾酒针加进 must（原 must+ 把金乌的「看情况」读成了「必拿」）；默认 policy_data relic_tiers 已有条件规则「文明开化 → 鸡尾酒针 must」，与金乌口径不同，记冲突、由默认表决定",
+    "thresholds.heavy_contract_plus5": {
+      "min_floor": 4,
+      "min_life_after_half": 10,
+      "min_ap_shortfall": 0,
+      "inferred": true,
+      "note": "文明开化：五火必须找（金乌），行动力都能进余径，不要求差 3 行动力"
+    },
+    "thresholds.floor4_encounter_gate": {
+      "cash": 4,
+      "life": 10,
+      "keep_seed_if": "False",
+      "inferred": true
+    },
+    "thresholds.civ": {
+      "floor1_green_spend": [
+        4,
+        8
+      ],
+      "floor1_exit_cash": 20,
+      "wish_refresh_cash": 4,
+      "floor1_min_battles": 3,
+      "resident_battle_cash": [
+        3,
+        5
+      ],
+      "residents_all_cash": 20,
+      "utopia_clear": {
+        "ap": 2,
+        "relics": 4
+      },
+      "floor2_utopia_rate": 0.75,
+      "floor3_remnant_ap": [
+        2,
+        4
+      ],
+      "floor4_remnant_ap": [
+        3,
+        4
+      ],
+      "floor5_right_side_ap": [
+        4,
+        5
+      ],
+      "utopia_ghost_gate_e2_six": 4,
+      "utopia_ghost_gate_dianxun": 2,
+      "floor4_cash_for_legend_gang": 50,
+      "floor4_end_relics_benchmark": [
+        50,
+        70
+      ],
+      "floor4_end_relics_viewers": [
+        30,
+        55
+      ],
+      "floor5_value_benchmark": [
+        700,
+        800
+      ],
+      "floor6_cash_target": 200,
+      "box_target_slots": [
+        11,
+        12
+      ],
+      "melt_snow_carry": [
+        1,
+        2
+      ],
+      "cite": "金乌 2:24、2:30、2:15、1:55、3:58–4:16、10:15、7:03、10:35；北城 6:13、6:57、7:11；维云斯 6:27；伯爵 11:34–11:50、11:54–12:32"
+    },
+    "exits.dead_end_options_order": [
+      {
+        "option": "帮助倒下的探险家同伴",
+        "if": "target_ending=='IV' and option_present and ((floor==1 and cash-10>=20) or (floor==2 and cash>=10))",
+        "gives": "谒日之祈 (10锭)",
+        "then": "hunt_preferred_this_floor → 不选说服同伴，退出事件回地图，继续耗行动力进追猎（CC-05）",
+        "cite": "手册02§2.4 L1321（×5「拿了再退出」）；北城 2:13–2:21（一般二层拿）；维云斯 0:58–1:58"
+      },
+      {
+        "option": "召集同伴",
+        "if": "stored_tickets and hope_enough_for_planned_pick",
+        "flow": "点存的券 → 去招募 → 招完「确认离开」→ 回事件"
+      },
+      {
+        "option": "说服同伴",
+        "if": "not hunt_preferred_this_floor",
+        "gives": "1 N加工品(N16无) + 剩余行动力→希望 + 进下一层"
+      }
+    ],
+    "exits.dead_end_never": [
+      "离开黑池"
+    ],
+    "exits.path_exit.prefer_on_floors": [],
+    "exits.path_exit.avoid_if": "stored_tickets>0 or hunt_preferred_this_floor",
+    "exits.doppelganger": {
+      "option": "接受它的提议",
+      "if": "floor_tasks_done and not hunt_preferred_this_floor",
+      "else": "do_not_choose"
+    },
+    "exits.civ_note": "文明开化一～四层的出口是追猎；险路尽头只作为「拿谒日之祈的一站」，险路小径 / 三重身不选（拿 R 加工品 + 保留行动力，不如追猎的券 + 下一层实托邦）",
+    "utopia.spawn_rate.文明开化": "二层起下一层理论 100%（需要下一层有紧急节点）；实测 Ⅱ 75.16% / Ⅲ 99.92% / Ⅳ 94.08% / Ⅴ–Ⅵ 100%",
+    "utopia.rules+": [
+      {
+        "type": "any",
+        "rule": "文明开化：理想源是最高价值节点（+2 行动力 +4 藏）；顶冠起免疫方针 → 不急着清，先拿狭路 / 黄店（金乌三层顺序、旭光 L562）",
+        "cite": "金乌 6:03–6:17"
+      },
+      {
+        "type": "any",
+        "rule": "打连胜时不盲踩实托邦（迷雾除外）：先探视野、看清关名再进",
+        "cite": "金乌 6:19–6:22"
+      },
+      {
+        "type": "any",
+        "rule": "免疫方针 ≠ 免疫实托邦主效果：文明开化只免疫走上去的小方针效果，大狗 / 沙暴 / 易伤照吃，打实托邦也没有战力加成 → 理想源在圆石技艺 / 大狗年代仍按难图判断",
+        "verified": false,
+        "cite": "十字路口试制型 BV1cogp6fEC4 评论区1（DLC0）"
+      },
+      {
+        "type": "圆石技艺(三层理想源)",
+        "rule": "三选一：①先打其他红点 / 树洞、绿店 / 应急助力补战力、找白模鸟，够了再打（门槛参考 4 个精二六星、2 个吃典训）；②打不过就当没刷邦、开始蠕动；③退出重开（只报告，用户决定）",
+        "cite": "金乌 6:23–6:53；维云斯 6:23–6:32；北城 4:08–4:21"
+      },
+      {
+        "type": "黑流地脉+圆石技艺",
+        "rule": "北城：最后 1 行动力打（行动力先扣后加，漏 4 狗也 +2、不触发追猎）vs AU-136：去温栏 / 黑流地脉 / 有刺箱 → 文明开化理想源也放弃 → 问用户",
+        "verified": false,
+        "cite": "北城 4:52–5:09；AU-136"
+      },
+      {
+        "type": "居民占理想源",
+        "rule": "打掉占着理想源的居民 = 清掉实托邦；盖掉圆石技艺是血赚（弹幕单源）",
+        "cite": "手册01 L557；笔记弹幕"
+      },
+      {
+        "type": "二层没邦",
+        "rule": "约 25–30%：报告用户（金乌：不打连胜可以直接退；维云斯：稳健运营能救）；pilot 不自己放弃（R-F-69）",
+        "cite": "金乌 3:29–3:48；维云斯 0:13–0:30"
+      },
+      {
+        "type": "ap_model",
+        "rule": "进理想源 −1，清掉后 +2（先扣后加）；最后 1 火进理想源打赢不触发追猎",
+        "cite": "北城 4:57–5:09；游戏数据 immediate_reward_on_weather_clear rogue_6_ap 2"
+      }
+    ],
+    "items.结构性原理.civ_keep": "保护次数留给五层拿结局：一、二层不用；三、四层只在没有融雪 / 方向盘 / 喷气背包时用 1 次飞余径；五层前至少剩 1 次（二四连打 2 次）[次数推断]",
+    "items.老妈妈的融雪.civ_carry": [
+      1,
+      2
+    ],
+    "items.坎诺特的触须.civ_keep": "四层起地位很高，常备 1 个、不多带（金乌 9:51；伯爵 12:46）",
+    "items.box_composition.civ": {
+      "slots_10": {
+        "naturals": [
+          3,
+          4
+        ],
+        "items": [
+          3,
+          4
+        ],
+        "flex": [
+          2,
+          3
+        ]
+      },
+      "flex_examples": [
+        "小八界",
+        "重弹簧",
+        "白模狗",
+        "白模鸟"
+      ],
+      "target_slots": [
+        11,
+        12
+      ],
+      "slots_16_plus": "按商店队运营",
+      "note": "非一次性概念体很难带；安全的角落尽快扩容",
+      "cite": "金乌 9:12–9:40；北城 7:22–7:29；伯爵 12:46"
+    },
+    "items.civ_use_order": "长跳优先用 融雪（非作战）/ 触须（行商）/ 一次性喷气背包，最后才动结构性原理（金乌 9:53–9:58）；找不到大飞时看曲折密道（成对传送）当长跳（10:00–10:05，半开玩笑 [推断]）",
+    "endings.IV.civ_route": [
+      "一层（顺路且拿完 ≥20 锭）或二层（黄店后）险路尽头付 10 锭拿谒日之祈，拿完退出、继续追猎",
+      "三层：左边做完 → 余径两战 + 一个安全的角落 + 得偿 → 追猎",
+      "四层：左边不期全走 → 右边挖矿 → 最后一步余径不期 → 追猎",
+      "五层：左边黄店 / 树洞 / 不期（五火）→ 右边挖矿 + 余径绿店 → 大红按钮放最后一火（祭日之契）→ 痛苦将息 / boss",
+      "六层：先清店 → 熄日（生吃最容易，进前卖恋心草）"
+    ],
+    "endings.IV.remnant_ap_reserve_by_floor": {
+      "3": [
+        2,
+        4
+      ],
+      "4": [
+        3,
+        4
+      ],
+      "5": [
+        4,
+        5
+      ]
+    },
+    "endings.IV.remnant_ap_note": "3 = 金乌 7:03 描述的「左边做完、打完邦后一般还剩」，不是预留门槛；4 = 北城 6:13「剩下的 3–4 火去右边」；5 = 北城 6:57 二四连打口径「留 4–5 火」（只打Ⅳ时可以少）",
+    "endings.IV.civ_boss_toolkit": "伯爵：黍 / 余 传送 boss；阿斯卡纶（+ 字幕「旅谷」的五星 [待查]）减速；酒神 S2 把 boss 控进火陈「厕所」；若叶睦多段推形态；天猫 S3 保主 C；真言 / 火陈 / 维什戴尔爆发。交接文本同时带 formation_templates.endings.IV",
+    "endings.II_IV_combo": {
+      "enabled_if": "user_requests_24",
+      "rule": "五层右边留 4–5 火：余径绿店 + 挖矿 + Ⅳ 前置，做完用大飞飞回左边打Ⅱ；二层别太早拿不期的沙盘（三层压力大）",
+      "data_only": true,
+      "cite": "北城 6:54–7:06；金乌 5:48–5:59"
+    }
+  },
+  "vars": {
+    "want_recollection": true,
+    "plan_blueprint": false,
+    "hunt_preferred_floors": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "civ": true
+  },
+  "shops": {
+    "buy_priority_by_floor": {
+      "1": "见 policy_overrides.shops.strange_merchant.floor1_priority",
+      "5": "清店（≥500 清整店；约 340 只买 8 / 12 档）",
+      "6": "清店"
+    },
+    "sell_rules": [
+      "笼控器：一、二层黄店卖 16",
+      "恋心草：会漏怪的结局前卖",
+      "清店：先刷完再卖 >50 估价自然物（白模坎诺特）"
+    ],
+    "refresh": "一层诡意行商 0 次；其余默认",
+    "special": [
+      "二～四层不进诡意行商（CIV-70）",
+      "用户不取投资：一层藏品只在买完 ≥20 锭时买",
+      "金乌六层存 30 锭 → 存（金乌胜，用户 11-11 20:00；只存不取，97_user_jinwu_wins JW-INV-01，CIV-61 / C-SH-09）"
+    ]
+  },
+  "events": {
+    "see": "policy_overrides.events.*",
+    "summary": "红苔离开；三层不拿笼控器；四、五层五火选 +5；愈创之心拿追忆；制图桌拿珍贵藏品；大红按钮放五层最后一火；不期按层开关"
+  },
+  "ops": {
+    "pick_overrides": {
+      "see": "policy_overrides.cross_class_order / operator_tiers.术师 / hope.store_ticket_exceptions"
+    },
+    "promotion": [
+      "机械师精二最先（重装券 + 1 希望 / 铁卫-新典训 / 安全的角落配给券）",
+      "主 C 精二来源：二层先行一步（机械师精二后）> 典训 > 安全的角落 > 存券到尽头",
+      "精一就强的（酒神等）停在精一等典训"
+    ],
+    "skills": {
+      "维什戴尔": "S3",
+      "酒神": "S2",
+      "圣聆初雪": "S2",
+      "机械师": "S2",
+      "cite": "用户 run-review-each-run；policy_data.skill_prefs（伯爵也推荐酒神 S2）"
+    }
+  },
+  "items_relics": {
+    "must": [
+      "悲伤的红",
+      "迷藏"
+    ],
+    "situational_power": [
+      "猎犬咖啡",
+      "鸡尾酒针",
+      "高卢银行支票"
+    ],
+    "situational_growth": [
+      "失落之钥",
+      "四叶草化石"
+    ],
+    "buy_floor1": [
+      "悲伤的红",
+      "迷藏",
+      "猎犬咖啡",
+      "鸡尾酒针",
+      "失落之钥",
+      "四叶草化石"
+    ],
+    "avoid": [
+      "至宝指环",
+      "竞技场贵宾券"
+    ],
+    "note": "金乌 2:45–3:10 的三档；用户不取钱 → 藏品只在买完仍 ≥20 锭时买。见 policy_overrides.relic_tiers / shops"
+  },
+  "ending": {
+    "targets": [
+      {
+        "ending": "IV",
+        "rating": "★★★",
+        "default": true
+      },
+      {
+        "ending": "II",
+        "rating": "★★"
+      },
+      {
+        "ending": "III",
+        "rating": "★★"
+      },
+      {
+        "ending": "I",
+        "rating": "★"
+      }
+    ],
+    "boss_prep": "见 policy_overrides.endings.IV.*",
+    "cite": "手册02§2.3 L1303；手册06"
+  },
+  "rules": [
+    {
+      "id": "CIV-01",
+      "phase": "选队",
+      "when": "选分队页，目标结局Ⅳ",
+      "condition": "target_ending=='IV' and civ_unlocked and civ_mingguan and mech_e2_unlocked and civ_ready",
+      "action": "四项都成立（或用户点名）才选文明开化；否则按 USER_SQUAD_RULE 选多边贸易 / 开拓者 / 踏足遍历",
+      "priority": 1,
+      "cite": "USER_SQUAD_RULE.md；手册02 L1228、L1244、L1274、L1416、L1671；金乌 0:42–0:48、11:27–11:39",
+      "status": "needs code CC-14（变量 CC-02，用户 flag）"
+    },
+    {
+      "id": "CIV-02",
+      "phase": "开局",
+      "when": "选择支援页",
+      "condition": null,
+      "action": "按 opening.support_rank：襁褓天马 > 空间租赁 > 襁褓骏鹰 > 林间代步 > 调查预付款 > 襁褓巨龙 > 未编号物 > 襁褓金乌 > 襁褓白泽；不选 退行补偿 / 巢寄生 / 襁褓九头蛇",
+      "priority": 1,
+      "cite": "金乌 1:28–1:42；北城 1:52–2:00；伯爵 3:58–4:08；AU-146",
+      "status": "live after CC-01（choose_card 已读 start.support_rank）"
+    },
+    {
+      "id": "CIV-03",
+      "phase": "开局",
+      "when": "打算一层付谒日之祈的穷开局",
+      "condition": "plan_prayer_floor1 and cash_poor_start",
+      "action": "调查预付款提到空间租赁前面（仍在天马后面）",
+      "priority": 3,
+      "cite": "维云斯 3:12–3:16；手册02 L1486",
+      "status": "data_only"
+    },
+    {
+      "id": "CIV-04",
+      "phase": "开局",
+      "when": "选择招募组合 / 初始招募",
+      "condition": null,
+      "action": "组合「坚不可摧」；三人 = 机械师（2 希望）+ 布丁 + 褐果 / 苏苏洛；不带卡达；核心先点",
+      "priority": 1,
+      "cite": "金乌 1:00–1:12（只说「精一鹿开」）；北城 1:07（鹿 + 布丁 + 褐果）；伯爵 4:02–4:30；手册02§5.2 L1514（苏苏洛、不带卡达、坚不可摧）",
+      "status": "live after CC-01（recruit_combo_by_squad / opening_trio 按 squad_key 匹配「文明开化」）"
+    },
+    {
+      "id": "CIV-05",
+      "phase": "开局",
+      "when": "一层第一战（鹿开）",
+      "condition": null,
+      "action": "临时机械师第一战用掉（R-S-16）",
+      "priority": 2,
+      "cite": "手册01 L1016、02§5.3",
+      "status": "existing（start.temp_mechanic data_only）"
+    },
+    {
+      "id": "CIV-06",
+      "phase": "开局",
+      "when": "借到洁或抽不到机械师",
+      "condition": "user_borrow_jie or not mech_available",
+      "action": "洁开（洁精一 S2 + 深海色 + 冬时，灵活部署）；临时机械师留到二层；掉的重装券先存，二层尽头招正式机械师",
+      "priority": 3,
+      "cite": "北城 1:06–1:34；手册02 L1515、L1530",
+      "status": "data_only"
+    },
+    {
+      "id": "CIV-07",
+      "phase": "全程",
+      "when": "招募页",
+      "condition": null,
+      "action": "跨职业顺序 机械师(精二) > 维什戴尔(精二) ≈ 克莱门莎 > 洁 > 天猫 > 酒神 > 斩业星熊 > 火陈 > 银灰 > 灵知；先锋 / 术师不得不出才抓；初雪只作穷局兜底",
+      "priority": 2,
+      "cite": "金乌 1:15–1:26；北城 1:34–1:48；伯爵 4:50–7:28",
+      "status": "live after CC-01（cross_class_order、operator_tiers.术师）"
+    },
+    {
+      "id": "CIV-08",
+      "phase": "一二层",
+      "when": "狙击券、维什戴尔只能精一",
+      "condition": "floor<=2 and mech_e2",
+      "action": "可以先招精一维什戴尔，计划二层先行一步送她精二（R-R-02 存券规则的例外）",
+      "priority": 3,
+      "cite": "金乌 4:52–4:58 [推断]",
+      "status": "needs code CC-13"
+    },
+    {
+      "id": "CIV-10",
+      "phase": "一层",
+      "when": "一层路线规划",
+      "condition": "floor==1 and '文明开化' in squad and has('机械师')",
+      "action": "全追猎：路线不以出口为终点，打满仗（≥3 战），最后 1 火进作战，战后归零触发追猎",
+      "priority": 1,
+      "cite": "金乌 1:49–2:05；手册01 L674、02 L1319（6 票）；伯爵 8:04–9:28",
+      "status": "allow live after CC-01；prefer / hunt_value needs code CC-03"
+    },
+    {
+      "id": "CIV-11",
+      "phase": "一层",
+      "when": "花最后一点行动力前",
+      "condition": "floor==1 and not (has('维什戴尔') or has('克莱门莎') or has('予愿安洁莉娜') or has('凯尔希·思衡托') or has('酒神') or has('斩业星熊') or has('赤刃明霄陈') or has('凛御银灰') or has('灵知') or has('可露希尔') or has('圣聆初雪') or has('望'))",
+      "action": "还没有任何六星（金乌最低阵容：精一机械师 + 一个精一六星）→ 改走险路尽头正常出层",
+      "priority": 1,
+      "cite": "手册01§3.2 L680（金乌，非本视频）；伯爵 4:52（一、二层追猎：精二机械师或精一机械师 + 强六星）；明光子（更严：主 C 没精二就走正常出口，记冲突）",
+      "status": "needs code CC-03 / CC-04"
+    },
+    {
+      "id": "CIV-12",
+      "phase": "一层",
+      "when": "一层收尾时手上没有腿",
+      "condition": "floor==1 and legs==0",
+      "action": "维云斯方案③：进险路尽头（Ⅳ 且拿完 ≥20 锭先拿谒日之祈）直接出层；N<16 尽头还给 1 件 N 加工品",
+      "priority": 2,
+      "cite": "维云斯 1:25–2:03",
+      "status": "needs code CC-04"
+    },
+    {
+      "id": "CIV-13",
+      "phase": "一层",
+      "when": "Ⅳ线，一层路线经过险路尽头",
+      "condition": "floor==1 and target_ending=='IV' and cash-10>=20 and dead_end_on_route",
+      "action": "拿谒日之祈 → 不选说服同伴，退出事件回地图 → 继续耗火进追猎（维云斯方案②）；否则二层再拿",
+      "priority": 2,
+      "cite": "手册02 L1321（×5，一层:二层约 3:2）；维云斯 0:58–1:23；伯爵 8:04–9:28",
+      "status": "needs code CC-05"
+    },
+    {
+      "id": "CIV-14",
+      "phase": "一层",
+      "when": "一层诡意行商",
+      "condition": "floor==1",
+      "action": "不刷新；悲伤的红 / 迷藏（买完仍 ≥20 锭才买）> 铁卫-新典训（机械师未精二）> 一张券或一个典训（合计 4–8 锭）> 猎犬咖啡 / 鸡尾酒针 > 失落之钥 / 四叶草化石；不买至宝指环、竞技场贵宾券；出店 ≥20 锭",
+      "priority": 1,
+      "cite": "金乌 2:19–3:16；北城 2:24–2:44；伯爵 8:56",
+      "status": "live after CC-01（floor1_priority / never / refresh 0；预留 20 已有）；8 锭上限 needs code CC-11"
+    },
+    {
+      "id": "CIV-15",
+      "phase": "一层",
+      "when": "一层得偿所愿第一页没有好藏品",
+      "condition": "floor==1 and cash-4>=20",
+      "action": "花 4 锭撬第二页赌复得之轮",
+      "priority": 3,
+      "cite": "金乌 2:13–2:17",
+      "status": "live（_wish 一层预留 20）"
+    },
+    {
+      "id": "CIV-16",
+      "phase": "一层",
+      "when": "一层不期",
+      "condition": "floor==1 and cash>=4",
+      "action": "顺路就走；多拿钱、少扣钱；沉寂之屋付血拿笼控器，去二层黄店卖 16",
+      "priority": 2,
+      "cite": "金乌 2:07–2:11、10:07–10:11；伯爵 8:04–9:28",
+      "status": "live after CC-01（encounter 50 + events 默认）"
+    },
+    {
+      "id": "CIV-17",
+      "phase": "一层",
+      "when": "一层规划加工品",
+      "condition": "floor==1",
+      "action": "掉的报废假肢 / 轮子留到二层找黄店；除非大幅优化路线，否则不用加工品",
+      "priority": 2,
+      "cite": "金乌 3:17–3:26；伯爵 8:04–9:28",
+      "status": "existing（R-F-56 / plan_items）"
+    },
+    {
+      "id": "CIV-20",
+      "phase": "二层",
+      "when": "二层节点打分",
+      "condition": "floor==2",
+      "action": "邦 > 居民据点 / 小居民（清干净约 +20 锭）> 安全的角落 > 先行一步（机械师精二后）> 紧急 > 失与得（有薄葬草）> 得偿（没节点 + 有 4 锭）；不期 0；诡意行商 10",
+      "priority": 1,
+      "cite": "金乌 3:27–5:46；北城 2:48–3:00",
+      "status": "live after CC-01；utopia_source 键 needs code CC-07"
+    },
+    {
+      "id": "CIV-21",
+      "phase": "二层",
+      "when": "二层找黄店",
+      "condition": "floor==2",
+      "action": "先定险路尽头位置，不盲踩小居民；黄店 / 绿店 / 尽头 / 小径不会被居民占 → 先打节点看哪些未知诡秘没被占；先往左（掉腿概率高、还能回右边）",
+      "priority": 2,
+      "cite": "北城 3:01–3:26；维云斯 3:38–4:01；金乌 3:19–3:24",
+      "status": "data_only（route_hints）"
+    },
+    {
+      "id": "CIV-22",
+      "phase": "二层",
+      "when": "有居民据点",
+      "condition": "floor==2",
+      "action": "先打流窜居民再打据点（打据点会赶走全部居民）；居民占着理想源 → 打掉它清掉实托邦",
+      "priority": 2,
+      "cite": "手册01 L557、L580；笔记弹幕",
+      "status": "existing data（route_hints.residents）"
+    },
+    {
+      "id": "CIV-23",
+      "phase": "二层",
+      "when": "先行一步（未涉足之树）",
+      "condition": "floor==2",
+      "action": "机械师已精二 → 送精一六星（不送洁）；机械师还精一 → 不送强卡（低星或休息）；三四层不进",
+      "priority": 1,
+      "cite": "金乌 4:47–5:04；伯爵 9:30–10:52；维云斯 4:49–5:07",
+      "status": "live after CC-01（special_nodes.forward_step.decision）"
+    },
+    {
+      "id": "CIV-24",
+      "phase": "二层",
+      "when": "失与得",
+      "condition": "floor==2 and holds('薄葬草')",
+      "action": "薄葬草换高级自然物 / 启动资金；换藏用 16 锭无数值藏钓数值藏（铁锤），不用 8 锭垃圾复读行囊",
+      "priority": 3,
+      "cite": "金乌 5:06–5:28；维云斯 4:38–5:13",
+      "status": "M-CIV-02 live after CC-01；交换界面仍交给用户"
+    },
+    {
+      "id": "CIV-25",
+      "phase": "二层",
+      "when": "二层没有实托邦",
+      "condition": "floor==2 and utopia_present==False",
+      "action": "报告用户：可重开（金乌：不打连胜就退）或继续稳健运营（维云斯：先打仗、紧急必打、失与得 / 先行一步补）；pilot 不自己放弃",
+      "priority": 2,
+      "cite": "金乌 3:29–3:48；维云斯 0:13–0:30；R-F-69",
+      "status": "needs code CC-07 / CC-15"
+    },
+    {
+      "id": "CIV-26",
+      "phase": "二层",
+      "when": "Ⅳ线、谒日之祈还没拿",
+      "condition": "floor==2 and target_ending=='IV' and not holds('谒日之祈') and cash>=10",
+      "action": "黄店之后去险路尽头拿谒日之祈 → 退出事件 → 继续追猎（四层尽头拿不到，二层是最后机会）",
+      "priority": 1,
+      "cite": "北城 2:13–2:21；伯爵 1:14–1:16（前 2 层在险路尽头上供 10 锭）、10:24–10:26（一层没拿，二层记得留 10 块去险路尽头）；手册02 L1321",
+      "status": "needs code CC-05"
+    },
+    {
+      "id": "CIV-27",
+      "phase": "二层",
+      "when": "二层追不追",
+      "condition": "has_e2('机械师') or has_e2('望') or has_e2('维什戴尔') or has_e2('克莱门莎') or has_e2('予愿安洁莉娜') or has_e2('凯尔希·思衡托') or has_e2('赤刃明霄陈') or has_e2('斩业星熊') or has_e2('圣聆初雪')",
+      "action": "有任一精二 → 追；没有 → 走尽头出层并报告",
+      "priority": 1,
+      "cite": "手册01§3.2 L680（金乌）；金乌 4:50–4:55",
+      "status": "live after CC-01"
+    },
+    {
+      "id": "CIV-28",
+      "phase": "二层",
+      "when": "不期里的沙盘（只和结局Ⅱ有关）",
+      "condition": "floor==2",
+      "action": "别在二层太早拿（三层压力大），实在没地方去才拿",
+      "priority": 3,
+      "cite": "金乌 5:48–5:59；AU-131",
+      "status": "data_only"
+    },
+    {
+      "id": "CIV-30",
+      "phase": "三层",
+      "when": "三层路线",
+      "condition": "floor==3",
+      "action": "先狭路（二档）+ 黄店 → 探邦视野 → 打邦（不盲踩，迷雾除外）→ 余径 → 追猎",
+      "priority": 1,
+      "cite": "金乌 6:00–6:22；北城 4:01–4:07",
+      "status": "分数 live after CC-01；顺序 / 不盲踩 needs code CC-07"
+    },
+    {
+      "id": "CIV-31",
+      "phase": "三层",
+      "when": "三层理想源是圆石技艺",
+      "condition": "floor==3 and utopia_source_stage=='圆石技艺'",
+      "action": "①先发育（其他红点 / 树洞 / 绿店 / 应急助力 / 白模鸟），战力够再打（金乌没给数；参考维云斯 4 个精二六星、2 个吃典训，单源估计）；②打不过就当没刷邦、蠕动；③重开 → 只报告",
+      "priority": 1,
+      "cite": "金乌 6:23–6:53；维云斯 6:23–6:32；北城 4:08–4:21",
+      "status": "needs code CC-07（M-CIV-04 / 05）；③ ask user"
+    },
+    {
+      "id": "CIV-32",
+      "phase": "全程",
+      "when": "实托邦是储藏室",
+      "condition": "utopia('储藏室')",
+      "action": "先清理想源再进任何商店（覆盖 CIV-30 的先黄店）",
+      "priority": 1,
+      "cite": "手册01 L560（4 票）",
+      "status": "M-22 existing；utopia 标记 needs code CC-07"
+    },
+    {
+      "id": "CIV-33",
+      "phase": "三层",
+      "when": "黑流地脉 + 圆石技艺理想源",
+      "condition": "floor==3 and utopia('黑流地脉') and utopia_source_stage=='圆石技艺'",
+      "action": "问用户：北城「最后 1 火打（先扣后加）」或 AU-136「放弃」",
+      "priority": 3,
+      "cite": "北城 4:52–5:09；AU-136",
+      "status": "ask user"
+    },
+    {
+      "id": "CIV-34",
+      "phase": "三层",
+      "when": "Ⅳ线、左边做完、邦已处理",
+      "condition": "floor==3 and target_ending=='IV' and holds('谒日之祈') and left_side_done",
+      "action": "左边做完后剩下的火（金乌：一般 2–4）→ 优先用融雪 / 方向盘 / 喷气飞进余径：两战 + 一个安全的角落，多的火走得偿 → 追猎；结构性原理尽量不动（见 CIV-52）",
+      "priority": 2,
+      "cite": "金乌 6:57–7:22；北城 4:38–4:51；伯爵 7:28–8:00（别盲飞九宫格）",
+      "status": "needs code CC-08"
+    },
+    {
+      "id": "CIV-35",
+      "phase": "三层",
+      "when": "三层不期",
+      "condition": "floor==3",
+      "action": "不走（已知跳舞例外；挡住要探的节点时例外）；想筛追忆最多两个，不如多走两个安全的角落",
+      "priority": 2,
+      "cite": "金乌 7:23–7:38；北城 5:11–5:17",
+      "status": "live（encounter 5 + _encounter_ok）"
+    },
+    {
+      "id": "CIV-36",
+      "phase": "三层",
+      "when": "三层树洞",
+      "condition": "floor==3",
+      "action": "当不存在，不刻意找；顺路遇到且雾色橙 / 蓝、门槛够才进",
+      "priority": 2,
+      "cite": "金乌 7:39–7:46；手册01 L595（三层约 29%）",
+      "status": "live after CC-01（wonderland 40 + M-16）"
+    },
+    {
+      "id": "CIV-37",
+      "phase": "三层",
+      "when": "三层安全的角落",
+      "condition": "floor==3",
+      "action": "照样必走（多一格容量 = 多养一个自然物）",
+      "priority": 2,
+      "cite": "金乌 4:44；北城 4:23–4:37",
+      "status": "live after CC-01"
+    },
+    {
+      "id": "CIV-38",
+      "phase": "三层",
+      "when": "三层沉寂之屋",
+      "condition": "floor==3",
+      "action": "不拿笼控器（离开）",
+      "priority": 2,
+      "cite": "金乌 10:18–10:22",
+      "status": "live after CC-01（events.沉寂之屋 pay 条件 floor<=2）"
+    },
+    {
+      "id": "CIV-39",
+      "phase": "三层",
+      "when": "三层追不追",
+      "condition": "'文明开化' in squad and boss!='狂热敬虔'",
+      "action": "有精二就追（光荣远征也追）；狂热敬虔 → 问用户（冰冷流亡）；R-F-23 精二主 C + 生命 ≥8 照样检查",
+      "priority": 1,
+      "cite": "金乌 7:14；手册01 L675；C-26",
+      "status": "live after CC-01（需要 boss 已知）"
+    },
+    {
+      "id": "CIV-40",
+      "phase": "四层",
+      "when": "四层路线",
+      "condition": "floor==4",
+      "action": "清邦 → 左边不期全走 + 树洞 + 黄店（据点、安全的角落、狭路可选）→ 右边挖矿",
+      "priority": 1,
+      "cite": "金乌 7:47–8:25；北城 5:27–6:13",
+      "status": "分数 live after CC-01；左右顺序 needs code CC-08"
+    },
+    {
+      "id": "CIV-41",
+      "phase": "四层",
+      "when": "Ⅳ线、左边做完",
+      "condition": "floor==4 and target_ending=='IV' and holds('谒日之祈') and left_side_done",
+      "action": "留 3–4 火飞进余径挖矿，最后一步走余径不期（制图桌拿珍贵藏品 / 可能出追忆）→ 追猎",
+      "priority": 2,
+      "cite": "金乌 8:26–8:34；北城 6:13–6:21",
+      "status": "needs code CC-08"
+    },
+    {
+      "id": "CIV-42",
+      "phase": "四五层",
+      "when": "沉重的契约（五火）",
+      "condition": "floor>=4 and life/2>=10",
+      "action": "选「一半目标生命 → +5 行动力」；否则 +2",
+      "priority": 2,
+      "cite": "金乌 8:08、8:51；北城 3:37",
+      "status": "live after CC-01（events.沉重的契约）"
+    },
+    {
+      "id": "CIV-43",
+      "phase": "四层",
+      "when": "愈创之心",
+      "condition": "floor==4",
+      "action": "要追忆：有贵重件时花 3 行动力，只有廉价件时交随机 2 件加工品（留廉价引擎当挡箭牌）",
+      "priority": 2,
+      "cite": "金乌 8:11；手册01 L1134",
+      "status": "needs code CC-10（has_precious_items 等变量）"
+    },
+    {
+      "id": "CIV-44",
+      "phase": "四层",
+      "when": "四层现金",
+      "condition": "floor==4",
+      "action": "可选：留约 50 锭等传奇团伙紧急版（只多 1–2 藏，不必死守）",
+      "priority": 3,
+      "cite": "伯爵 11:34–11:50；凉笙（手册 L1135）",
+      "status": "data_only"
+    },
+    {
+      "id": "CIV-45",
+      "phase": "四层",
+      "when": "白模 / 阿戈尔 / 分队池爆出薄行囊",
+      "condition": "holds('薄行囊')",
+      "action": "可在失与得换掉，再拿薄行囊叠零件箱（北城循环）",
+      "priority": 3,
+      "cite": "北城 5:52–6:01 [推断机制]",
+      "status": "data_only"
+    },
+    {
+      "id": "CIV-46",
+      "phase": "四层",
+      "when": "四层追不追",
+      "condition": "(has_e2('机械师') + has_e2('望') + has_e2('维什戴尔') + has_e2('克莱门莎') + has_e2('予愿安洁莉娜') + has_e2('凯尔希·思衡托') + has_e2('赤刃明霄陈') + has_e2('斩业星熊') + has_e2('圣聆初雪') + has_e2('酒神') + has_e2('灵知') + has_e2('凛御银灰')) >= 2",
+      "action": "成型阵容（≥2 精二 [推断]）→ 追；否则默认（小径优先）并报告",
+      "priority": 1,
+      "cite": "手册01 L676 / L680；北城 6:20",
+      "status": "live after CC-01"
+    },
+    {
+      "id": "CIV-50",
+      "phase": "五层",
+      "when": "五层路线",
+      "condition": "floor==5",
+      "action": "不去狭路、安全的角落；不期走到五火和仙女都出现（五火必须找到）；左边黄店 / 树洞 / 不期 → 右边挖矿 + 清店 + 结局",
+      "priority": 1,
+      "cite": "金乌 8:35–9:07",
+      "status": "分数 live after CC-01；「看过五火 / 仙女」needs code CC-09；左右顺序 CC-08"
+    },
+    {
+      "id": "CIV-51",
+      "phase": "五层",
+      "when": "用户要二四连打",
+      "condition": "user_requests_24",
+      "action": "右边留 4–5 火：余径绿店 + 挖矿 + Ⅳ 前置，做完大飞回左边打Ⅱ",
+      "priority": 3,
+      "cite": "北城 6:54–7:06",
+      "status": "data_only"
+    },
+    {
+      "id": "CIV-52",
+      "phase": "全程",
+      "when": "规划用结构性原理",
+      "condition": "floor<=4",
+      "action": "保护次数：长跳先用融雪 / 触须 / 喷气；一二层不用；三四层只在没别的件时飞余径 1 次；五层前至少剩 1 次",
+      "priority": 1,
+      "cite": "金乌 9:53–9:58",
+      "status": "needs code CC-12"
+    },
+    {
+      "id": "CIV-53",
+      "phase": "五层",
+      "when": "余径命运所指（大红按钮）",
+      "condition": "floor==5 and ap==1",
+      "action": "最后一点行动力才按；加工品次数和步数不够六层用就先不按、问用户",
+      "priority": 1,
+      "cite": "伯爵 11:54–12:32；游戏数据 rogue_6_relic_final_8；手册 L1140",
+      "status": "events.大红按钮 existing；最后一火 needs code CC-08"
+    },
+    {
+      "id": "CIV-54",
+      "phase": "五层",
+      "when": "五层诡意行商",
+      "condition": "floor==5",
+      "action": "钱够就清空（≥500 清整店；约 340 只买 8 / 12 档）；包括余径诡意行商。四五层刷新只为清店，不为钓攻击藏（C-SH-41）",
+      "priority": 2,
+      "cite": "金乌 10:38–10:40；伯爵 11:54–12:32；手册 L818",
+      "status": "live（strange_merchant 70 + 清店阈值）"
+    },
+    {
+      "id": "CIV-55",
+      "phase": "五层",
+      "when": "五层出口",
+      "condition": "floor==5 and target_ending!='II'",
+      "action": "阵容门槛（≥4 六星 + 精二主 C）够 → 痛苦将息（追猎）拿六层实托邦；不够或门槛未知 → 问用户",
+      "priority": 2,
+      "cite": "伯爵 11:54–12:32；AU-32；C-32（梦马君 264 赞反对）",
+      "status": "allow existing；门槛 needs code CC-02"
+    },
+    {
+      "id": "CIV-56",
+      "phase": "五层",
+      "when": "五层失与得",
+      "condition": "floor==5 and holds('涂装阿戈尔')",
+      "action": "两个失与得各带一条涂装阿戈尔 +8 藏；换 16 锭藏钓铁锤",
+      "priority": 3,
+      "cite": "北城 6:39–6:53（「必定两个」待验证）",
+      "status": "M-12 existing"
+    },
+    {
+      "id": "CIV-60",
+      "phase": "六层",
+      "when": "六层",
+      "condition": "floor==6",
+      "action": "先清店再走不期；带 200+ 锭（玉米多）能搬空六层绿店；别让钱溢出",
+      "priority": 2,
+      "cite": "北城 7:06–7:14；手册 L1073",
+      "status": "existing"
+    },
+    {
+      "id": "CIV-61",
+      "phase": "六层",
+      "when": "金乌「六层存 30 锭」",
+      "condition": null,
+      "action": "六层商店买完、现金 ≥30 → 存 30 锭（只存不取；存款框读不到就停下请用户手动存）",
+      "priority": 3,
+      "cite": "金乌 2:37–2:42；C-SH-09；用户 2026-11-11 20:00 金乌胜（原：不存，H-02）",
+      "status": "jinwu_wins (bfpilot/jinwu.py JW-INV-01, 全分队)"
+    },
+    {
+      "id": "CIV-62",
+      "phase": "结局",
+      "when": "进熄日 / 会漏怪的结局前",
+      "condition": "target_ending=='IV' and floor==6",
+      "action": "卖恋心草；交接文本带生吃门槛和伯爵的 boss 工具箱",
+      "priority": 2,
+      "cite": "伯爵 4:50–7:28；手册06§2",
+      "status": "data_only（交接文本）"
+    },
+    {
+      "id": "CIV-70",
+      "phase": "全程",
+      "when": "诡意行商进不进",
+      "condition": "floor in [2, 3, 4] and not power_short",
+      "action": "二～四层不进；一层小额；五层清；六层清",
+      "priority": 1,
+      "cite": "金乌 10:24–10:44",
+      "status": "live after CC-01（分数）；power_short needs code CC-02"
+    },
+    {
+      "id": "CIV-71",
+      "phase": "一～四层",
+      "when": "安全的角落",
+      "condition": null,
+      "action": "一～三层必走：零件箱 +1 > +2 行动力 > 高级配给券 > 生命 / 希望；三层还没精二 → 配给券先拿；四层 +2 行动力先；五层不走",
+      "priority": 1,
+      "cite": "金乌 4:20–4:46、7:50–7:58、8:43；北城 3:55–3:59；伯爵 9:30–10:52",
+      "status": "live after CC-01（pick2_rank 条件用 floor / has_e2）"
+    },
+    {
+      "id": "CIV-72",
+      "phase": "全程",
+      "when": "笼控器 / 呼吸的红苔",
+      "condition": null,
+      "action": "一二层拿了卖 16；红苔离开（不要沃土）；三层不拿",
+      "priority": 1,
+      "cite": "金乌 10:07–10:22",
+      "status": "live after CC-01"
+    },
+    {
+      "id": "CIV-73",
+      "phase": "全程",
+      "when": "零件箱配比",
+      "condition": null,
+      "action": "10 格 = 自然物 3–4 + 加工品 3–4 + 灵活位 2–3；安全的角落扩到 11–12；16 格以上按商店队",
+      "priority": 2,
+      "cite": "金乌 9:12–9:40",
+      "status": "data_only"
+    },
+    {
+      "id": "CIV-74",
+      "phase": "全程",
+      "when": "带哪些移动件",
+      "condition": null,
+      "action": "融雪常带 1–2 个；四层起触须常备 1 个；喷气背包可留给余径 / 五层",
+      "priority": 2,
+      "cite": "金乌 9:42–9:53；伯爵 12:46",
+      "status": "needs code CC-12（ITEM_USE_COST / 商店买件）"
+    },
+    {
+      "id": "CIV-75",
+      "phase": "全程",
+      "when": "自然物排序",
+      "condition": null,
+      "action": "板藤 > 恋心草 > 生逝 > 玉米 ≥ 霜晶树；恋心草作战不稳最多 2 个；生逝在谒日之祈没付时别拿",
+      "priority": 2,
+      "cite": "金乌 10:46–11:26；伯爵 13:36",
+      "status": "live after CC-01（natural_rank_by_floor）"
+    },
+    {
+      "id": "CIV-76",
+      "phase": "全程",
+      "when": "不期开关",
+      "condition": null,
+      "action": "一层顺路；二层绝不；三层不走；四层全走（≥4 锭、生命 ≥10）；五层走到五火 + 仙女",
+      "priority": 1,
+      "cite": "金乌 2:07、5:42、7:23、8:00、8:46",
+      "status": "二三层 existing；四层 M-CIV-06/07 live after CC-01；五层 needs code CC-09"
+    },
+    {
+      "id": "CIV-77",
+      "phase": "全程",
+      "when": "持探测先锋",
+      "condition": "holds('探测先锋')",
+      "action": "不专门花节点去换；顺路的失与得、又遇到猎犬多的局（黑流地脉）时换掉（清零层数）",
+      "priority": 3,
+      "cite": "金乌 5:29–5:33；游戏数据 rogue_6_relic_fight_30",
+      "status": "data_only"
+    },
+    {
+      "id": "CIV-78",
+      "phase": "三～五层",
+      "when": "制图桌",
+      "condition": null,
+      "action": "拿珍贵藏品，不拿生命蓝图；第一次遇到就拿",
+      "priority": 1,
+      "cite": "手册 L1092、L1142、L4344",
+      "status": "existing"
+    },
+    {
+      "id": "CIV-79",
+      "phase": "全程",
+      "when": "评估战力 / 进度",
+      "condition": null,
+      "action": "实托邦数 0 / 1 / 2 / 3 / 4–5 = 拉完了 / NPC / 人上人 / 顶级 / 夯；四层末 50–70 藏（观众 30–55）；用来派生 power_short",
+      "priority": 3,
+      "cite": "手册 L1291、L1327；金乌 10:35",
+      "status": "needs code CC-02"
+    },
+    {
+      "id": "CIV-80",
+      "phase": "战斗交接",
+      "when": "编队页",
+      "condition": null,
+      "action": "只交接、不发输入；技能 维什戴尔 S3 / 酒神 S2 / 圣聆初雪 S2 / 机械师 S2",
+      "priority": 1,
+      "cite": "H-04、H-12",
+      "status": "existing"
+    },
+    {
+      "id": "CIV-81",
+      "phase": "全程",
+      "when": "金乌说「直接退了重开」的局面",
+      "condition": null,
+      "action": "二层没邦、三层圆石打不过、一层追猎后二三层都没黄店（明光子）→ 只报告并给建议，不自己放弃",
+      "priority": 1,
+      "cite": "R-F-69；金乌 3:44–3:48、6:53；手册02 L1319",
+      "status": "existing（stop）；文明开化专用提示 needs code CC-15"
+    },
+    {
+      "id": "CIV-82",
+      "phase": "全程",
+      "when": "进追猎",
+      "condition": null,
+      "action": "用最后一点行动力进作战（拿战斗奖励）让行动力归零；永不按「直接耗尽行动力」；不选「离开黑池」",
+      "priority": 1,
+      "cite": "H-03；R-F-33",
+      "status": "existing"
+    },
+    {
+      "id": "CIV-83",
+      "phase": "全程",
+      "when": "规划含理想源的路线",
+      "condition": null,
+      "action": "理想源记作「进去 −1、打赢 +2」：清邦后多出的行动力继续规划；最后 1 火进理想源打赢不追猎",
+      "priority": 2,
+      "cite": "北城 4:57–5:09；游戏数据",
+      "status": "needs code CC-07"
+    },
+    {
+      "id": "CIV-84",
+      "phase": "一～四层",
+      "when": "行动力 ≤2",
+      "condition": "'文明开化' in squad and floor<=4",
+      "action": "R-F-11「行动力 ≤2 只走向出口」在追猎层关掉（出口不是目标）",
+      "priority": 1,
+      "cite": "金乌 1:49；R-F-11",
+      "status": "needs code CC-03"
+    }
+  ],
+  "code_changes": [
+    {
+      "id": "CC-01",
+      "title": "分队策略文件叠加（overlay loader）",
+      "where": "bfpilot/engine.py（load_pd / make_ctx）或新文件 bfpilot/profiles.py",
+      "what": "分队确认后（state.squad_name 含 squad_key）读 specs/squad_profile_<分队>.json，按 overlay.targets / merge_rules 把 opening、floors.<n>.node_value_overrides、floors.<n>.hunt_policy、node_value_modifiers+、policy_overrides 深合并进 FallbackPD.raw 的一份拷贝（不改磁盘上的 policy_data.json）；vars 注入 rule_vars / build_vars（state.flags 和页面读数优先）；state.flags.squad_profile 记版本；新一局撤销。所有模块都经 ctx.pd 的 get / raw 读数据，所以换掉 env.pd 即可。",
+      "serves": [
+        "CIV-02",
+        "CIV-04",
+        "CIV-07",
+        "CIV-14",
+        "CIV-20",
+        "CIV-23",
+        "CIV-27",
+        "CIV-36",
+        "CIV-37",
+        "CIV-38",
+        "CIV-39",
+        "CIV-42",
+        "CIV-46",
+        "CIV-71",
+        "CIV-72",
+        "CIV-75"
+      ],
+      "tests": "选择支援页 [林间代步, 襁褓骏鹰, 调查预付款] → 襁褓骏鹰；文明开化二层 node_value.safe_corner=80；红苔 → 离开；三层安全的角落无精二 → 高级配给券"
+    },
+    {
+      "id": "CC-02",
+      "title": "新变量",
+      "where": "policy_events.rule_vars、policy_nodes.map_vars、policy_ops.build_vars",
+      "what": "e2_count、six_star_count、power_short（没有任何精二 / 圆石邦未处理 / 用户 flag）、utopia_present、utopia_source_stage、utopia_ghost_pending、utopias_cleared、seen_heavy_contract、seen_lake_fairy、adjacent_to_start、hunt_preferred_this_floor（profile vars.hunt_preferred_floors 且 hunt_allowed）、dead_end_on_route、left_side_done、visited_secret_merchant_this_floor、civ_unlocked / civ_mingguan / mech_e2_unlocked / civ_ready（用户 flag）；文明开化的 has_e2_carry 把机械师算进去（policy_ops.MAIN_CARRIES 现在只有维什戴尔 / 圣聆初雪）",
+      "serves": [
+        "CIV-01",
+        "CIV-55",
+        "CIV-70",
+        "CIV-79"
+      ]
+    },
+    {
+      "id": "CC-03",
+      "title": "追猎优先（hunt preference）",
+      "where": "policy_nodes.build_request / exit_goals / node_value_why",
+      "what": "hunt_policy[floor].prefer 且 hunt_allowed → req.hunt_value = hunt_policy[floor].hunt_value（60），去掉 DEAD_END / PATH_EXIT / EXIT_UNSEEN / 三层 BOSS 出口目标（谒日之祈要拿时险路尽头改成一个有价值的节点，不是出口）；disable_ap_low_only_to_exit=true 时跳过 R-F-11 的「行动力 ≤2 只走向出口」；花最后一点行动力前评估 final_check，不成立 → 恢复险路尽头出口。直接耗尽按钮仍然禁止（H-03）。",
+      "serves": [
+        "CIV-10",
+        "CIV-11",
+        "CIV-84"
+      ]
+    },
+    {
+      "id": "CC-04",
+      "title": "一层收尾三方案（维云斯 ①②③）",
+      "where": "policy_nodes.build_request（floor==1）",
+      "what": "legs==0 → 险路尽头作为出口且出口价值 > hunt_value（方案③）；Ⅳ 且尽头在路线上且 cash-10>=20 → 尽头作为途经节点（方案②）然后追猎；其余 → 方案①（纯追猎）",
+      "serves": [
+        "CIV-11",
+        "CIV-12",
+        "CIV-13"
+      ]
+    },
+    {
+      "id": "CC-05",
+      "title": "险路尽头：拿谒日之祈后退出",
+      "where": "policy_nodes._dead_end",
+      "what": "① 谒日之祈条件改读 exits.dead_end_options_order[0].if（一层 cash-10>=20；二层 cash>=10）；hunt_preferred_this_floor 时 ①（和 ② 存券）之后不选「说服同伴」，改点事件页的退出 / 返回控件回地图（ark 还没录过这个控件 → 没识别到就 stop 问用户）；二层 Ⅳ线没拿谒日之祈时，路线规划把尽头当必经节点",
+      "serves": [
+        "CIV-13",
+        "CIV-26"
+      ],
+      "ark_request": "险路尽头事件页的「返回 / 关闭」控件坐标或菜单动作"
+    },
+    {
+      "id": "CC-06",
+      "title": "三重身 / 险路小径在追猎层不当出口",
+      "where": "policy_nodes._doppelganger、exit_goals",
+      "what": "hunt_preferred_this_floor → 三重身选「自己找路」；险路小径不作为出口目标（只作途经）",
+      "serves": [
+        "CIV-10"
+      ]
+    },
+    {
+      "id": "CC-07",
+      "title": "实托邦模型",
+      "where": "parse.py（读 ark 地图文字）、types.KIND_INFO（新 policy key utopia_source 或 badge「理想源」→ utopia_source）、policy_nodes._policy_keys / node_value_why、route（理想源节点 AP −1 / +2）、state（flags.utopia_<类型>、utopia_source_stage、utopias_cleared）",
+      "what": "识别：层名标题右移 = 本层有邦；理想源 = 带触手 / 波纹的紧急；读出关卡名（圆石技艺等）和实托邦类型（储藏室 / 黑流地脉 / 去温栏 / 路过扣锭）。储藏室 → M-22 先清再进店；三层圆石 → M-17 置 0、M-CIV-05 门槛恢复；显示残缺 → 报告。打赢理想源后行动力 +2（先扣后加）计入规划",
+      "serves": [
+        "CIV-20",
+        "CIV-25",
+        "CIV-30",
+        "CIV-31",
+        "CIV-32",
+        "CIV-33",
+        "CIV-83"
+      ],
+      "ark_request": "see / 节点列表里标出「实托邦: <类型>」和理想源节点（含关卡名）"
+    },
+    {
+      "id": "CC-08",
+      "title": "熄日余径模型（结局Ⅳ线）",
+      "where": "parse.py、route.py、policy_nodes（build_request）、types",
+      "what": "识别右侧余径区域（初始不点亮、只能飞进）；进入件：结构性原理 / 喷气（任意节点）、融雪（非作战节点）、触须（行商，五层余径绿店）、力反馈方向盘（同行同列）；余径内节点类型（余径作战、不期 / 制图桌 / 大红按钮 / 手术祭坛、得偿、安全的角落、命运所指，五层加狭路 / 失与得 / 诡意行商）；按层预留行动力（三层 2–4、四层 3–4、五层 4–5）并「先左后右」；余径作战带探险家（remnant_with_explorer、explorer_dead 喂给 battle_fight_skip）；五层大红按钮 = 最后一火；祭日之契后余径消失、加工品用一次就损毁",
+      "serves": [
+        "CIV-34",
+        "CIV-40",
+        "CIV-41",
+        "CIV-50",
+        "CIV-53"
+      ],
+      "ark_request": "余径节点在 see 里的标注、探险家状态"
+    },
+    {
+      "id": "CC-09",
+      "title": "不期按层开关 + 看过事件标记",
+      "where": "policy_nodes._encounter_ok、policy_events（识别事件页时）",
+      "what": "_encounter_ok 改读 events._gate_by_floor（现在二层写死 False、三层写死只走跳舞）；识别到事件标题时写 flags.seen_event_<标题>，派生 seen_heavy_contract（沉重的契约）/ seen_lake_fairy（湖中仙女）",
+      "serves": [
+        "CIV-50",
+        "CIV-76"
+      ]
+    },
+    {
+      "id": "CC-10",
+      "title": "事件变量",
+      "where": "policy_events.rule_vars",
+      "what": "has_precious_items（持结构性原理 / 遥控器 / 喷气 / 方向盘 / 坎诺特特快任一）、only_cheap_items（只有轮子 / 假肢 / 引擎 / 鸣笛 / 座椅）、want_recollection（profile vars）",
+      "serves": [
+        "CIV-43"
+      ]
+    },
+    {
+      "id": "CC-11",
+      "title": "商店",
+      "where": "policy_shop",
+      "what": "一层诡意行商花费上限 shops.strange_merchant.floor1_spend_max（8）——必买藏品例外但仍守出店 ≥20；二～四层诡意行商被路过 / 误进时：power_short 为假就直接离开；五层按清店阈值清；种子不为红苔留（seed_keep_one_if False 已在 overlay）",
+      "serves": [
+        "CIV-14",
+        "CIV-70"
+      ]
+    },
+    {
+      "id": "CC-12",
+      "title": "加工品成本与保留",
+      "where": "policy_nodes.ITEM_USE_COST / plan_items",
+      "what": "文明开化：结构性原理在一～四层用一次的成本提高（例 40）并保留 ≥1 次到五层（二四连打 ≥2）；融雪 8、触须 6（保留 1）、喷气 15；商店补件时融雪保持 1–2 个",
+      "serves": [
+        "CIV-52",
+        "CIV-74"
+      ]
+    },
+    {
+      "id": "CC-13",
+      "title": "招募例外",
+      "where": "policy_ops.score_recruit",
+      "what": "读 hope.store_ticket_exceptions：floor<=2 且机械师已精二时允许招精一维什戴尔（计划先行一步）",
+      "serves": [
+        "CIV-08"
+      ]
+    },
+    {
+      "id": "CC-14",
+      "title": "选分队门槛",
+      "where": "policy_ops.choose_card（「分队」步骤）",
+      "what": "目标Ⅳ时文明开化只在 CIV-01 条件成立或用户点名时排第一；否则 start.squad_by_ending.IV 去掉文明开化（遵守 USER_SQUAD_RULE）",
+      "serves": [
+        "CIV-01"
+      ]
+    },
+    {
+      "id": "CC-15",
+      "title": "文明开化止损报告",
+      "where": "policy_nodes.decide_map（进层时）",
+      "what": "二层没实托邦 → 报告（不 stop 全局，给两个选项）；三层圆石门槛不够 → 问三选一；一层追猎后二、三层都没找到黄店 → 报告建议重开（明光子）",
+      "serves": [
+        "CIV-25",
+        "CIV-31",
+        "CIV-81"
+      ]
+    },
+    {
+      "id": "CC-16",
+      "title": "ARK_REQUESTS 汇总",
+      "where": "blackflow/pilot/ARK_REQUESTS.md（交给 ark 会话）",
+      "what": "实托邦类型 + 理想源节点 + 关卡名；层名标题偏移；余径节点与探险家状态；险路尽头退出控件；进不期后事件标题（已有）",
+      "serves": [
+        "CC-05",
+        "CC-07",
+        "CC-08"
+      ]
+    },
+    {
+      "id": "CC-17",
+      "title": "测试",
+      "where": "tests/",
+      "what": "支援排序（天马 / 二包 / 骏鹰 / 林间代步 / 8 锭各组合）；一层全追猎计划不以出口结束；险路尽头拿谒日之祈后不选说服同伴；二层安全的角落选零件箱 +1、四层选 +2 行动力、三层无精二选配给券；红苔离开；二层机械师精一时先行一步 → 低星 / 休息；四层不期 85；五层看过五火 + 仙女后不期 35；一层诡意行商 0 刷新",
+      "serves": [
+        "all"
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "CIV-C01",
+      "topic": "开局支援排序",
+      "jinwu": "天马 > 二包 > 骏鹰 > 加工品 > 8 锭",
+      "others": "北城 天马 > 二包 > 加工品 > 8 锭（没提骏鹰）；伯爵 天马或二包；手册默认 空间租赁 ~13 票第一、天马 4 票；维云斯 穷开局 8 锭更好；清风 钱紧选巨龙；贴吧 零件箱 +2 第一、8 锭第二",
+      "adopted": "金乌（前两名三源一致；骏鹰 > 加工品只金乌 1 票）"
+    },
+    {
+      "id": "CIV-C02",
+      "topic": "一层追猎",
+      "jinwu": "无脑全追",
+      "others": "手册 N16 6 票同；伯爵同（没出小径时）；血条呢反对；维云斯按腿分 ①②③；阿泽 N12 以下一二层走尽头；明光子 主 C 没精二走正常出口",
+      "adopted": "金乌 + 金乌最低阵容护栏 + 没腿时方案③"
+    },
+    {
+      "id": "CIV-C03",
+      "topic": "谒日之祈时机",
+      "jinwu": "二层（≥20 锭进二层去拿结局和黄店）",
+      "others": "手册 ×5 一层拿完退出（约 3:2）；北城二层；维云斯一层②③；伯爵一层顺路才拿；169 赞热评二层更好",
+      "adopted": "一层顺路且拿完 ≥20 → 一层；否则二层黄店后"
+    },
+    {
+      "id": "CIV-C04",
+      "topic": "取投资",
+      "jinwu": "基本不怎么取（1:53）；要取时通常 6–8，通关结算存回（2:32–2:37）",
+      "others": "北城 ≤7–8；伯爵 7–10；维云斯 12；Zackrein 每次取满；手册 #70",
+      "adopted": "用户规则 H-02：不取"
+    },
+    {
+      "id": "CIV-C05",
+      "topic": "一层诡意行商刷新",
+      "jinwu": "0",
+      "others": "柏喙 0；手册 1；野人 没腿时 1；维云斯 弱局 1",
+      "adopted": "0（弱局例外默认关）"
+    },
+    {
+      "id": "CIV-C06",
+      "topic": "竞技场贵宾券",
+      "jinwu": "不买",
+      "others": "北城不买；#84 文明开化有余钱可买",
+      "adopted": "不买（2:1）"
+    },
+    {
+      "id": "CIV-C07",
+      "topic": "迷藏",
+      "jinwu": "必买（削弱后一层仍强）",
+      "others": "北城、伯爵买；Zackrein / 逐晓 DLC1 变弱",
+      "adopted": "买（买完 ≥20 锭时）"
+    },
+    {
+      "id": "CIV-C08",
+      "topic": "二～四层诡意行商",
+      "jinwu": "不进",
+      "others": "手册 #64 四层先进一次买数值藏",
+      "adopted": "不进（战力不够才进）"
+    },
+    {
+      "id": "CIV-C09",
+      "topic": "安全的角落选项",
+      "jinwu": "箱 +1 > 火 > 进阶 > 血 / 希望；四层火 ≥ 箱",
+      "others": "北城 箱 > 进阶；伯爵 箱 > 火；裁定 #73 进阶 / 火优先；awsdf9 中档跳过",
+      "adopted": "金乌 + 三层无精二配给券先拿"
+    },
+    {
+      "id": "CIV-C10",
+      "topic": "先行一步",
+      "jinwu": "只二层；机械师精二后送精一六星",
+      "others": "伯爵同；R-N-01 机械师没精二就送机械师；维云斯 很重要",
+      "adopted": "金乌"
+    },
+    {
+      "id": "CIV-C11",
+      "topic": "失与得换藏",
+      "jinwu": "16 锭无数值藏换数值藏，不用 8 锭复读行囊",
+      "others": "手册顺序（8 锭换薄行囊在前）；北城 薄行囊循环",
+      "adopted": "金乌，薄行囊循环作选项（C-28）"
+    },
+    {
+      "id": "CIV-C12",
+      "topic": "探测先锋",
+      "jinwu": "懒得扔，怕大狗才扔",
+      "others": "手册 必换",
+      "adopted": "不专门换"
+    },
+    {
+      "id": "CIV-C13",
+      "topic": "一层不期",
+      "jinwu": "顺路走",
+      "others": "伯爵同；手册02§2.4 一层少走（笼控器 → 红苔 → 沃土链）",
+      "adopted": "金乌（不选沃土切断了这条链）"
+    },
+    {
+      "id": "CIV-C14",
+      "topic": "三层顺序",
+      "jinwu": "狭路 + 黄店 → 邦 → 余径",
+      "others": "北城同；伯爵 理想源 > 余径 > 狭路（实际先狭路 + 理想源）；旭光 理想源不急；明光子 宁挖矿不打高风险理想源；逐晓 cv53490838：三层不期优先于树洞、黄店放到最后",
+      "adopted": "金乌"
+    },
+    {
+      "id": "CIV-C15",
+      "topic": "三层不期",
+      "jinwu": "不走（最多两个筛追忆）",
+      "others": "北城不走；伯爵可走；awsdf9 三层筛不期可以；逐晓 cv53490838：三层不期优先于树洞、黄店放到最后",
+      "adopted": "不走"
+    },
+    {
+      "id": "CIV-C16",
+      "topic": "三层树洞",
+      "jinwu": "当不存在",
+      "others": "北城 有条件二进黄店再进；维云斯 进但只打能打的；逐晓 cv53490838：三层不期优先于树洞、黄店放到最后",
+      "adopted": "不刻意找"
+    },
+    {
+      "id": "CIV-C17",
+      "topic": "五层狭路",
+      "jinwu": "不去",
+      "others": "北城 贴脸才打选三档；手册五层表狭路第一（C-18）",
+      "adopted": "不去（M-CIV-09 用户同意才开）"
+    },
+    {
+      "id": "CIV-C18",
+      "topic": "自然物排序",
+      "jinwu": "板藤 > 恋心草 > 生逝 > 玉米 ≥ 霜晶树",
+      "others": "伯爵 恋心草 / 生逝 / 霜晶树；手册玉米 5 票；白樱 恋心草最多 1–2",
+      "adopted": "金乌（文明开化专用，C-27）"
+    },
+    {
+      "id": "CIV-C19",
+      "topic": "背包配比",
+      "jinwu": "3–4 / 3–4 / 2–3",
+      "others": "北城 4–5 自然物；伯爵 4–5 / 4–5；逐晓 4:4:1+1",
+      "adopted": "金乌"
+    },
+    {
+      "id": "CIV-C20",
+      "topic": "生命蓝图",
+      "jinwu": "拿（刷分，四层最后一步）",
+      "others": "北城 / 维云斯 / 凉笙 也拿；手册（鸽子、天离等）不拿",
+      "adopted": "不拿（我们求通关）"
+    },
+    {
+      "id": "CIV-C21",
+      "topic": "开局",
+      "jinwu": "鹿开",
+      "others": "北城 鹿开或洁开；手册 #93 2 盘洁开（金乌另一视频简介）；凉笙づ BV1KgJ862EUj（DLC1）洁开：鹿开二层常打不过实托邦紧急和庞贝 + 自爆虫追猎图，券表 先锋→可露希尔/ 狙击→维什戴尔 / 术师无目标；昀屿 BV1koJq6tEKC（N16 247 藏全追猎）洁开（借满潜洁）比鹿开稳，鹿开时间线太多；清风常入梦 BV1tZnJ6oExW（N16 全追猎二四连打，6:28）望开：「不抓望会很难受」（灵活部署，特种券 6 希望拿望 + 桃金娘），评论派认为洁开更适合全追猎（C-OSR-36）",
+      "adopted": "鹿开（不改默认，endings_squads.md 决定；洁开票数记在 policy conflicts C-OSR-19，问用户）"
+    },
+    {
+      "id": "CIV-C22",
+      "topic": "二层没邦",
+      "jinwu": "小亏；不打连胜就退",
+      "others": "北城 烧水（重开？）；维云斯 稳健运营能救；明光子 重开条件",
+      "adopted": "报告用户，pilot 不自己退"
+    },
+    {
+      "id": "CIV-C23",
+      "topic": "黑流地脉圆石邦",
+      "jinwu": "—",
+      "others": "北城 最后 1 火打；AU-136 放弃",
+      "adopted": "问用户"
+    },
+    {
+      "id": "CIV-C24",
+      "topic": "五层追猎痛苦将息",
+      "jinwu": "—",
+      "others": "伯爵 不打Ⅱ就追拿六层邦；梦马君 264 赞别碰（C-32）；AU-32 门槛",
+      "adopted": "门槛够才追，不明时问"
+    },
+    {
+      "id": "CIV-C25",
+      "topic": "圣聆初雪",
+      "jinwu": "截图里有，但术师低",
+      "others": "伯爵 希望小偷",
+      "adopted": "只作穷局兜底"
+    },
+    {
+      "id": "CIV-C26",
+      "topic": "四层末藏品数",
+      "jinwu": "50–70",
+      "others": "观众 30–55",
+      "adopted": "只作参考"
+    },
+    {
+      "id": "CIV-C27",
+      "topic": "五层失与得数量",
+      "jinwu": "—",
+      "others": "北城 必定两个；手册 可能两个",
+      "adopted": "待验证"
+    },
+    {
+      "id": "CIV-C28",
+      "topic": "一层末强度",
+      "jinwu": "1 个强六星即可",
+      "others": "清风常入梦 BV1tZnJ6oExW：一层末需要 2 个强六星或精二望",
+      "adopted": "取金乌（route_nodes 跨区 chunk 4，原报告编号 CIV-C23）"
+    },
+    {
+      "id": "CIV-C29",
+      "topic": "余径先后",
+      "jinwu": "左边做完再飞余径",
+      "others": "明光子 BV1wbnK6gE5A：缺腿时先打右侧",
+      "adopted": "取金乌（route_nodes 跨区 chunk 4，原报告编号 CIV-C24）"
+    },
+    {
+      "id": "CIV-C30",
+      "topic": "四层进一次绿店买咖啡 / 红",
+      "jinwu": "二～四层不进诡意行商（CIV-70）",
+      "others": "明光子 BV1wbnK6gE5A 核心结论 9：四层进一次绿店买咖啡 / 红",
+      "adopted": "取金乌 CIV-70 + power_short 例外（shop_parts_relics C-SH-42，原报告编号 CIV-C23）"
+    }
+  ],
+  "unknowns": [
+    "我方账号：文明开化点到哪一档（鸣管？）；机械师精二是否已解锁（保密等级 ≥1 + 通关任意结局，Q-01）",
+    "险路尽头拿完谒日之祈后怎么「退出、不出层」（返回键？），ark 没录过 → CC-05",
+    "ark 能否读出实托邦类型、理想源节点和关卡名、余径节点、探险家状态 → CC-07 / CC-08 / CC-16",
+    "「容量形象可能也不如二虎了」读作四层容量选项不如 +2 火（笔记同读法，仍是推断）",
+    "「原神」= 圆石技艺（笔记读法）；「三层赤金」指什么；北城「烧水」「剑锤」「紧急援北」「除非不骑笼控器」；伯爵「旅谷」「血樱」",
+    "安全的角落「可携带 +1」具体效果；「再次一档的进阶干员」= 高级配给券 [推断]",
+    "四层「成型阵容」用 ≥2 精二近似 [推断]；五火 +5 的生命门槛 10 [推断]",
+    "五层失与得是否必定两个（北城）",
+    "生逝每次移动 −1 锭是否包括加工品移动",
+    "金乌 6 层存 30 锭：用户是否希望 pilot 存（现规则不进投资页）"
+  ],
+  "sources": [
+    {
+      "id": "BV1xhHu6bEy3",
+      "up": "金乌___",
+      "title": "【文明开化运营教学】上限最高的分队！双盘24蓝图均藏200该如何运营？",
+      "files": [
+        "knowledge/transcripts/BV1xhHu6bEy3.txt",
+        "knowledge/sources/BV1xhHu6bEy3_金乌_文明开化运营教学.md"
+      ],
+      "role": "primary"
+    },
+    {
+      "id": "BV1Dd4V6xEwV",
+      "up": "北城",
+      "title": "均藏200？皇帝分队—文明开化队运营教学",
+      "files": [
+        "knowledge/transcripts/BV1Dd4V6xEwV.txt",
+        "knowledge/sources/BV1Dd4V6xEwV_北城_文明开化运营教学.md"
+      ],
+      "role": "secondary"
+    },
+    {
+      "id": "BV1CCJ963Eqv",
+      "up": "维云斯",
+      "title": "文明开化分队前三层提高下限运营攻略",
+      "files": [
+        "knowledge/transcripts/BV1CCJ963Eqv.txt",
+        "knowledge/sources/BV1CCJ963Eqv_维云斯_文明开化前三层下限.md"
+      ],
+      "role": "secondary"
+    },
+    {
+      "id": "BV1iVxw6aEgX",
+      "up": "抱小老虎的伯爵",
+      "title": "DLC1 均藏200（四结局）",
+      "files": [
+        "knowledge/transcripts/BV1iVxw6aEgX.txt"
+      ],
+      "role": "secondary"
+    },
+    {
+      "id": "manual",
+      "files": [
+        "knowledge/黑流树海_融合总手册.md"
+      ],
+      "role": "game data / votes"
+    },
+    {
+      "id": "gamedata",
+      "files": [
+        "blackflow/blackflow.db (rc_squads rogue_6_band_15/16/25; rc_items rogue_6_start_1-6, relic_fight_30, final_7, final_8)"
+      ],
+      "role": "game data"
+    },
+    {
+      "id": "human_playbook",
+      "files": [
+        "knowledge/文明开化_分阶段运营_金乌为主.md"
+      ],
+      "role": "人读版"
+    },
+    {
+      "id": "BV1zVse6ZE4Z",
+      "up": "凉笙づ",
+      "title": "DLC1文明开化分队全局运营详解",
+      "files": [
+        "%TEMP%/BV1zVse6ZE4Z-asr.txt",
+        "knowledge/sources/文明开化_DLC1_凉笙与学集裁判09.md",
+        "knowledge/sources/文明开化_DLC1_落地覆盖表.md"
+      ],
+      "role": "secondary (DLC1, 2026-12-03 接入 policy_overlays/89t_vod_civ_dlc1.json)"
+    },
+    {
+      "id": "BV1rMsa6WEhr",
+      "up": "真人不露相- / 昀屿 / 小单uno",
+      "title": "学集裁判09 文明开化",
+      "files": [
+        "%TEMP%/BV1rMsa6WEhr-asr.txt",
+        "knowledge/sources/文明开化_DLC1_凉笙与学集裁判09.md",
+        "knowledge/sources/文明开化_DLC1_落地覆盖表.md"
+      ],
+      "role": "secondary (DLC1, 2026-12-03 接入 policy_overlays/89t_vod_civ_dlc1.json)"
+    }
+  ]
+}

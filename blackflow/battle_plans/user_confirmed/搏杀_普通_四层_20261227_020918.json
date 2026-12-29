@@ -1,0 +1,160 @@
+{
+  "stage": "搏杀",
+  "stage_id": "ro6_duel_1",
+  "variant": "normal",
+  "floor": 4,
+  "initial_dp": 20,
+  "elite": {
+    "机械师": 2
+  },
+  "box_layout": "empty",
+  "checked_slots": [],
+  "replay_status": "learning_only",
+  "result_outcome": "win",
+  "dated_plan": "搏杀.20261227-0209.json",
+  "skills": {
+    "机械师": 3
+  },
+  "minimum_elite": {
+    "机械师": 2
+  },
+  "skills_by_name": {
+    "机械师": "工程学十字星"
+  },
+  "levels": {
+    "机械师": 90
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "黑流树海笔记",
+      "沙盘β",
+      "铁卫-新典训",
+      "基础物联终端",
+      "《光耀卡西米尔》",
+      "贵族刺剑",
+      "设计师量尺",
+      "坚御之手",
+      "高级物联终端",
+      "铁卫-侵掠",
+      "圆石祭坛",
+      "折戟-浴血",
+      "支柱-新典训",
+      "锈刃-突破",
+      "种植者保单",
+      "损坏的左轮弹巢",
+      "涌动之餐",
+      "蓝色丝巾",
+      "皇家利口酒",
+      "摩根队长佳酿",
+      "舞者手链",
+      "显圣吊坠",
+      "阿卡胡拉饭碗",
+      "悲伤的红",
+      "至宝指环"
+    ],
+    "collectibles_hud_count": 25,
+    "collectibles_complete": true,
+    "collectibles_source": "reconstructed",
+    "collectibles_at": "battle_start",
+    "squad": "地质调查分队",
+    "difficulty": 13,
+    "target_ending": "II",
+    "life": 8,
+    "shield": 8,
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "duel": {
+      "kind": "duel",
+      "enemy_slot": "right",
+      "selection": "预备环节选机械师对右侧第三位红黑敌人，向上划，确认开始战斗。倒计时起切二倍速。",
+      "gestures": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "frames": [
+        0,
+        2,
+        20,
+        21,
+        26
+      ]
+    }
+  },
+  "note": "四层仅学习。预备环节的选敌与正式部署分开记录，预备费为零。按对决倒计时从2分起算，1分54秒在加攻格朝右放机械师，1分45秒开三技能，1分40秒在右邻格朝右放结构性原理。实际费用含沙盘β。未停技或撤退。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        2,
+        12
+      ],
+      "direction": "right",
+      "min_dp": 25,
+      "observed_dp": 25,
+      "trigger": {
+        "time": 6
+      },
+      "gestures": [
+        5,
+        6
+      ],
+      "frames": [
+        27,
+        29
+      ]
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        2,
+        12
+      ],
+      "trigger": {
+        "time": 15
+      },
+      "observed_dp": 9,
+      "gestures": [
+        7,
+        8
+      ],
+      "frames": [
+        40,
+        49
+      ]
+    },
+    {
+      "n": 3,
+      "type": "summon",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        2,
+        13
+      ],
+      "direction": "right",
+      "min_dp": 13,
+      "observed_dp": 14,
+      "trigger": {
+        "time": 20
+      },
+      "gestures": [
+        9,
+        10
+      ],
+      "frames": [
+        49,
+        50,
+        52,
+        57
+      ]
+    }
+  ]
+}

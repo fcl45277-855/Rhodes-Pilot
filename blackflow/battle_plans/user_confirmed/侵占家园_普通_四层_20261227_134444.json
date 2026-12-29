@@ -1,0 +1,868 @@
+{
+  "stage": "侵占家园",
+  "stage_id": "ro6_n_4_7",
+  "floor": 4,
+  "variant": "normal",
+  "initial_dp": 30,
+  "elite": {
+    "凛御银灰": 2,
+    "塔露拉": 2,
+    "冻河": 1,
+    "黍": 2,
+    "诺威尔": 2,
+    "机械师": 2
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      5,
+      1
+    ],
+    [
+      1,
+      5
+    ]
+  ],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "侵占家园.20261227-1344.json",
+  "result_outcome": "win",
+  "skills": {
+    "凛御银灰": 2,
+    "塔露拉": 3,
+    "冻河": 2,
+    "黍": 1,
+    "诺威尔": 2,
+    "机械师": 3
+  },
+  "minimum_elite": {
+    "凛御银灰": 2,
+    "塔露拉": 2,
+    "冻河": 1,
+    "黍": 2,
+    "诺威尔": 2,
+    "机械师": 2
+  },
+  "levels": {
+    "凛御银灰": 90,
+    "塔露拉": 90,
+    "冻河": 80,
+    "黍": 90,
+    "诺威尔": 80,
+    "机械师": 90
+  },
+  "skill_names": {
+    "凛御银灰": "御敌的锋锐",
+    "塔露拉": "日冕重烈",
+    "冻河": "意欲呼啸之心",
+    "黍": "化被草木",
+    "诺威尔": "生命不息",
+    "机械师": "工程学十字星"
+  },
+  "deploy_limit": 12,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "沙盘β",
+      "散轶诗简",
+      "断杖-新典训",
+      "高卢银行支票",
+      "生命之水",
+      "悲伤的红",
+      "童趣玩偶",
+      "蓝色丝巾",
+      "鸭力板",
+      "种植者保单",
+      "微缩舞台模型",
+      "特级馥郁咖啡豆",
+      "香草沙士汽水",
+      "贵族刺剑",
+      "染血辞典",
+      "天穹尘埃",
+      "古旧乐谱残章-γ",
+      "皇帝的恩宠",
+      "沙盘α",
+      "“小格兰法洛”",
+      "锈蚀刀片",
+      "迷藏",
+      "窜天源石虫",
+      "猎犬咖啡",
+      "至宝指环",
+      "医者-自医",
+      "精选兽肉罐头-γ",
+      "钝爪-新典训",
+      "独奏八音盒",
+      "地形图-γ",
+      "古老壁画",
+      "“老妈的鼓励”",
+      "皇帝的收藏",
+      "赤金的远征",
+      "《大静谧》",
+      "罗德岛战术电台"
+    ],
+    "collectibles_hud_count": 36,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "散轶诗简": "【召唤物】的部署费用-5、生命值+30%、攻击力+30%，并且不再消耗部署位",
+      "断杖-新典训": "立即进阶一个【术师】干员（不消耗希望），并使其：攻击时降低目标5点法术抗性（最多降低25）",
+      "高卢银行支票": "所有干员的初始技力+12",
+      "生命之水": "初始技力+3，所有攻击和受击回复的技能每2.5秒回复1点技力",
+      "悲伤的红": "零件箱中每有1个零件，所有干员的生命和攻击力+8%",
+      "童趣玩偶": "敌人被晕眩、冻结、束缚时，每秒受到2000点法术伤害",
+      "蓝色丝巾": "希望+2，可携带干员+1",
+      "鸭力板": "源石锭+6，诡意行商和秘境行商节点直接揭露视野",
+      "种植者保单": "若我方干员在5秒内未受到伤害，则获得最大生命20%的屏障",
+      "微缩舞台模型": "初始部署费用+20",
+      "特级馥郁咖啡豆": "可携带干员+1，可同时部署人数+1，护盾值+1",
+      "香草沙士汽水": "所有自然回复技能的技力恢复+0.2/秒",
+      "贵族刺剑": "所有我方近战单位的攻击力+25%",
+      "染血辞典": "所有干员生命值低于10%时，仅一次立刻获得最大生命100%的屏障",
+      "天穹尘埃": "远程干员在手动开启技能时，使攻击范围内的所有敌人浮空5秒",
+      "古旧乐谱残章-γ": "希望+4，所有我方单位的攻击速度+6",
+      "皇帝的恩宠": "所有我方近战单位的攻击力+15%",
+      "沙盘α": "我方单位部署费用+2，让探索开启不同的方向，同时持有【沙盘β】可以揭示源阶方的所在位置",
+      "“小格兰法洛”": "每次敌人进入保护目标点时，立刻对全场所有敌人造成5秒晕眩",
+      "锈蚀刀片": "所有敌方单位受到的物理伤害+15%",
+      "迷藏": "每次进入新区域时标记一个节点，探索该节点后获得一个较为稀有的随机自然物",
+      "窜天源石虫": "干员起飞时，对攻击范围内所有敌人造成相当于自身攻击力400%的物理伤害",
+      "猎犬咖啡": "我方单位的生命和攻击力+30%，敌人出现时有3%概率生命+100%",
+      "至宝指环": "战斗掉落的源石锭+50%",
+      "医者-自医": "所有【医疗】干员的技力恢复+0.3/秒",
+      "精选兽肉罐头-γ": "可携带干员+1，所有我方单位每秒回复10点生命",
+      "钝爪-新典训": "立即进阶一个【先锋】干员（不消耗希望），并使其：每次开启技能后攻击力+10%（最多+60%）",
+      "独奏八音盒": "希望+4，可同时部署人数+1",
+      "地形图-γ": "可同时部署人数+1，所有我方单位的防御力+8%",
+      "古老壁画": "敌人进入和解除浮空、失重状态时，受到1000点法术伤害，并在10秒内失去特殊能力",
+      "“老妈的鼓励”": "下一个招募或进阶的干员首次部署时攻击力+50%",
+      "皇帝的收藏": "所有敌方单位受到的法术伤害+30%",
+      "赤金的远征": "希望+4，可携带干员+1，可同时部署人数+1",
+      "《大静谧》": "所有敌方单位的生命-30%",
+      "罗德岛战术电台": "战斗后掉落招募券时，增加一个可选项"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 1,
+    "shield": 4,
+    "utopia": {
+      "name": "易碎同盟",
+      "phase": "晚期",
+      "effect": null,
+      "policy": null,
+      "policy_effect": null,
+      "cleared": false
+    },
+    "area": "受害者腐殖",
+    "parts_before_move": [
+      "试作外骨骼",
+      "标准引擎",
+      "结构性原理",
+      "血橙",
+      "回声玉米",
+      "白模鸟",
+      "涂装佩洛"
+    ],
+    "parts_after_activation": [
+      "标准引擎",
+      "结构性原理",
+      "血橙",
+      "回声玉米",
+      "涂装佩洛"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 5,
+    "travel": "加工品",
+    "entry_part": "试作外骨骼",
+    "activated_parts": [
+      "白模鸟"
+    ],
+    "part_effects": {
+      "试作外骨骼": "装载后能够移动至直线3格内任意节点（可移动2次）",
+      "标准引擎": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "结构性原理": "装载后能够移动至任意节点（可移动3次）",
+      "血橙": "进入非战斗节点时估价+2",
+      "回声玉米": "每次招募干员时估价+3",
+      "白模鸟": "装载加工品移动至作战节点时，本次战斗我方单位攻击速度+50，战斗后获得1个随机收藏品（可激活1次）",
+      "涂装佩洛": "装载加工品移动至得偿所愿节点时，获得1个随机收藏品"
+    },
+    "deployment_cost_modifier": 5,
+    "recorded_cost_includes_modifier": true,
+    "buff_target": {
+      "断杖-新典训": "卡达",
+      "钝爪-新典训": "凛御银灰",
+      "“老妈的鼓励”": "塔露拉"
+    },
+    "buff_note": "外骨骼最后一次使用，白模鸟本场加50攻速，结算提示两者损毁，箱内7件变5件。双沙盘部署费加5，支票和生命之水初始技力加15。《大静谧》降低敌人生命30%。冻河二技能使队友技能暂时自动开启。银灰多次减费，机械师末段0费。"
+  },
+  "note": "四层普通，仅学习。银灰手动三次，塔露拉手动一次。冻河部署后记录技能状态变化，不将自动开启误写为手动施放。",
+  "timing": "按击杀数及相对录像首帧的手势起止秒数记录。附近帧读数保留帧号。撤退返费、银灰减费和99封顶使费用不能作为连续时钟。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        3,
+        4
+      ],
+      "frames": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "wall_offset_s": 7.408,
+      "observed_dp": 34,
+      "confirm_offset_s": 14.432,
+      "note": "",
+      "direction": "left",
+      "min_dp": 17
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        5,
+        6
+      ],
+      "frames": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "wall_offset_s": 15.604,
+      "observed_dp": 19,
+      "confirm_offset_s": 16.144,
+      "note": "银灰首次斩击，梅15费降至4费。"
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        7,
+        8
+      ],
+      "frames": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "wall_offset_s": 17.952,
+      "observed_dp": 23,
+      "confirm_offset_s": 18.464,
+      "note": "第二次斩击，卡达23费降至12费。"
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "塔露拉",
+      "tile": [
+        6,
+        3
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        10,
+        11
+      ],
+      "frames": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "wall_offset_s": 21.708,
+      "observed_dp": 30,
+      "confirm_offset_s": 32.368,
+      "note": "",
+      "direction": "down",
+      "min_dp": 27
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "塔露拉",
+      "tile": [
+        6,
+        3
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        12,
+        13
+      ],
+      "frames": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "wall_offset_s": 33.124,
+      "observed_dp": 3,
+      "confirm_offset_s": 33.928,
+      "note": "日冕重烈，火焰向下推进。"
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        14,
+        15
+      ],
+      "frames": [
+        44,
+        45,
+        46
+      ],
+      "wall_offset_s": 38.256,
+      "observed_dp": 14,
+      "confirm_offset_s": 38.876,
+      "note": "银灰第三次手动开启，维什戴尔29费降至18费。"
+    },
+    {
+      "n": 7,
+      "type": "deploy",
+      "operator": "冻河",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "kills": 6
+      },
+      "gestures": [
+        18,
+        19
+      ],
+      "frames": [
+        58,
+        59,
+        60,
+        61
+      ],
+      "wall_offset_s": 55.016,
+      "observed_dp": 42,
+      "confirm_offset_s": 57.1,
+      "note": "意欲呼啸之心自动触发。",
+      "direction": "right",
+      "min_dp": 22
+    },
+    {
+      "n": 8,
+      "type": "deploy",
+      "operator": "黍",
+      "tile": [
+        4,
+        4
+      ],
+      "trigger": {
+        "kills": 7
+      },
+      "gestures": [
+        20,
+        21
+      ],
+      "frames": [
+        68,
+        69,
+        70,
+        71
+      ],
+      "wall_offset_s": 65.032,
+      "observed_dp": 38,
+      "confirm_offset_s": 66.044,
+      "note": "",
+      "direction": "right",
+      "min_dp": 27
+    },
+    {
+      "n": 9,
+      "type": "deploy",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "trigger": {
+        "kills": 12
+      },
+      "gestures": [
+        22,
+        23
+      ],
+      "frames": [
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "wall_offset_s": 90.456,
+      "observed_dp": 56,
+      "confirm_offset_s": 91.828,
+      "note": "",
+      "direction": "up",
+      "min_dp": 14
+    },
+    {
+      "n": 10,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        6,
+        1
+      ],
+      "trigger": {
+        "kills": 35
+      },
+      "gestures": [
+        25,
+        26
+      ],
+      "frames": [
+        201,
+        202,
+        203,
+        204,
+        205
+      ],
+      "wall_offset_s": 223.352,
+      "observed_dp": 99,
+      "confirm_offset_s": 224.668,
+      "note": "费用已封顶，卡面0费。未放结构性原理。",
+      "direction": "down",
+      "min_dp": 0
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "automatic_effect",
+      "operator": "冻河",
+      "tile": [
+        5,
+        3
+      ],
+      "frames": [
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "skill": 2,
+      "note": "对全场1名干员施加触发型效果（只选择未持有该效果的目标）： 技能可开启时，在15秒内攻击速度+35，期间技能变为自动开启"
+    },
+    {
+      "kind": "automatic_effect",
+      "operator": "塔露拉",
+      "tile": [
+        6,
+        3
+      ],
+      "frames": [
+        85,
+        89,
+        90,
+        91
+      ],
+      "note": "向下火焰再现，没有手动按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "frames": [
+        63,
+        64
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "frames": [
+        74,
+        75
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "frames": [
+        88,
+        89
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        93,
+        94
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        102,
+        103
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        110,
+        111
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        120,
+        121
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        129,
+        130
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "frames": [
+        136,
+        137
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        137,
+        138
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "frames": [
+        143,
+        144
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        154,
+        155
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "frames": [
+        162,
+        163
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        164,
+        165
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "frames": [
+        171,
+        172
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        177,
+        178
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        182,
+        183
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "frames": [
+        188,
+        189
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        192,
+        193
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "凛御银灰",
+      "tile": [
+        5,
+        4
+      ],
+      "frames": [
+        196,
+        197
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    },
+    {
+      "kind": "observed_skill_transition",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        200,
+        201
+      ],
+      "manual": false,
+      "note": "记录器检测到技能状态变化，无对应手动触控，不生成按键。"
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      1
+    ],
+    "frames": [
+      0,
+      3,
+      21
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        2
+      ],
+      "frames": [
+        3,
+        6
+      ],
+      "reason": "预览黍。"
+    },
+    {
+      "gestures": [
+        9
+      ],
+      "frames": [
+        26,
+        29
+      ],
+      "reason": "预览冻河。"
+    },
+    {
+      "gestures": [
+        16,
+        17
+      ],
+      "frames": [
+        52,
+        59
+      ],
+      "reason": "卡栏预览后改选冻河，未额外部署。"
+    },
+    {
+      "gestures": [
+        24
+      ],
+      "frames": [
+        200,
+        203
+      ],
+      "reason": "选择机械师。"
+    }
+  ]
+}

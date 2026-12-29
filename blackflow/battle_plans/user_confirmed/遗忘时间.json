@@ -1,0 +1,70 @@
+{
+  "stage": "遗忘时间",
+  "variant": "normal",
+  "result_outcome": "win",
+  "skills": {
+    "予愿安洁莉娜": 2
+  },
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        5,
+        1
+      ],
+      "maa": [
+        1,
+        1
+      ],
+      "direction": "right",
+      "when": "开局费用够就放（录像 0:09）"
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "深海色",
+      "tile": [
+        3,
+        2
+      ],
+      "maa": [
+        2,
+        3
+      ],
+      "direction": "up",
+      "when": "费用够就放（录像 0:20），朝上（用户确认）"
+    },
+    {
+      "n": 3,
+      "type": "summon",
+      "operator": "深海色的召唤物(触手)",
+      "owner": "深海色",
+      "tile": [
+        2,
+        7
+      ],
+      "maa": [
+        7,
+        4
+      ],
+      "direction": "left",
+      "when": "右下角（地面格 2,7，副路必经）；录像 0:35 召唤物卡离栏",
+      "direction_note": "朝向用户没说，按副路来向暂记左"
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "trigger": "第二个敌人跳进坑里时（≈击杀数到 2；录像 0:50 时击杀 3）",
+      "when": "waitkill 2 → skill"
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "trigger": "第二次技能一好就开（READY 立刻开）"
+    }
+  ]
+}

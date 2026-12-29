@@ -1,0 +1,250 @@
+{
+ "_meta": {
+  "area": "user_rules",
+  "why": "用户 2026-11-15「如果最后赢了，就接纳他们的所有决策」（用户已明确决定的点除外）；对来自输局的生命规则：「以他们为准，不要在意生命值」；Q-10：赢家的事件战斗「Pick without asking」。每一行都挂在代码开关变量上（win_* = policy_events.WIN_*_ON，开关关掉 = 旧规则原样）。唯一保留的生命底线：已知的扣血选项不能把生命扣到 ≤0；生命未知 / 过期仍按 0（识图保护）。记录：pilot_specs_pending/duel_default_fight.md 2026-11-15 WIN-*。",
+  "sources": [
+   "用户 2026-11-15",
+   "audit_AC / audit_B / audit_D (winning VODs)"
+  ]
+ },
+ "merge": {
+  "events": {
+   "湖中仙女": {
+    "rules": [
+     {
+      "if": "cash>=3 and (life>7 or win_life_ok) and user_ok_event_battle",
+      "option": "拿出诚意 ×3",
+      "leads_to_battle": "湖中魇(紧急)",
+      "id": "VOD-YY-EV-03",
+      "win": "WIN-LIFE-01 x2048x BV1nRWz6GEpy E06 命 7 盾 2 进；飘渺 BV1f7WD6KEwu F3 命 6 进（都赢）",
+      "note": "继续拿出诚意每次 1 锭，最后「我不要困在这里！」打湖中魇（你来打）；WIN-Q10-01 用户 2026-11-15 不再先问",
+      "cite": "余余银 BV1npW16tEU5 1:56:15 / 1:57:45；青岛萌香 BV1aqWa66EUV 2:21:10；解说 1:57:40"
+     },
+     {
+      "else": "离开"
+     }
+    ]
+   },
+   "鸭托邦": {
+    "rules": [
+     {
+      "if": "(life>7 or win_life_ok) and has_e2_carry and user_ok_event_battle",
+      "option": "故意挑事",
+      "id": "VOD-MG-EV-04",
+      "leads_to_battle": "开业剪彩(艰难/紧急, 鸭爵 +1 藏)",
+      "win": "WIN-LIFE-01 x2048x E08 命 7 进；WIN-Q10-01 用户 2026-11-15「Pick without asking」",
+      "cite": "摩根和外公 BV1onWD6PE9e 36:59–40:36；解说 37:00「有小鸟有望随便打」"
+     },
+     {
+      "if": "mech_in_team and (life>7 or win_life_ok) and user_ok_event_battle",
+      "option": "呛一句",
+      "leads_to_battle": "开业剪彩(普通)"
+     },
+     {
+      "else": "无事选项"
+     }
+    ]
+   },
+   "传奇团伙": {
+    "rules": [
+     {
+      "if": "win_gang_emergency and life+shield>=8 and e2_count>=4 and not ph_em01_block",
+      "option": "扎穿货车车胎",
+      "id": "VOD-JN-GANG-01",
+      "leads_to_battle": "合伙人会议(紧急)",
+      "cite": "用户 2026-11-15「Yes, auto-pick it」（条件 命+盾 ≥8、精二 ≥4 是用户认可的原样，其余紧急规则照旧：VOD-PH-EM-01 四层起剩余漏怪 ≤3 不打）；living小唯 BV1jnWz6vEpu 2:07:59–2:13:29 完美"
+     },
+     {
+      "if": "floor>=5 and (life>7 or win_life_ok) and e2_count>=3 and not last_battle_failed and user_ok_event_battle",
+      "option": "扎穿货车车胎",
+      "id": "VOD-MG-EV-05",
+      "leads_to_battle": "合伙人会议(紧急, 79 敌 + 汉科)",
+      "cite": "摩根和外公 BV1onWD6PE9e 2:33:00–2:37:41"
+     },
+     {
+      "if": "cash>=51 and strong_team and anti_stealth and (life>7 or win_life_ok) and user_ok_event_battle",
+      "option": "扎穿货车车胎"
+     },
+     {
+      "if": "(life>7 or win_life_ok) and user_ok_event_battle",
+      "option": "原地坐下",
+      "win": "青云 BV1D9Wb6wEiY #45 凭什么？→ 阻拦到底（赢）；WIN-Q10-01 不再先问"
+     },
+     {
+      "else": "ask_user"
+     }
+    ]
+   },
+   "黑诞": {
+    "rules": [
+     {
+      "if": "holds_cage",
+      "option": "猎印"
+     },
+     {
+      "if": "win_black_birth and not holds_cage and floor>=4 and e2_count>=3 and user_ok_event_battle",
+      "option": "和猎狗战斗到底",
+      "id": "WIN-EV-BB",
+      "cite": "x2048x BV1nRWz6GEpy E17（纵怒）、绵阳怪兽 BV1i8Wa6LE4k E6（都赢）；WIN-Q10-01 用户 2026-11-15 不再先问"
+     },
+     {
+      "if": "life>7 or win_life_ok",
+      "option": "付3血逃",
+      "note": "落荒而逃：消耗 3 目标生命（至少保留 1，blackflow.db ev_choices normal2）"
+     },
+     {
+      "else": "ask_user"
+     }
+    ],
+    "never_unless_var": {
+     "和猎狗战斗到底": "win_black_birth"
+    }
+   },
+   "大红按钮": {
+    "rules": [
+     {
+      "if": "win_button_f34 and target_ending=='IV' and floor in [3, 4] and holds('谒日之祈')",
+      "option": "这也太可疑了",
+      "id": "VOD-JN-RB-01",
+      "cite": "用户 2026-11-15「Yes, decline on F3/F4」；living小唯 BV1jnWz6vEpu 2:00:48（四层余径按钮 这也太可疑了，解说「下一层还会有的吧」）；灰坑留到五层最后一个余径节点（手册06 §6.1）"
+     },
+     {
+      "if": "win_button and target_ending=='IV' and floor==5 and (ap<=1 or button_rest_walk_only or button_ap_to_boss) and (life>7 or win_life_ok)",
+      "option": "这个按钮是做什么用的?",
+      "jn": "VOD-JN-RB-02 button_ap_to_boss：按完后计划里只剩去 boss 的腿、行动力正好够（living小唯 2:40:28 AP2、x2048x AP1）",
+      "id": "WIN-EV-BUTTON",
+      "cite": "摩根和外公 BV1onWD6PE9e E15（五层中途按、之后只走路）；皮丶蛋丶丶 BV1BHWa6DEoq #29、青云 BV1D9Wb6wEiY #58（行动力 >1 按）；都赢",
+      "note": "button_rest_walk_only = 本层规划（flags.plan_ahead.legs）按完之后全是走路腿（祭日之契：加工品用一次就坏）"
+     },
+     {
+      "if": "target_ending=='IV' and floor==5 and ap<=1 and life>7",
+      "option": "这个按钮是做什么用的?"
+     },
+     {
+      "if": "target_ending!='IV'",
+      "option": "离开"
+     },
+     {
+      "else": "ask_user"
+     }
+    ]
+   },
+   "沉寂之屋": {
+    "pay": [
+     {
+      "if": "win_silent and life-2>=1",
+      "option": "付2目标生命",
+      "id": "WIN-EV-SILENT",
+      "cite": "青岛萌香 BV1aqWa66EUV E04 命 6→4、绵阳怪兽 BV1i8Wa6LE4k E1 6→4、哲三 BV1iaW16HEoT F2 6→4、x2048x BV1nRWz6GEpy E04 6→4（都赢）"
+     },
+     {
+      "if": "win_silent and cash-8>=reserve",
+      "option": "付8锭",
+      "cite": "青云 BV1D9Wb6wEiY #28 命 1 时付 8 锭（赢）"
+     },
+     {
+      "if": "squad_profile=='多边贸易' and life-2>=8",
+      "option": "付2目标生命",
+      "cite": "VOD-HX-EV-01 青岛萌香 BV1aqWa66EUV 25:59"
+     },
+     {
+      "if": "squad_profile=='多边贸易'",
+      "option": "离开",
+      "cite": "VOD-HX-EV-01：多边付血后会 ≤7 → 不拿；不花 8 锭那个选项"
+     },
+     {
+      "if": "life-2>=10",
+      "option": "付2目标生命"
+     },
+     {
+      "if": "cash-8>=reserve",
+      "option": "付8锭"
+     },
+     {
+      "else": "离开"
+     }
+    ]
+   },
+   "和平守卫者": {
+    "rules": [
+     {
+      "if": "life<=7 and not win_life_ok",
+      "option": "离开队伍"
+     },
+     {
+      "if": "no_residents_or_settlement",
+      "option": "离开队伍"
+     },
+     {
+      "if": "floor>=3 and (life>7 or win_life_ok) and not settlement_done_this_floor",
+      "option": "加入队伍 → 守卫和平！",
+      "cite": "VOD-XL2-RS-02 血狼破军 BV1y2xh6aEHY 2:53:30；WIN-LIFE-01 飘渺 BV1f7WD6KEwu F4 命 2 守卫和平 → 据点（赢）"
+     },
+     {
+      "if": "settlement_beatable",
+      "option": "加入队伍 → 守卫和平！"
+     },
+     {
+      "else": "离开队伍"
+     }
+    ]
+   },
+   "线人": {
+    "rules": [
+     {
+      "if": "win_informant and target_ending=='IV' and sandbox_count<2 and (has_sandbox or squad_profile=='文明开化') and (floor>=3 or squad_profile!='文明开化' or not gr_civ_informant)",
+      "option": "我受雇于梅兰德",
+      "gr_note": "2026-11-15 GUIDE-RECHECK GR-CIV-INFORMANT (policy_events.GR_CIV_INFORMANT_ON → gr_civ_informant): 文明开化 二层不拿沙盘α（金乌「双沙盘别在二层太早拿」，金乌在本分队高于其他赢家）",
+      "id": "WIN-EV-INFORMANT",
+      "cite": "余余银 BV1npW16tEU5 E03（梅兰德 → 沙盘α → 双盘 失恒常量 → 六层）、血狼破军 BV1y2xh6aEHY E05（都赢）；89c 窥视箱中 要 sandbox_count>=2"
+     },
+     {
+      "if": "target_ending=='II' and not has_sandbox",
+      "option": "我受雇于梅兰德"
+     },
+     {
+      "else": "独立探险家"
+     }
+    ]
+   },
+   "擒与缚": {
+    "rules": [
+     {
+      "if": "win_snake or air_team",
+      "option": "帮蛇(翱翼)",
+      "id": "WIN-EV-SNAKE",
+      "cite": "摩根和外公 BV1onWD6PE9e E11、血狼破军 BV1y2xh6aEHY E10 都帮蛇（都赢）"
+     },
+     {
+      "else": "帮鹰(虬蜕)"
+     }
+    ]
+   }
+  },
+  "battle_fight_skip": {
+   "5": {
+    "灵魂归宿": {
+     "cond": "high_pressure_lanes<2 and (target_ending!='IV' or not remnant_with_explorer or (win_soul and relic_count>=50 and e2_count>=4))",
+     "note": "余径带探险家复活前后都危险（AU-91）；WIN-RT-SOUL + VOD-JN-SOUL-01：≥50 藏且正式精二 ≥4 照打（x2048x BV1nRWz6GEpy B09 68 藏、living小唯 BV1jnWz6vEpu 2:23:25 85 藏 精二 7 人，都赢；命+盾 ≥15 不加：用户「不要在意生命值」）；<50 藏仍按用户 USER-SOUL-50 不走"
+    }
+   },
+   "6": {
+    "不解之缘": {
+     "cond": "(has_e2('凛御银灰') or (win_bond and (has_e2('银灰') or has_e2('塔露拉') or e2_count>=3))) and (not utopia('黑流地脉') or strong_team)",
+     "note": "WIN-RT-BOND：x2048x BV1nRWz6GEpy B10 普通精二银灰打了（赢）"
+    }
+   }
+  }
+ },
+ "append": {
+  "relic_tiers.must_if": [
+   {
+    "relic": "金酒之杯",
+    "if": "cash>=40",
+    "switch": "WIN_GOLD_CUP_ON",
+    "id": "WIN-LT-GOLDCUP",
+    "cite": "皮丶蛋丶丶 BV1BHWa6DEoq #33 六层无人商店直接拿金酒之杯、不撬（赢）；40 = 30_shop keep_if cash_after>=40（推断）"
+   }
+  ]
+ }
+}

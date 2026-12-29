@@ -1,0 +1,108 @@
+{
+  "stage": "陌生旅伴",
+  "stage_id": "ro6_t_1",
+  "variant": "event_battle",
+  "dated_plan": "陌生旅伴.20261204-1037.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1
+  },
+  "speed": "2X",
+  "timing": "录像费用钟 dp_time，单位为秒。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        1,
+        7
+      ],
+      "trigger": {
+        "time": 11.8
+      },
+      "direction": "left"
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        1,
+        6
+      ],
+      "trigger": {
+        "time": 21.5
+      },
+      "direction": "up",
+      "owner": "机械师"
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        1,
+        7
+      ],
+      "trigger": {
+        "time": 35.1
+      }
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        3,
+        7
+      ],
+      "trigger": {
+        "time": 41.0
+      },
+      "direction": "down"
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 51.6
+      },
+      "direction": "down"
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        3,
+        7
+      ],
+      "trigger": {
+        "time": 80.0
+      }
+    },
+    {
+      "n": 7,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        1,
+        6
+      ],
+      "trigger": {
+        "time": 92.5
+      },
+      "direction": "left",
+      "owner": "机械师",
+      "previous_summon_gone": true
+    }
+  ]
+}

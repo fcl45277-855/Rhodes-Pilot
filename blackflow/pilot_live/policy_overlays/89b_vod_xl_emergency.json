@@ -1,0 +1,68 @@
+{
+ "_meta": {
+  "area": "vod_learning",
+  "added": "2026-11-13 18:50",
+  "rule": "VOD-XL-EM-01",
+  "source": "血狼破军 BV18yM26MEzE 0:00-0:14「少打紧急了，就前两层还好，从三层开始…比紧急收益高的节点太多了」(作者明说); spec pilot_specs_pending/vod_learning/BV18yM26MEzE.json",
+  "approved": "用户 2026-11-13「Yes, follow 血狼」(问: 三层起紧急排在据点 / 黄店 / 树洞之后、去掉 +20?)",
+  "why": "USER-EM-01（紧急 +20）只管一、二层。三层起普通紧急没有用户加分，基础分压到不高于得偿所愿（policy_data node_value 3: 40, 4: 45, 5: 45），排在居民据点 / 秘境行商 / 误入奇境（树洞）/ 狭路之后、约等于不期；仍然 >0，没别的可走时照样当补位 / 最后一点行动力。实托邦理想源不降：它的基础分不压，紧急型理想源在三层起由 VOD-XL-EM-01-UT 保留原来的 +20。M-USER-EM-02（四五层没精二六星紧急 = 0）不变。"
+ },
+ "merge": {
+  "route_hints": {
+   "emergency_demotion": {
+    "id": "VOD-XL-EM-01",
+    "enabled": true,
+    "floors": [
+     3,
+     4,
+     5
+    ],
+    "max_base": {
+     "3": 40,
+     "4": 45,
+     "5": 45
+    },
+    "max_base_note": "= policy_data node_value.<n>.wish（得偿所愿）；只压普通紧急（node_value_why / unknown_prior 的 emergency 候选），理想源不压",
+    "cite": "VOD-XL-EM-01 血狼破军 BV18yM26MEzE 0:00-0:14; 用户 2026-11-13「Yes, follow 血狼」",
+    "user_approved": "2026-11-13「Yes, follow 血狼」"
+   }
+  },
+  "macro_plan": {
+   "rule_overrides": {
+    "USER-EM-01": {
+     "floor": "1-2",
+     "override_why": "VOD-XL-EM-01 用户 2026-11-13「Yes, follow 血狼」: 紧急 +20 只在一、二层（三层起比紧急收益高的节点太多，血狼 BV18yM26MEzE 0:00）"
+    }
+   }
+  }
+ },
+ "append": {
+  "macro_plan.rules": [
+   {
+    "id": "VOD-XL-EM-01-UT",
+    "floor": "3-5",
+    "ending": "any",
+    "squad": "any",
+    "if": null,
+    "type": "prefer_visit",
+    "node": [
+     "utopia_source"
+    ],
+    "part": null,
+    "effect": {
+     "bonus": 20,
+     "require_keys": [
+      "emergency",
+      "utopia_source"
+     ]
+    },
+    "text": "紧急型理想源三层起保留 USER-EM-01 的 +20（VOD-XL-EM-01 只降普通紧急，理想源照旧）",
+    "cites": [
+     "VOD-XL-EM-01 用户 2026-11-13「Yes, follow 血狼」",
+     "USER-EM-01 用户 2026-11-12 22:40"
+    ],
+    "confidence": "用户"
+   }
+  ]
+ }
+}

@@ -1,0 +1,366 @@
+{
+  "stage": "急不可耐",
+  "stage_id": "ro6_n_1_3",
+  "floor": 1,
+  "variant": "normal",
+  "initial_dp": 20,
+  "elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "维什戴尔": 2
+  },
+  "box_layout": "急不可耐_1,4",
+  "checked_slots": [
+    [
+      1,
+      4
+    ],
+    [
+      5,
+      3
+    ]
+  ],
+  "occupied_slots": [
+    [
+      1,
+      4
+    ]
+  ],
+  "replay_status": "learning_only",
+  "dated_plan": "急不可耐.20261227-1653.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 1,
+    "卡达": 2,
+    "维什戴尔": 3
+  },
+  "minimum_elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "维什戴尔": 2
+  },
+  "levels": {
+    "机械师": 80,
+    "卡达": 60,
+    "维什戴尔": 90
+  },
+  "skill_names": {
+    "机械师": "聚类分析",
+    "卡达": "同步索敌攻击",
+    "维什戴尔": "爆裂黎明"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "渴血钳兽",
+      "古怪的长笛",
+      "沙盘β"
+    ],
+    "collectibles_hud_count": 3,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "渴血钳兽": "我方干员击倒敌人时，回复10%最大生命",
+      "古怪的长笛": "希望+4，可携带干员+1",
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 4,
+    "shield": 1,
+    "utopia": null,
+    "area": "玻利瓦尔肤层",
+    "parts_before_move": [
+      "标准引擎",
+      "坎诺特特快",
+      "种子",
+      "种子"
+    ],
+    "parts_after_activation": [
+      "标准引擎",
+      "坎诺特特快",
+      "种子",
+      "种子"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 4,
+    "travel": "加工品",
+    "entry_part": "标准引擎",
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "activated_parts": [],
+    "part_effects": {
+      "标准引擎": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "坎诺特特快": "装载后能够移动至任意不期而遇节点，并将其转换为诡意行商（可移动1次）",
+      "种子": "可在秘境行商中培育并获得奖励"
+    },
+    "buff_note": "沙盘β使干员和手动部署的召唤物均加3费。渴血钳兽使我方干员击倒敌人后回复10%最大生命。无零件进场增益。"
+  },
+  "note": "普通一层下箱，仅学习。机械师聚类分析自动触发，不加手动按键。卡达未开技。维什戴尔手动开启爆裂黎明一次。",
+  "timing": "按击杀数及相对录像首帧的手势起止秒数记录。附近帧读数保留帧号。暂停与开技能时的慢速使费用不能作为连续时钟。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        3,
+        4
+      ],
+      "frames": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "wall_offset_s": 5.556,
+      "observed_dp": 24,
+      "confirm_offset_s": 7.551,
+      "note": "",
+      "direction": "right",
+      "min_dp": 23,
+      "dp_clock": 6.7,
+      "dp_clock_range": [
+        4.0,
+        10.8
+      ],
+      "dp_clock_source": "mixed"
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        5,
+        6
+      ],
+      "frames": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "wall_offset_s": 13.375,
+      "observed_dp": 13,
+      "confirm_offset_s": 14.363,
+      "note": "",
+      "owner": "机械师",
+      "direction": "down",
+      "min_dp": 13,
+      "dp_clock": 17.5,
+      "dp_clock_range": [
+        16.0,
+        19.0
+      ],
+      "dp_clock_source": "dp"
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        1,
+        5
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        7,
+        8
+      ],
+      "frames": [
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "wall_offset_s": 27.851,
+      "observed_dp": 28,
+      "confirm_offset_s": 33.919,
+      "note": "",
+      "direction": "up",
+      "min_dp": 27,
+      "dp_clock": 46.3,
+      "dp_clock_range": [
+        46.0,
+        49.8
+      ],
+      "dp_clock_source": "mixed"
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        1,
+        5
+      ],
+      "trigger": {
+        "kills": 3
+      },
+      "gestures": [
+        9,
+        10
+      ],
+      "frames": [
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "wall_offset_s": 40.923,
+      "observed_dp": 16,
+      "confirm_offset_s": 41.491,
+      "note": "手动开启爆裂黎明，弹药和两只新魂灵之影出现。",
+      "dp_clock": 60.8,
+      "dp_clock_range": [
+        58.0,
+        64.0
+      ],
+      "dp_clock_source": "mixed"
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "kills": 11
+      },
+      "gestures": [
+        11,
+        12
+      ],
+      "frames": [
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "wall_offset_s": 50.659,
+      "observed_dp": 34,
+      "confirm_offset_s": 51.943,
+      "note": "",
+      "direction": "left",
+      "min_dp": 21,
+      "dp_clock": 78.5,
+      "dp_clock_range": [
+        77.0,
+        81.0
+      ],
+      "dp_clock_source": "dp"
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "summon_gone",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        4,
+        6
+      ],
+      "frames": [
+        31,
+        32,
+        33
+      ],
+      "manual": false,
+      "note": "召唤物离场，无主动撤退。"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        5
+      ],
+      "frames": [
+        45,
+        46,
+        47
+      ],
+      "note": "talent"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        4
+      ],
+      "frames": [
+        55,
+        56,
+        57
+      ],
+      "note": "skill"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        6
+      ],
+      "frames": [
+        55,
+        56,
+        57
+      ],
+      "note": "skill"
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      2
+    ],
+    "frames": [
+      5,
+      6,
+      7
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        1
+      ],
+      "frames": [
+        3,
+        4,
+        5
+      ],
+      "reason": "暂停，下一手点倍速后画面恢复。"
+    }
+  ]
+}

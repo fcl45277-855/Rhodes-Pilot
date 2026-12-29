@@ -1,0 +1,12 @@
+{
+  "squad": "地质调查分队",
+  "difficulty": "13",
+  "ending": "II",
+  "runs": 1,
+  "llm_mode": "agent",
+  "recruit_system": "auto",
+  "bank_mode": "guide",
+  "angelina_f1_auto": true,
+  "rewards": true,
+  "lifegame": false
+}

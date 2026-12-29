@@ -1,0 +1,85 @@
+{
+ "_meta": {
+  "area": "vod_learning 幻术杯 飘渺 BV1f7WD6KEwu (踏足遍历分队 望开 结局Ⅳ 151 藏; 第一个非多边分队; 字幕挂错视频, 理由都是推断)",
+  "covers": {
+   "VOD-PM-EC-01": "vod_pm.final_shop_spend → policy_shop.final_shop_spend / final_income_after / _final_spend_lift (+ _final_rob 提示店后收入; policy_nodes plan_ahead.visits)",
+   "VOD-PM-EV-01": "vod_pm.recollection_low_ap → policy_events.recollection_low_ap / swing_items",
+   "VOD-PM-EV-02": "已有：89c events.和平守卫者（floor≥3、生命>7、本层没打过据点 → 加入队伍 → 守卫和平！；生命≤7 离开；守卫和平仍是 Q-10 用户确认）— 只加测试",
+   "VOD-PM-EV-03": "vod_pm.hollow_dig → policy_events.hollow_dig_pick（VOD-QY-EV-03 三层持霜晶树 / 恋心草不掏 保留）",
+   "BUG-PM-01": "policy_events.find_option_prefix + policy_nodes._de_opt / _xiaobajie_toast（险路尽头截断标题、页面小八界提示 = EV-17 问用户）",
+   "BUG-PM-02": "policy_events._pm02_state_vars（box_free / main_c_e2 / mech_in_team / mech_e2 从状态补；ap 本来就读 state.ap，读不到不编）",
+   "BUG-PM-03": "不改：传奇团伙 ask_user 是用户 Q-10（config.allow_battle_event_options）",
+   "VOD-PM-SP-01": "specs/squad_profile_踏足遍历.json（sub-profile 叠在通用上）start.support_exceptions：踏足 空间租赁 优先（2/2 幻术杯踏足选手）",
+   "VOD-PM-TR-01": "部分：踏足 profile 记录（data_only）；误入奇境三~五层默认分已 95/95/90，没有新加分；「留 ≥2 件普通加工品当门票」的规划项没做（见 not_done）"
+  },
+  "sources": [
+   "pilot_specs_pending/vod_learning/BV1f7WD6KEwu.json",
+   "knowledge/sources/BV1f7WD6KEwu_幻术杯_飘渺_踏足遍历望_vod决策.md"
+  ],
+  "date": "2026-11-14",
+  "tests": "tests/test_v12_vod_pm.py",
+  "not_done": "VOD-PM-TR-01 规划项（每层把溯源 / 奇境当必去 + 留 2 件普通加工品 / 3 行动力给愈创之心，macroplan 不认识《去踏足》和加工品揭露）；六层把能在店前打的战斗挪到最后一家店之前（路线排序，没做：现在只让最后一家店把钱花光）；熄日 克莱门莎 + 重力蔑视机关（战斗是用户打）",
+  "keeps": "不花源石 / 至纯源石 / 合成玉；不用材料提货券；前瞻性投资只存不取（金乌 30 锭照存，最后一家店花钱时先留出没存的部分）；生命 ≤7 不进居民据点 / 奇境；永不交结构性原理 / never_discard 件；喷气背包规则不变；招募顺序照用户；狭路相逢照打；战斗全是用户打；推翻石磨 2→1、命 6 / 2 进奇境 不学"
+ },
+ "merge": {
+  "vod_pm": {
+   "final_shop_spend": {
+    "id": "VOD-PM-EC-01",
+    "enabled": true,
+    "lift_score": 51,
+    "min_score": 10,
+    "cheap_ref_price": 20,
+    "cheap_step": 0.25,
+    "ap_proxy_max": 1,
+    "hoard_relic": "金酒之杯",
+    "rob_ingots": 55,
+    "battle_ingots": 16,
+    "rule": "本局最后一层（no_wasted_nodes.final_floor.by_ending，结局Ⅳ = 六层）的最后一家诡意行商（本层规划后面没有别的诡意行商；不知道规划时行动力 ≤1）是最后的花钱机会：店后拿到的锭（活木抢店约 55、规划里店后的每场战斗约 16）熄日前都花不掉。所以这家店的藏品（16 锭档被「钱 ≥340 才买」压到 40 的、普通档）抬到刚过买入线（51 + 便宜加分，8 > 12 > 16），买到钱花光；只留还没存的金乌 30 锭（只存不取）。持金酒之杯（现金 = 熄日攻速）时不启用；评级表 skip / 负面藏品不动。抢店提问里写上店后收入",
+    "cite": "飘渺 BV1f7WD6KEwu 2:38:43–2:41:24（185 锭进店，115→143，存约 25）、2:43:55–2:51:09（活木 +55 +20、贫瘠行军 ×2 +16 +16 → 302 锭进熄日）"
+   },
+   "recollection_low_ap": {
+    "id": "VOD-PM-EV-01",
+    "enabled": true,
+    "floors": [
+     4
+    ],
+    "ap_below": 3,
+    "min_plain": 2,
+    "protect": [],
+    "if": "want_recollection and swing_safe",
+    "rule": "四层愈创之心行动力 <3（读到的行动力；读不到不动）也拿追忆：箱里 ≥2 件普通加工品、而且没有任何受保护的加工品（never_discard + 愈创之心 precious_items：结构性原理 / 喷气背包 / 遥控器 / 方向盘 / 坎诺特特快 / 触须 / 融雪 / 小八界）时选「让这里有一个秋千」（随机 2 件加工品只能抽到普通件）。其余情况「永不选秋千」（VOD-XL2-IV-01）照旧：箱里有受保护件 → 不选；行动力 ≥3 → 用 3 行动力；持笼控器 → +5 行动力",
+    "cite": "飘渺 BV1f7WD6KEwu 1:06:55–1:06:59（结构性原理最后一次 → 愈创之心 AP1 → 让这里有一个秋千）、1:07:06–1:55:15（追忆后四层第二遍 35→61 藏）；Moveut BV12kNd6SE6L 追忆机制"
+   },
+   "hollow_dig": {
+    "id": "VOD-PM-EV-03",
+    "enabled": true,
+    "floors": [
+     3,
+     4,
+     5
+    ],
+    "min_life": 7,
+    "min_e2": 2,
+    "f3_keep_naturals": [
+     "霜晶树",
+     "恋心草"
+    ],
+    "titles": [
+     "树洞里肯定有好东西",
+     "一定是错觉",
+     "定是错觉"
+    ],
+    "rule": "洞中宝：生命 >7（读得到、没过期）、正式精二 ≥2（应急 / 临时不算）、事件战斗开关没关（user_ok_event_battle）、上一场没输 → 掏，并在「呼噜噜」页继续掏（一定是错觉）；被咬 = 当场艰难战斗（强制页，用户打）。三层持霜晶树 / 恋心草不掏（VOD-QY-EV-03 青云 25:01 被咬丢霜晶树）",
+    "cite": "飘渺 BV1f7WD6KEwu 58:31–1:01:11（我的了 +5 → 一定是错觉 → 恶意讨薪 完美）"
+   },
+   "confirms_checked": {
+    "VOD-PM-EV-02": "已有：89c events.和平守卫者 floor≥3 and life>7 and not settlement_done_this_floor → 加入队伍 → 守卫和平！（守卫和平！仍是 Q-10 用户确认；生命 ≤7 / 未知 FORBIDDEN）；测试锁定",
+    "BUG-PM-03": "不改：传奇团伙「其余情况 → ask_user」= 用户 Q-10（config.allow_battle_event_options 打开时按表选扎穿车胎）",
+    "VOD-PM-SH-01": "已有：VOD-XL2-SH-01 持玉米买 4 锭招募券（招谁照用户顺序）",
+    "VOD-PM-FS-01": "已有：用户 11-13 先行一步顺序（派唯一六星主C）",
+    "VOD-PM-RS-01": "已有：VOD-QY-EV-01 险路尽头召集同伴（页面券数）",
+    "VOD-PM-W4-01": "已有：95b / M1 带钱进绿店；VOD-ECON-GS-01"
+   }
+  }
+ }
+}

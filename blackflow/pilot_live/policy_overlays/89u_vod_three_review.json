@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "area": "三部旧视频运行决策复核（文明开化 BV1aGng6qEio / 多边贸易 BV1VA8a6xE93 / 多边贸易 DLC1 BV1LbnR6eEKL）",
+    "added": "2026-12-03",
+    "source": "用户 2026-12-03 再次交来三部已有本机转写和笔记的攻略，要求逐项核对并把可执行决策补进正式运行入口。转写 ../knowledge/transcripts/BV1aGng6qEio.txt / BV1VA8a6xE93.txt / BV1LbnR6eEKL.txt；笔记 ../knowledge/sources/BV1aGng6qEio_Zackrein_萧然Q文明开化教学局.md / BV1VA8a6xE93_凉笙づ_多边贸易均藏200全局运营.md / BV1LbnR6eEKL_真人不露相_学集裁判08多边贸易DLC1.md",
+    "review": "../knowledge/sources/三部旧视频_运行决策复核_20261203.md（逐项：决策 / 时间 / 已有入口 / 新缺口 / 观测限制）",
+    "code": "bfpilot/vod_three_review.py（remnant_floor4_shop_first → vars.remnant_f4_shop_first）；policy_nodes 在三层余径门槛后一行调用",
+    "tests": "tests/test_vod_three_review.py",
+    "scope": "只加两条：VOD3-MB-RN-01（node_value.modifiers 追加）与 VOD3-MB-MOSS-01（macro_plan.rule_overrides.MB2-135）。其余决策已有入口或与用户规则冲突（不取钱、不放弃本局、概念体只在马上能触发时拿、赢家裁定的贵宾券现金线），见复核文档。"
+  },
+  "append": {
+    "formation_templates.squad_rows.木本玉米": [
+      {"ops": ["机械师"], "text": "萧然Q 普通关示例：机械师在蓝门下方朝上，结构性原理朝左，先处理靠近门口的敌人。原画 21:00–21:34。"}
+    ],
+    "node_value.modifiers": [
+      {
+        "id": "VOD3-MB-RN-01",
+        "if": "remnant_f4_shop_first",
+        "node": "remnant",
+        "set": 0,
+        "note": "多边贸易Ⅳ四层：本层诡意行商（绿店）在地图上、还没进 → 余径作战 / 凶戾（挖宝）先不算价值；进过绿店后照旧（地图上没看到绿店时不拦）",
+        "cite": "真人不露相 BV1LbnR6eEKL 14:48–14:58「挖宝……盲跳凶戾风险大于收益……所以在4层买过绿商店之后才考虑分一些步数去挖」；MR3-mb_tutorials-028（原只为说明文字）；bfpilot/vod_three_review.py"
+      }
+    ]
+  },
+  "merge": {
+    "formation_templates": {
+      "video_stage_tips": {
+        "长刀寒夜": "若在熄日余径且要保护探险家，优先堵住上路；下路摆人可能把攻击带向探险家。萧然Q 59:40–1:01:22。",
+        "一步之遥": "对空先打飞行蝎子的次数盾；如果地面蝎子吃掉飞行蝎子，会继承它的盾。萧然Q 1:49:25 关名，1:51:08–1:51:23 敌人机制。"
+      }
+    },
+    "macro_plan": {
+      "rule_overrides": {
+        "MB2-135": {
+          "floor": [3, 4, 5, 6],
+          "when": "count('板藤')<1 and count('多生苔藓')<2",
+          "text": "没有板藤、苔藓不到 2 个：多生苔藓只在黄店里涨得快，离店前卖掉当启动资金（≥2 个苔藓互相配合时留着）[赋分]",
+          "cites": [
+            "VOD3-MB-MOSS-01 凉笙づ BV1VA8a6xE93 33:12–33:21「苔藓仅在黄商店中增值速度较快，在没有多个苔藓或者板藤互相配合的对局中，离开黄商店之前就可以卖掉苔藓作为资金去启动」（中后期 = 三层以后）",
+            "awsdf9 BV1nHYc6XEFF P1_基础 L77-81; 13:54",
+            "凉笙づ BV1VA8a6xE93 L46",
+            "awsdf9 BV1nHYc6XEFF 三档技巧汇总 L116"
+          ],
+          "override_note": "VOD3-MB-MOSS-01（2026-12-03）：原规则四到六层、只看「没有板藤」；凉笙原文另有「没有多个苔藓」并属中后期（三层起）"
+        }
+      }
+    }
+  }
+}

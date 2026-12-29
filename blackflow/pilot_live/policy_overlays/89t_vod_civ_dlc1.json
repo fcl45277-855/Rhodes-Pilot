@@ -1,0 +1,358 @@
+{
+ "_meta": {
+  "area": "macro_plan (文明开化 only)",
+  "added": "2026-12-03",
+  "source": "凉笙づ《DLC1文明开化分队全局运营详解》BV1zVse6ZE4Z（LS）；真人不露相-、昀屿、小单uno《学集裁判09》BV1rMsa6WEhr（JD）。完整音轨转写 %TEMP%/BV1zVse6ZE4Z-asr.txt、%TEMP%/BV1rMsa6WEhr-asr.txt；对照 ../knowledge/sources/文明开化_DLC1_凉笙与学集裁判09.md；覆盖表 ../knowledge/sources/文明开化_DLC1_落地覆盖表.md",
+  "scope": "每条 squad=文明开化（其他分队不读）；ending=any。只用已有执行入口：shop_buy / shop_sell 只抬分（policy_shop 取 max，带自己的 min_cash_after / box_free 门槛），prefer_visit 加分抵消 MR-026。不碰用户负责的：一层笼控器计入上供、悲伤的红、二三层不期 / 理想源、种子 vs 白模、低藏复盘、二次进店；不改招募 / 战斗 / 非必要不复访 / 结局Ⅰ默认",
+  "asr_names": "囊钟骨=囊中骨，云中/林中小手=林中小手，失洛之药=失落之钥，薄形囊/搏西囊=薄行囊，质保指环=至宝指环，蟹草化石=四叶草化石，富德之轮=复得之轮，乌根草/乌滚草=雾滚草，雪橙=血橙，雪蕈/雪迅=血蕈，双金树=霜晶树，葡萄=生逝（沿用现有笔记），铁锤=锈蚀的铁锤，压力板=鸭力板，洛伦兹之眼=洛伦茨之眼（blackflow.db rc_relics / rc_scrap 核对）",
+  "route_pull": "所有 shop_buy 条目 effect.route_pull=false：只在店里抬分，不给路线加「去这家店」的分（macroplan.shop_plan_bonus），尊重非必要不复访"
+ },
+ "append": {
+  "macro_plan.rules": [
+   {
+    "id": "VOD-CIV-LS-01",
+    "floor": 1,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_buy",
+    "shop": "strange",
+    "item": "加工品",
+    "priority": 3,
+    "effect": {
+     "min_cash_after": 20,
+     "route_pull": false
+    },
+    "if": "box_free>=2",
+    "text": "文明开化一层绿店的加工品几乎无条件买（N16 尽头不再给加工品，二层断腿找不到黄店的风险大）；买后仍留 ≥20 锭进二层",
+    "cites": [
+     "凉笙 BV1zVse6ZE4Z 20:03–20:15「一层的加工品几乎是无条件购买」",
+     "学集裁判09 BV1rMsa6WEhr 8:49「DLC1 前期非常缺腿，有加工品无脑选加工品」",
+     "凉笙 12:34–12:49 / 裁判 7:49–8:19 进二层黄店 ≥20 锭"
+    ],
+    "confidence": "两源一致"
+   },
+   {
+    "id": "VOD-CIV-LS-02",
+    "floor": 1,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_buy",
+    "shop": "strange",
+    "item": "自然物",
+    "priority": 5,
+    "effect": {
+     "min_cash_after": 20,
+     "route_pull": false
+    },
+    "if": "box_free>=3",
+    "text": "文明开化一层绿店的自然物基本都可以拿（二层黄店必回本，还能把钱存在自然物里少吃进层扣款）；买后仍 ≥20 锭、零件箱至少留 2 格",
+    "cites": [
+     "学集裁判09 7:28–7:39「一层商店里出自然物了，基本都是可以拿下的」",
+     "学集裁判09 9:31–9:47 12 锭霜晶树要拿（一层追猎 + 二层作战涨钱，两架回本）",
+     "凉笙 20:15「各种自然物一般都可以投资」",
+     "零件箱留 2 格 = MP-CIV-F1-C06"
+    ],
+    "confidence": "两源一致；box_free 门槛沿用 MP-CIV-F1-C06"
+   },
+   {
+    "id": "VOD-CIV-LS-03",
+    "floor": 1,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_buy",
+    "shop": "strange",
+    "item": "四叶草化石",
+    "priority": 3,
+    "effect": {
+     "min_cash_after": 20,
+     "max": 1,
+     "route_pull": false
+    },
+    "text": "文明开化一层绿店：悲伤的红之后最值得买的是四叶草化石（boss / 湖中仙女 / 紧急 / 得偿等藏品多一个选项，文明开化靠战斗过藏）；只在买后仍 ≥20 锭时买",
+    "cites": [
+     "凉笙 20:44–21:19「再往下一档优先级的藏品是四叶草化石 … 在可以取钱或者资金不紧张的情况下是非常划算的」"
+    ],
+    "confidence": "单源（凉笙）；资金门槛 = 进二层 20 锭"
+   },
+   {
+    "id": "VOD-CIV-LS-04a",
+    "floor": [
+     3,
+     4
+    ],
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_buy",
+    "shop": "strange",
+    "item": "至宝指环",
+    "priority": 4,
+    "effect": {
+     "min_cash_after": 20,
+     "max": 1,
+     "route_pull": false
+    },
+    "text": "文明开化至宝指环一层不买（MR-022），三、四层再进绿店时遇到就买：中后期作战的基础源石锭收益上来了才回本",
+    "cites": [
+     "凉笙 22:11–22:33「理想的贵宾券和至宝指环的获取时机是在三层或者四层第二次进入绿商店时」",
+     "凉笙 52:21 有集点卡 / 贵宾券 / 指环时紧急约 20 锭一关",
+     "学集裁判09 22:36"
+    ],
+    "confidence": "凉笙 + 裁判提到后期作战收益"
+   },
+   {
+    "id": "VOD-CIV-LS-04b",
+    "floor": [
+     3,
+     4
+    ],
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_buy",
+    "shop": "strange",
+    "item": "竞技场贵宾券",
+    "priority": 4,
+    "effect": {
+     "min_cash_after": 20,
+     "max": 1,
+     "route_pull": false
+    },
+    "text": "文明开化竞技场贵宾券一层不买（MR-022），三、四层再进绿店时遇到就买",
+    "cites": [
+     "凉笙 22:11–22:33",
+     "凉笙 52:21",
+     "学集裁判09 22:36"
+    ],
+    "confidence": "同 VOD-CIV-LS-04a"
+   },
+   {
+    "id": "VOD-CIV-LS-05",
+    "floor": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_buy",
+    "item": "白模坎诺特",
+    "priority": 3,
+    "effect": {
+     "min_cash_after": 20,
+     "max": 1,
+     "route_pull": false
+    },
+    "if": "box_free>=2",
+    "text": "文明开化见到白模坎诺特就投资（藏品池 = 得偿二面 / 余径出土文物，有复得之轮、锈蚀的铁锤这类上限藏品）；二层 10 格包也行，靠恋心草 / 生逝在三层左右养到 50 估价兑现",
+    "cites": [
+     "凉笙 30:45–31:16「在任何时候遇到白模坎诺特都推荐投资」",
+     "凉笙 39:00–39:17、40:23–40:33（一层买、背到三层出铁锤）"
+    ],
+    "confidence": "单源（凉笙，多次复述）；min_cash_after 20 [推断，同进层资金线]"
+   },
+   {
+    "id": "VOD-CIV-LS-06",
+    "floor": 2,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_buy",
+    "shop": "secret",
+    "item": "涂装阿戈尔",
+    "priority": 4,
+    "effect": {
+     "min_cash_after": 10,
+     "max": 1,
+     "route_pull": false
+    },
+    "if": "planned_loss_gain and box_free>=2 and holds_any('林中小手','囊中骨','薄行囊')",
+    "text": "文明开化二层黄店：手里有值得拿去失与得换的过手藏品（林中小手 / 囊中骨 / 薄行囊）且有空格时，涂装阿戈尔优先于玉米；钱紧时不强投",
+    "cites": [
+     "凉笙 26:16–26:52「如果二层已经存在外面一个失与得 … 且手中有值得交换的 … 涂装阿戈尔的收益要大于玉米，反之则小于」",
+     "学集裁判09 11:49「一面有涂装阿戈尔，无比拿下，防止三层发现换心联结树洞」"
+    ],
+    "confidence": "部分：『失与得可达』读不到（无变量），只实现『手里有可换藏品 + 有空格』；裁判的无条件版本没接（与凉笙冲突）"
+   },
+   {
+    "id": "VOD-CIV-JD-07",
+    "floor": 3,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_buy",
+    "shop": "secret",
+    "item": "涂装阿戈尔",
+    "priority": 4,
+    "effect": {
+     "min_cash_after": 10,
+     "max": 2,
+     "route_pull": false
+    },
+    "if": "box_free>=3 and not holds_any('板藤','恋心草','生逝','回声玉米','霜晶树')",
+    "text": "文明开化三层：没有像样的自然物时，用概念体（涂装阿戈尔）转藏品，11–12 格包留 3–4 格给概念体",
+    "cites": [
+     "学集裁判09 19:16–19:39「找不到自然物，那即便背包比较小，也需要考虑养涂装阿戈尔或佩洛，用概念体去转藏品 … 留3到4个位置给概念体是完全能接受的」",
+     "凉笙 39:58–40:09（三层概念体店）"
+    ],
+    "confidence": "两源同向；涂装佩洛不接（凉笙 26:52「佩洛在文明队优先级极低」）"
+   },
+   {
+    "id": "VOD-CIV-LS-08",
+    "floor": [
+     4,
+     5
+    ],
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_buy",
+    "item": "回声玉米",
+    "priority": 2,
+    "effect": {
+     "min_cash_after": 20,
+     "route_pull": false
+    },
+    "if": "holds('锈蚀的铁锤')",
+    "text": "文明开化有锈蚀的铁锤后，四五层可以开始搬空商店：回声玉米优先级远高于其他自然物（买券 / 招募叠估价）",
+    "cites": [
+     "凉笙 46:10–46:52「一旦你可以开始搬商店，玉米的优先级就远大于其他自然物。这里因为我们有铁锤，等效提前了我们可以搬空商店的时间点」",
+     "学集裁判09 4:22「玉米后期比较厉害，养得多后期可以边买商店边倒转」"
+    ],
+    "confidence": "两源同向；没铁锤时沿用 natural_rank（恋心草 / 生逝 > 玉米，凉笙 46:22）"
+   },
+   {
+    "id": "VOD-CIV-LS-09",
+    "floor": [
+     3,
+     4,
+     5
+    ],
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "prefer_visit",
+    "node": "strange_merchant",
+    "effect": {
+     "bonus": 30
+    },
+    "if": "holds('锈蚀的铁锤')",
+    "text": "文明开化持锈蚀的铁锤：绿店买藏（得偿 / 概念体池藏品，筛薄行囊）收益大，抵消 MR-026「前四层不进绿店」的 −25",
+    "cites": [
+     "凉笙 40:33–40:44「有铁锤 … 可以用剩余的资金去绿店买一些得偿一面」",
+     "凉笙 46:35–47:06（铁锤 + 绿店 70 锭买 30 藏）"
+    ],
+    "confidence": "单源实战；+30 = 抵消 −25 再略正 [赋分]"
+   },
+   {
+    "id": "VOD-CIV-JD-10",
+    "floor": 4,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "prefer_visit",
+    "node": "strange_merchant",
+    "effect": {
+     "bonus": 25
+    },
+    "if": "cash>=70",
+    "text": "文明开化四层手上钱多（≥70 锭）时，绿店大买一波过藏，后面的仗都富裕；抵消 MR-026 的 −25",
+    "cites": [
+     "学集裁判09 22:50–23:07「四层往往需要在绿商店大买一波，通过一整个绿商店的过藏，后面打的都是很富裕的仗」",
+     "凉笙 46:52「75 块钱进入这个绿商店，最后 76 个藏品」"
+    ],
+    "confidence": "两源同向；70 锭门槛 [推断，凉笙例局 75 锭]；与 MR-026（金乌）冲突，只在有钱时抵消"
+   },
+   {
+    "id": "VOD-CIV-JD-11a",
+    "floor": 3,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_sell",
+    "shop": "secret",
+    "item": "雾滚草",
+    "priority": 4,
+    "text": "文明开化：雾滚草只是前期过渡，最晚三层黄店卖掉，不当终端自然物",
+    "cites": [
+     "学集裁判09 4:45「雪蕈、雾滚草和血橙作为前期没找到优质自然物时的过渡，最晚在三层黄店就会卖掉」",
+     "凉笙 25:30–25:46（4 锭自然物养到三层约 10 锭）"
+    ],
+    "confidence": "两源一致"
+   },
+   {
+    "id": "VOD-CIV-JD-11b",
+    "floor": 3,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_sell",
+    "shop": "secret",
+    "item": "血橙",
+    "priority": 4,
+    "text": "文明开化：血橙只是前期过渡，最晚三层黄店卖掉",
+    "cites": [
+     "学集裁判09 4:45",
+     "凉笙 25:30–25:46"
+    ],
+    "confidence": "两源一致"
+   },
+   {
+    "id": "VOD-CIV-JD-11c",
+    "floor": 3,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_sell",
+    "shop": "secret",
+    "item": "血蕈",
+    "priority": 4,
+    "text": "文明开化：血蕈只是前期过渡，最晚三层黄店卖掉",
+    "cites": [
+     "学集裁判09 4:45",
+     "凉笙 25:30–25:46"
+    ],
+    "confidence": "两源一致"
+   },
+   {
+    "id": "VOD-CIV-JD-12",
+    "floor": [
+     3,
+     4,
+     5
+    ],
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "shop_sell",
+    "shop": "secret",
+    "item": "多生苔藓",
+    "priority": 5,
+    "text": "文明开化：多生苔藓涨价太慢，黄店增值后就卖，少包局不长期带",
+    "cites": [
+     "学集裁判09 4:35「苔藓在黄商店增值完就可以卖了，因为涨价实在太慢」",
+     "凉笙 35:40（三层到四层苔藓收益 <5 锭）"
+    ],
+    "confidence": "两源一致；从三层起（二层黄店是它增值的那次）"
+   },
+   {
+    "id": "VOD-CIV-JD-13",
+    "effect": {"brief_first": true},
+    "floor": 4,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "order",
+    "text": "文明开化四层错题本：不期按顺路走（MR-034 只 +8），不要一进四层为找追忆连走三个不期；刷新洞 / 居民洞里的不期可以全踩（追忆）",
+    "cites": [
+     "学集裁判09 23:07–23:45",
+     "凉笙 44:16–44:40（刷新洞踩三个、居民洞踩两个不期找追忆）"
+    ],
+    "confidence": "两源；播报用（type=order 无 before/after = 只进本层规划播报，受 floor_brief 6 行上限）（原有 +8 已是顺路力度）"
+   },
+   {
+    "id": "VOD-CIV-JD-14",
+    "effect": {"brief_first": true},
+    "floor": 5,
+    "ending": "any",
+    "squad": "文明开化",
+    "type": "order",
+    "text": "文明开化五层：主图只抓黄店、误入奇境、邦三件事；概念体 / 自然物黄店不回第二次；加工品店找大飞；留轮子 / 外骨骼这类直线件给五层末和六层；自然物此时买也涨不了多少",
+    "cites": [
+     "学集裁判09 23:59–24:17、25:26–26:00",
+     "凉笙 50:25–50:36（五层除邦紧急外无必走节点）"
+    ],
+    "confidence": "两源；播报用（type=order 无 before/after = 只进本层规划播报，受 floor_brief 6 行上限）（直线件留六层另有 R-F-53；用户的非必要不复访不变）"
+   }
+  ]
+ }
+}

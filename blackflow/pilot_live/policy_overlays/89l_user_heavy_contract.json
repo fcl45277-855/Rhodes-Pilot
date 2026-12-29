@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "area": "user decision 沉重的契约 推翻石磨 (VOD-MG-EV-02)",
+    "source": "本地策略规则",
+    "sources": [
+      "pilot_specs_pending/vod_learning/BV1onWD6PE9e.json (VOD-MG-EV-02, E12 F5 2:01:31)",
+      "knowledge/sources/BV1onWD6PE9e_幻术杯_摩根和外公_多边贸易望_vod决策.md"
+    ],
+    "date": "2026-11-14",
+    "tests": "tests/test_v12_heavy_contract.py",
+    "code": "bfpilot/policy_events.py heavy_contract_pick (called from _choose before the events.沉重的契约 rules)"
+  },
+  "merge": {
+    "user_rules": {
+      "heavy_contract": {
+        "id": "VOD-MG-EV-02",
+        "enabled": true,
+        "event": "沉重的契约",
+        "option": "一半目标生命 → +5",
+        "floors": "any",
+        "min_life_after": 8,
+        "life_after_rounding": "floor",
+        "rounding_note": "游戏怎么取整没有数据（选项只写「消耗一半目标生命值」）→ 按保守算 life_after = floor(life/2)；生命读不到 / 过期 → 永不选",
+        "useful": {
+          "ap_max": 2,
+          "min_high_value_nodes": 4,
+          "node_kinds": [
+            "命运所指",
+            "误入奇境",
+            "紧急作战"
+          ],
+          "text_marks": [
+            "灰坑",
+            "大红按钮",
+            "理想源"
+          ],
+          "second_strange_shop": true,
+          "utopia_source": true,
+          "note": "+5 行动力有用 = 现在行动力 ≤2，或本层还有 ≥4 个没走过、能走到的高价值节点（灰坑(命运所指 / 大红按钮) / 第二家诡意行商 / 误入奇境 / 理想源 / 紧急作战）。节点来自本层地图记忆（state.floors）；有连线时只数从当前格连得到的节点"
+        },
+        "otherwise": "保持原来的选择（+2 行动力免费「上去 / 上去帮个小忙」, BUG-MG-02 别名）",
+        "never_violates": "生命 ≤7 不进居民据点（不变）；不改追猎；战斗由用户打",
+        "cite": "摩根和外公 BV1onWD6PE9e 2:01:31（五层只剩 2 行动力 → 推翻石磨 7 行动力，多走 9 个节点、+21 藏、拿到祭日之契）；用户 2026-11-14 「Yes, allow it」"
+      }
+    }
+  }
+}

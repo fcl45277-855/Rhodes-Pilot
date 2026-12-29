@@ -1,0 +1,268 @@
+{
+ "_meta": {
+  "area": "user_rules",
+  "date": "2026-11-15",
+  "why": "2026-11-15 GUIDE-RECHECK：三张攻略对照表（guide_audit_A / B / C）里还只停在数据里的规则接进代码；用户 2026-11-15 的裁定：生命门槛全关（GR-LIFE-ALL）、「F3 only」追猎（文明开化除外）、金乌二~四层不进绿店、三层诡意行商收自然物。每一行都挂在代码开关上（policy_nodes.GR_ORDER_ON / policy_events.GR_*_ON），开关关掉 = 旧规则原样。记录：pilot_specs_pending/duel_default_fight.md「2026-11-15 GUIDE-RECHECK」。",
+  "sources": [
+   "guide_audit_A.md",
+   "guide_audit_B.md",
+   "guide_audit_C.md",
+   "用户 2026-11-15"
+  ],
+  "tests": "tests/test_v12_guide_recheck.py",
+  "user_rules_first": "用户规则高于所有攻略：不花源石 / 至纯源石 / 合成玉 / 材料提货券；不取前瞻性投资；中途不刷黄店；喷气背包只飞 ≥80 节点或出口 / boss；0 行动力件不扣低行动力分；到 boss 时行动力正好用完；先行一步 +60；大红按钮时机（WIN-EV-BUTTON / VOD-JN-RB-01/02）。本 overlay 的顺序规则都是软的（effect.soft：不削弱别的规则已经设的门，排不进就不按顺序），不改出口 / 行动力保留 / boss 进入。"
+ },
+ "append": {
+  "loot_pick_overrides": [
+   {
+    "id": "GR-F1-MOSS",
+    "prefer": "多生苔藓",
+    "over": "报废轮子",
+    "if": "gr_f1_moss and multitrade and floor==1 and legs_held>=1",
+    "why": "多边贸易一层战利品「苔藓 vs 轮子」→ 苔藓（已有腿时；没腿时 GR-F1-LEGS 先拿加工品）",
+    "cite": "part_value.floor1_loot AU-66 / C01-121（手册01§4.7）",
+    "note": "原文只写「苔藓」：只加多生苔藓（成长自然物）；枯苔藓球估价 5，不确定是不是原文的苔藓 → 不加"
+   }
+  ],
+  "macro_plan.rules": [
+   {
+    "id": "GR-ORD-LEGS-UT",
+    "type": "order",
+    "node": null,
+    "part": null,
+    "floor": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "ending": "any",
+    "squad": [
+     "通用",
+     "多边贸易"
+    ],
+    "if": "legs<2 and utopia_present",
+    "effect": {
+     "before": [
+      "secret_merchant"
+     ],
+     "after": [
+      "utopia_source"
+     ],
+     "soft": true
+    },
+    "text": "断腿（常规腿 <2）且本层有实托邦：先空走到黄店补腿，再回头打理想源（先打邦会把紧急变成小居民收益）。文明开化不加（金乌 / 血狼「邦第一」与 M-CIV-11 照旧）",
+    "cites": [
+     "手册01§2.5 / §6二层7（明光子）",
+     "route_hints.visit_order.rules[2] R-F-80",
+     "C01-34"
+    ],
+    "confidence": "作者明说"
+   },
+   {
+    "id": "GR-ORD-FS-WL",
+    "type": "order",
+    "node": null,
+    "part": null,
+    "floor": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "ending": "any",
+    "squad": "any",
+    "if": null,
+    "effect": {
+     "before": [
+      "forward_step"
+     ],
+     "after": [
+      "wonderland"
+     ],
+     "soft": true
+    },
+    "text": "同层有先行一步时先走先行一步再进树洞（软：已有黄店→树洞的门不动，排不进就不按顺序；不动 boss 进入和先行一步 +60）",
+    "cites": [
+     "手册01§2.7",
+     "route_hints.visit_order.rules[1] R-F-80",
+     "C01-54"
+    ],
+    "confidence": "作者明说"
+   },
+   {
+    "id": "GR-ORD-F3-WL",
+    "type": "order",
+    "node": null,
+    "part": null,
+    "floor": 3,
+    "ending": "any",
+    "squad": "any",
+    "if": null,
+    "effect": {
+     "before": [
+      "secret_merchant",
+      "battle",
+      "emergency",
+      "utopia_source",
+      "remnant",
+      "narrow"
+     ],
+     "after": [
+      "wonderland"
+     ],
+     "soft": true
+    },
+    "text": "三层树洞别太早进：先黄店 / 先打仗保证战力，再进洞（本层没有黄店时也成立；有黄店时 VOD-XL-TS-01 的门为准）",
+    "cites": [
+     "手册01§5.2 RN-BH-02（柏喙 11-11）",
+     "R-F-65"
+    ],
+    "confidence": "作者明说"
+   },
+   {
+    "id": "GR-ORD-F4-SHOPFIRST",
+    "type": "order",
+    "node": null,
+    "part": null,
+    "floor": 4,
+    "ending": "any",
+    "squad": [
+     "通用",
+     "多边贸易"
+    ],
+    "if": null,
+    "effect": {
+     "before": [
+      "secret_merchant"
+     ],
+     "after": [
+      "battle",
+      "emergency",
+      "settlement",
+      "narrow",
+      "wonderland"
+     ],
+     "soft": true
+    },
+    "text": "四层开局先进黄店补腿（流窜居民不卡；文明开化按金乌 MR3-ORD-F4-CIV 店放最后）",
+    "cites": [
+     "手册01§4.4 / §6四层1",
+     "route_hints.visit_order.rules[4] R-F-80",
+     "RN-BH-04"
+    ],
+    "confidence": "作者明说"
+   },
+   {
+    "id": "GR-ORD-F4-ENC",
+    "type": "order",
+    "node": null,
+    "part": null,
+    "floor": 4,
+    "ending": "any",
+    "squad": [
+     "通用",
+     "多边贸易"
+    ],
+    "if": null,
+    "effect": {
+     "before": [
+      "secret_merchant",
+      "settlement",
+      "narrow",
+      "wonderland"
+     ],
+     "after": [
+      "encounter"
+     ],
+     "soft": true
+    },
+    "text": "四层不期放在高价值节点之后走（压本 / 黑诞 / 追忆吃件）；多边已有「诡意行商在不期之前」的门时那条为准",
+    "cites": [
+     "手册01§6四层2",
+     "route_hints.visit_order.rules[5] R-F-80",
+     "C01-151"
+    ],
+    "confidence": "作者明说"
+   },
+   {
+    "id": "GR-ORD-F5-STRANGE",
+    "type": "order",
+    "node": null,
+    "part": null,
+    "floor": 5,
+    "ending": "any",
+    "squad": "any",
+    "if": null,
+    "effect": {
+     "before": [
+      "secret_merchant",
+      "settlement",
+      "narrow"
+     ],
+     "after": [
+      "strange_merchant"
+     ],
+     "soft": true
+    },
+    "text": "五层先顺路找黄店，绿店放最后（树洞在黄店之后由 VOD-XL-TS-01 管）；和 VOD-PD-SH-01 先黄店卖货一致",
+    "cites": [
+     "手册01§6五层1",
+     "route_hints.visit_order.rules[6] R-F-80",
+     "C01-154"
+    ],
+    "confidence": "作者明说"
+   },
+   {
+    "id": "GR-ORD-TENTACLE",
+    "type": "order",
+    "node": null,
+    "part": null,
+    "floor": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "ending": "any",
+    "squad": "any",
+    "if": "holds('坎诺特的触须')",
+    "effect": {
+     "before": [
+      "secret_merchant"
+     ],
+     "after": [
+      "loss_gain"
+     ],
+     "soft": true
+    },
+    "text": "有失与得没上供 + 持坎诺特的触须：先进黄店，出店上供失与得，再用触须回黄店补货（回访分：macroplan.tentacle_revisit_bonus）",
+    "cites": [
+     "手册01§4.4",
+     "route_hints.visit_order.rules[3] R-F-80",
+     "C01-90"
+    ],
+    "confidence": "作者明说"
+   },
+   {
+    "id": "GR-CIV-CASH50",
+    "type": "target",
+    "node": null,
+    "part": null,
+    "floor": 4,
+    "ending": "any",
+    "squad": "文明开化",
+    "if": "gr_civ_cash50",
+    "effect": {
+     "cash_goal": 50
+    },
+    "text": "文明开化四层末留约 50 锭等传奇团伙紧急版（MR-085 只给通用；VOD-JN-GANG-01 ≥51 锭自动选）",
+    "cites": [
+     "金乌 CIV-44",
+     "MR-085"
+    ],
+    "confidence": "作者明说"
+   }
+  ]
+ }
+}

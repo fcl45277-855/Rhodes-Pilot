@@ -1,0 +1,109 @@
+{
+  "_meta": {
+    "area": "user decision 概念体只在马上能触发时拿 (VOD-MG-LP-01 + VOD-PD-SH-02)",
+    "source": "本地策略规则",
+    "sources": [
+      "pilot_specs_pending/vod_learning/BV1onWD6PE9e.json (VOD-MG-LP-01: 4 次 2选1 选收藏品件 / 种子，熄日进场件一件就够)",
+      "pilot_specs_pending/vod_learning/BV1D9Wb6wEiY.json (青云：三层卖白模鸟 1 锭、买涂装阿戈尔同层进失与得；五层白模鸟 / 白模狗买下就触发)",
+      "pilot_specs_pending/vod_learning/BV1BHWa6DEoq.json (VOD-PD-SH-02 皮丶蛋丶丶：白模鸟当层触发 5 次；白模鱼 ×4 / 白模狗 / 涂装佩洛 ×4 囤着没用，解说批评占格子)",
+      "pilot_specs_pending/vod_learning/BV1f7WD6KEWG.json (特南辛罗：一层 2选1 报废轮子 > 白模鱼，二层用轮子进黄店触发白模狗 +1 藏)"
+    ],
+    "date": "2026-11-14",
+    "tests": "tests/test_v12_concept_soon.py",
+    "code": "bfpilot/policy_loot.py concept_soon / concept_soon_gate (pick_value: N选1 的概念体卡); bfpilot/policy_shop.py wants (所有加分之后、0 锭规则之前封顶) + _name_only_interest",
+    "keeps": "0 锭的都拿（用户 2026-11-12 11:00「0费的都可以买」，USER-SH-FREE 在封顶之后照旧把分数抬到 60）；免费战利品（非 N选1）照旧全拿；手上的概念体的弃置估值（part_value）不变；第一件熄日 / boss 进场件（结局Ⅰ/Ⅲ/Ⅳ 的白模鸟 / 涂装黎博利）是结局准备，不受「马上触发」限制；地图记忆没有（读不到本层节点）时不下结论（旧行为），但「手上没有加工品 / 行动力 0」是确定的"
+  },
+  "merge": {
+    "vod_mg": {
+      "concept_soon": {
+        "id": "VOD-MG-LP-01",
+        "enabled": true,
+        "plan_steps": 2,
+        "shop_cap": 20,
+        "pick_scale": 0.3,
+        "rule": "概念体（白模 / 涂装 / 洛伦茨之眼）只在马上能触发时拿：本层规划接下来 1–2 步就用加工品进它的触发节点，或本层地图上还有没走过的触发节点、手上有能装载进去的加工品（行动力不为 0）。否则商店买入分封顶 shop_cap（低于买入线 50），N选1 的卡分乘 pick_scale（非概念体的卡，如报废轮子，就赢过白模鱼）。",
+        "items": {
+          "白模鸟": {
+            "trigger": [
+              "BATTLES"
+            ],
+            "label": "作战节点"
+          },
+          "白模狗": {
+            "trigger": [
+              "EVENTS"
+            ],
+            "label": "非作战节点"
+          },
+          "涂装阿戈尔": {
+            "trigger": [
+              "SACRIFICE"
+            ],
+            "label": "失与得",
+            "also_by_floor": {
+              "3": [
+                "wonderland"
+              ]
+            },
+            "likely": "agir_unknown",
+            "likely_note": "BUG-MG-01 的「五层及以前失与得几乎每层都有」只在本层还有没揭开的节点（或读不到本层地图）时算马上能用；本层全揭开了还没有失与得 → 不算",
+            "also_note": "三层树洞「换心联结」= 失与得洞（47_macro_plan part_use +20）"
+          },
+          "涂装佩洛": {
+            "trigger": [
+              "WISH"
+            ],
+            "label": "得偿所愿"
+          },
+          "白模鱼": {
+            "trigger": [
+              "ALL"
+            ],
+            "label": "任意节点"
+          },
+          "涂装坎诺特": {
+            "trigger": [
+              "REST"
+            ],
+            "label": "安全的角落"
+          },
+          "洛伦茨之眼": {
+            "trigger": [
+              "LIGHT"
+            ],
+            "label": "羽瞰点"
+          },
+          "白模坎诺特": {
+            "special": "natural_sale",
+            "min_value": 50,
+            "needs_move": false,
+            "label": "秘境行商（卖估价 ≥50 的自然物）",
+            "exempt_profiles": [
+              "文明开化"
+            ],
+            "exempt_note": "文明开化一二层见到就买、二层种恋心草养到 ≥50（white_kannote_civ，Zackrein / 萧然Q）是长线计划，保留"
+          }
+        },
+        "boss_items": {
+          "items": [
+            "白模鸟",
+            "涂装黎博利"
+          ],
+          "endings": [
+            "I",
+            "III",
+            "IV"
+          ],
+          "max_keep": {
+            "IV": 1
+          },
+          "spare_ok": [
+            "白模鸟"
+          ],
+          "rule": "结局Ⅰ/Ⅲ/Ⅳ 的第一件攻速概念体（boss / 六层熄日用加工品进场）照旧拿。结局Ⅳ 熄日进场件已有 1 件 → 不再拿涂装黎博利，也不再「为熄日」买白模鸟；多的白模鸟只有马上能用加工品进作战触发时（VOD-ECON-WB-01：1 藏）才拿，持涂装黎博利（或Ⅰ线五层）时路线不让加工品进普通作战 → 触发不了 → 不拿。"
+        },
+        "cite": "用户 2026-11-14 「Yes, only if used soon」 (VOD-MG-LP-01)；摩根和外公 BV1onWD6PE9e 09:34 / 35:19 / 40:12 / 1:05:46；皮丶蛋丶丶 BV1BHWa6DEoq（VOD-PD-SH-02）；青云 BV1D9Wb6wEiY 40:07 / 1:33:53；特南辛罗 BV1f7WD6KEWG 10:16 / 18:40"
+      }
+    }
+  }
+}

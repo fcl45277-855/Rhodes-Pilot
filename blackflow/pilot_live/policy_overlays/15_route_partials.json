@@ -1,0 +1,175 @@
+{
+ "_meta": {
+  "area": "route_nodes + shop_parts_relics (study partials)",
+  "date": "2026-11-11",
+  "why": "补学 partials（gaps_study_partials.json 里 area=route_nodes 的 12 条 + shop_parts_relics 的 1 条）。放宽打/跳的规则都写成「带来源的额外 OR 条件」，放在单独的表 battle_fight_skip_or / battle_emergency_variant_or / thresholds.small_team_skip_exempt 里：base cond 不改，后面的 60_/80_ 覆盖文件改写 base cond 也不会把它们冲掉。只有一个来源、又和用户实战或旧裁定冲突的两条（一层灌水贤者 精一望小队、猎犬病原紧急 没奶）写成 requires_flag：默认不生效，用户打开 flag 才生效（Q-RP-01 / Q-RP-02）。用户规则（98_ 应急助力、99_ 行动力、生命 ≤7 不进据点、不花源石 / 合成玉、不放弃整局、用户自己打每一场）都不碰。",
+  "code": "bfpilot/policy_nodes.py：_extra_or / _extra_row_holds（battle_verdict 的 cond 不成立或 skip_if_unsure 时、_emergency_variant 的紧急条件不成立时查表）；small_team_skip 查 thresholds.small_team_skip_exempt。测试：tests/test_v08_route_partials.py",
+  "sources": [
+   "pilot_specs_pending/integration2/gaps_study_partials.json（kb1 / kb2 / kb4 / e2b / e2c）",
+   "knowledge/sources/BV16HKn6gEN1_小鬼卡比_补学_kb1.md 规则 5 / 11 / 12 / 13（P2 / P3 / P6 / P8）",
+   "knowledge/sources/BV16HKn6gEN1_小鬼卡比_补学_kb2.md P18（虫虫游戏厅 紧急，低难 0–9）",
+   "knowledge/sources/BV16HKn6gEN1_小鬼卡比_补学_kb4.md P50 / P51 / P54",
+   "knowledge/sources/BV1YFKi66E7L_有精二就能杀攻略组_补学_e2b.md P14–P17（N15）",
+   "knowledge/sources/BV1YFKi66E7L_有精二就能杀攻略组_补学_e2c.md P21 / P24 / P25 / P26 / P28（N15）"
+  ]
+ },
+ "merge": {
+  "shops": {
+   "strange_merchant": {
+    "prices": {
+     "沙盘β": 8
+    },
+    "prices_note_沙盘β": "沙盘β 标价 8 锭（小鬼卡比 BV16HKn6gEN1 P2 26–33 s：2 层「古怪商人 坎诺特」= 诡意行商，同货架支援雾机 8 / 重弹簧 6 / 重装招募券 4）；旧值 1 是笔误。部署费用 +3（沙盘α +2，线人「我受雇于梅兰德」）。货架价随难度可能不同，按画面价为准（RP-SH-01）"
+   }
+  },
+  "endings": {
+   "II": {
+    "in_run": [
+     "沙盘β(一到三层诡意行商 / 古怪商人坎诺特, 约 8 锭, 部署费 +3, 第一页见到就买) or 沙盘α(三层不期而遇 线人『我受雇于梅兰德』, 部署费 +2) — 只要一个（小鬼卡比 BV16HKn6gEN1 P2；α 优先开关见 Q-SH-01）"
+    ]
+   }
+  },
+  "route_hints": {
+   "stage_spawn_notes": {
+    "一步之遥": {
+     "spawn": "主压力 = 右下红门 [9,6] → 沿第 6 行往左 → 左下蓝门 [0,5]；右上蓝门 [10,1] 只防约 226 s 的一只随机精英（levels/ISW-NO_一步之遥 出怪表 (1,9)→(2,0)，只有 226 s 随机组 →(6,10)）",
+     "means_for_cond": "can_clear_both_ends 的「两端」= 左下蓝门整条第 6 行 + 右上 [10,1] 的一只；不是两条同等的路",
+     "refuted": "stages/33「右下门的怪往右上蓝门走」与出怪表和卡比 P54 画面相反 → 作废",
+     "layout": "卡比 P54 紧急（低难 0–9）：望 [7,5] 守红门出口 + 左下蓝门一团 [2,5] 桃金娘 / [1,6] 梅 / [2,3]、[2,4]；夜刀当一次性挡人反复放",
+     "verdict": "不改：battle_fight_skip.5.一步之遥 仍按 80_cross_area 的 skip_if_unsure",
+     "cite": "BV16HKn6gEN1 P54（kb4 §P54 / 规则 8）+ levels/ISW-NO_一步之遥.md",
+     "data_only": true
+    }
+   }
+  },
+  "battle_fight_skip": {
+   "alt_conds_unverified": {
+    "1": {
+     "灌水贤者_精一望小队": "has('望') and difficulty<=9（小鬼卡比 BV16HKn6gEN1 P8 紧急 17/18、生命 6 不变，单源；已写成 thresholds.small_team_skip_exempt RP-01，requires_flag accept_wang_small_team_f1，默认关，Q-RP-01）",
+     "猎犬病原(紧急)_望没奶": "has('望') and difficulty<=9（卡比 P6 望 + 预备狙击 + 预备术师 14/14、生命 7 不变，全程没奶，单源；已写成 battle_emergency_variant_or.1.猎犬病原 RP-02，requires_flag accept_wang_hound_emergency，默认关，Q-RP-02）"
+    },
+    "2": {
+     "进退趋同_精二望低难": "has_e2('望') and difficulty<=9（卡比 P50 海嗣版 38/38、P51 反伤虫版 30/30，单源；收益低 → 默认仍 skip_if_unsure，C-RP-06）"
+    },
+    "4": {
+     "进退趋同_精二望低难": "同二层（卡比 P50/P51，C-RP-06）",
+     "强买强卖_望": "has('望')（有精二 BV1YFKi66E7L P15–P17 是二层；四层没有来源 → 不放宽）"
+    },
+    "5": {
+     "进退趋同_精二望低难": "同二层（卡比 P50/P51，C-RP-06）",
+     "强买强卖_望": "has('望')（同上，只有二层来源 → 不放宽）"
+    }
+   }
+  },
+  "user_rules": {
+   "wang_rules_on": {
+    "rule": "RP-01 精一望小队可打一层灌水贤者紧急；RP-02 望队没奶也可打一层猎犬病原紧急（都限难度≤9）",
+    "cite": "用户 2026-11-11 20:15「这个可以有」"
+   }
+  }
+ },
+ "append": {
+  "battle_fight_skip_or.2.虫虫游戏厅": [
+   {
+    "id": "RP-04",
+    "or": "has('望')",
+    "cite": "有精二 BV1YFKi66E7L P14 普通版 77/77 完美（精一望 S2 连星 [9,4]← + 罗比菈塔 [9,3]← + 冬时，没机械师，N15）；卡比 BV16HKn6gEN1 P18 精一望打更难的紧急版 0 漏",
+    "note": "精一望的连星棋子也是法伤 → 普通虫虫算有法伤（base cond 只认精二望）"
+   }
+  ],
+  "battle_fight_skip_or.2.强买强卖": [
+   {
+    "id": "RP-05",
+    "or": "has('望')",
+    "cite": "有精二 BV1YFKi66E7L P15 普通 31/31、P16 大象 20/20、P17 蛋 24/24，精一望三人队，生命不变（N15，单源）",
+    "note": "只放宽二层（来源只有二层）；没有望仍 skip_if_unsure。大象版要在大象压线前补两名高费干员堵蓝门（P16）"
+   }
+  ],
+  "battle_fight_skip_or.3.辟路行进": [
+   {
+    "id": "RP-06",
+    "or": "has_e2('望')",
+    "cite": "有精二 BV1YFKi66E7L P21 紧急 0 漏（精二望 S3 + 罗比菈塔 [4,1] + 冬时 [4,3]，没机械师、没精二维什戴尔 / 初雪，N15，单源）",
+    "note": "同 无效验尸 / 黑色逆流 的精二望放行；has_e2_carry 只认维什戴尔 / 圣聆初雪"
+   }
+  ],
+  "battle_fight_skip_or.3.预算否决": [
+   {
+    "id": "RP-07",
+    "or": "has_e2('望') and (has_block3 or has('砾'))",
+    "cite": "有精二 BV1YFKi66E7L P25 普通 0 漏（望 [5,2]↓ + 砾 [7,4] + 桃金娘 [8,4] + 罗比菈塔 [7,5] + 梅 [8,5]，没重装：砾屏障每 30–40 s 重放吃车）；P26 紧急 0 漏用古米（重装）[7,4]（N15，单源）",
+    "note": "比提议的「or has_e2('望')」紧一点：还要有重装或砾当挡车的人"
+   }
+  ],
+  "battle_fight_skip_or.3.生存习性": [
+   {
+    "id": "RP-08",
+    "or": "has_e2('望') and squad not in ['远程战术','远程战术分队']",
+    "cite": "有精二 BV1YFKi66E7L P28 普通 22/22 0 漏（望 [4,5] + 桃金娘 [1,3] + 梅 [1,4] + 罗比菈塔 [5,5] + 砾，没机械师，N15，单源）",
+    "note": "远程战术分队照旧不打（C-RN-52）；P28 远程站 [1,3]/[1,4]/[4,5] 也说明有可站的位置 → 供 Q-BB-07 参考"
+   }
+  ],
+  "battle_fight_skip_or.3.趁火打劫": [
+   {
+    "id": "RP-09",
+    "or": "has_e2('望')",
+    "cite": "有精二 BV1YFKi66E7L P24 紧急 0 漏：精二望单独站下方高台 [3,5] + 棋子，冬时 / 罗比菈塔都没下（N15，单源）",
+    "note": "没有精二望的队仍按 道爷 P18 要近卫 / 重装 / 机械师"
+   }
+  ],
+  "battle_emergency_variant_or.2.虫虫游戏厅": [
+   {
+    "id": "RP-03",
+    "or": "has_e2('望') or (has('望') and difficulty<=9)",
+    "cite": "两个来源：金乌 BV1L3hG6GEkA P4 紧急 精二望 + 深海色 + 桃金娘 6/6 完美；小鬼卡比 BV16HKn6gEN1 P18 紧急 精一望 S2 + 预备术师 / 重装 / 近战 83/83、生命 11 不掉（作者建议难度 0–9）",
+    "note": "AU-95 的「has_arts_dps and mech_in_team」保留；这是额外 OR（C-BB-57 → C-RP-04）"
+   }
+  ],
+  "battle_emergency_variant_or.1.猎犬病原": [
+   {
+    "id": "RP-02",
+    "or": "has('望') and difficulty<=9",
+    "cite": "小鬼卡比 BV16HKn6gEN1 P6 紧急：望 [2,2]→ + 预备狙击 [2,4]→ + 约 70 s 补预备术师 [6,5]，14/14、生命 7 没掉，全程没奶（低难 0–9，单源）",
+    "note": "单源且和 AU-94（要够阻挡 + 开局有奶，否则可能把机械师交代在这）冲突 → 默认关；用户同意后设 flags.accept_wang_hound_emergency=true（Q-RP-02）",
+    "user_approved": "用户 2026-11-11 20:15「这个可以有」→ 默认开（原 requires_flag: accept_wang_hound_emergency）"
+   }
+  ],
+  "thresholds.small_team_skip_exempt": [
+   {
+    "id": "RP-01",
+    "if": "has('望') and difficulty<=9",
+    "cite": "小鬼卡比 BV16HKn6gEN1 P8 灌水贤者 紧急 17/18、生命 6 不变：精一望 S2 先放 [3,3] 迷彩草丛，棋子先清炮手，再补狙击 / 重装 / 后勤（低难 0–9，单源）",
+    "note": "和实战6（3 人开局被炮手打光）冲突 → 默认关；用户同意后设 flags.accept_wang_small_team_f1=true（Q-RP-01 / Q-RN-26）。倾斜沙丘实托邦那条 cond 照旧生效",
+    "user_approved": "用户 2026-11-11 20:15「这个可以有」→ 默认开（原 requires_flag: accept_wang_small_team_f1）"
+   }
+  ],
+  "formation_templates.squad_rows.虫虫游戏厅": [
+   {
+    "ops": [
+     "望",
+     "罗比菈塔"
+    ],
+    "text": "精一望 [9,4]← → 罗比菈塔 [9,3]←，棋子铺满 y=2..5，最后两台游戏机器人走到蓝门前用造型仪 [8,3] 挡（有精二 BV1YFKi66E7L P14 17 / 37 / 151 s，77/77 完美，没机械师）"
+   }
+  ],
+  "conflicts": [
+   "C-RP-01 一层灌水贤者 小队：小鬼卡比 BV16HKn6gEN1 P8 紧急 精一望 S2 + 2–3 名预备干员 17/18、生命 6 不变（低难 0–9）vs small_team_skip（实战6：3 人开局被炮手打光，只有精二维什戴尔 / 圣聆初雪豁免）→ 默认仍跳；豁免写成 thresholds.small_team_skip_exempt RP-01（requires_flag accept_wang_small_team_f1，默认关），等用户回答 Q-RP-01 / Q-RN-26（C-RN-53 的又一个来源：望开）",
+   "C-RP-02 一层猎犬病原 紧急：卡比 BV16HKn6gEN1 P6 望 + 预备狙击 + 预备术师 14/14、生命 7 不掉，全程没奶、开局只有望和狙击 vs battle_emergency_variant.1.猎犬病原「block_enough and medic_at_start」（AU-94 / Q-RN-06）→ 默认不变；写成 battle_emergency_variant_or.1.猎犬病原 RP-02（requires_flag accept_wang_hound_emergency，默认关，Q-RP-02）",
+   "C-RP-03 先行一步送谁：卡比 BV16HKn6gEN1 P3 13–28 s「送不重要的人」vs 用户规则 LIVE_RUN_GAPS #27/#29⑤（送精一六星，洁也算；policy_ops NOT_TO_FORWARD=()）→ 用户规则胜，不改脚本；只把卡比 P3 记成 C-RN-41 的又一个反方来源",
+   "C-RP-04 紧急虫虫游戏厅（接 C-BB-57）：AU-95 要「has_arts_dps and mech_in_team」vs 现在两个没机械师的来源（金乌 BV1L3hG6GEkA P4 精二望 6/6；卡比 BV16HKn6gEN1 P18 精一望低难 83/83）→ 机械师条件保留，另加额外 OR RP-03「has_e2('望') or (has('望') and difficulty<=9)」；普通版另加 RP-04「has('望')」（有精二 BV1YFKi66E7L P14 精一望 77/77）",
+   "C-RP-05 一步之遥出怪：stages/33 推断「右下门的怪往右上蓝门走」vs levels/ISW-NO_一步之遥 出怪表 + 卡比 BV16HKn6gEN1 P54：几乎全部 [9,6]→第 6 行→[0,5]，[10,1] 只有约 226 s 一只随机精英 → stages/33 那句作废；can_clear_both_ends 的「两端」= 左下整条线 + 右上一只（route_hints.stage_spawn_notes.一步之遥）；打 / 跳不变（skip_if_unsure）",
+   "C-RP-06 进退趋同：integrated/01「没有天猫级单核就跳」（自在道爷那一版：黑色蜘蛛 + 大恶魔）vs 卡比 BV16HKn6gEN1 P50 海嗣版 38/38、P51 反伤虫版 30/30（精二望 + 桃金娘 + 预备干员，低难 0–9）→ 「要天猫级单核」只对道爷那一版成立；打 / 跳仍 skip_if_unsure（流民版收益低），只记在 alt_conds_unverified",
+   "C-RP-07 三层精二望单核（有精二 BV1YFKi66E7L e2c，N15，5 局不同 run 全 0 漏，单个 UP）vs base cond 只认 has_e2_carry（维什戴尔 / 圣聆初雪）/ 机械师 / 挡三：辟路行进 P21、预算否决 P25/P26、生存习性 P28、趁火打劫 P24 → base cond 不改，加带来源的额外 OR：RP-06 辟路行进 has_e2('望')、RP-07 预算否决 has_e2('望') and (has_block3 or has('砾'))、RP-08 生存习性 has_e2('望')（远程战术仍不打）、RP-09 趁火打劫 has_e2('望')；要撤回就把对应行改成 enabled:false（Q-RP-03）",
+   "C-RP-08 强买强卖：skip_if_unsure（收益 = 普通作战，#153）vs 有精二 BV1YFKi66E7L P15–P17 精一望三人三个版本都完美（N15，单源）→ 只在二层加额外 OR RP-05 has('望')；四 / 五层没来源，不变",
+   "C-RP-09 结局Ⅱ 沙盘β 价格：policy_data shops.strange_merchant.prices.沙盘β = 1、endings.II.in_run「绿店1锭」vs 卡比 BV16HKn6gEN1 P2 画面 2 层古怪商人坎诺特标价 8 → 改成 8（RP-SH-01）"
+  ],
+  "open_questions": [
+   "Q-RP-01 一层灌水贤者：队伍有望（精一也算）、难度 ≤9、不是倾斜沙丘实托邦时，≤3 人也要不要打（卡比 BV16HKn6gEN1 P8：望先放 [3,3] 草丛、棋子先清炮手）？要的话设 flags.accept_wang_small_team_f1=true（现在默认跳，C-RP-01 / Q-RN-26）",
+   "Q-RP-02 一层猎犬病原 紧急：有望、难度 ≤9 时没有奶 / 阻挡不够也要不要打（卡比 BV16HKn6gEN1 P6 望 + 狙击 + 术师 0 失血）？要的话设 flags.accept_wang_hound_emergency=true（现在默认跳，C-RP-02 / Q-RN-06）",
+   "Q-RP-03 三层精二望单核放行（RP-06 辟路行进 / RP-07 预算否决 / RP-08 生存习性 / RP-09 趁火打劫，来源只有有精二 BV1YFKi66E7L 一个 UP、N15）和二层望放行（RP-04 普通虫虫 / RP-05 强买强卖）已生效；你打下来觉得不稳的话说一声，把那一行改成 enabled:false 即可（C-RP-07 / C-RP-08）"
+  ],
+  "data_only_keys.live_changes": [
+   "route partials 2026-11-11 (15_route_partials): battle_fight_skip_or / battle_emergency_variant_or → policy_nodes._extra_or（battle_verdict / _emergency_variant 的额外 OR 条件）; thresholds.small_team_skip_exempt → small_team_skip（requires_flag，默认关）; shops.strange_merchant.prices.沙盘β / endings.II.in_run / route_hints.stage_spawn_notes = 只是数据"
+  ]
+ }
+}

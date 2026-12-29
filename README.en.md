@@ -1,0 +1,44 @@
+# Rhodes Pilot | From daily chores to BlackFlow runs
+
+Give an MCP agent a single instruction to schedule base shifts, recruit twice, visit friends, repeat 1-7 three times and collect rewards. Preview the exact MAA queue before playing. Use `connect_maa`, `maa_catalog`, `maa_daily`, `maa_queue` and `maa_operation` for setup, task discovery, execution and verification. See the [MAA examples](docs/maa.md) in Chinese.
+
+```powershell
+python -X utf8 rhodes.py daily --parts startup base recruit friends mail awards --recruit-times 2 --stage 1-7 --count 3 --plan
+```
+
+Rhodes Pilot helps you choose a route through BlackFlow in Arknights. It can also handle daily tasks on MuMu for Windows. The game interface and the guide notes are in Chinese. You can try the guide search and route planner without an emulator.
+
+## Try it offline
+
+Use Python 3.11 or later with SQLite FTS5. Open a terminal in the extracted folder. To browse the guide library locally, run `python -X utf8 rhodes.py library`. You can also ask a question or plan a route from the command line.
+
+```powershell
+python -X utf8 rhodes.py ask "一层离店必须留 20 锭吗？" --squad 文明开化分队 --ending I --floor 1
+python -X utf8 rhodes.py plan --file examples/map1.txt --json
+```
+
+The first command asks whether to keep 20 ingots when leaving a shop on the first floor. It retrieves relevant passages and their sources. Add `--prompt` to give your agent the question, run details and evidence for a tailored answer. The second command computes a route through a sample map. Run `python -X utf8 check.py` for the offline tests.
+
+## Open BlackFlow
+
+After setup, run `python -B -X utf8 rhodes.py ui` to inspect the current screen. Use `python -B -X utf8 rhodes.py navigate` to reach the theme hub without starting a run. The project can launch the game from MuMu's home screen when only one supported client is installed. It reuses a running game.
+
+On the Terminal, the assistant reads the Integrated Strategies card or locates the Long-term Exploration tab with a local MAA template. It waits for the theme card to stop moving before tapping. Battles, account verification and sensitive confirmations need a player. An unfamiliar screen may still have a visible menu or back button. If the assistant cannot verify a control, it waits.
+
+## Inspect a decision
+
+Run `python -X utf8 rhodes.py context --file examples/map1.txt --operator 塔露拉:2` to inspect the map, inventory, alternative routes and guide excerpts. The sample is incomplete, so use it for comparison only. The [decision guide](docs/decisions.md) walks through a detour and its effect on cash and movement points.
+
+The CLI and MCP default to the host agent. Pick the model in your client and keep the same conversation open. Read `pending_decision` and reply with `answer_decision` until the run stops or the player takes over.
+
+The desktop app starts with built-in rules. To choose a model served on your machine, run `python -X utf8 rhodes.py models --port 11434` or refresh the model list in the app. Use `--llm responses --model "your-model-id"` for a service that stores responses and supports `previous_response_id`. For Chat Completions, use `--llm local --model "your-model-id"`. The app sends the latest game state and summaries of the last six turns. Resuming an exploration keeps its model and session. Starting a new exploration clears its conversation history.
+
+## Play on MuMu
+
+Enable ADB in MuMu, sign into the Chinese game client and install 64-bit Python with Tk. Daily tasks and Copilot jobs require [maa-cli](https://github.com/MaaAssistantArknights/maa-cli) and MaaCore. Run `1-setup.cmd` to check the installation. Open `2-start.cmd` for the BlackFlow desktop app.
+
+To use a coding agent, open this folder in the agent and ask it to follow [AGENTS.md](AGENTS.md) for your task. Your agent provides the language model. You can start with a fresh chat and use the CLI directly or [configure the optional MCP stdio server](使用说明.md). Custom UI workflows can resume after an interruption.
+
+On the first floor, Rhodes Pilot automatically plays battles that match an approved plan. It checks the stage variant, operators, skills and crate layout. You take over if a check fails or the run reaches floor two. Recording is off by default.
+
+See [the Chinese guide](README.md) for examples and [third-party notices](THIRD_PARTY_NOTICES.md) before distributing a copy.

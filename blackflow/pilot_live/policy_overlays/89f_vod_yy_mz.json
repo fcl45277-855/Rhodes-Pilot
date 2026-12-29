@@ -1,0 +1,209 @@
+{
+ "_meta": {
+  "area": "vod_learning",
+  "added": "2026-11-13 21:35",
+  "source": "pilot_specs_pending/vod_learning/BV1npW16tEU5.json + knowledge/sources/BV1npW16tEU5_幻术杯_余余银_多边贸易予愿_vod决策.md (幻术杯 余余银 多边贸易予愿 195 藏); pilot_specs_pending/vod_learning/BV1i8Wa6LE4k.json + knowledge/sources/BV1i8Wa6LE4k_幻术杯_绵阳怪兽_多边贸易机械师_vod决策.md (幻术杯 绵阳怪兽 多边贸易机械师 114 藏)",
+  "rules": [
+   "BUG-YY-02 (partial)",
+   "BUG-YY-03",
+   "BUG-YY-04 / VOD-YY-SH-01",
+   "BUG-YY-05",
+   "VOD-YY-RT-01",
+   "VOD-YY-EV-03",
+   "VOD-YY-SH-02",
+   "VOD-YY-END-01",
+   "VOD-MZ-RT-01",
+   "VOD-MZ-EC-02",
+   "VOD-MZ-SH-01",
+   "VOD-MZ-EC-01 (scoped)"
+  ],
+  "code": "policy_shop._ticket_bonus_gated / _score_item(sandbox_beta_iv, low_life_survival, moss_pump) / hammer_refresh_cfg + _refresh_choice(visit) + _no_midgame_refresh / moss_pump_cfg + moss_pump_hold + sell_list / _kannote_keeper_fallback + _secret_ahead / _final_rob / leave memo flags.shop_left_wanted / shop_base_name + _visit_key (BUG-YY-01) / funding_capacity(partial); macroplan.revisit_cash_bonus (shop_revisit_value); policy_nodes._portal (wonderland_fog.unknown) / dist_to_exit + map_vars (BUG-YY-06) / strange_goal_money(expected_sale) / strange_goal_cash_change + follow_committed(cash) + commit_record(cash); policy_loot.NATURALS 种荚 (BUG-MZ-01) / _kb_passive_cat; bfpilot/kb.py + engine.load_kb (BUG-MZ-02)",
+  "keeps": "不花源石 / 至纯源石 / 合成玉；不用材料提货券；前瞻性投资只存不取（抢店前的存款就是原有的金乌 CIV-61 30 锭，存款路径不变）；生命 ≤7 不进居民据点；不主动追猎；一次性喷气背包不飞商店（回店价值只走路 / 普通移动件）；招募顺序照用户（券只改买不买）；临时机械师不算正式（券门槛里排除）；狭路相逢总是打；抢店（试探性碰碰商品）仍是需要用户的动作，pilot 只停下来建议",
+  "not_done": "VOD-YY-EV-01（双沙盘 Ⅳ 默认路线、线人改选梅兰德：等用户）；VOD-YY-RT-02（喷气背包飞诡秘找店：和用户喷气背包规则冲突）；VOD-MZ-EV-01 黑诞仍付 3 血逃；VOD-HX-HUNT-01 追猎当出口不做"
+ },
+ "merge": {
+  "shops": {
+   "ticket_bonus_gate": {
+    "id": "BUG-YY-03",
+    "enabled": true,
+    "rules": [
+     "MB2-038"
+    ],
+    "min_score": 50,
+    "member_classes": {
+     "机械师": "重装",
+     "望": "特种"
+    },
+    "rule": "多边攻略买单 MB2-038（一层绿店：送主C精二 / 补战力的招募券）只加给本身有用的券：普通券分 ≥50（主C 未招到 / 未精二同职业、阵容缺口），或正式（非临时）机械师 / 望 在队、未精二且券职业对得上（重装 / 特种）",
+    "cite": "余余银 BV1npW16tEU5 S00 11:37（pilot 4 锭狙击券分 75，理由却写「不买」）；绵阳怪兽 BV1i8Wa6LE4k S1"
+   },
+   "strange_merchant": {
+    "sandbox_beta_iv": {
+     "id": "BUG-YY-02",
+     "enabled": true,
+     "endings": [
+      "IV"
+     ],
+     "floors": [
+      1,
+      2,
+      3
+     ],
+     "max_price": 1,
+     "score": 80,
+     "rule": "结局Ⅳ：绿店 1 锭的沙盘β 见到就买（留住双沙盘 → 窥视箱中 → 失恒常量进六层的可能，89c 要 sandbox_count ≥2）。只改「买不买」：线人仍选独立探险家、双沙盘不是默认路线（VOD-YY-EV-01 等用户）",
+     "cite": "余余银 BV1npW16tEU5 11:39（沙盘β 1 锭）；BUG-YY-02（partial）"
+    },
+    "hammer_refresh": {
+     "id": "VOD-YY-SH-01",
+     "enabled": true,
+     "relic": "锈蚀的铁锤",
+     "floors": [
+      4,
+      5,
+      6
+     ],
+     "max_refresh": 4,
+     "min_cash_after": 8,
+     "rule": "持锈蚀的铁锤（商店半价）：每家诡意行商（按本次进店计）刷新到 4 次、把钱花完；不再受「后期找金酒之杯 / 薄行囊 上限 3」和三~五层不刷新的限制。刷新后仍要留预留现金（R-SH-04 / 本层后面还有店的 R-SH-33）+ 8 锭买半价货",
+     "cite": "余余银 BV1npW16tEU5 2:29:57–2:32:57（8/12/16/20，藏 65→102，锭 118→46）、2:45:45、3:02:37；解说 2:32:40「直接搬空 有铁锤就是爽」；BUG-YY-04（pilot 刷 3 次就停，剩 337 / 299 / 276 锭）"
+    },
+    "low_life_survival": {
+     "id": "VOD-YY-SH-02",
+     "enabled": true,
+     "max_life": 3,
+     "score": 90,
+     "relics": [
+      "染血辞典",
+      "药枚",
+      "阿卡胡拉饭碗",
+      "特殊抑制器",
+      "《杜林地上环游记》",
+      "《旧高卢地名源流考》",
+      "湖中神盾",
+      "“时光之末”"
+     ],
+     "rule": "生命 ≤3：绿店先买保命藏品（屏障 / 护盾 / 回复目标生命，blackflow.db rc_relics 效果），分数 90（≥CRITICAL，可以动用预留现金，16 锭档不封顶），不要为留流动现金空手离开",
+     "cite": "余余银 BV1npW16tEU5 1:27:03（生命 1：染血辞典 12、药枚 12）；解说 1:27:00「先买个盾吧 现在没有容错了」"
+    }
+   },
+   "secret_merchant": {
+    "moss_pump": {
+     "id": "VOD-MZ-EC-01",
+     "enabled": true,
+     "confidence": "中低（单次实测 + 解说 2 次）",
+     "profile": "多边贸易",
+     "moss": "多生苔藓",
+     "min_moss": 4,
+     "min_price": 2,
+     "max_price": 4,
+     "box_free_min": 2,
+     "min_cash": 8,
+     "max_buys": 4,
+     "score": 56,
+     "rule": "多边贸易持 ≥4 株多生苔藓、没有板藤、零件箱 ≥2 空格、≥8 锭：黄店先买 2–4 锭零件（每件让每株苔藓 +1，最多 4 件，买完卖回），苔藓在刷新用完后最后一趟一起卖。条件不满足 → MB2-135（没板藤先卖苔藓）照旧",
+     "cite": "绵阳怪兽 BV1i8Wa6LE4k 2:22:42–2:25:45（苔藓 85→94→98，批量出售 82→307 锭）；解说 2:25:26「用四个五个苔藓组成一个板凳」"
+    },
+    "white_kannote_keeper_fallback": {
+     "id": "VOD-MZ-SH-01",
+     "enabled": true,
+     "last_shop_only": true,
+     "rule": "持白模坎诺特、刷新已用完，除了板藤 / 回声玉米（keep_until_floor6）没有别的 ≥50 自然物，且本层规划后面没有别的秘境行商 → 卖最便宜的一株板藤 / 玉米触发（各 2 件珍贵藏）",
+     "cite": "绵阳怪兽 BV1i8Wa6LE4k 1:45:18 买白模坎诺特、1:45:27 卖板藤 80 触发（藏 25→27）"
+    }
+   },
+   "final_shop_rob": {
+    "id": "VOD-YY-END-01",
+    "enabled": true,
+    "floors": [
+     6
+    ],
+    "flag": "final_rob_asked_f6",
+    "hoard_relic": "金酒之杯",
+    "rule": "六层本局最后一家诡意行商（规划后面没有别的诡意行商）且页面有「试探性碰碰商品」：先卖自然物 → 原有金乌 CIV-61 存款（只存不取）→ 停下交给用户抢店（活木由用户打；赢了全店 0 锭全拿）；持金酒之杯提示现金留着给熄日。每局只问一次，之后照常买",
+    "cite": "余余银 BV1npW16tEU5 3:11:13（卖恋心草 88 / 霜晶树 42 → 存约 25 → 抢店 → 0 锭全拿，279 锭进熄日）；解说 3:13:20「刚刚好吃满那个金杯的加攻速」"
+   },
+   "revisit_when_cash_grew": {
+    "id": "VOD-YY-RT-01",
+    "enabled": true,
+    "min_gain": 30,
+    "bonus": 60,
+    "rule": "离开商店时记下「想买但买不起」的货（flags.shop_left_wanted）；同一层现金比离店时多 ≥30 且够买最便宜的那件 → 这家已访问的店回访 +60（每家最多回访一次，ShopMemo.visits<2）。货架和刷新价都保留",
+    "cite": "余余银 BV1npW16tEU5 1:28:00 → 1:54:12（同一家秘境行商，刷新价接着 20）、1:26:45 → 1:55:48（同一家诡意行商）；解说 1:29:20「要把这一面商店留住 然后再回来一趟」"
+   }
+  },
+  "wonderland_fog": {
+   "unknown": {
+    "id": "BUG-YY-05",
+    "concept": "雾色未读到",
+    "type": "未知洞",
+    "enter": true,
+    "score": 50,
+    "note": "页面只有祭品选项、没有「X色的雾气」：按手册雾色表的多数（橙 / 蓝 / 绿默认进，紫 / 金有条件，只有红不进）和用户 11-11 20:30「误入奇境按攻略进」默认进；门槛不变：生命 >7、portal_entry_ok（队伍够硬 / 没设不打事件战斗）、交最便宜的祭品（不交结构性原理等永不丢弃件）、交完还剩 ≥3 次全向移动",
+    "cite": "余余银 BV1npW16tEU5 1:11:48 / 2:22:39（溯源页无雾色，选手进洞）；绵阳怪兽 BV1i8Wa6LE4k 2:13:51（交气垫底座进未萌生的摇篮）；手册01§2.7；95_user_wonderland"
+   }
+  },
+  "route_hints": {
+   "strange_shop_goal": {
+    "expected_sale": {
+     "id": "VOD-MZ-RT-01",
+     "enabled": true,
+     "valuation_factor": 0.5,
+     "rule": "进绿店的钱：零件估价有未知时不再按 0 算——已知估价的零件 + 0.5 × 商店页估价合计（valuation）当预计卖货收入；钱少估价高 → 先黄店卖货再绿店（原有 presell 逻辑）"
+    },
+    "replan_on_cash": {
+     "id": "VOD-MZ-RT-01",
+     "enabled": true,
+     "min_gain": 30,
+     "rule": "已定的本层规划没带诡意行商、本层还有没去过的诡意行商：现金从低于进绿店目标涨到 ≥目标（且 +30 以上，例如黄店卖完货）→ 新信息，重新规划（R-F-91）"
+    },
+    "mz_cite": "绵阳怪兽 BV1i8Wa6LE4k 1:09:00（三层 18 锭不去 2 步外的绿店）、1:29:51（四层 27 锭、估价 250，绿店 3 步没去）、2:03:48（四层黄店卖完 103 锭，绿店已不在路线里）；解说 1:31:02"
+   }
+  },
+  "events": {
+   "湖中仙女": {
+    "rules": [
+     {
+      "if": "cash>=3 and life>7 and user_ok_event_battle",
+      "option": "拿出诚意 ×3",
+      "leads_to_battle": "湖中魇(紧急)",
+      "id": "VOD-YY-EV-03",
+      "note": "继续拿出诚意每次 1 锭，最后「我不要困在这里！」打湖中魇（你来打）；不再要求破隐（user_ok_event_battle 默认 = 生命 >7 且有精二主C / 你标了 strong_team）；破隐提示仍写在 advice 里",
+      "cite": "余余银 BV1npW16tEU5 1:56:15 / 1:57:45；青岛萌香 BV1aqWa66EUV 2:21:10；解说 1:57:40"
+     },
+     {
+      "else": "离开"
+     }
+    ]
+   }
+  }
+ },
+ "append": {
+  "macro_plan.rules": [
+   {
+    "id": "VOD-MZ-EC-02",
+    "type": "order",
+    "node": null,
+    "part": null,
+    "floor": 6,
+    "ending": "any",
+    "squad": "any",
+    "if": "holds('至宝指环')",
+    "effect": {
+     "before": [
+      "battle",
+      "emergency"
+     ],
+     "after": [
+      "strange_merchant"
+     ]
+    },
+    "text": "六层持至宝指环（战斗掉落源石锭 +50%）：先打本层的作战 / 紧急，再进诡意行商（掉的钱才花得出去）[executable order]",
+    "cites": [
+     "绵阳怪兽 BV1i8Wa6LE4k 3:10:12（活木掉锭 9+55）/ 3:15:25（带 110 锭进熄日）"
+    ],
+    "confidence": "推断"
+   }
+  ]
+ }
+}

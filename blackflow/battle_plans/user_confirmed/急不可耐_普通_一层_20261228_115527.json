@@ -1,0 +1,424 @@
+{
+  "stage": "急不可耐",
+  "stage_id": "ro6_n_1_3",
+  "variant": "normal",
+  "floor": 1,
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      1,
+      4
+    ],
+    [
+      5,
+      3
+    ]
+  ],
+  "occupied_slots": [],
+  "replay_status": "approved",
+  "replay_scope": "仅一层普通，两处无箱，精一机械师2、卡达1、诺威尔2。已接管或未核实交玩家。",
+  "elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "诺威尔": 1
+  },
+  "skills": {
+    "机械师": 2,
+    "卡达": 1,
+    "诺威尔": 2
+  },
+  "levels": {
+    "机械师": 80,
+    "卡达": 60,
+    "诺威尔": 70
+  },
+  "minimum_elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "诺威尔": 1
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "卡达": "攻击力强化·β型",
+    "诺威尔": "生命不息"
+  },
+  "conditions": {
+    "difficulty": 14,
+    "squad_type": "文明开化分队",
+    "life": 4,
+    "life_max": 4,
+    "shield": 2,
+    "target_ending": "II",
+    "collectibles": [],
+    "collectibles_hud_count": 0,
+    "collectibles_source": "4530_map.txt",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "parts": [
+      "报废假肢",
+      "种子",
+      "种子"
+    ],
+    "travel": "徒步",
+    "activated_parts": []
+  },
+  "initial_dp": 20,
+  "deploy_limit": 6,
+  "steps": [
+    {
+      "n": 1,
+      "operator": "机械师",
+      "type": "deploy",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        11,
+        12
+      ],
+      "frames": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "observed_dp": 22,
+      "dp_clock": 2,
+      "wall_offset_s": 2.216,
+      "confirm_offset_s": 6.732,
+      "min_dp": 20,
+      "direction": "right"
+    },
+    {
+      "n": 2,
+      "operator": "结构性原理",
+      "type": "summon",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        13,
+        14
+      ],
+      "frames": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "observed_dp": 11,
+      "dp_clock": 11,
+      "wall_offset_s": 11.344,
+      "confirm_offset_s": 12.268,
+      "owner": "机械师",
+      "min_dp": 10,
+      "direction": "down"
+    },
+    {
+      "n": 3,
+      "operator": "机械师",
+      "type": "skill",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        15,
+        16
+      ],
+      "frames": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "observed_dp": 16,
+      "dp_clock": 26,
+      "wall_offset_s": 18.748,
+      "confirm_offset_s": 19.54
+    },
+    {
+      "n": 4,
+      "operator": "卡达",
+      "type": "deploy",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "kills": 3
+      },
+      "gestures": [
+        17,
+        18
+      ],
+      "frames": [
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "observed_dp": 31,
+      "dp_clock": 41,
+      "wall_offset_s": 26.976,
+      "confirm_offset_s": 27.884,
+      "min_dp": 18,
+      "direction": "up"
+    },
+    {
+      "n": 5,
+      "operator": "诺威尔",
+      "type": "deploy",
+      "tile": [
+        2,
+        5
+      ],
+      "trigger": {
+        "kills": 6
+      },
+      "gestures": [
+        19,
+        20
+      ],
+      "frames": [
+        64,
+        65,
+        66,
+        67
+      ],
+      "observed_dp": 44,
+      "dp_clock": 72,
+      "wall_offset_s": 43.564,
+      "confirm_offset_s": 44.596,
+      "min_dp": 20,
+      "direction": "left"
+    },
+    {
+      "n": 6,
+      "operator": "卡达",
+      "type": "skill",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "kills": 7
+      },
+      "gestures": [
+        21,
+        22
+      ],
+      "frames": [
+        74,
+        75,
+        76
+      ],
+      "observed_dp": 34,
+      "dp_clock": 82,
+      "wall_offset_s": 49.316,
+      "confirm_offset_s": 50.112
+    },
+    {
+      "n": 7,
+      "operator": "结构性原理",
+      "type": "summon",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "kills": 8
+      },
+      "gestures": [
+        23,
+        24
+      ],
+      "frames": [
+        76,
+        77,
+        78,
+        79
+      ],
+      "observed_dp": 35,
+      "dp_clock": 83,
+      "wall_offset_s": 50.52,
+      "confirm_offset_s": 51.528,
+      "owner": "机械师",
+      "min_dp": 10,
+      "direction": "left"
+    },
+    {
+      "n": 8,
+      "operator": "诺威尔",
+      "type": "skill",
+      "tile": [
+        2,
+        5
+      ],
+      "trigger": {
+        "kills": 9
+      },
+      "gestures": [
+        25,
+        26
+      ],
+      "frames": [
+        84,
+        85,
+        86
+      ],
+      "observed_dp": 32,
+      "dp_clock": 90,
+      "wall_offset_s": 54.9,
+      "confirm_offset_s": 55.476
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      10
+    ],
+    "frames": [
+      2,
+      3,
+      4
+    ],
+    "speed": "2X"
+  },
+  "preparation": {
+    "gestures": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "frames": [
+      0,
+      1,
+      2
+    ],
+    "note": "帧0至2只对应准备结果，战前操作依据同一份 snapshots.jsonl 的零起始索引。",
+    "timeline": [
+      {
+        "gestures": [
+          1
+        ],
+        "snapshots": [
+          37,
+          38,
+          39
+        ],
+        "action": "退出编队返回地图"
+      },
+      {
+        "gestures": [
+          2,
+          3
+        ],
+        "snapshots": [
+          39,
+          40,
+          41
+        ],
+        "action": "在急不可耐详情页地图文字附近连点，两次后仍为原节点详情，未触发可见切换"
+      },
+      {
+        "gestures": [
+          4
+        ],
+        "snapshots": [
+          41,
+          42
+        ],
+        "action": "步行前往并重新进入编队"
+      },
+      {
+        "gestures": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "snapshots": [
+          53,
+          54,
+          55,
+          56,
+          57
+        ],
+        "action": "点空位，选赤刃明霄陈，赤霄·奔夜换成赤霄·绝影-驰，确认编入第四位"
+      },
+      {
+        "gestures": [
+          9
+        ],
+        "snapshots": [
+          58,
+          60,
+          70,
+          78
+        ],
+        "action": "开始行动"
+      }
+    ]
+  },
+  "observed_events": [
+    {
+      "kind": "summon_gone",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        4,
+        6
+      ],
+      "frames": [
+        32,
+        35,
+        36
+      ],
+      "manual": false
+    },
+    {
+      "kind": "summon_gone",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "frames": [
+        97,
+        98,
+        99
+      ],
+      "manual": false
+    }
+  ],
+  "speed": "2X",
+  "dated_plan": "急不可耐.20261228-1155.json",
+  "result_outcome": "win",
+  "note": "普通无箱，仅学习。九次战前触控，倍速一次，八项战斗操作。两次结构性原理离场均无手动撤回。"
+}

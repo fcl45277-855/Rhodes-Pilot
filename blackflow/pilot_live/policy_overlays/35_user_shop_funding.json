@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "area": "user_rule",
+    "added": "2026-11-11 17:20",
+    "source": "本地策略规则",
+    "why": "第 12 局 step 1465–1468：货架有 评级表=good 的 高卢银行支票 / 天师锦囊（12 锭），现金 11、预留 4；售卖页有 回声玉米 +7。旧的凑钱规则（shops.sell_planning）只在分 ≥85 时卖自然物、且六层前不卖玉米 → 什么也没买。"
+  },
+  "merge": {
+    "user_rules": {
+      "shop_funding": {
+        "words": "你这什么也不买，进了商店，下次要做好规划，进商店时最好有足够多的源石锭用来买东西，或者可以卖哪些和移动无关的之前的零件",
+        "rule": "① 店里有值得买的（现有打分 ≥50：评级表藏品 / 有用的券 / 典训）但现金差一点 → 卖和移动无关的零件凑钱再买（只卖凑够所需的最少几件：先非移动件，其次超出本层路线需要的多余移动件（每种至少留 1 个，多次件至少留 1 个），回声玉米「最后卖」——只在买评级表 good/must 藏品且别的都不够时才卖）；never_discard / 概念体 / 种子 / 全图飞不卖。② 本层路线后面还要进商店 → 之前的低价值购买（分 <60）和刷新先不花，留钱给后面的店；进店前现金 + 可卖零件 < 这类店最便宜的值得买的东西 → 商店节点分 ×0.8（不跳店，店里还能卖）。",
+        "implemented_by": "R-SH-32 policy_shop._user_fund_trip / plan_funding_sale / sell_list(fund_mode=user)；R-SH-33 policy_shop._next_shop_reserve（购买 + 刷新）、policy_nodes.shop_funding_penalty（节点分）、policy_nodes 写 flags.plan_ahead；数据 shops.shop_funding",
+        "keeps": "H-02 不碰前瞻性投资；不花源石 / 至纯源石 / 合成玉；98_user_emergency_aid / 99_user_ap_rule 不变",
+        "cite": "用户 2026-11-11 17:20"
+      }
+    },
+    "shops": {
+      "shop_funding": {
+        "enabled": true,
+        "min_score": 50,
+        "from_floor": 2,
+        "buy_cats": [
+          "relic",
+          "ticket",
+          "dianxun"
+        ],
+        "never_sell_cats": [
+          "concept",
+          "seed"
+        ],
+        "corn": {
+          "name": "回声玉米",
+          "only_for_cats": [
+            "relic"
+          ],
+          "tier_tags": [
+            "=must",
+            "=good"
+          ],
+          "min_score": 70,
+          "note": "玉米「最后卖」（R-SH-11 / sell_order_when_tight 末位 / never_discard）：只在买评级表 good / must 藏品（或分 ≥70）且别的可卖零件凑不够时才卖；买券时不卖（R-SH-24 先招募叠玉米）",
+          "cite": "R-SH-11 手册01§4.7「玉米最后卖」；用户 2026-11-11 17:20"
+        },
+        "movers": {
+          "keep_min_per_name": 1,
+          "needs_plan": true,
+          "note": "移动件只卖超出本层路线需要的多余件（flags.plan_ahead.items = 本层计划各件跳数，每跳按 1 件算，保守）；每种至少留 1 个 → 多次件至少留 1 个；never_discard 的全图飞（喷气背包 / 结构性原理 / 融雪 / 触须 …）不卖；不知道本层路线时一件不卖"
+        },
+        "next_shop_reserve": {
+          "strange": 12,
+          "secret": 8,
+          "essential_score": 60,
+          "note": "本层路线后面还要进商店：分 <60 的购买和刷新要留这么多锭（诡意行商 12 = R 藏价，秘境行商 8 [推断]）；分 ≥60 的照常买",
+          "cite": "用户 2026-11-11 17:20；shops.strange_merchant.prices（N藏 8 / R藏 12 / SR藏 16）"
+        },
+        "node_value": {
+          "mult": 0.8,
+          "likely_min_price": {
+            "strange": 8,
+            "secret": 4
+          },
+          "note": "进店前 现金 + 可卖零件（已知卖价的非移动件 + 玉米）< 这类店最便宜的值得买的东西（诡意行商 N藏 8；秘境行商 4 [推断]）→ 节点分 ×0.8；不跳店（店里还能卖东西）；有零件卖价未知 / 现金未知时不打折",
+          "cite": "用户 2026-11-11 17:20；shops.strange_merchant.prices"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "stage": "远北猎场",
+  "stage_id": "ro6_n_2_4",
+  "variant": "normal",
+  "floor": 2,
+  "dated_plan": "远北猎场.20261226-1857.json",
+  "replay_status": "learning_only",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "凯尔希·思衡托": 2
+  },
+  "elite": {
+    "机械师": 2,
+    "凯尔希·思衡托": 1
+  },
+  "minimum_elite": {
+    "机械师": 2,
+    "凯尔希·思衡托": 1
+  },
+  "skills_by_name": {
+    "机械师": "协防术式",
+    "凯尔希·思衡托": "保护性拒止"
+  },
+  "levels": {
+    "机械师": 90,
+    "凯尔希·思衡托": 80
+  },
+  "initial_dp": 10,
+  "deploy_limit": 6,
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      4,
+      8
+    ],
+    [
+      3,
+      8
+    ]
+  ],
+  "speed": "2X",
+  "timing": "费用钟按开局 10 费、每秒回复 1 费、累计支出 47 费校准。第 5 步已到费用上限，按 2 倍速估算，结合 18/21 和技能就绪复核。",
+  "conditions": {
+    "squad": "地质调查分队",
+    "difficulty": 13,
+    "target_ending": "II",
+    "life": 6,
+    "shield": 3,
+    "collectibles": [
+      "黑流树海笔记",
+      "湖中神盾",
+      "窜天源石虫",
+      "沙盘β"
+    ],
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "max_hp_bonus_with_shield_percent": 60,
+    "entry": "walk",
+    "white_bird_triggered": false,
+    "utopia": null,
+    "duel": null,
+    "collectibles_hud_count": 4,
+    "collectibles_complete": true,
+    "collectibles_source": "reconstructed",
+    "collectibles_at": "battle_start"
+  },
+  "note": "二层手打学习样本。开局有护盾，湖中神盾生效。沙盘β已计入实付费用。步行入场，未触发白模鸟。结构性原理只在部署栏出现。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        6,
+        5
+      ],
+      "trigger": {
+        "time": 15.6
+      },
+      "observed_kills": 0,
+      "direction": "down",
+      "min_dp": 25
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 37.8
+      },
+      "observed_kills": 2,
+      "direction": "left",
+      "min_dp": 22
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        6,
+        5
+      ],
+      "trigger": {
+        "time": 48.9
+      },
+      "observed_kills": 4,
+      "skill": 2
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 98.8
+      },
+      "observed_kills": 9,
+      "skill": 2
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 170.8
+      },
+      "observed_kills": 18,
+      "skill": 2,
+      "estimated_time": true
+    }
+  ]
+}

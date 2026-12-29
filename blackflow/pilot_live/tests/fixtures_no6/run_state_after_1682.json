@@ -1,0 +1,1104 @@
+{
+ "version": 1,
+ "step": 1682,
+ "target_ending": "I",
+ "difficulty": 10,
+ "squad_name": "多边贸易分队",
+ "floor": 2,
+ "floor_name": "甜美的伤口",
+ "life": 2,
+ "life_max": 6,
+ "life_seen_step": 1622,
+ "life_stale": true,
+ "shield": 0,
+ "hope": 6,
+ "hope_max": 14,
+ "ingots": 10,
+ "ap": 2,
+ "ap_seen_step": 1681,
+ "move_mode": "walk",
+ "box_count": 9,
+ "box_cap": 12,
+ "parts": [
+  {
+   "name": "种子",
+   "category": "?",
+   "value": 2,
+   "uses_left": null,
+   "seen_step": 1598
+  },
+  {
+   "name": "种子",
+   "category": "?",
+   "value": 2,
+   "uses_left": null,
+   "seen_step": 1598
+  },
+  {
+   "name": "白模鸟",
+   "category": "?",
+   "value": 1,
+   "uses_left": null,
+   "seen_step": 1598
+  },
+  {
+   "name": "报废假肢",
+   "category": "?",
+   "value": 1,
+   "uses_left": 1,
+   "seen_step": 1595
+  },
+  {
+   "name": "报废假肢",
+   "category": "?",
+   "value": 1,
+   "uses_left": 1,
+   "seen_step": 1595
+  },
+  {
+   "name": "枯苔藓球",
+   "category": "?",
+   "value": 2,
+   "uses_left": null,
+   "seen_step": 1595
+  },
+  {
+   "name": "枯苔藓球",
+   "category": "?",
+   "value": 2,
+   "uses_left": null,
+   "seen_step": 1595
+  },
+  {
+   "name": "枯苔藓球",
+   "category": "?",
+   "value": 2,
+   "uses_left": null,
+   "seen_step": 1595
+  },
+  {
+   "name": "枯苔藓球",
+   "category": "?",
+   "value": 2,
+   "uses_left": null,
+   "seen_step": 1595
+  }
+ ],
+ "relics": [
+  "沙盘β"
+ ],
+ "squad": [
+  {
+   "name": "冬时",
+   "promoted": null,
+   "level": 60,
+   "temp": false,
+   "hired": false,
+   "skill": null,
+   "source": "initial",
+   "away": false,
+   "joined_step": 1504
+  },
+  {
+   "name": "深海色",
+   "promoted": null,
+   "level": 60,
+   "temp": false,
+   "hired": false,
+   "skill": null,
+   "source": "initial",
+   "away": false,
+   "joined_step": 1513
+  },
+  {
+   "name": "予愿安洁莉娜",
+   "promoted": null,
+   "level": 80,
+   "temp": false,
+   "hired": false,
+   "skill": null,
+   "source": "initial",
+   "away": true,
+   "joined_step": 1518
+  },
+  {
+   "name": "机械师",
+   "promoted": null,
+   "level": 90,
+   "temp": true,
+   "hired": false,
+   "skill": null,
+   "source": "support_temp",
+   "away": false,
+   "joined_step": 1531
+  },
+  {
+   "name": "诺威尔",
+   "promoted": null,
+   "level": null,
+   "temp": false,
+   "hired": false,
+   "skill": null,
+   "source": "loot",
+   "away": false,
+   "joined_step": 1542
+  },
+  {
+   "name": "罗小黑",
+   "promoted": null,
+   "level": 60,
+   "temp": false,
+   "hired": false,
+   "skill": null,
+   "source": "loot",
+   "away": false,
+   "joined_step": 1557
+  },
+  {
+   "name": "梅",
+   "promoted": null,
+   "level": null,
+   "temp": false,
+   "hired": false,
+   "skill": null,
+   "source": "loot",
+   "away": false,
+   "joined_step": 1619
+  }
+ ],
+ "run_id": "fixture",
+ "floors": {
+  "2": {
+   "floor": 2,
+   "name": "甜美的伤口",
+   "entered_step": 1592,
+   "ap_start": 7,
+   "template": "floor-2-08",
+   "rows": 4,
+   "cols": 5,
+   "player_cell": [
+    2,
+    2
+   ],
+   "start_cell": [
+    4,
+    1
+   ],
+   "nodes": {
+    "0,0": {
+     "cell": [
+      0,
+      0
+     ],
+     "label": "作战",
+     "kind": "作战",
+     "detail": {
+      "label": "未知的凶戾",
+      "kind_text": "作战",
+      "name": "未知的凶戾",
+      "desc": "位置←4↑1 路线←←↑←← | 继续向前吧，勇气是唯一的依仗。",
+      "xy": [
+       437,
+       193
+      ],
+      "rel": [
+       -4,
+       -1
+      ],
+      "steps": 5,
+      "reachable": false,
+      "enemies": null,
+      "elites": "",
+      "go_label": null,
+      "go_cost": null,
+      "step_read": 1606
+     },
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "1,0": {
+     "cell": [
+      1,
+      0
+     ],
+     "label": "○",
+     "kind": "○",
+     "detail": null,
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "2,0": {
+     "cell": [
+      2,
+      0
+     ],
+     "label": "○",
+     "kind": "○",
+     "detail": {
+      "label": "先行一步",
+      "kind_text": "事件",
+      "name": "先行一步",
+      "desc": "总有人要走在前头，好为后来的人指明道路",
+      "xy": null,
+      "rel": null,
+      "steps": null,
+      "reachable": null,
+      "enemies": null,
+      "elites": "",
+      "go_label": "步行前往",
+      "go_cost": 1,
+      "step_read": 1655
+     },
+     "visited": true,
+     "visited_step": 1655,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "3,0": {
+     "cell": [
+      3,
+      0
+     ],
+     "label": "○",
+     "kind": "○",
+     "detail": null,
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "4,0": {
+     "cell": [
+      4,
+      0
+     ],
+     "label": "作战",
+     "kind": "作战",
+     "detail": {
+      "label": "作战",
+      "kind_text": "作战",
+      "name": "虫虫游戏厅",
+      "desc": "位置↑1 路线↑ | 这里正在发生的事与你知道的那个家伙并没有任何关系，千真万确。但你如果意识到这是在说哪个家伙的话，说明你还是怀疑了，对吧？场地中有一段时间后自动激活的<压力归零帮手>",
+      "xy": [
+       841,
+       193
+      ],
+      "rel": [
+       0,
+       -1
+      ],
+      "steps": 1,
+      "reachable": true,
+      "enemies": null,
+      "elites": "",
+      "go_label": "步行前往",
+      "go_cost": 1,
+      "step_read": 1606
+     },
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "0,1": {
+     "cell": [
+      0,
+      1
+     ],
+     "label": "未知的诡秘",
+     "kind": "未知的诡秘",
+     "detail": {
+      "label": "未知的诡秘",
+      "kind_text": "“盲遇”",
+      "name": "未知的诡秘",
+      "desc": "位置←4 路线←←↑←↓← | 继续向前吧，好奇是最佳的向导。",
+      "xy": [
+       437,
+       294
+      ],
+      "rel": [
+       -4,
+       0
+      ],
+      "steps": 6,
+      "reachable": false,
+      "enemies": null,
+      "elites": "",
+      "go_label": null,
+      "go_cost": null,
+      "step_read": 1606
+     },
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "1,1": {
+     "cell": [
+      1,
+      1
+     ],
+     "label": "诡意行商",
+     "kind": "诡意行商",
+     "detail": {
+      "label": "未知的诡秘",
+      "kind_text": "“盲遇”",
+      "name": "未知的诡秘",
+      "desc": "位置←3 路线←←↑←↓ | 继续向前吧，好奇是最佳的向导。",
+      "xy": [
+       538,
+       294
+      ],
+      "rel": [
+       -3,
+       0
+      ],
+      "steps": 5,
+      "reachable": false,
+      "enemies": null,
+      "elites": "",
+      "go_label": null,
+      "go_cost": null,
+      "step_read": 1606
+     },
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "2,1": {
+     "cell": [
+      2,
+      1
+     ],
+     "label": "秘境行商",
+     "kind": "秘境行商",
+     "detail": {
+      "label": "秘境行商",
+      "kind_text": "商店",
+      "name": "秘境行商",
+      "desc": "秘密与路途被摆上天平，摇晃之间价码已被定下。",
+      "xy": null,
+      "rel": null,
+      "steps": null,
+      "reachable": null,
+      "enemies": null,
+      "elites": "",
+      "go_label": "步行前往",
+      "go_cost": 1,
+      "step_read": 1665
+     },
+     "visited": true,
+     "visited_step": 1665,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "3,1": {
+     "cell": [
+      3,
+      1
+     ],
+     "label": "○",
+     "kind": "○",
+     "detail": {
+      "label": "作战",
+      "kind_text": "作战",
+      "name": "远北猎场",
+      "desc": "猎犬吞下的部分信息会在黑流树海中被重现，可到底是谁把这些凶残的生物带到了这片大地的极北?天啊，它们真的什么都吃！",
+      "xy": null,
+      "rel": null,
+      "steps": null,
+      "reachable": null,
+      "enemies": 15,
+      "elites": "",
+      "go_label": "步行前往",
+      "go_cost": 1,
+      "step_read": 1608
+     },
+     "visited": true,
+     "visited_step": 1608,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "4,1": {
+     "cell": [
+      4,
+      1
+     ],
+     "label": "○",
+     "kind": "○",
+     "detail": null,
+     "visited": true,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "0,2": {
+     "cell": [
+      0,
+      2
+     ],
+     "label": "○",
+     "kind": "○",
+     "detail": null,
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "2,2": {
+     "cell": [
+      2,
+      2
+     ],
+     "label": "未知的诡秘",
+     "kind": "未知的诡秘",
+     "detail": {
+      "label": "未知的诡秘",
+      "kind_text": "“盲遇”",
+      "name": "未知的诡秘",
+      "desc": "继续向前吧，好奇是最佳的向导。",
+      "xy": null,
+      "rel": null,
+      "steps": null,
+      "reachable": null,
+      "enemies": null,
+      "elites": "",
+      "go_label": "步行前往",
+      "go_cost": 1,
+      "step_read": 1674
+     },
+     "visited": true,
+     "visited_step": 1674,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "3,2": {
+     "cell": [
+      3,
+      2
+     ],
+     "label": "未知的诡秘",
+     "kind": "未知的诡秘",
+     "detail": {
+      "label": "未知的诡秘",
+      "kind_text": "“盲遇”",
+      "name": "未知的诡秘",
+      "desc": "位置←1↓1 路线↓← | 继续向前吧，好奇是最佳的向导。",
+      "xy": [
+       740,
+       395
+      ],
+      "rel": [
+       -1,
+       1
+      ],
+      "steps": 2,
+      "reachable": false,
+      "enemies": null,
+      "elites": "",
+      "go_label": null,
+      "go_cost": null,
+      "step_read": 1606
+     },
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "4,2": {
+     "cell": [
+      4,
+      2
+     ],
+     "label": "作战",
+     "kind": "作战",
+     "detail": {
+      "label": "作战",
+      "kind_text": "作战",
+      "name": "无主地",
+      "desc": "位置↓1 路线↓ | 文明总是从生火开始，而生火总是从砍伐开始，所以文明总是从砍伐开始。有些人将从不够文明的家伙手中夺取生存空间视为一种道德。提供可以清除<巨蕈>的<罗德岛临时雇员>",
+      "xy": [
+       841,
+       395
+      ],
+      "rel": [
+       0,
+       1
+      ],
+      "steps": 1,
+      "reachable": true,
+      "enemies": null,
+      "elites": "",
+      "go_label": "步行前往",
+      "go_cost": 1,
+      "step_read": 1606
+     },
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "1,3": {
+     "cell": [
+      1,
+      3
+     ],
+     "label": "险路尽头",
+     "kind": "险路尽头",
+     "detail": {
+      "label": "险路尽头",
+      "kind_text": "事件",
+      "name": "险路尽头",
+      "desc": "位置←3↓2 路线←←↓↓← | 离开本区域，并将剩余行动力转化为希望",
+      "xy": [
+       538,
+       496
+      ],
+      "rel": [
+       -3,
+       2
+      ],
+      "steps": 5,
+      "reachable": false,
+      "enemies": null,
+      "elites": "",
+      "go_label": null,
+      "go_cost": null,
+      "step_read": 1606
+     },
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "2,3": {
+     "cell": [
+      2,
+      3
+     ],
+     "label": "未知的凶戾",
+     "kind": "未知的凶戾",
+     "detail": {
+      "label": "未知的凶戾",
+      "kind_text": "作战",
+      "name": "未知的凶戾",
+      "desc": "继续向前吧，勇气是唯一的依仗。",
+      "xy": null,
+      "rel": null,
+      "steps": null,
+      "reachable": null,
+      "enemies": null,
+      "elites": "",
+      "go_label": "步行前往",
+      "go_cost": 1,
+      "step_read": 1681
+     },
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    },
+    "4,3": {
+     "cell": [
+      4,
+      3
+     ],
+     "label": "○",
+     "kind": "○",
+     "detail": null,
+     "visited": false,
+     "visited_step": null,
+     "badge": null,
+     "last_seen_step": 1681,
+     "pending_downgrade": null,
+     "pending_downgrade_step": null
+    }
+   },
+   "edges": [
+    [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    [
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ],
+    [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ]
+    ],
+    [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    [
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   ],
+   "exit_cells": [
+    [
+     1,
+     3
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "visited_order": [
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "battles_done": 1,
+   "events_done": [
+    "未涉足之树",
+    "沉寂之屋"
+   ],
+   "shops": {
+    "3,1": {
+     "kind": "secret",
+     "cell": [
+      3,
+      1
+     ],
+     "visits": 2,
+     "refreshes": 0,
+     "bought": [],
+     "sold": [],
+     "shelves": [
+      [
+       "报废假肢",
+       "标准引擎",
+       "小八界",
+       "坎诺特的触须",
+       "血橙",
+       "涂装阿戈尔"
+      ],
+      [
+       "报废假肢",
+       "标准引擎",
+       "小八界",
+       "涂装阿戈尔",
+       "坎诺特的触须",
+       "血橙"
+      ],
+      [
+       "报废假肢",
+       "标准引擎",
+       "小八界",
+       "坎诺特的触须",
+       "血橙",
+       "涂装阿戈尔"
+      ],
+      [
+       "报废假肢",
+       "标准引擎",
+       "小八界",
+       "若特的触须",
+       "血橙",
+       "涂装阿戈尔"
+      ]
+     ],
+     "done": false
+    },
+    "2,0": {
+     "kind": "secret",
+     "cell": [
+      2,
+      0
+     ],
+     "visits": 2,
+     "refreshes": 0,
+     "bought": [],
+     "sold": [],
+     "shelves": [
+      [
+       "报废假肢",
+       "标准引擎",
+       "小八界",
+       "若特的触须",
+       "血橙",
+       "涂装阿戈尔"
+      ]
+     ],
+     "done": false
+    }
+   },
+   "zoomed_out": true,
+   "scouted": true,
+   "mapscanned": false,
+   "plan_lines": [
+    "位置 我(2,2) (定位: template 1.00, 本层 4行×5列)",
+    "路线: 出层 | 得分 164.6 | 行动力 用 2 剩 0",
+    "本层剩余行动力 0：已耗尽",
+    " 1. 步行 1 步 (2,3) 进 未知的凶戾(2,3) 行动力-1 价值+89.6",
+    " 2. 步行 1 步 (1,3) 出口 险路尽头(1,3) 行动力-1 价值+75.0",
+    " 备注: 按已定的本层规划继续(只在新信息改变路线时重新规划)"
+   ],
+   "checklist": {}
+  }
+ },
+ "flags": {
+  "lifegame_fin": true,
+  "floor_plan": {
+   "floor": 2,
+   "step": 1664,
+   "start": [
+    2,
+    0
+   ],
+   "ap": 4,
+   "legs": [
+    {
+     "mode": "walk",
+     "dst": [
+      2,
+      1
+     ],
+     "path": [
+      [
+       2,
+       1
+      ]
+     ],
+     "purpose": "visit",
+     "ap_after": 3,
+     "label": "秘境行商"
+    },
+    {
+     "mode": "walk",
+     "dst": [
+      2,
+      2
+     ],
+     "path": [
+      [
+       2,
+       2
+      ]
+     ],
+     "purpose": "visit",
+     "ap_after": 2,
+     "label": "未知的诡秘"
+    },
+    {
+     "mode": "walk",
+     "dst": [
+      2,
+      3
+     ],
+     "path": [
+      [
+       2,
+       3
+      ]
+     ],
+     "purpose": "visit",
+     "ap_after": 1,
+     "label": "未知的凶戾"
+    },
+    {
+     "mode": "walk",
+     "dst": [
+      1,
+      3
+     ],
+     "path": [
+      [
+       1,
+       3
+      ]
+     ],
+     "purpose": "exit",
+     "ap_after": 0,
+     "label": "险路尽头"
+    }
+   ],
+   "end": "exit",
+   "exit": [
+    1,
+    3
+   ],
+   "value": 301.2,
+   "ap_used": 4,
+   "ap_left": 0,
+   "line": "本层规划: 秘境行商(2,1) → 未知的诡秘(2,2) → 未知的凶戾(2,3) → 险路尽头(1,3)，用 4/4 行动力，剩 0，价值 301.2；理由: 目标出口是险路尽头: 剩余行动力花在有价值节点上, 最后一步进尽头(LRG#28, 手册01§…; 树洞门票：进黄店前把多次加工品用到只剩 1–2 次，黄店后补 2–3 个轮子 / 假肢再进洞（…; 确认理想源：选中波纹红色紧急后，「开始作战」左边多一个图标，点开是「理想源」介绍；普通紧急没有…",
+   "reasons": [
+    "目标出口是险路尽头: 剩余行动力花在有价值节点上, 最后一步进尽头(LRG#28, 手册01§3.3)",
+    "树洞门票：进黄店前把多次加工品用到只剩 1–2 次，黄店后补 2–3 个轮子 / 假肢再进洞（压低祭品权重）；黄绿店都找到了但没见到洞，就别专门花行动力找洞；居民洞先走洞内不期(RN-R37)",
+    "确认理想源：选中波纹红色紧急后，「开始作战」左边多一个图标，点开是「理想源」介绍；普通紧急没有（只看不点开始行动）(RN-R39)",
+    "第2层弥散虚雾中期 方针激进: 途经受影响的节点生命 −1(影响范围还没读到, 看节点面板 / scout; 能绕就绕, 先清理想源)",
+    "被动零件: 用加工品进 MR3-mb_cup-019 对应的节点有额外收益(用户 2026-11-12 零件规划)",
+    "持白模鸟/涂装黎博利: 不用加工品进普通作战(会白白触发), 只用加工品进 boss(金乌)"
+   ],
+   "announce": "本层重新规划(新信息: 未知的凶戾(0,0)→作战; 未知的诡秘(1,1)→诡意行商): 本层规划: 秘境行商(2,1) → 未知的诡秘(2,2) → 未知的凶戾(2,3) → 险路尽头(1,3)，用 4/4 行动力，剩 0，价值 301.2；理由: 目标出口是险路尽头: 剩余行动力花在有价值节点上, 最后一步进尽头(LRG#28, 手册01§…; 树洞门票：进黄店前把多次加工品用到只剩 1–2 次，黄店后补 2–3 个轮子 / 假肢再进洞（…; 确认理想源：选中波纹红色紧急后，「开始作战」左边多一个图标，点开是「理想源」介绍；普通紧急没有…\n    目标: 找到黄店 = 整局根本：先推演一条最快 3 步、最慢 5 步能确定黄店的走法；第一次进黄店决定整局基调（种子、卖 3 件、玉米 / 苔藓 / 腿）；居民据点、先行一步顺路拿；Ⅳ 线二层尽头最晚留 10 锭拿谒日之祈。 [MP-MB-F2-G01 specs/squad_profile_多边贸易.json floors.2.goal]\n    顺序: 进层先推演最快 3 步、最慢 5 步定位黄店（MB-12） → 第一次进黄店按 shops.secret_merchant.visit_order（MB-14 / MB-15） → 居民据点 > 先行一步（望没精二时优先）> 紧急 > 流窜居民 > 普通 → Ⅳ 线二层尽头最晚留 10 锭拿谒日之祈（MB-28） → 有回声玉米 / 恋心草且看到了黄店 → 先打 ≤2 场作战再进黄店（自然物涨价，RN-R38；route_nodes 跨区 chunk 4） → 出口：险路尽头 [MP-MB-F2-O01 specs/squad_profile_多边贸易.json floors.2.order]\n    目标: Ⅰ线二层：找黄店（种子、移动件、白模鸟）+ 先行一步把主 C / 机械师送精二；少打普通作战；应急助力见到就进，临时六星存到 boss。 [MR-002 金乌 BV1AfKw6AEft 1:02-1:20]\n    清单未达成: 机械师已精二（结构性原理 3 次全图飞 + 零件箱 +2 + 先行一步归来 / boss 关各多 1 件加工品，进四层不断腿）；前三层的希望、钱、券先保机械师精二。",
+   "cash": 8,
+   "growth_copies": 0,
+   "labels": {
+    "0,0": "作战",
+    "0,1": "未知的诡秘",
+    "0,2": "○",
+    "1,0": "○",
+    "1,1": "诡意行商",
+    "1,3": "险路尽头",
+    "2,2": "未知的诡秘",
+    "2,3": "未知的凶戾",
+    "3,0": "○",
+    "3,2": "未知的诡秘",
+    "4,0": "作战",
+    "4,2": "作战",
+    "4,3": "○"
+   },
+   "items": {
+    "报废假肢": 2
+   },
+   "forbidden": [
+    "4,0"
+   ],
+   "exits": [
+    "0,1",
+    "1,3"
+   ],
+   "macro": {
+    "brief": [
+     "目标: 找到黄店 = 整局根本：先推演一条最快 3 步、最慢 5 步能确定黄店的走法；第一次进黄店决定整局基调（种子、卖 3 件、玉米 / 苔藓 / 腿）；居民据点、先行一步顺路拿；Ⅳ 线二层尽头最晚留 10 锭拿谒日之祈。 [MP-MB-F2-G01 specs/squad_profile_多边贸易.json floors.2.goal]",
+     "顺序: 进层先推演最快 3 步、最慢 5 步定位黄店（MB-12） → 第一次进黄店按 shops.secret_merchant.visit_order（MB-14 / MB-15） → 居民据点 > 先行一步（望没精二时优先）> 紧急 > 流窜居民 > 普通 → Ⅳ 线二层尽头最晚留 10 锭拿谒日之祈（MB-28） → 有回声玉米 / 恋心草且看到了黄店 → 先打 ≤2 场作战再进黄店（自然物涨价，RN-R38；route_nodes 跨区 chunk 4） → 出口：险路尽头 [MP-MB-F2-O01 specs/squad_profile_多边贸易.json floors.2.order]",
+     "目标: Ⅰ线二层：找黄店（种子、移动件、白模鸟）+ 先行一步把主 C / 机械师送精二；少打普通作战；应急助力见到就进，临时六星存到 boss。 [MR-002 金乌 BV1AfKw6AEft 1:02-1:20]",
+     "顺序: 先打流窜居民再打居民据点（打据点会驱逐全部流窜居民少一战）；二层据点图常是最难，先打小居民。 [MR-091 重生之冰 BV1RaYW65EbW]",
+     "顺序: 多边贸易二层黄店流程：先卖苔藓球 → 种完所有种子 → 凑同店卖 3 件 +8 → 卖自然物回本 → 刷新一次（N16 首刷 8 锭）买不耗行动力的件（喷气背包 / 融雪 / 重弹簧）和玉米 / 恋心草；二层不买霜晶树；出店零件箱留 1 格。 [MR-130 凉笙 BV1D7Nf6YE6E]",
+     "顺序: 零件卖原始锭 → 买藏（用户）：进商店先卖与移动无关的零件（养到位的自然物、用完的白模 / 涂装、笼控器 16 锭；加工品回收只值约 1 锭，留着走路）；锭进诡意行商买藏：先 8 锭档、再 12 锭档冲数量，16 锭最后；钱少时优先 8 锭藏。 [MR-149 用户 2026-11-12]"
+    ],
+    "todo": [
+     "机械师已精二（结构性原理 3 次全图飞 + 零件箱 +2 + 先行一步归来 / boss 关各多 1 件加工品，进四层不断腿）；前三层的希望、钱、券先保机械师精二。"
+    ]
+   }
+  },
+  "utopia_present_f2": true,
+  "utopia_type_f2": "弥散虚雾",
+  "utopia_effect_f2": "无法揭示已连通的节点信息",
+  "utopia_unread_f2": false,
+  "box_read_f2": true,
+  "parts_scan_f2": true,
+  "utopia_phase_f2": "中期",
+  "utopia_policy_f2": "激进",
+  "utopia_policy_effect_f2": "途经受实托邦影响的节点时生命-1",
+  "utopia_read_f2": true,
+  "utopia_reads_f2": 1,
+  "utopia_display_note_f2": true,
+  "forward_step_send": "予愿安洁莉娜",
+  "forward_step_option": "尝试探索树的内部",
+  "forward_step_floor": 2
+ }
+}

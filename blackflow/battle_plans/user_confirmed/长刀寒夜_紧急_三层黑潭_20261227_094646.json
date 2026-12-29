@@ -1,0 +1,752 @@
+{
+  "stage": "长刀寒夜",
+  "stage_id": "ro6_e_4_6",
+  "floor": 7,
+  "parent_floor": 3,
+  "variant": "emergency",
+  "initial_dp": 45,
+  "elite": {
+    "维什戴尔": 2,
+    "机械师": 2,
+    "酒神": 1,
+    "凯尔希·思衡托": 1,
+    "冻河": 1,
+    "褐果": 1,
+    "冬时": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      2,
+      5
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "长刀寒夜.20261227-0946.json",
+  "result_outcome": "win",
+  "skills": {
+    "维什戴尔": 3,
+    "机械师": 3,
+    "酒神": 2,
+    "凯尔希·思衡托": 2,
+    "冻河": 2,
+    "褐果": 1,
+    "冬时": 2
+  },
+  "minimum_elite": {
+    "维什戴尔": 2,
+    "机械师": 2,
+    "酒神": 1,
+    "凯尔希·思衡托": 1,
+    "冻河": 1,
+    "褐果": 1,
+    "冬时": 1
+  },
+  "levels": {
+    "维什戴尔": 90,
+    "机械师": 90,
+    "酒神": 80,
+    "凯尔希·思衡托": 80,
+    "冻河": 80,
+    "褐果": 60,
+    "冬时": 60
+  },
+  "skill_names": {
+    "维什戴尔": "爆裂黎明",
+    "机械师": "工程学十字星",
+    "酒神": "群体性谵妄",
+    "凯尔希·思衡托": "保护性拒止",
+    "冻河": "意欲呼啸之心",
+    "褐果": "积微成著",
+    "冬时": "循理归因"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "凯旋号角",
+      "沙盘β",
+      "玻璃小鸟",
+      "悲伤的红",
+      "微缩舞台模型",
+      "可疑的集点卡",
+      "“庇护”",
+      "鸭力板",
+      "演出用香水",
+      "人偶之家",
+      "军团护心镜",
+      "古怪的长笛"
+    ],
+    "collectibles_hud_count": 12,
+    "collectibles_complete": true,
+    "collectibles_source": "reconstructed",
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "凯旋号角": "敌人受到的一次性晕眩、寒冷、冻结等异常效果影响时间提高75%",
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "玻璃小鸟": "希望+4，可携带干员+1",
+      "悲伤的红": "零件箱中每有1个零件，所有干员的生命和攻击力+8%",
+      "微缩舞台模型": "初始部署费用+20",
+      "可疑的集点卡": "每去过一种类型的非战斗节点，战斗掉落的源石锭+10%",
+      "“庇护”": "高台干员部署时立刻获得最大生命100%的屏障",
+      "鸭力板": "源石锭+6，诡意行商和秘境行商节点直接揭露视野",
+      "演出用香水": "所有我方单位每秒回复1%的最大生命值",
+      "人偶之家": "初始部署费用+10",
+      "军团护心镜": "所有我方单位的防御力+25%",
+      "古怪的长笛": "希望+4，可携带干员+1"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 6,
+    "shield": 4,
+    "utopia": {
+      "name": "全知者盲区",
+      "phase": null,
+      "effect": "每次移动后，刷新其余未经过节点",
+      "policy": null,
+      "policy_effect": null,
+      "cleared": false
+    },
+    "area": "未萌生的摇篮",
+    "parent_floor": 3,
+    "stage_catalog_floor": 4,
+    "parts_count": 6,
+    "parts_capacity": 12,
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "emergency_effect": "敌人攻击力、防御力和生命值提升，出现新敌人。",
+    "buff_note": "悲伤的红按开战前6个零件折算，生命和攻击力各加48%。舞台模型和人偶之家提供30点初始费用，实际首读45。庇护提供高台部署屏障。军团护心镜增加25%防御力，演出用香水每秒回复1%最大生命。"
+  },
+  "note": "从三层进入黑潭。维什戴尔三技能两次主动停技，分别余2发、3发。酒神三次放猫，机械师首次开技为自动，后一次为手动。冬时短挡后撤出，原格放结构性原理朝右。只计实际操作的七人，卡达未部署。",
+  "timing": "击杀数按触控附近画面读取，同击杀数按手势顺序。秒数从首条触控起算，包含慢放和选中面板时间。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        4,
+        10
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        1,
+        2
+      ],
+      "frames": [
+        6,
+        8,
+        11
+      ],
+      "wall_offset_s": 0.0,
+      "direction": "left",
+      "min_dp": 27
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        4,
+        8
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        4,
+        5
+      ],
+      "frames": [
+        14,
+        15,
+        16
+      ],
+      "wall_offset_s": 13.944,
+      "direction": "left",
+      "min_dp": 25
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        4,
+        10
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        6,
+        7
+      ],
+      "frames": [
+        15,
+        16,
+        17,
+        19
+      ],
+      "wall_offset_s": 18.295
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "酒神",
+      "tile": [
+        5,
+        7
+      ],
+      "trigger": {
+        "kills": 10
+      },
+      "gestures": [
+        8,
+        9
+      ],
+      "frames": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "wall_offset_s": 29.487,
+      "direction": "down",
+      "min_dp": 19
+    },
+    {
+      "n": 5,
+      "type": "stop_skill",
+      "operator": "维什戴尔",
+      "tile": [
+        4,
+        10
+      ],
+      "trigger": {
+        "kills": 11
+      },
+      "gestures": [
+        10,
+        11
+      ],
+      "frames": [
+        33,
+        34,
+        35,
+        39
+      ],
+      "wall_offset_s": 36.387,
+      "remaining_ammo": 2
+    },
+    {
+      "n": 6,
+      "type": "deploy",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        3,
+        7
+      ],
+      "trigger": {
+        "kills": 11
+      },
+      "gestures": [
+        12,
+        13
+      ],
+      "frames": [
+        36,
+        38,
+        39
+      ],
+      "wall_offset_s": 38.351,
+      "direction": "left",
+      "min_dp": 22
+    },
+    {
+      "n": 7,
+      "type": "retreat",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        3,
+        7
+      ],
+      "trigger": {
+        "kills": 11
+      },
+      "gestures": [
+        14,
+        15
+      ],
+      "frames": [
+        42,
+        43,
+        44
+      ],
+      "wall_offset_s": 44.119
+    },
+    {
+      "n": 8,
+      "type": "deploy",
+      "operator": "冻河",
+      "tile": [
+        5,
+        5
+      ],
+      "trigger": {
+        "kills": 11
+      },
+      "gestures": [
+        18,
+        19
+      ],
+      "frames": [
+        50,
+        51,
+        53,
+        102
+      ],
+      "wall_offset_s": 53.303,
+      "direction": "right",
+      "min_dp": 20
+    },
+    {
+      "n": 9,
+      "type": "summon",
+      "operator": "本能的召唤",
+      "tile": [
+        2,
+        8
+      ],
+      "trigger": {
+        "kills": 11
+      },
+      "gestures": [
+        20
+      ],
+      "frames": [
+        57,
+        58,
+        59,
+        60
+      ],
+      "wall_offset_s": 58.415,
+      "owner": "酒神",
+      "placement": "single_drag",
+      "direction": "none",
+      "min_dp": 8
+    },
+    {
+      "n": 10,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        4,
+        10
+      ],
+      "trigger": {
+        "kills": 11
+      },
+      "gestures": [
+        23,
+        24
+      ],
+      "frames": [
+        68,
+        69,
+        70
+      ],
+      "wall_offset_s": 67.411
+    },
+    {
+      "n": 11,
+      "type": "stop_skill",
+      "operator": "维什戴尔",
+      "tile": [
+        4,
+        10
+      ],
+      "trigger": {
+        "kills": 13
+      },
+      "gestures": [
+        25,
+        26
+      ],
+      "frames": [
+        80,
+        81,
+        82
+      ],
+      "wall_offset_s": 80.159,
+      "remaining_ammo": 3
+    },
+    {
+      "n": 12,
+      "type": "summon",
+      "operator": "本能的召唤",
+      "tile": [
+        2,
+        7
+      ],
+      "trigger": {
+        "kills": 14
+      },
+      "gestures": [
+        27
+      ],
+      "frames": [
+        87,
+        88,
+        89,
+        90
+      ],
+      "wall_offset_s": 86.199,
+      "owner": "酒神",
+      "placement": "single_drag",
+      "direction": "none",
+      "min_dp": 8
+    },
+    {
+      "n": 13,
+      "type": "retreat",
+      "operator": "冻河",
+      "tile": [
+        5,
+        5
+      ],
+      "trigger": {
+        "kills": 17
+      },
+      "gestures": [
+        29,
+        30
+      ],
+      "frames": [
+        101,
+        102,
+        103
+      ],
+      "wall_offset_s": 99.423
+    },
+    {
+      "n": 14,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        5,
+        5
+      ],
+      "trigger": {
+        "kills": 18
+      },
+      "gestures": [
+        32,
+        33
+      ],
+      "frames": [
+        104,
+        105,
+        106
+      ],
+      "wall_offset_s": 101.167,
+      "direction": "right",
+      "min_dp": 15
+    },
+    {
+      "n": 15,
+      "type": "deploy",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        5,
+        7
+      ],
+      "trigger": {
+        "kills": 18
+      },
+      "gestures": [
+        34,
+        35
+      ],
+      "frames": [
+        106,
+        107,
+        108
+      ],
+      "wall_offset_s": 104.483,
+      "vacated_by": "酒神",
+      "direction": "left",
+      "min_dp": 44
+    },
+    {
+      "n": 16,
+      "type": "skill",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        5,
+        7
+      ],
+      "trigger": {
+        "kills": 27
+      },
+      "gestures": [
+        36,
+        37
+      ],
+      "frames": [
+        135,
+        136,
+        137,
+        140
+      ],
+      "wall_offset_s": 131.947
+    },
+    {
+      "n": 17,
+      "type": "deploy",
+      "operator": "酒神",
+      "tile": [
+        5,
+        5
+      ],
+      "trigger": {
+        "kills": 28
+      },
+      "gestures": [
+        38,
+        39
+      ],
+      "frames": [
+        142,
+        143,
+        144
+      ],
+      "wall_offset_s": 139.987,
+      "vacated_by": "褐果",
+      "direction": "right",
+      "min_dp": 28
+    },
+    {
+      "n": 18,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        4,
+        8
+      ],
+      "trigger": {
+        "kills": 28
+      },
+      "gestures": [
+        40,
+        41
+      ],
+      "frames": [
+        154,
+        155,
+        156,
+        157
+      ],
+      "wall_offset_s": 149.327
+    },
+    {
+      "n": 19,
+      "type": "deploy",
+      "operator": "冬时",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "kills": 28
+      },
+      "gestures": [
+        42,
+        43
+      ],
+      "frames": [
+        159,
+        160,
+        161
+      ],
+      "wall_offset_s": 153.115,
+      "direction": "left",
+      "min_dp": 10
+    },
+    {
+      "n": 20,
+      "type": "retreat",
+      "operator": "冬时",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "kills": 28
+      },
+      "gestures": [
+        44,
+        45
+      ],
+      "frames": [
+        161,
+        162
+      ],
+      "wall_offset_s": 156.315
+    },
+    {
+      "n": 21,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "kills": 29
+      },
+      "gestures": [
+        46,
+        47
+      ],
+      "frames": [
+        162,
+        163,
+        164,
+        167
+      ],
+      "wall_offset_s": 157.491,
+      "owner": "机械师",
+      "direction": "right",
+      "min_dp": 13
+    },
+    {
+      "n": 22,
+      "type": "summon",
+      "operator": "本能的召唤",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "kills": 30
+      },
+      "gestures": [
+        48
+      ],
+      "frames": [
+        168,
+        169,
+        170,
+        171
+      ],
+      "wall_offset_s": 162.975,
+      "owner": "酒神",
+      "placement": "single_drag",
+      "direction": "none",
+      "min_dp": 8
+    }
+  ],
+  "observed_events": [
+    {
+      "operator": "机械师",
+      "frames": [
+        63,
+        64,
+        65
+      ],
+      "kind": "automatic_skill",
+      "note": "机械师在无手动点击时开三技能，冻河二技能可使手动技能自动开启。"
+    },
+    {
+      "operator": "酒神",
+      "frames": [
+        105,
+        106
+      ],
+      "kind": "field_exit",
+      "note": "酒神在褐果部署后离场，无对应撤退触控。"
+    },
+    {
+      "operator": "褐果",
+      "frames": [
+        133,
+        134,
+        135
+      ],
+      "kind": "field_exit",
+      "note": "褐果受击后离场，无对应撤退触控。"
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      3
+    ],
+    "frames": [
+      12,
+      13
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        16,
+        17
+      ],
+      "frames": [
+        44,
+        45,
+        46
+      ],
+      "reason": "点选机械师后关闭面板，技能仍就绪。"
+    },
+    {
+      "gestures": [
+        21,
+        22
+      ],
+      "frames": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "reason": "点维什戴尔及其下方，技能面板仍显示就绪，未消耗弹药。后续点击才完成开技。"
+    },
+    {
+      "gestures": [
+        28
+      ],
+      "frames": [
+        97,
+        98,
+        101,
+        102
+      ],
+      "reason": "查看酒神，随后选中冻河。酒神在冻河撤退后仍在场。"
+    },
+    {
+      "gestures": [
+        31
+      ],
+      "frames": [
+        102,
+        103,
+        104
+      ],
+      "reason": "点击下方卡栏，未部署。下一次拖动才放下褐果。"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "squad": "文明开化分队",
+  "difficulty": "auto",
+  "ending": "I",
+  "runs": 1,
+  "recruit_system": "auto",
+  "bank_mode": "guide",
+  "bank_cash_target": 15,
+  "bank_keep_balance": 30,
+  "record": false,
+  "angelina_f1_auto": true,
+  "rewards": true,
+  "lifegame": false
+}

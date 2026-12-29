@@ -1,0 +1,919 @@
+{
+"parts": {
+"种子": {
+"id": "rogue_6_scrap_G_01",
+"kind": "自然物",
+"rarity": "NORMAL",
+"usage": "可在秘境行商中培育并获得奖励",
+"sort": 100,
+"price": 2
+},
+"血蕈": {
+"id": "rogue_6_scrap_G_02",
+"kind": "自然物",
+"rarity": "NORMAL",
+"usage": "每次作战后估价+2",
+"sort": 101,
+"price": 2
+},
+"雾滚草": {
+"id": "rogue_6_scrap_G_03",
+"kind": "自然物",
+"rarity": "NORMAL",
+"usage": "每次揭示节点信息时估价+1",
+"sort": 102,
+"price": 2
+},
+"回声玉米": {
+"id": "rogue_6_scrap_G_04",
+"kind": "自然物",
+"rarity": "RARE",
+"usage": "每次招募干员时估价+3",
+"sort": 103,
+"price": 4
+},
+"浪花": {
+"id": "rogue_6_scrap_G_05",
+"kind": "自然物",
+"rarity": "NORMAL",
+"usage": "每次移动后，估价会随机变化",
+"sort": 104,
+"price": 3
+},
+"霜晶树": {
+"id": "rogue_6_scrap_G_06",
+"kind": "自然物",
+"rarity": "RARE",
+"usage": "每次完美作战后估价+4，非完美作战后自身损坏",
+"sort": 105,
+"price": 6
+},
+"多生苔藓": {
+"id": "rogue_6_scrap_G_07",
+"kind": "自然物",
+"rarity": "RARE",
+"usage": "获得时立刻获得3个，获得零件时估价+1",
+"sort": 106,
+"price": 1
+},
+"枯苔藓球": {
+"id": "rogue_6_scrap_G_08",
+"kind": "自然物",
+"rarity": "NORMAL",
+"usage": "估价较低的自然物",
+"sort": 107,
+"price": 2
+},
+"板藤": {
+"id": "rogue_6_scrap_G_09",
+"kind": "自然物",
+"rarity": "SUPER_RARE",
+"usage": "每次获得零件时估价+4",
+"sort": 108,
+"price": 8
+},
+"恋家果": {
+"id": "rogue_6_scrap_G_10",
+"kind": "自然物",
+"rarity": "SUPER_RARE",
+"usage": "每次移动后估价-2",
+"sort": 109,
+"price": 32
+},
+"光彩松露": {
+"id": "rogue_6_scrap_G_11",
+"kind": "自然物",
+"rarity": "SUPER_RARE",
+"usage": "估价较高的自然物",
+"sort": 110,
+"price": 32
+},
+"笼控器": {
+"id": "rogue_6_scrap_G_12",
+"kind": "自然物",
+"rarity": "SUPER_RARE",
+"usage": "在不期而遇中存在特殊作用",
+"sort": 111,
+"price": 16
+},
+"薄葬草": {
+"id": "rogue_6_scrap_G_13",
+"kind": "自然物",
+"rarity": "NORMAL",
+"usage": "估价较低，在失与得中能交换更加稀有的自然物",
+"sort": 112,
+"price": 3
+},
+"生逝": {
+"id": "rogue_6_scrap_G_14",
+"kind": "自然物",
+"rarity": "RARE",
+"usage": "初始估价较低，每次移动后，消耗1源石锭，获得3估价",
+"sort": 113,
+"price": 1
+},
+"血橙": {
+"id": "rogue_6_scrap_G_15",
+"kind": "自然物",
+"rarity": "NORMAL",
+"usage": "进入非战斗节点时估价+2",
+"sort": 114,
+"price": 2
+},
+"旅行绒": {
+"id": "rogue_6_scrap_G_16",
+"kind": "自然物",
+"rarity": "SUPER_RARE",
+"usage": "每次移动时，根据移动距离提升估价",
+"sort": 115,
+"price": 1
+},
+"恋心草": {
+"id": "rogue_6_scrap_G_17",
+"kind": "自然物",
+"rarity": "RARE",
+"usage": "每次战斗结束后估价+6，敌人进入目标点后扣除的目标生命+1",
+"sort": 116,
+"price": 4
+},
+"无缘果": {
+"id": "rogue_6_scrap_G_18",
+"kind": "自然物",
+"rarity": "RARE",
+"usage": "进入诡意行商或秘境行商时估价+10，在诡意行商中卖出时刷新商品（消耗刷新次数，耗尽时无法刷新）",
+"sort": 117,
+"price": 4
+},
+"种荚": {
+"id": "rogue_6_scrap_G_19",
+"kind": "自然物",
+"rarity": "NORMAL",
+"usage": "进入下一区域时，获得1个种子",
+"sort": 118,
+"price": 3
+},
+"报废轮子": {
+"id": "rogue_6_scrap_M_01",
+"kind": "加工品",
+"rarity": "NORMAL",
+"usage": "装载后能够移动至直线2格内任意节点（可移动1次）",
+"sort": 200,
+"price": 1,
+"count": 1,
+"range": "r-6",
+"range_type": "RANGE",
+"nodes": [
+"ALL"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"报废假肢": {
+"id": "rogue_6_scrap_M_02",
+"kind": "加工品",
+"rarity": "NORMAL",
+"usage": "装载后能够移动至相邻8格内任意节点（可移动1次）",
+"sort": 201,
+"price": 1,
+"count": 1,
+"range": "r-2",
+"range_type": "RANGE",
+"nodes": [
+"ALL"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"标准引擎": {
+"id": "rogue_6_scrap_M_03",
+"kind": "加工品",
+"rarity": "NORMAL",
+"usage": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+"sort": 202,
+"price": 1,
+"count": 3,
+"range": "r-2",
+"range_type": "RANGE",
+"nodes": [
+"ALL"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"重弹簧": {
+"id": "rogue_6_scrap_M_04",
+"kind": "加工品",
+"rarity": "RARE",
+"usage": "装载后能够移动至周围12格内任意节点，无需行动力，无法被携带至下一区域（可移动1次）",
+"sort": 203,
+"price": 1,
+"count": 1,
+"range": "r-3",
+"range_type": "RANGE",
+"nodes": [
+"ALL"
+],
+"ap": 0,
+"random": false,
+"change": "NONE"
+},
+"气垫底座": {
+"id": "rogue_6_scrap_M_05",
+"kind": "加工品",
+"rarity": "NORMAL",
+"usage": "装载后能够移动至周围12格内任意节点（可移动2次）",
+"sort": 204,
+"price": 1,
+"count": 2,
+"range": "r-3",
+"range_type": "RANGE",
+"nodes": [
+"ALL"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"试作外骨骼": {
+"id": "rogue_6_scrap_M_06",
+"kind": "加工品",
+"rarity": "NORMAL",
+"usage": "装载后能够移动至直线3格内任意节点（可移动2次）",
+"sort": 205,
+"price": 1,
+"count": 2,
+"range": "r-7",
+"range_type": "RANGE",
+"nodes": [
+"ALL"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"小八界": {
+"id": "rogue_6_scrap_M_07",
+"kind": "加工品",
+"rarity": "NORMAL",
+"usage": "装载并使用后会被随机传送至任意非作战节点，无需行动力，无法被携带至下一区域（可移动1次）",
+"sort": 206,
+"price": 1,
+"count": 1,
+"range": null,
+"range_type": "FULL_MAP",
+"nodes": [
+"EVENTS",
+"EMPTY"
+],
+"ap": 0,
+"random": true,
+"change": "NONE"
+},
+"一次性喷气背包": {
+"id": "rogue_6_scrap_M_08",
+"kind": "加工品",
+"rarity": "RARE",
+"usage": "装载后能够移动至任意节点，无需行动力（可移动1次）",
+"sort": 207,
+"price": 1,
+"count": 1,
+"range": null,
+"range_type": "FULL_MAP",
+"nodes": [
+"ALL"
+],
+"ap": 0,
+"random": false,
+"change": "NONE"
+},
+"老妈妈的融雪": {
+"id": "rogue_6_scrap_M_09",
+"kind": "加工品",
+"rarity": "RARE",
+"usage": "装载后能够移动至任意非作战节点，且移动后希望+2（可移动1次）",
+"sort": 208,
+"price": 1,
+"count": 1,
+"range": null,
+"range_type": "FULL_MAP",
+"nodes": [
+"EVENTS",
+"EMPTY"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"坎诺特的触须": {
+"id": "rogue_6_scrap_M_10",
+"kind": "加工品",
+"rarity": "RARE",
+"usage": "装载后能够移动至任意行商节点，且每次移动后源石锭+4（可移动2次）",
+"sort": 209,
+"price": 1,
+"count": 2,
+"range": null,
+"range_type": "FULL_MAP",
+"nodes": [
+"BATTLE_SHOP",
+"SCRAP_SHOP"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"结构性原理": {
+"id": "rogue_6_scrap_M_11",
+"kind": "加工品",
+"rarity": "SUPER_RARE",
+"usage": "装载后能够移动至任意节点（可移动3次）",
+"sort": 210,
+"price": 1,
+"count": 3,
+"range": null,
+"range_type": "FULL_MAP",
+"nodes": [
+"ALL"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"“简易遥控器”": {
+"id": "rogue_6_scrap_M_12",
+"kind": "加工品",
+"rarity": "SUPER_RARE",
+"usage": "装载后能够移动至相邻8格内任意节点，无需行动力，且移动后行动力+3（可移动1次）",
+"sort": 211,
+"price": 1,
+"count": 1,
+"range": "r-2",
+"range_type": "RANGE",
+"nodes": [
+"ALL"
+],
+"ap": 0,
+"random": false,
+"change": "NONE"
+},
+"紧急逃生座椅": {
+"id": "rogue_6_scrap_M_13",
+"kind": "加工品",
+"rarity": "RARE",
+"usage": "装载后能够移动至任意险路尽头，险路小径或险路恶敌节点（可移动1次）",
+"sort": 212,
+"price": 1,
+"count": 1,
+"range": null,
+"range_type": "FULL_MAP",
+"nodes": [
+"FINAL",
+"BATTLE_BOSS",
+"EVACUATE"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"力反馈方向盘": {
+"id": "rogue_6_scrap_M_14",
+"kind": "加工品",
+"rarity": "SUPER_RARE",
+"usage": "装载后能够移动至同行或同列的任意节点（可移动2次）",
+"sort": 213,
+"price": 1,
+"count": 2,
+"range": null,
+"range_type": "FULL_ROW_COL",
+"nodes": [
+"ALL"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"鸣笛": {
+"id": "rogue_6_scrap_M_15",
+"kind": "加工品",
+"rarity": "NORMAL",
+"usage": "装载后能够移动至周围12格内的任意作战节点（可移动1次）",
+"sort": 214,
+"price": 1,
+"count": 1,
+"range": "r-3",
+"range_type": "RANGE",
+"nodes": [
+"BATTLES"
+],
+"ap": 1,
+"random": false,
+"change": "NONE"
+},
+"坎诺特特快": {
+"id": "rogue_6_scrap_M_16",
+"kind": "加工品",
+"rarity": "SUPER_RARE",
+"usage": "装载后能够移动至任意不期而遇节点，并将其转换为诡意行商（可移动1次）",
+"sort": 215,
+"price": 1,
+"count": 1,
+"range": null,
+"range_type": "FULL_MAP",
+"nodes": [
+"INCIDENT"
+],
+"ap": 1,
+"random": false,
+"change": "BATTLE_SHOP"
+},
+"白模鸟": {
+"id": "rogue_6_scrap_P_01",
+"kind": "概念体",
+"rarity": "RARE",
+"usage": "装载加工品移动至作战节点时，本次战斗我方单位攻击速度+50，战斗后获得1个随机收藏品（可激活1次）",
+"sort": 300,
+"price": 1,
+"node": "BATTLES",
+"stack": 1
+},
+"白模狗": {
+"id": "rogue_6_scrap_P_02",
+"kind": "概念体",
+"rarity": "RARE",
+"usage": "装载加工品移动至非作战节点时，获得1个随机收藏品（可激活1次）",
+"sort": 301,
+"price": 1,
+"node": "EVENTS",
+"stack": 1
+},
+"白模鱼": {
+"id": "rogue_6_scrap_P_03",
+"kind": "概念体",
+"rarity": "RARE",
+"usage": "装载加工品移动至任意节点时，获得3点护盾（可激活1次）",
+"sort": 302,
+"price": 1,
+"node": "ALL",
+"stack": 1
+},
+"涂装黎博利": {
+"id": "rogue_6_scrap_P_04",
+"kind": "概念体",
+"rarity": "RARE",
+"usage": "装载加工品移动至作战节点时，本次战斗我方单位攻击速度+35",
+"sort": 303,
+"price": 1,
+"node": "BATTLES",
+"stack": 1
+},
+"涂装佩洛": {
+"id": "rogue_6_scrap_P_05",
+"kind": "概念体",
+"rarity": "RARE",
+"usage": "装载加工品移动至得偿所愿节点时，获得1个随机收藏品",
+"sort": 304,
+"price": 1,
+"node": "WISH",
+"stack": 1
+},
+"涂装阿戈尔": {
+"id": "rogue_6_scrap_P_06",
+"kind": "概念体",
+"rarity": "RARE",
+"usage": "装载加工品移动至失与得节点时，获得2个随机收藏品",
+"sort": 305,
+"price": 1,
+"node": "SACRIFICE",
+"stack": 1
+},
+"洛伦茨之眼": {
+"id": "rogue_6_scrap_P_07",
+"kind": "概念体",
+"rarity": "RARE",
+"usage": "装载加工品移动至羽瞰点时，揭露全图视野（可激活1次）",
+"sort": 306,
+"price": 1,
+"node": "LIGHT",
+"stack": 1
+},
+"白模坎诺特": {
+"id": "rogue_6_scrap_P_08",
+"kind": "概念体",
+"rarity": "RARE",
+"usage": "卖出任意一件价值不低于50源石锭的自然物时，获得2个珍贵的随机收藏品（可激活1次）",
+"sort": 307,
+"price": 1,
+"node": 2101248,
+"stack": 1
+},
+"涂装坎诺特": {
+"id": "rogue_6_scrap_P_09",
+"kind": "概念体",
+"rarity": "RARE",
+"usage": "装载加工品移动至安全的角落时，获得1个随机加工品",
+"sort": 308,
+"price": 1,
+"node": "REST",
+"stack": 1
+}
+},
+"ranges": {
+"r-1": [
+[
+1,
+0
+],
+[
+0,
+-1
+],
+[
+0,
+0
+],
+[
+0,
+1
+],
+[
+-1,
+0
+]
+],
+"r-2": [
+[
+1,
+-1
+],
+[
+1,
+0
+],
+[
+1,
+1
+],
+[
+0,
+-1
+],
+[
+0,
+0
+],
+[
+0,
+1
+],
+[
+-1,
+-1
+],
+[
+-1,
+0
+],
+[
+-1,
+1
+]
+],
+"r-3": [
+[
+2,
+0
+],
+[
+1,
+-1
+],
+[
+1,
+0
+],
+[
+1,
+1
+],
+[
+0,
+-2
+],
+[
+0,
+-1
+],
+[
+0,
+0
+],
+[
+0,
+1
+],
+[
+0,
+2
+],
+[
+-1,
+-1
+],
+[
+-1,
+0
+],
+[
+-1,
+1
+],
+[
+-2,
+0
+]
+],
+"r-4": [
+[
+2,
+-1
+],
+[
+2,
+0
+],
+[
+2,
+1
+],
+[
+1,
+-2
+],
+[
+1,
+-1
+],
+[
+1,
+0
+],
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+0,
+-2
+],
+[
+0,
+-1
+],
+[
+0,
+0
+],
+[
+0,
+1
+],
+[
+0,
+2
+],
+[
+-1,
+-2
+],
+[
+-1,
+-1
+],
+[
+-1,
+0
+],
+[
+-1,
+1
+],
+[
+-1,
+2
+],
+[
+-2,
+-1
+],
+[
+-2,
+0
+],
+[
+-2,
+1
+]
+],
+"r-5": [
+[
+3,
+0
+],
+[
+2,
+-1
+],
+[
+2,
+0
+],
+[
+2,
+1
+],
+[
+1,
+-2
+],
+[
+1,
+-1
+],
+[
+1,
+0
+],
+[
+1,
+1
+],
+[
+1,
+2
+],
+[
+0,
+-3
+],
+[
+0,
+-2
+],
+[
+0,
+-1
+],
+[
+0,
+0
+],
+[
+0,
+1
+],
+[
+0,
+2
+],
+[
+0,
+3
+],
+[
+-1,
+-2
+],
+[
+-1,
+-1
+],
+[
+-1,
+0
+],
+[
+-1,
+1
+],
+[
+-1,
+2
+],
+[
+-2,
+-1
+],
+[
+-2,
+0
+],
+[
+-2,
+1
+],
+[
+-3,
+0
+]
+],
+"r-6": [
+[
+2,
+0
+],
+[
+1,
+0
+],
+[
+0,
+-2
+],
+[
+0,
+-1
+],
+[
+0,
+0
+],
+[
+0,
+1
+],
+[
+0,
+2
+],
+[
+-1,
+0
+],
+[
+-2,
+0
+]
+],
+"r-7": [
+[
+3,
+0
+],
+[
+2,
+0
+],
+[
+1,
+0
+],
+[
+0,
+-3
+],
+[
+0,
+-2
+],
+[
+0,
+-1
+],
+[
+0,
+0
+],
+[
+0,
+1
+],
+[
+0,
+2
+],
+[
+0,
+3
+],
+[
+-1,
+0
+],
+[
+-2,
+0
+],
+[
+-3,
+0
+]
+]
+}
+}

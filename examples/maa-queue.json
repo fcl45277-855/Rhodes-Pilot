@@ -1,0 +1,11 @@
+{
+  "tasks": [
+    {"type": "StartUp", "name": "进入首页"},
+    {"type": "Fight", "name": "代理 1-7 三次", "params": {"stage": "1-7", "times": 3}},
+    {"type": "Mall", "name": "仅访友", "params": {"visit_friends": true, "shopping": false}},
+    {"type": "Award", "name": "任务和邮件", "params": {
+      "award": true, "mail": true, "recruit": false, "orundum": false,
+      "mining": false, "specialaccess": false, "signinevent": false
+    }}
+  ]
+}

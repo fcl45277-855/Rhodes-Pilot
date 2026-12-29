@@ -1,0 +1,146 @@
+{
+ "floor": 7,
+ "name": "未萌生的摇篮",
+ "entered_step": 441,
+ "ap_start": 3,
+ "start_cell": [
+  0,
+  0
+ ],
+ "edges": [
+  [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ]
+  ],
+  [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  [
+   [
+    4,
+    0
+   ],
+   [
+    5,
+    0
+   ]
+  ],
+  [
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    0
+   ]
+  ],
+  [
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ]
+ ],
+ "visited_order": [
+  [
+   1,
+   0
+  ]
+ ],
+ "battles_done": 1,
+ "events_done": [
+  "原始娱乐",
+  "原始娱乐"
+ ],
+ "zoomed_out": true,
+ "mapscanned": true,
+ "nodes": {
+  "0,0": {
+   "label": "★我",
+   "visited": true,
+   "step_read": null,
+   "rel_at_read": null,
+   "desc": null
+  },
+  "1,0": {
+   "label": "狭路相逢",
+   "visited": true,
+   "step_read": 484,
+   "rel_at_read": null,
+   "desc": "猎物与猎手的对话。"
+  },
+  "2,0": {
+   "label": "未知的诡秘",
+   "visited": false,
+   "step_read": 451,
+   "rel_at_read": [
+    2,
+    0
+   ],
+   "desc": "位置→2 路线→→ | 继续向前吧，好奇是最佳的向导。"
+  },
+  "3,0": {
+   "label": "未知的诡秘",
+   "visited": false,
+   "step_read": 451,
+   "rel_at_read": [
+    3,
+    0
+   ],
+   "desc": "位置→3 路线→→→ | 继续向前吧，好奇是最佳的向导。"
+  },
+  "5,0": {
+   "label": "未知的诡秘",
+   "visited": false,
+   "step_read": 451,
+   "rel_at_read": [
+    5,
+    0
+   ],
+   "desc": "位置→5 路线→→→→→ | 继续向前吧，好奇是最佳的向导。"
+  },
+  "4,0": {
+   "label": "○",
+   "visited": false,
+   "step_read": null,
+   "rel_at_read": null,
+   "desc": null
+  },
+  "-1,0": {
+   "label": "○",
+   "visited": false,
+   "step_read": null,
+   "rel_at_read": null,
+   "desc": null
+  }
+ },
+ "_source": "out/confirmed_20261203/cave_replay/run_state.json floors[\"7\"] (live run 2026-12-03 灌水贤者, step 484); flags: wonderland_fog=orange, wonderland_fog_floor=4; outer floor 4 受害者腐殖"
+}

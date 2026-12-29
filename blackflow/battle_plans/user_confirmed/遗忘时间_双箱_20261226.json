@@ -1,0 +1,157 @@
+{
+  "stage": "遗忘时间",
+  "stage_id": "ro6_n_1_2",
+  "floor": 1,
+  "variant": "normal",
+  "dated_plan": "遗忘时间.20261226-2006.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 2
+  },
+  "elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "褐果": 1
+  },
+  "minimum_elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "褐果": 1
+  },
+  "levels": {
+    "机械师": 80,
+    "卡达": 60,
+    "褐果": 60
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "卡达": "同步索敌攻击",
+    "褐果": "厚土迸发"
+  },
+  "speed": "2X",
+  "initial_dp": 10,
+  "box_layout": "遗忘时间_5,4+3,7",
+  "checked_slots": [
+    [
+      5,
+      4
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "occupied_slots": [
+    [
+      5,
+      4
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "timing": "开局 10 费，开始录制时已暂停在 11 费。费用钟按实际支出、费用数字和进度条核对，不计暂停。",
+  "note": "顶行和右路同时有金色箱。首个结构性原理自然离场。第 15 条手势只碰选卡片，没有放下。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        5,
+        2
+      ],
+      "trigger": {
+        "time": 10.8
+      },
+      "direction": "right",
+      "min_dp": 20
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        2,
+        7
+      ],
+      "trigger": {
+        "time": 20.7
+      },
+      "direction": "left",
+      "min_dp": 10,
+      "owner": "机械师"
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        5,
+        2
+      ],
+      "trigger": {
+        "time": 41.4
+      }
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        1,
+        6
+      ],
+      "trigger": {
+        "time": 46.8
+      },
+      "direction": "up",
+      "min_dp": 18
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        1,
+        7
+      ],
+      "trigger": {
+        "time": 54.5
+      },
+      "direction": "up",
+      "min_dp": 12
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        1,
+        6
+      ],
+      "trigger": {
+        "time": 81.9
+      }
+    },
+    {
+      "n": 7,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        2,
+        7
+      ],
+      "trigger": {
+        "time": 90.9
+      },
+      "direction": "left",
+      "min_dp": 10,
+      "owner": "机械师",
+      "previous_summon_gone": true
+    }
+  ]
+}

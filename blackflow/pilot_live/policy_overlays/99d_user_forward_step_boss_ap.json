@@ -1,0 +1,24 @@
+{
+  "_meta": {
+    "area": "user_rules",
+    "why": "本地策略规则",
+    "sources": [
+      "本地策略规则"
+    ]
+  },
+  "merge": {
+    "user_priority": {
+      "forward_step": {
+        "enabled": true,
+        "floors": [
+          2,
+          3,
+          4
+        ],
+        "bonus": 60,
+        "note": "先行一步 +60（用户 2026-11-14「这样明显收益最高」）",
+        "cite": "用户 2026-11-14 18:0x"
+      }
+    }
+  }
+}

@@ -1,0 +1,1172 @@
+{
+  "_meta": {
+    "area": "shop_parts_relics",
+    "why": "知识整合 2026-11-11：商店 / 零件 / 藏品学习记录接入 pilot。代码读这些键（bfpilot/policy_shop.py；relic_tiers.conditional 由 policy_loot.conditional_relic_tiers 读）。用户规则（H-02 不存取投资、H-05 不花源石 / 合成玉 / 提货券、R-SH-31 抢店要用户同意）不放宽。",
+    "sources": [
+      "knowledge/integrated/01_总纲与运营.md §4.5 / §6 核验补充（伯爵 BV1iVxw6aEgX、白樱 BV1GdKk64Eo9）",
+      "knowledge/integrated/05_关卡_四至六层.md §8.4 活木",
+      "knowledge/integrated/06_结局与机制.md §2.1 §2.2 §7.2 §9.1–9.3 §10.2",
+      "knowledge/blackflow_playbook.md §0.8 L34、L571–L655、L738、L1034、L1107",
+      "knowledge/blackflow_decisions.md §1、§3.8、§3.9、§3.14、§3.16",
+      "knowledge/文明开化_分阶段运营_金乌为主.md §6.2–§6.4",
+      "knowledge/blackflow.md §5.2 §5.4",
+      "knowledge/sources BV12Txg6BEJU 维云斯、BV11onB6gEh3 w咸瑜、BV12gnV6vEbt 白樱、BV13ft264EbS 某中二的鸽子、BV14z4G6EEx3 美味猫猫头",
+      "chunk 2（src027–src040）：小鬼卡比 BV16HKn6gEN1 / BV16VKt6fExD、白樱 BV16QJY6LEb7 / BV1GdKk64Eo9、BV19fgU6pEiq、BV189KB6GESC、猫猫-X BV1B9Kq6pErk、妹抖鸦 BV1CYtv6yEs3、幻天冥 BV1CgW86nE7x / BV1D9Wb6wEiY、维云斯 BV1CCJ963Eqv、糯米没有球 BV1EWxd6sEVn、北城 BV1Dd4V6xEwV、柠檬味の小小猪 BV1DssX6AEsY、阿鱼 BV1DtKA6GETz、重生之冰 BV1Fqtd6YE21 / BV1RaYW65EbW / BV1Z3b16YEjB、翎樱 BV1HzbX6tEfR、凉笙づ BV1KgJ862EUj、Benren BV1MLtM6VE79、昀屿 BV1RPum67Efg / BV1VpMB6nEp2、金乌 BV1S8Jd6ZEyq、阿泽40K BV1SfpF6GEzC、豹猫 BV1TP4q6JE7V、里雪りあ BV1UFJq6iELk、白甘886 BV1Uent6LEWh、有精二就能杀攻略组 BV1YRNf6MEE8",
+      "chunk 4（src051–src059、msc068、jw_*）：昀屿 BV1shtW67EdU、泥萌都是托 BV1uo3N6fECM、清风常入梦 BV1tZnJ6oExW、有精二就能杀攻略组 BV1vt3M6jEqE、明光子 BV1wbnK6gE5A、不如生个叉烧猫 BV1yfKm6fEcm、不下雪呦 cv53539910、round2_机制数值 / 结局boss / 运营路线、text_prts_收藏品 / text_guides_summary / 贴吧 p/10886178049、endings_squads.md §结局Ⅲ、金乌 BV1vFaH6vErj / BV1S8Jd6ZEyq / BV1nRhT6qE5D / BV1L3hG6GEkA、BV1s1K861Eoy",
+      "chunk 3（src040–src050）：重生之冰 BV1Z3b16YEjB、夏以南极 BV1Zfxb61EyV、Zackrein / 萧然Q BV1aGng6qEio、克头 BV1cP3e6ZEh4、阿泽40K BV1cd4A62EGv、白哲pure BV1e8xg6XEqz、小歪络合物 BV1fMKc67EK6、里雪りあ BV1fL8d6eEx8、超绝四方体 BV1fL4c6NE5p、五十块芝士卷 BV1gJgG65Es2、流流vov BV1gGYX6DEsb、有精二就能杀攻略组 BV1hAhV6qE6s、谷雨天歌 BV1gk3h6NEEG、有毒的粽子 BV15wgk6MEBe、可导函数 BV1iHgC6VE1Q、暴力澄闪 BV1iy8o6eEKa、阿巴阿ba阿baa BV1hLp16uEAX、昀屿 BV1koJq6tEKC、泥萌都是托 BV1jqKi6jEKg / BV1kkJh6CEQ9、妹抖鸦 BV1my3k6aExk、幻天冥 BV1k3W86SEo8、awsdf9 BV1nHYc6XEFF、大纯哥哥 BV1o1nG6QEdo、抱小老虎的伯爵 BV1oSGP6BEGH、黑蓑影卫攻略组 BV1r8356uErv、八云月 BV1rTJd6yE4U、柏喙攻略组 BV1dEHe6CEWg"
+    ]
+  },
+  "merge": {
+    "shops": {
+      "secret_merchant": {
+        "refresh_prices_by_difficulty": {
+          "16": [
+            8,
+            12,
+            16,
+            20
+          ],
+          "cite": "手册06§7.2 N16「两种行商刷新价 +4」；读不到屏幕刷新价时才用这张表"
+        },
+        "refresh_floor3_light": {
+          "var": "remaining_high_value_nodes",
+          "max_nodes": 2,
+          "max_refresh": 1,
+          "cite": "重生之冰（blackflow_decisions.md §3.8 L355）「三层黄店刷新一次就够」；R-SH-13 默认 2 次仍是上限（C-SH-07）"
+        },
+        "spring_bagua_no_stack": {
+          "score": 10,
+          "box_free_min": 2,
+          "cite": "某中二的鸽子 BV13ft264EbS 核心结论 5 反例 2：重弹簧 / 小八界已持有就不再买、空格 <2 不买，别为它们刷新"
+        },
+        "holding_guofu": {
+          "relic": "果腹",
+          "uses": 1,
+          "score": 60,
+          "route_note": "1 次耐久加工品的最后一次移动不耗行动力 → 路线按 0 行动力算（跨区：policy_nodes）",
+          "cite": "自在道爷 BV1Uc3J6YESY（blackflow_decisions.md §3.9 L423）"
+        },
+        "revisit_backpack": {
+          "var": "secret_revisit_planned",
+          "box_free_max": 2,
+          "penalty": 15,
+          "cite": "某中二的鸽子 BV13ft264EbS 核心结论 5-6：黄店当临时背包，本层还会再进时非急用件先留在店里（变量由路线器设置，跨区）"
+        },
+        "plank_buy": {
+          "per_plank": 4,
+          "plus_moss": "多生苔藓",
+          "score": 55,
+          "box_free_min": 1,
+          "resell": true,
+          "cite": "手册06§10.2 板藤（1 株买 ≤4 锭零件、2 株 ≤8、3 株全买）、手册01§4.7；plank_reversal"
+        },
+        "plank3_refresh": {
+          "min_planks": 3,
+          "max_refresh": 3,
+          "poor_cash": 30,
+          "verified": false,
+          "rule": "持 ≥3 株板藤（每买一件估价 +12）：黄店全买后继续刷新，刷新价 4 → 8 → 12（N16 各 +4）；钱少（<30 锭，[推断]）刷 1 次就停，钱多刷到 12 锭那一档（上限 3 次，六层不用）。仍受 N16「没 40 锭不刷」和「刷完要留 预留 + 8」限制",
+          "cite": "有精二就能杀攻略组 BV1vt3M6jEqE 核心结论 3（P1 3:27–4:02，P4 31:57）"
+        },
+        "multitrade_lovegrass": {
+          "profile": "多边贸易",
+          "insert_after": {
+            "2": {
+              "item": "恋心草",
+              "after": "回声玉米"
+            },
+            "3": {
+              "item": "恋心草",
+              "after": "回声玉米"
+            }
+          },
+          "drop": {
+            "2": [
+              "生逝"
+            ]
+          },
+          "rule": "多边贸易二、三层黄店：恋心草和玉米同为战斗型核心，插在玉米后面；二层不买生逝（没余钱时不涨、还会吃掉险路尽头的 10 锭）。恋心草的数量上限（不稳 2 / 稳 4）和「五层起 / 漏怪图前卖」规则不变",
+          "cite": "不下雪呦 cv53539910 多边贸易DLC1运营思路 核心结论 5、节点表「秘境行商」"
+        },
+        "white_kannote_wired": {
+          "buy_score": 60,
+          "sell_min_value": 50,
+          "keep_until_floor6": [
+            "回声玉米",
+            "板藤"
+          ],
+          "rule": "持白模坎诺特：黄店先用完刷新，再卖 1 个估价 ≥50 的自然物（所有白模坎诺特一起触发，各给 2 件珍贵藏）；刷新用完之前不卖 ≥50 的自然物",
+          "cite": "AU-60；伯爵 BV1iVxw6aEgX 14:34；白樱 BV12gnV6vEbt；里雪 BV1UFJq6iELk；手册06§9.3 L430/L435；评价冲突 C-22 / C-SH-12"
+        },
+        "late_floor5_plus_rule": {
+          "from_floor": 5,
+          "cap": 40,
+          "except_profiles": [
+            "多边贸易"
+          ],
+          "keep_concepts": [
+            "白模坎诺特"
+          ],
+          "rule": "五层起黄店只买行动力和移动件（结局概念体照旧），现金留给诡意行商清店（含余径绿店）",
+          "cite": "AU-45；里雪 BV1fL8d6eEx8；重生之冰 BV1n9uq6NEWu；文明开化_分阶段运营 §6.3 L270（CIV-54）"
+        },
+        "civ_ghost_buy": {
+          "items": [
+            "白模鸟"
+          ],
+          "floor": 3,
+          "score": 70,
+          "cite": "CIV-31；金乌 BV1xhHu6bEy3 6:36；伯爵 BV1iVxw6aEgX 10:52–11:32（文明开化_分阶段运营 L176 / §6.3 L269）"
+        },
+        "iv_speed_concept": {
+          "by_floor": {
+            "4": 70,
+            "5": 72,
+            "6": 60
+          },
+          "rule": "结局Ⅳ：白模鸟 / 涂装黎博利四、五层买并留到六层熄日（险路恶敌）用加工品进场；不打紧急、五层不消耗",
+          "cite": "手册06§9.2 Ⅳ 行 L417；维云斯 BV12Txg6BEJU；endings.IV.white_bird"
+        },
+        "n9_tax": {
+          "from_difficulty": 9,
+          "max_floor": 4,
+          "boost": 55,
+          "last_shop_var": "last_shop_this_floor",
+          "ap_proxy_max": 1,
+          "float_keep_key": "thresholds.n9_cash_float_keep",
+          "floor4_keep_key": "thresholds.legend_gang_emergency_cash",
+          "rule": "N9+ 每过一层扣 10% 现金：本层最后一家店把现金换成会涨的（玉米优先 / 本层排序里的自然物 / 常规腿）；没东西值得买就留 30–40；四层末留 ≥51（传奇团伙紧急版）。五层不适用（C-SH-11）",
+          "cite": "阿泽40K、重生之冰 R2 #66（blackflow_playbook.md §0.8 L34、L112）；手册02 §6.1 L341 / §6.3 L361；凉笙 02 §2.4 L114"
+        },
+        "vip_valuation_guard": {
+          "relic": "树海贵宾套餐",
+          "min_valuation": 250,
+          "cite": "blackflow_playbook.md L633：每 5 估价 +3% 生命上限（最多 +150%）→ 持有时卖自然物不让估价低于 250"
+        },
+        "speed_concept_hunt_note": "攻速概念体（白模鸟 / 涂装黎博利）在追猎图不生效：别为了这个加成用加工品进追猎（手册05 §7.1 L690 小昙；路线器跨区）",
+        "buy_order_first": {
+          "items": [
+            "板藤",
+            "多生苔藓"
+          ],
+          "rule": "黄店里板藤 / 多生苔藓和别的货都要买时先买它们：后买的每件都给它们涨价（R-SH-15 +1/+4）；两件都买得起才调序",
+          "cite": "幻天冥 BV1D9Wb6wEiY 四层「先买板藤 / 苔藓，再买八界」；R-SH-15"
+        },
+        "floor2_targets": {
+          "no_buy_exceptions": [
+            {
+              "item": "霜晶树",
+              "if": "ap_surplus>=2 and planned_battles_left_floor>=3",
+              "unless_flag": "unstable_battles",
+              "score": 55,
+              "sell_back": "floor>=3 黄店卖回（flags.frost_tree_temp）",
+              "note": "变量 ap_surplus / planned_battles_left_floor 由路线器设置（跨区）；没有时仍按「二层不买霜晶树」",
+              "cite": "重生之冰 BV1Z3b16YEjB 核心结论5 / 二层；C-SH-27"
+            }
+          ]
+        },
+        "concept_skip_if_held": {
+          "涂装阿戈尔": {
+            "霜晶树": 2,
+            "回声玉米": 4
+          },
+          "cite": "重生之冰 BV1Fqtd6YE21 核心结论 7、47:30：包里已有 2–3 棵霜晶树或 4–5 株玉米时不买涂装阿戈尔（「三层可买两条」部分未实现，见报告）"
+        },
+        "no_legs_mark": {
+          "flag": "secret_no_legs",
+          "rule": "黄店刷到上限、整次进店都没见到移动件 → flags.secret_no_legs[节点]=True，路线器不再规划回访（跨区：route_hints.visit_order 读它）",
+          "cite": "重生之冰 BV1RaYW65EbW 核心结论 5（11:40、29:16、30:00）"
+        },
+        "sell": {
+          "cage_floors": {
+            "default": [
+              2,
+              3
+            ],
+            "文明开化": [
+              1,
+              2,
+              3
+            ],
+            "cite": "裁定 #69「二三层秘境行商卖 16」；CIV-72 文明开化一二层就卖；重生之冰「一层就卖」/ 有精二「不卖」→ C-SH-24（默认不改）"
+          }
+        },
+        "white_kannote_civ": {
+          "profile": "文明开化",
+          "if": "floor<=2 and box_free>=2 and cash-4>=20",
+          "score": 62,
+          "plan": "一层（诡意行商 / 黄店）见到白模坎诺特（4 锭）就买；二层黄店种恋心草，靠作战养到估价 ≥50，再在黄店卖掉 → 每个白模坎诺特给 2 件珍贵藏品并腾出背包格（卖出时机走 white_kannote_wired：先用完刷新）",
+          "cite": "Zackrein / 萧然Q BV1aGng6qEio 核心结论 6、§三层 44:45、P_08"
+        },
+        "sad_red_stack": {
+          "relic": "悲伤的红",
+          "from_floor": 6,
+          "max_price": 4,
+          "score": 55,
+          "box_free_min": 1,
+          "cats": [
+            "move",
+            "concept",
+            "passive"
+          ],
+          "rule": "六层持悲伤的红：每个零件全体 +8%，≤4 锭的加工品 / 概念体 / 被动件全部买下叠层（自然物六层要清仓，不在内）；MB-27 推广到所有分队",
+          "cite": "阿泽40K BV1cd4A62EGv 四结局_本源队 六层（P14 2:53）；MB-27"
+        },
+        "shop_type_rules": {
+          "min_same": 3,
+          "natural_type": {
+            "seed_score": 55,
+            "cash_margin": 8,
+            "box_free_min": 1,
+            "no_refresh": true
+          },
+          "rule": "黄店店型 = 货架上某一类 ≥3 件（自然物 + 种子算一类）。自然物型：买种子（店里拿板藤 / 结构性原理 / 遥控器只能靠种子）、不刷新；加工品型：照常在 refresh_max_by_floor 内刷新找玉米 / 霜晶树；概念体型：不硬刷（原有）",
+          "cite": "里雪りあ BV1fL8d6eEx8 核心结论 3 / 秘境行商表；AU-45；by_shop_type；C-SH-29"
+        },
+        "fish_stack": {
+          "item": "涂装阿戈尔",
+          "target_count": 5,
+          "if": "loss_gain_ahead==True or loss_gain_reachable_this_floor==True",
+          "score": 62,
+          "full_score": 20,
+          "note": "每条 +2 藏，囤到 5 条再用加工品进失与得（+10 藏）；附近有失与得时在商店顺手买齐，满 5 条不再买",
+          "cite": "有精二就能杀攻略组 BV1hAhV6qE6s 核心结论 9、P2 五层"
+        },
+        "iii_raw_eat_fish": {
+          "item": "白模鱼",
+          "if": "target_ending=='III' and (raw_eat_III==True or raw_eat_plan==True or holds('碎片大厦的回忆'))",
+          "by_floor": {
+            "1": 60,
+            "2": 60,
+            "3": 60,
+            "4": 75,
+            "5": 75,
+            "6": 75
+          },
+          "rule": "结局Ⅲ生吃线（0 部署 / 碎片大厦的回忆 + 文明的存续 / 只漏 boss）：白模鱼（每次移动零件 +3 护盾）是主力叠盾件",
+          "cite": "泥萌都是托 BV1jqKi6jEKg 核心结论 4「多边贸易买鱼叠盾」；妹抖鸦 BV1my3k6aExk 评论补充"
+        },
+        "multitrade_plank_feed": {
+          "profile": "多边贸易",
+          "min_planks": 2,
+          "from_floor": 4,
+          "sell_first": [
+            "回声玉米"
+          ],
+          "rule": "多边贸易持 ≥2 株板藤：四层起在黄店先卖玉米换现金喂板藤（买全卖全，每买一件板藤 +4）",
+          "cite": "暴力澄闪 BV1iy8o6eEKa 核心结论 4、五层、评论区补充"
+        },
+        "multitrade_f5_sell": {
+          "profile": "多边贸易",
+          "floor": 5,
+          "keep": [
+            "回声玉米"
+          ],
+          "rule": "多边五层：除玉米外的自然物都过了增值期，进树洞商店前在黄店卖掉（不看估价 >300 门槛；板藤 / 苔藓仍按 MB-26 第二次进店提现；恋心草的结局前规则不变）",
+          "cite": "awsdf9 BV1nHYc6XEFF P3 技巧 14 前期①、技巧 15"
+        },
+        "concept_after_overflow": {
+          "profile": "多边贸易",
+          "floor": 5,
+          "per_shop_cash": 340,
+          "vars": {
+            "remaining_shops": "remaining_shops",
+            "loss_gain_count": "loss_gain_count_floor",
+            "wish_count": "wish_count_floor",
+            "ap_surplus": "ap_surplus"
+          },
+          "fish_min_loss_gain": 2,
+          "dog_min_wish": 2,
+          "low_score": 30,
+          "rule": "多边五层：先留够后面每个诡意行商 8/12 锭档的钱（约 340 锭 / 店），溢出的钱和背包才养涂装；本层失与得 ≥2 才养涂装阿戈尔；得偿所愿 <2 或行动力不富余不养涂装佩洛。变量由路线器给（跨区），缺失时不改原评分",
+          "cite": "awsdf9 BV1nHYc6XEFF P3 技巧 14 / 15、P2 第 8 条、商店队藏品运营全3P B3 五层（MB-32 提案）"
+        },
+        "multitrade_extra_refresh_floors": [
+          3
+        ],
+        "multitrade_extra_refresh_cite": "C-SH-35：awsdf9 BV1nHYc6XEFF P2 第 4 条（5:01）/ 三档技巧汇总 §B-5「二层黄店只刷 1 次」（3 份文档）胜 MB-14（凉笙A，推断）→ MB-14 的额外刷新只用在三层"
+      },
+      "strange_merchant": {
+        "civ_floor1_nanny": {
+          "profile": "文明开化",
+          "nannies": {
+            "机械师": "重装",
+            "望": "特种",
+            "结城理": "特种",
+            "塔露拉": "近卫",
+            "维什戴尔": "狙击"
+          },
+          "hope_min": 6,
+          "ticket_score": 84,
+          "rule": "文明开化一层诡意行商：典训只给已经招到的保姆买；有希望（≥6★ 招募价）但还没保姆 → 买保姆职业的券",
+          "cite": "伯爵 BV1iVxw6aEgX（手册01 §4.5 核验补充 L426、02 §2.4 L97）；保姆名单：blackflow_decisions L587 金乌、playbook L134/L577（塔露拉 / 维什戴尔道中保姆）、02 L152（结城理 + 望双保姆）"
+        },
+        "clear_timing_highroll": {
+          "ending": "IV",
+          "from_floor": 5,
+          "min_valuation": 700,
+          "score": 55,
+          "do": "五层清本层商店 + 余径商店，六层清店（抢店仍要用户同意 R-SH-31）；目标 150–180 藏",
+          "cite": "伯爵 BV1iVxw6aEgX（手册01 §6 核验补充 L642）"
+        },
+        "hot_kettle": {
+          "ending": "IV",
+          "from_floor": 4,
+          "flag": "raw_eat_plan",
+          "dianxun_score": 52,
+          "do": "结局Ⅳ生吃：四层起诡意行商买空典训格后该格刷成热水壶（每个 +2 生命上限）",
+          "verified": false,
+          "cite": "八云月 BV1rTJd6yE4U（blackflow_playbook.md L597 / L636）"
+        },
+        "mid_spend": {
+          "floors": [
+            3,
+            4
+          ],
+          "cash_ge": 180,
+          "spend": 100,
+          "verified": false,
+          "status": "rejected（C-SH-01：单源评论，清店阈值 500 / 340 保留）",
+          "cite": "白樱 BV1GdKk64Eo9 评论（手册01 §4.5 L433 / 融合总手册 L839）"
+        },
+        "clear_thresholds_hammer": {
+          "relic": "锈蚀的铁锤",
+          "clear_all_cash": 200,
+          "only_8_12_cash": 140,
+          "note": "持铁锤商店半价：一个诡意行商约 200 锭清空（无铁锤约 500）；过藏找 SR 时买到刷出热水壶 = 池空，再打紧急 / 走不期",
+          "cite": "糯米没有球 BV1EWxd6sEVn 核心结论 4、9"
+        },
+        "elite_ticket": {
+          "match": "^精锐",
+          "score": 62,
+          "rule": "精锐X招募券（一层绿店 4 锭）= 同职业普通券（卡池全星级）+ 必出 1 个 5★ 临时招募：按普通券打分（主C / 保姆 / 阵容缺口），另外该职业有 operator_tiers / hope.useful_5star 明确有用的 5★（且还没招到）时至少 62，可存到险路尽头再用；两者取高。只因 5★ 临时招募而买时不抬到一层「为精二主C」的券优先级",
+          "db_check": "复核 2026-11-11：blackflow.db rc_tickets rogue_6_recruit_ticket_*_vip 的 rarityList = TIER_1–TIER_6、extraFreeRarity = TIER_5（描述「招募一个X干员（必定出现5星临时招募）」），不是「只出 5★」",
+          "cite": "重生之冰 BV1Fqtd6YE21 核心结论 3、新增 2；用户招募顺序第 3 步（明确有用的 5★）"
+        },
+        "floor1_vip_exception": {
+          "relic": "竞技场贵宾券",
+          "squads": [
+            "远程战术"
+          ],
+          "price": 16,
+          "cash_after_min_key": "thresholds.floor1_exit_cash",
+          "score": 60,
+          "rule": "floor1_never 的「(例外: 远程/打仗多且有余钱)」：远程战术分队，或本层卖了笼控器（flags.sold_cage_f1）且买完仍 ≥ 一层出店线 → 一层买竞技场贵宾券；三层起持贵宾券再买至宝指环（relic_tiers.conditional）",
+          "cite": "重生之冰 BV1Z3b16YEjB 核心结论2 / 冲突段；C-24"
+        },
+        "sixteen_cap_exempt": [
+          {
+            "relic": "竞技场贵宾券",
+            "if": "holds('可疑的集点卡') and floor>=2 and floor<=4",
+            "note": "持可疑的集点卡：竞技场贵宾券 ×1.4 战斗锭与集点卡相乘，不受 16 锭档限制",
+            "cite": "凉笙づ BV1KgJ862EUj 19:56"
+          }
+        ],
+        "pool_cycle": {
+          "if": "goal=='百藏' or relic_filter_mode==True",
+          "price": 12,
+          "score": 52,
+          "cash_margin": 12,
+          "do": "过藏：诡意行商 12 锭档藏品早买掉，池子才轮到想要的藏品（实战到约 90 藏才出目标）",
+          "verified": false,
+          "cite": "重生之冰 BV1Z3b16YEjB 胡局种滚雪球运营 核心结论 10；_AI字幕校对.md 校对结果"
+        },
+        "late_refresh_targets": {
+          "if": "floor>=5 and cash>=200",
+          "targets": [
+            "金酒之杯",
+            "薄行囊"
+          ],
+          "target_score": 72,
+          "max_refresh": 3,
+          "stop_if": "cash - 刷新价 < 预留 + 8",
+          "rule": "后期钱多（五层起 ≥200 锭，例如六层清店后）在诡意行商专门刷新找金酒之杯（每 5 锭全体攻速 +7）和薄行囊；拿到金酒之杯后攻速类藏品降为不买（relic_tiers.speed_skip）",
+          "cite": "Zackrein / 萧然Q BV1aGng6qEio 核心结论 9、2:22–2:34、1:53",
+          "not_for_damage_relics": "四五层的刷新只为清店（≥清店门槛）/ 金酒之杯 / 薄行囊 / 典训，不为钓攻击藏：清风常入梦两次各约 200 锭只出 1 个猎犬咖啡；想补数值要更早拿确定的数值藏（清风常入梦 BV1tZnJ6oExW 核心结论 7，10:33、12:43；C-SH-41）"
+        },
+        "multitrade_f4_cheap_relics": {
+          "profile": "多边贸易",
+          "floor": 4,
+          "min_price": 6,
+          "max_price": 8,
+          "min_base": 15,
+          "score": 52,
+          "reserve_var": "emergency_aid_ahead",
+          "exit_reserve": 16,
+          "verified": false,
+          "rule": "多边四层诡意行商：6 / 8 锭有正面效果（没被评成 skip、基础分 >15）的藏品全买，用来筛藏品池；前面有应急助力（var emergency_aid_ahead）时出店留 16 锭。雇谁仍按用户规则（只雇推荐强力六星）。「剩约 3 步进诡意行商」「四层先进黄店的 4 个条件（MB-32）」「先买藏品再打鸭 / 熊」是路线器 / profile 的事（跨区）",
+          "cite": "有精二就能杀攻略组 BV1vt3M6jEqE 核心结论 4、§四五层（P1 4:54–5:51，P4 45:32）"
+        },
+        "dianxun_slot": {
+          "pool_size": 8,
+          "after_exhausted": "热水壶",
+          "push": {
+            "from_floor": 3,
+            "score": 51,
+            "cash_margin": 20
+          },
+          "push_rule": "三层起每个诡意行商固定 1 格只卖典训，池子共 8 本（买完该格变热水壶）；想要的典训（对象在队里、没精二）还没出现时，把当前格里没用的典训买掉推进池子（买完仍留 预留 + 20 锭）",
+          "medic_note": "持精一乌啾 → 必能拿到医者-新典训",
+          "cite_push": "五十块芝士卷 / 龙哥 BV1gJgG65Es2 核心结论 1–3；与 refresh_changes_class（金乌单源）并存，见 C-SH-31"
+        },
+        "dianxun_targeting_wired": {
+          "total": 8,
+          "bought_flag": "dianxun_bought",
+          "refresh_at": 6,
+          "rule": "本局已买 6 种典训、当前格的第 7 种不要 → 不买，刷新 1 次（不受 340 门槛限制），相邻页不重复 → 下一页必是第 8 种",
+          "cite": "里雪りあ BV1fL8d6eEx8 核心结论 6；dianxun_targeting"
+        },
+        "corn_sell_after_recruit": {
+          "rule": "诡意行商里有要买的招募券且手上有回声玉米：先买券招募让玉米叠层，玉米放在本店所有购买 / 刷新之后再卖（最后一趟售卖页）",
+          "cite": "流流vov BV1gGYX6DEsb 核心结论 9；有精二就能杀攻略组 BV1hAhV6qE6s 核心结论 6；R-SH-24"
+        },
+        "corn_bug_alt": [
+          "先卖任意 1 件物品再招募，玉米才涨（流流vov BV1gGYX6DEsb）",
+          "直接买券招募即叠层（有精二就能杀攻略组 BV1hAhV6qE6s，DLC0）",
+          "默认 R-SH-24：买券后再买一件藏品然后刷新（corn_bug）→ 交接里提示观察估价，不改默认（C-SH-32）"
+        ],
+        "floor1_only_listed": {
+          "多边贸易": {
+            "names": [
+              "沙盘β",
+              "迷藏",
+              "悲伤的红",
+              "回声玉米",
+              "基础物联终端"
+            ],
+            "cats": [
+              "move"
+            ],
+            "ticket_min_score": 70,
+            "rule": "多边一层绿店只买 4 类：为精二主 C 的招募券 / 典训、加工品（帮二层找黄店）、迷藏、悲伤的红（+ 沙盘β〔结局Ⅱ〕/ 玉米 / 基础物联终端）；其余 0 分（一层少花 12 锭 ≈ 三层多 30 锭）；一层最多刷新 1 次（floor1_refresh_max）",
+            "cite": "awsdf9 BV1nHYc6XEFF P2_中阶160 第 3 条（2:31）；三档技巧汇总 §C-5、冲突表 #11；C-SH-36"
+          }
+        },
+        "floor1_priority_insert": {
+          "文明开化": [
+            {
+              "after": "猎犬咖啡",
+              "item": "高卢银行支票"
+            }
+          ],
+          "cite": "白哲pure BV1e8xg6XEqz 核心结论 4 / 藏品优先级表（悲伤的红 > 高卢银行支票 ≥ 猎犬咖啡，0:54）；小歪络合物 BV1fMKc67EK6 核心结论 8；profile 整表替换 floor1_priority 时由代码插入"
+        },
+        "plank_burst": {
+          "if": "floor==4 and relic_count < ending_relic_target and holds('板藤')",
+          "do": "卖草 / 玉米后卖板藤，然后连刷（4/8/12/16）把藏品买到底",
+          "data_only": true,
+          "status": "rejected（C-SH-27：单源，和清店门槛 500 / 340 多源规则冲突；ending_relic_target 没有来源）",
+          "cite": "阿泽40K BV1cd4A62EGv 逐帧_P6-P8 核心新增 3（P6 5:53–7:30）"
+        }
+      },
+      "prayer_reserve": {
+        "ending": "IV",
+        "floor": 2,
+        "key": "thresholds.prayer_reserve_floor2",
+        "rule": "结局Ⅳ线二层、还没拿谒日之祈（没帮过险路尽头的探险家）：商店购物 / 刷新后现金至少留 10 锭给本层险路尽头第 4 项（关键件也不能动这 10 锭）",
+        "cite": "阿泽40K BV1cd4A62EGv 四结局_通用与对策 核心结论 6 / §二.6（P2 7:18「二层逛完黄商店会一贫如洗」）；逐帧_P3-P5 P3 险路尽头"
+      },
+      "sell_planning": {
+        "from_floor": 3,
+        "min_score": 85,
+        "exclude_before_floor6": [
+          "回声玉米"
+        ],
+        "choose": "最小溢出，其次最小长线价值损失（下一层自然物排序越靠前损失越大）",
+        "rule": "要卖自然物凑钱买关键件（分 ≥85、现金不够）时：先算出缺多少钱，再一次决定卖哪几件——够用、溢出最少、长线损失最小（例：卖 1 根 300 的板藤，别先卖两棵树发现不够再卖板藤）；需要的钱可由路线器 / 用户给 planned_buy_total（跨区）",
+        "cite": "awsdf9 BV1nHYc6XEFF P3_高阶200 技巧 6「先砍哪个」(8:31)、商店队藏品运营全3P B2-4⑦、三档技巧汇总 §B-2"
+      },
+      "emergency_aid": {
+        "free_seed": {
+          "if": "slot is seed and price==0 and box_free>=1",
+          "do": "take",
+          "verified": false,
+          "status": "cross-area（policy_ops.emergency_aid 只处理雇人；需加 0 元种子格）",
+          "cite": "里雪りあ BV1UFJq6iELk 其他 DLC1 更新 L61：科技树后应急助力格 20% 是零元购种子"
+        }
+      },
+      "shop_robbery": {
+        "活木_prereq": "默认不抢；只有六层、接近满编、门前火力线（[10,1]/[8,2]/[9,2]/[8,4]/[10,3..4]）+ ≥5 个 1–3 费炮灰、有开路手 / 控制或爆发时才考虑；抢前先买到最后一页；没打死坎诺特 = 未变 0 元的商品全消失；坎诺特进门 −99 锭；先抢中间 2 个保险箱；4 红门有假门，至少留一扇不打；要用户同意（R-SH-31）",
+        "活木_cond": "floor==6 and cash_surplus and user_ok and team_size>=10 and fodder_count>=5",
+        "活木_cite": "手册05 速查#7、§0.1、§8.4 L893–897（血条呢、芜香芋、自在道爷、阿泽40K）；blackflow_stages.md L390 P63（自在道爷）"
+      }
+    },
+    "relic_by_ending": {
+      "I": {
+        "want": [
+          "白模鸟",
+          "涂装黎博利",
+          "医者-新典训",
+          "文明的存续"
+        ]
+      },
+      "II": {
+        "avoid_except": {
+          "if": "plan_lost_constant==True or plan_ending_II_same_run==True",
+          "allow": "第二个沙盘",
+          "cite": "blackflow_playbook.md L655 / L710、R2 #67 L840：异格失恒常量（或同局连打Ⅱ+Ⅳ）几乎必须双沙盘；原版Ⅱ仍只拿一个"
+        },
+        "sandbox_pref": {
+          "flag": "prefer_sandbox_alpha",
+          "default": false,
+          "wait_until_floor": 2,
+          "beta_score": 40,
+          "rule": "默认 #67：沙盘β 第一页见到就买、只要一个。用户打开 flags.prefer_sandbox_alpha 时：一、二层绿店先不买 β（+3 费），等线人「我受雇于梅兰德」给 α（+2 费）；三层仍没有沙盘再买 β",
+          "cite": "小鬼卡比 BV16HKn6gEN1「只拿沙盘 A」、BV16VKt6fExD 核心结论3；白樱 BV1GdKk64Eo9 评论区（β 只在一二层、+3 太狠）；C-SH-13 / Q-SH-01"
+        },
+        "notes": [
+          "文明的存续：每个源阶方装置伤害 8% → 20%，配灵知脆弱 3 个装置就能送走 boss → 结局Ⅱ高优先（want + 条件评级 good）（黑蓑影卫攻略组 BV1r8356uErv 核心结论 2 / 攻杀段）"
+        ]
+      },
+      "III": {
+        "want": [
+          "悲伤的红",
+          "湖中神盾",
+          "猎犬咖啡",
+          "《炎国字汇》",
+          "《雅集》",
+          "白模鸟",
+          "涂装黎博利",
+          "源私钥",
+          "碎片大厦的回忆",
+          "文明的存续",
+          "小格兰法洛",
+          "荣耀套餐"
+        ]
+      },
+      "placeholder_fix_cite": "手册06 §9.2 L414 / L416：「医疗相关典训」= 医者-新典训；「补充子弹类」= DB 里补弹药的《炎国字汇》《雅集》"
+    },
+    "part_value": {
+      "concepts_by_ending": {
+        "IV": [
+          "白模鱼",
+          "白模鸟",
+          "白模狗"
+        ]
+      },
+      "concept_notes": {
+        "hunt_no_trigger": "加工品进追猎图时攻速概念体（白模鸟 / 涂装黎博利）不生效 → 不为这个加成用加工品进追猎（手册05 §7.1 L690 小昙）",
+        "白模鸟_IV": "结局Ⅳ：留到六层熄日（险路恶敌）用加工品进场触发；不打紧急（手册06 §9.2 L417、维云斯 BV12Txg6BEJU）",
+        "box_cap_gate": {
+          "profiles": [
+            "文明开化"
+          ],
+          "涂装阿戈尔": 14,
+          "涂装佩洛": 16,
+          "low_score": 25,
+          "verified": false,
+          "rule": "文明开化：零件箱容量 ≥14 才养涂装阿戈尔（失与得 +2 藏），≥16 再养涂装佩洛（得偿给藏）；容量低于门槛时商店不买（战利品侧跨区：policy_loot.concept_value）",
+          "cite": "白哲pure BV1e8xg6XEqz 核心结论 7 / 自然物·概念体·加工品（2:04，单源）"
+        }
+      },
+      "lorenz_eye": {
+        "notes": [
+          "居民被驱赶的羽瞰点本身不再揭图，但把洛伦茨之眼移到那里仍可揭全图（里雪りあ BV1UFJq6iELk 新零件 概念体 L57；路线器跨区）"
+        ]
+      }
+    },
+    "relic_pools": {
+      "white_model_pool": {
+        "sources": [
+          "白模狗",
+          "白模鸟",
+          "涂装阿戈尔",
+          "涂装佩洛",
+          "实托邦分队"
+        ],
+        "excludes": [
+          "果腹",
+          "复得之轮",
+          "锈蚀的铁锤"
+        ],
+        "includes": [
+          "悲伤的红",
+          "薄行囊",
+          "林中小手",
+          "鸭力板",
+          "鸡尾酒针"
+        ],
+        "use": "过藏找果腹 / 复得之轮 / 铁锤（relic_filter_mode）时，这些概念体给的藏品池里没有它们 → 要走湖中仙女 / 紧急 / 失与得；policy_shop 在买这些概念体的理由里提示",
+        "cite": "北城 BV1Dd4V6xEwV 核心结论 14（7:39）"
+      }
+    },
+    "relic_tiers": {
+      "effect_skip": [
+        {
+          "kw": "弹药",
+          "unless_main_c": [
+            "维什戴尔",
+            "机械师"
+          ],
+          "names": [
+            "传芳雕版",
+            "《炎国字汇》",
+            "《雅集》"
+          ]
+        },
+        {
+          "kw": "起飞",
+          "unless_any": [
+            "天空盒",
+            "云迹",
+            "予愿安洁莉娜"
+          ],
+          "names": [
+            "窜天源石虫",
+            "贴地炸",
+            "翱翼"
+          ]
+        },
+        {
+          "kw": "浮空|失重",
+          "unless_any": [
+            "天空盒",
+            "云迹"
+          ],
+          "names": [
+            "天穹尘埃",
+            "古老壁画",
+            "万星园之辉"
+          ]
+        }
+      ],
+      "effect_skip_cite": "手册06 §9.1 L395 跳过行：起飞 / 浮空 / 弹药系藏品没有对应体系时跳过（只作用于没有评级的藏品）；chunk 4：按名字也跳过（货架没读到效果文字时），名单来自 knowledge/sources/text_prts_收藏品.md §2 跳过（C）L48、text_guides_summary.md §3，名字已在 rc_relics 核对",
+      "effect_good": [
+        {
+          "if": "target_ending=='III' and has('酒神')",
+          "kw": "攻击速度\\+|技力(恢复|回复)?\\+|获得\\d+点技力|技力消耗-",
+          "names": [
+            "支柱-勤奋",
+            "迷梦香精",
+            "《第二经济改革法》",
+            "黄金平原",
+            "第一法则"
+          ],
+          "score": 62,
+          "why": "结局Ⅲ酒神 S1 专 0，要靠攻速 / 技力藏续杯",
+          "cite": "pilot_specs_pending/endings_squads.md §结局Ⅲ「我方酒神 S1 专 0，必须靠攻速 / 技力藏续杯（50 攻速 / 支柱 / 勤奋 / 任意技力藏）」"
+        }
+      ],
+      "effect_good_note": "只在商店打分里按效果文字 / 名字生效（bfpilot/policy_shop._effect_good）；战利品侧靠 relic_tiers.conditional 的支柱-勤奋（chunk2）和 40_loot 的迷梦香精",
+      "hoard_only": [
+        {
+          "relic": "金酒之杯",
+          "keep_if": "cash_after>=40 or has('凛御银灰')",
+          "cap": 35,
+          "why": "金酒之杯每 5 锭攻速 +7，只在囤钱时强：买完不到 40 锭就不值（凛御银灰 S2 吃攻速时例外）",
+          "cite": "text_prts_收藏品.md §2 A 经济行（用户表 70 分）；text_guides_summary.md §3「金酒之杯（只在囤钱时）」；泥萌都是托 BV1uo3N6fECM 核心结论 4（银灰 S2）；C-SH-40"
+        }
+      ],
+      "speed_skip": [
+        {
+          "if": "holds('金酒之杯')",
+          "kw": "攻击速度|攻速",
+          "cap": 30,
+          "why": "已有金酒之杯（每 5 锭全体攻速 +7），攻速类藏品不再买",
+          "cite": "Zackrein / 萧然Q BV1aGng6qEio 1:53"
+        },
+        {
+          "if": "main_c=='塔露拉'",
+          "kw": "攻击速度|攻速",
+          "cap": 20,
+          "concepts": [
+            "白模鸟",
+            "涂装黎博利"
+          ],
+          "why": "塔露拉火雨不吃攻速：攻速藏 / 白模鸟 / 涂装黎博利对她没价值",
+          "cite": "超绝四方体 / 绝命笋干切片 BV1fL4c6NE5p 核心结论表 3–5；R-L-23"
+        }
+      ],
+      "speed_skip_note": "只在商店打分里生效（bfpilot/policy_shop._speed_skip，按商品效果文字匹配）；战利品 / 三选一侧要 policy_loot 认 conditional skip（跨区）",
+      "rainbow_urn_note": "彩虹瓮：泥萌都是托 BV1kkJh6CEQ9 列为生吃 / 漏怪触发类，效果待查，不评级",
+      "notes_shop_parts": [
+        "河谷祭祈：凋亡 / 灼燃 / 神经 / 侵蚀爆发增强，破甲永久 → 打多条命的结局 boss 更值（blackflow_playbook.md L639）",
+        "高级物联终端：低价值，不进评级表（playbook L635）",
+        "璀璨悲泣 / 皇帝的收藏：法伤易伤，塔露拉火雨 / 圣聆初雪等法术主 C 才有用（阿泽40K BV1cd4A62EGv 单源，verified:false）"
+      ]
+    },
+    "formation_templates": {
+      "stage_tips": {
+        "活木": "抢店图：门前 4–5 人火力线 + ≥5 个炮灰；先抢中间 2 个保险箱；坎诺特进门 −99 锭，没打死坎诺特则未变 0 元的商品全消失；4 红门有假门，至少留一扇不打；富营养的收割者挨打后放神经损伤 AOE（手册05 §8.4、自在道爷 P63）"
+      }
+    },
+    "thresholds": {
+      "prayer_reserve_floor2": 10,
+      "floor1_cash_if_3_secrets": 30,
+      "floor1_cash_if_3_secrets_note": "[推断] 一层看到 ≥3 个未知的诡秘（不算险路尽头）且还没进过黄店：绿店少买藏品，出店留 30（玉米 46% / 霜晶树 54% / 喷气 31% 的启动资金）",
+      "encounter_plan_cash": 10,
+      "encounter_plan_cash_note": "本层计划走不期（敲杠杆三次）时商店留 10 锭；变量 plan_encounter_this_floor 由路线器设置（跨区），得偿仍是 encounter_min_cash 4",
+      "chunk3_cite": "里雪りあ BV1fL8d6eEx8 核心结论 4、8 / 补充 4；R-SH-20；阿泽40K BV1cd4A62EGv（prayer_reserve_floor2）"
+    },
+    "wonderland_fog": {
+      "blue": {
+        "shop_rule": {
+          "flag": "in_wonderland",
+          "kettle_score": 80,
+          "corn_score": 70,
+          "rule": "全知者盲区（刷新洞）里的商店：放开买，买断热水壶，叠玉米。只在 flags.in_wonderland 为真且 wonderland_fog=='blue' 时生效（进 / 出洞的标记由路线 / 事件区设置，跨区）",
+          "cite": "awsdf9 BV1nHYc6XEFF P3_高阶200 技巧 14 后期"
+        }
+      }
+    },
+    "items": {
+      "box_composition": {
+        "alt_no_plank": {
+          "12": {
+            "naturals": 6,
+            "items": 6
+          },
+          "14": {
+            "corn": 6,
+            "items": 8
+          },
+          "corn_max": 6,
+          "buy_rule": "喷气背包 <2 个就买融雪",
+          "data_only": true,
+          "status": "rejected（C-SH-33：有精二就能杀攻略组新手无板藤配比 vs 手册 4:5:3，只作参考）",
+          "cite": "有精二就能杀攻略组 BV1hAhV6qE6s 核心结论 2–4、冲突 5"
+        }
+      }
+    },
+    "sell_order_when_tight_by_line": {
+      "IV_raw_eat": [
+        "恋心草",
+        "回声玉米",
+        "霜晶树",
+        "生逝",
+        "血橙",
+        "雾滚草",
+        "浪花"
+      ],
+      "data_only": true,
+      "status": "rejected（C-SH-37 / Q-SH-03：八云月Ⅳ生吃线「卖已涨价的、买没涨价的」vs 默认玉米最后卖；等用户选）",
+      "cite": "八云月YakumoTsuki BV1rTJd6yE4U 三层（1:36）"
+    }
+  },
+  "append": {
+    "relic_tiers.good": [
+      "圆石祭坛",
+      "幸运饼干",
+      "独奏八音盒",
+      "微缩舞台模型",
+      "凯旋号角",
+      "精神治疗录像带",
+      "护愈之手",
+      "黑流树海笔记",
+      "天师锦囊",
+      "罗德岛战术电台",
+      "涌动之餐",
+      "叙拉古人的愤怒",
+      "“复仇者”",
+      "《第二经济改革法》",
+      "缠梦古堡模型",
+      "人偶之家",
+      "残破合影"
+    ],
+    "relic_tiers.notes_shop_parts": [
+      "塔露拉火雨：伤害核心是元素增幅（“阿猛” + 冰中火，乘算约 3.5 倍），河谷祭祈对她弱；N10 以下医者-新典训（乌啾）一本就够；冻河 S2 让她 S3 自动开（夏以南极 BV1Zfxb61EyV 核心结论 2 / 5）",
+      "凯旋号角 / 精神治疗录像带 / 护愈之手 / 黑流树海笔记 / 天师锦囊：不再 stop_and_ask，按 good 评级（有毒的粽子 BV15wgk6MEBe、可导函数 BV1iHgC6VE1Q 藏品盘点 核心结论 6；verified:false，DLC0）",
+      "罗德岛战术电台（战斗掉招募券时多一个选项）：昀屿「一定留着，太强了」→ good；永不丢弃要 loot / events 区（跨区）（昀屿 BV1koJq6tEKC §3 二层，单源）",
+      "彩虹瓮：效果待查，不评级（泥萌都是托 BV1jqKi6jEKg / BV1kkJh6CEQ9）",
+      "chunk 4 good：涌动之餐 / 叙拉古人的愤怒 / “复仇者” / 《第二经济改革法》 / 缠梦古堡模型 / 人偶之家 —— PRTS 评分 A 档（knowledge/sources/text_prts_收藏品.md §2 好（A）L37–45：贴吧 p/10916313922、可导函数 BV1iHgC6VE1Q、有毒的粽子 BV15wgk6MEBe）；人偶之家 / 战术背心 另见据点奖励（BV1s1K861Eoy 核心结论 3）；《第二经济改革法》也是哀悼铁腕结算二选一（金乌 BV1nRhT6qE5D P15 289 s，另一件迷梦香精由 40_loot 条件评级）；残破合影 = 生存习性紧急奖励，敌方生命 −5% / 防御 −10%（金乌 BV1S8Jd6ZEyq P79；rc_relics）。“璀璨悲泣” 保持条件评级（法伤主 C），慑空之手只对炮手 / 散射手 / 裂空炮手有效，不进 good",
+      "安保措施（鸭爵不期）奖励四选一（白模鸟 / 微缩舞台模型 / 独奏八音盒 / 重装招募券）：两件藏品 chunk1 已是 good，不再 stop_and_ask（昀屿 BV1shtW67EdU 3:29:00 帧）；希望紧时独奏八音盒（希望 +4、部署 +1）更好，高费图微缩舞台模型（初始费用 +20）更好",
+      "瓶中火：rc_relics 里没有这个名字（昀屿 BV1shtW67EdU 字幕，疑似误识别），不评级"
+    ],
+    "relic_tiers.conditional": [
+      {
+        "relic": "零食盒",
+        "tier": "good",
+        "if": "(has('凛御银灰') and not has_e2('凛御银灰')) or plan_silver==True",
+        "note": "要招 / 进阶凛御银灰前先拿（零食盒 + 开拓之手 + 黄金平原 + 第一法则），手册06 §3.3 / §9.1 L398"
+      },
+      {
+        "relic": "璀璨悲泣",
+        "tier": "good",
+        "if": "main_c in ['塔露拉', '圣聆初雪'] or has('塔露拉')",
+        "note": "法伤承受 +40%，与塔露拉火雨叠加（阿泽40K BV1cd4A62EGv 单源 verified:false；手册06 §9.1 L398）"
+      },
+      {
+        "relic": "皇帝的收藏",
+        "tier": "good",
+        "if": "main_c in ['塔露拉', '圣聆初雪'] or has('塔露拉')",
+        "note": "敌受法伤 +30%（playbook L571）"
+      },
+      {
+        "relic": "钝爪-先机",
+        "tier": "good",
+        "if": "has('凛御银灰') and holds('开拓之手')",
+        "note": "凛御银灰 S2 + 开拓之手：每次开技能全员 +2 技力（美味猫猫头 BV14z4G6EEx3）"
+      },
+      {
+        "relic": "《杜林地上环游记》",
+        "tier": "good",
+        "if": "target_ending=='IV'",
+        "note": "Ⅳ生吃叠护盾 +4（手册06 §2.2）"
+      },
+      {
+        "relic": "《旧高卢地名源流考》",
+        "tier": "good",
+        "if": "target_ending=='IV'",
+        "note": "Ⅳ生吃叠护盾 +6（手册06 §2.2）"
+      },
+      {
+        "relic": "碎片大厦的回忆",
+        "tier": "good",
+        "if": "target_ending=='IV'",
+        "note": "漏怪触发全场 5000 真伤（手册06 §2.2）"
+      },
+      {
+        "relic": "文明的存续",
+        "tier": "good",
+        "if": "target_ending=='IV'",
+        "note": "真伤 +150%，配碎片大厦（手册06 §2.2）"
+      },
+      {
+        "relic": "小格兰法洛",
+        "tier": "good",
+        "if": "target_ending in ['III', 'IV']",
+        "note": "漏怪进点全场晕 5 s → 生吃 / 0 部署线（手册06 §2.2、playbook L630）"
+      },
+      {
+        "relic": "荣耀套餐",
+        "tier": "good",
+        "if": "target_ending in ['III', 'IV']",
+        "note": "我方被击倒时周围晕 6 s → 生吃线（手册06 §2.2）"
+      },
+      {
+        "relic": "热水壶",
+        "tier": "good",
+        "if": "target_ending=='IV'",
+        "note": "+2 生命上限 +2 希望；Ⅳ生吃（R-END-04、playbook L597）"
+      },
+      {
+        "relic": "支柱-勤奋",
+        "tier": "good",
+        "if": "target_ending=='III' and has('酒神')",
+        "note": "结局Ⅲ永控：辅助技力消耗 −40%，酒神 S1 要能续杯（BV19fgU6pEiq 核心结论 2）；生存藏仍排在伤害藏前（want 列表 +15）"
+      },
+      {
+        "relic": "医者-妙手",
+        "tier": "good",
+        "if": "target_ending=='III' and has('凯尔希·思衡托')",
+        "note": "结局Ⅲ：医疗攻速 +70，凯尔希单奶要攻速（BV189KB6GESC 核心结论 1、8）"
+      },
+      {
+        "relic": "“阿猛”",
+        "tier": "good",
+        "if": "has('塔露拉')",
+        "note": "敌受元素伤害 +100%（幻天冥 BV1CgW86nE7x 5:34）"
+      },
+      {
+        "relic": "冰中火",
+        "tier": "good",
+        "if": "has('塔露拉')",
+        "note": "敌受元素损伤 / 伤害 +75%（幻天冥 BV1CgW86nE7x）"
+      },
+      {
+        "relic": "“阿猛”",
+        "tier": "must",
+        "if": "main_c=='塔露拉'",
+        "note": "塔露拉主 C 的核心增伤藏（幻天冥 BV1CgW86nE7x 5:34；融合总手册 L1989）；黑夜披肩对她的火雨无效"
+      },
+      {
+        "relic": "冰中火",
+        "tier": "must",
+        "if": "main_c=='塔露拉'",
+        "note": "塔露拉主 C 的核心增伤藏（幻天冥 BV1CgW86nE7x 17:30）"
+      },
+      {
+        "relic": "赐福新生",
+        "tier": "good",
+        "if": "main_c=='塔露拉'",
+        "note": "首个部署干员 300% 屏障 + 附加法伤 → 先下塔露拉（布阵提示跨区）（幻天冥 BV1CgW86nE7x 36:28）"
+      },
+      {
+        "relic": "至宝指环",
+        "tier": "good",
+        "if": "holds('可疑的集点卡') and floor>=2 and floor<=4",
+        "note": "集点卡回溯计数非战斗节点，与指环 ×1.5 相乘（凉笙づ BV1KgJ862EUj 19:56）；四层前后面仗还多"
+      },
+      {
+        "relic": "竞技场贵宾券",
+        "tier": "good",
+        "if": "holds('可疑的集点卡') and floor>=2 and floor<=4",
+        "note": "集点卡 × 贵宾券 ×1.4（凉笙づ BV1KgJ862EUj 19:56）；16 锭档豁免见 shops.strange_merchant.sixteen_cap_exempt"
+      },
+      {
+        "relic": "至宝指环",
+        "tier": "good",
+        "if": "holds('竞技场贵宾券') and floor>=3 and floor<=4",
+        "note": "一层贵宾券 + 三层指环，两个战斗锭加成相乘 ≈2 倍（重生之冰 BV1Z3b16YEjB 核心结论2）"
+      },
+      {
+        "relic": "发泡胶",
+        "tier": "good",
+        "if": "(has('望') and not has_e2('望')) or (has('菲亚梅塔') and not has_e2('菲亚梅塔'))",
+        "note": "下一个招 / 进阶的干员攻速 −50 攻击 +120%：给望最好（棋子不吃攻速）——买了下一次进阶给望（R-R-04 跨区）（昀屿 BV1RPum67Efg 1:08:08）"
+      },
+      {
+        "relic": "异香角",
+        "tier": "good",
+        "if": "goal=='百藏' or relic_filter_mode==True",
+        "note": "绿店 12 锭买下把它从 boss 掉落池筛掉，提高果腹 / 复得之轮出率；不取投资（H-02）（重生之冰 BV1RaYW65EbW 19:11）"
+      },
+      {
+        "relic": "人偶之家",
+        "tier": "good",
+        "if": "'远程' in squad",
+        "note": "远程战术：狙医最缺费用，初始部署费用藏优先（Benren BV1MLtM6VE79 核心结论 5）"
+      },
+      {
+        "relic": "缠梦古堡模型",
+        "tier": "good",
+        "if": "'远程' in squad",
+        "note": "远程战术：初始部署费用 +30（Benren BV1MLtM6VE79 核心结论 5）"
+      },
+      {
+        "relic": "天师锦囊",
+        "tier": "must",
+        "if": "has('赤刃明霄陈') and target_ending!='III'",
+        "note": "主 C 火陈：首次部署炎国干员召唤炎佑（吃攻 / 血 / 元素藏），和黑夜披肩一起优先拿；结局Ⅲ卡耗子线仍避开（炎佑会误杀鼠）（克头 BV1cP3e6ZEh4 评论区，效果已核对游戏数据）"
+      },
+      {
+        "relic": "洁白的舞鞋",
+        "tier": "good",
+        "if": "target_ending=='IV'",
+        "note": "俗称白舞鞋（游戏名 洁白的舞鞋，rc_relics：可以在低地部署远程位干员；复核 2026-11-11 改名，原「白舞鞋」永远对不上货架）；高台干员可放地面 → 熄日二阶段唯一高台 [4,5] 消失后维什戴尔仍能部署（阿泽40K BV1cd4A62EGv 四结局_开拓队 核心结论 9、通用与对策 §二.3）"
+      },
+      {
+        "relic": "坚御之手",
+        "tier": "good",
+        "if": "has('机械师') or has('星熊') or has('年') or has('泥岩') or has('斥罪') or has('涤火杰西卡') or has('信仰搅拌机')",
+        "note": "铁卫 / 哨戒铁卫 / 不屈者攻击、生命 +100%（DB 查得分支：机械师 = 哨戒铁卫）；无人商店「搬两个小桶」可得（阿泽40K BV1cd4A62EGv 逐帧_P3-P5 P5 4:16）"
+      },
+      {
+        "relic": "种植者保单",
+        "tier": "good",
+        "if": "barrier_build==True",
+        "note": "屏障 / 低血套（有毒的粽子 BV15wgk6MEBe；可导函数 BV1iHgC6VE1Q）"
+      },
+      {
+        "relic": "战术背心",
+        "tier": "good",
+        "if": "barrier_build==True",
+        "note": "屏障 / 低血套（同上）"
+      },
+      {
+        "relic": "染血辞典",
+        "tier": "good",
+        "if": "barrier_build==True",
+        "note": "屏障 / 低血套（同上）"
+      },
+      {
+        "relic": "热辣可可",
+        "tier": "good",
+        "if": "barrier_build==True",
+        "note": "屏障 / 低血套（同上）"
+      },
+      {
+        "relic": "止痛片",
+        "tier": "good",
+        "if": "barrier_build==True",
+        "note": "屏障 / 低血套（同上）"
+      },
+      {
+        "relic": "《杜林地上环游记》",
+        "tier": "good",
+        "if": "target_ending=='III' and (raw_eat_III==True or raw_eat_plan==True or holds('碎片大厦的回忆'))",
+        "note": "结局Ⅲ生吃 / 0 部署线叠护盾 +4（泥萌都是托 BV1jqKi6jEKg 核心结论 3）"
+      },
+      {
+        "relic": "《旧高卢地名源流考》",
+        "tier": "good",
+        "if": "target_ending=='III' and (raw_eat_III==True or raw_eat_plan==True or holds('碎片大厦的回忆'))",
+        "note": "结局Ⅲ生吃叠护盾 +6（同上）"
+      },
+      {
+        "relic": "热水壶",
+        "tier": "good",
+        "if": "target_ending=='III' and (raw_eat_III==True or raw_eat_plan==True or holds('碎片大厦的回忆'))",
+        "note": "+2 生命上限（同上）"
+      },
+      {
+        "relic": "血魔的寝床",
+        "tier": "good",
+        "if": "target_ending=='III' and (raw_eat_III==True or raw_eat_plan==True or holds('碎片大厦的回忆'))",
+        "note": "生吃线加生命（同上）"
+      },
+      {
+        "relic": "长生者之证",
+        "tier": "good",
+        "if": "target_ending=='III' and (raw_eat_III==True or raw_eat_plan==True or holds('碎片大厦的回忆'))",
+        "note": "生吃线加生命（同上）"
+      },
+      {
+        "relic": "特殊抑制器",
+        "tier": "good",
+        "if": "target_ending=='IV' or (target_ending=='III' and (raw_eat_III==True or raw_eat_plan==True or holds('碎片大厦的回忆')))",
+        "note": "+2 生命上限（泥萌都是托 BV1jqKi6jEKg §新增 游戏数据、BV1kkJh6CEQ9 核心结论 5）"
+      },
+      {
+        "relic": "荣耀套餐",
+        "tier": "good",
+        "if": "not has('酒神') and not has('凯尔希·思衡托') and not has('克莱门莎')",
+        "note": "穷局控制：我方被击倒时 4 格内敌人晕 6 s，配支援轰隆隆 / 便宜炮灰当减速带；机械师撤退也会触发（幻天冥 BV1k3W86SEo8 核心结论 8；手册 L4177）"
+      },
+      {
+        "relic": "铁卫-轻行",
+        "tier": "good",
+        "if": "has('斩业星熊') or heavy_core==True",
+        "note": "重装首次部署费用 −75%（二层诡意行商 12 锭）（大纯哥哥 BV1o1nG6QEdo 二层 4:10；抱小老虎的伯爵 BV1oSGP6BEGH 斩业星熊）"
+      },
+      {
+        "relic": "文明的存续",
+        "tier": "good",
+        "if": "target_ending=='II'",
+        "note": "结局Ⅱ：源阶方装置伤害 8% → 20%（黑蓑影卫攻略组 BV1r8356uErv 核心结论 2）"
+      },
+      {
+        "relic": "空床",
+        "tier": "good",
+        "if": "box_free>=4 and difficulty<=9 and not holds('血孩子')",
+        "note": "零件箱 ≥4 空栏时全体部署费用 −6（rc_relics 已核对）；只在零件箱现在就有 ≥4 空格、低难度时拿，默认仍 skip；和血孩子互斥（昀屿 BV1shtW67EdU 核心结论 7，3:39/3:50，N0 单源；C-SH-38）"
+      },
+      {
+        "relic": "林中小手",
+        "tier": "good",
+        "if": "box_free>=4",
+        "note": "立得 3 个普通自然物（钱）；要 ≥4 空格，不然爆包（昀屿 BV1shtW67EdU 五层 3:55–3:58 得偿所愿；PRTS「注意爆仓」）"
+      },
+      {
+        "relic": "第一法则",
+        "tier": "must",
+        "if": "has('凛御银灰') and holds('开拓之手')",
+        "note": "凛御银灰 S2 永动配方：零食盒 + 开拓之手 + 黄金平原 + 第一法则（泥萌都是托 BV1uo3N6fECM 核心结论 1–4）"
+      },
+      {
+        "relic": "黄金平原",
+        "tier": "must",
+        "if": "has('凛御银灰') and holds('开拓之手')",
+        "note": "同上（泥萌都是托 BV1uo3N6fECM）"
+      },
+      {
+        "relic": "折戟-避锋",
+        "tier": "good",
+        "if": "has('赤刃明霄陈') and target_ending=='II'",
+        "note": "结局Ⅱ火陈线：近卫被攻击范围外敌人攻击时 75% 闪避（rc_relics 已核对）（不如生个叉烧猫 BV1yfKm6fEcm 核心结论 5，评论区 N15 玩家，单源 verified:false）"
+      },
+      {
+        "relic": "战术背心",
+        "tier": "good",
+        "if": "has('机械师')",
+        "note": "有屏障时伤害 ×1.4，配机械师 S2 屏障；狗本奖励页（抉择零件 / 战术背心 / 特种券 / 离开）有机械师时选它（金乌 BV1vFaH6vErj 核心结论 8，P1 118–122 s；据点奖励 BV1s1K861Eoy；单源 verified:false）"
+      }
+    ],
+    "relic_by_ending.II.want": [
+      "文明的存续"
+    ],
+    "relic_by_ending.III.avoid": [
+      "天师锦囊(卡耗子线)",
+      "天穹尘埃(卡耗子线)"
+    ],
+    "special_nodes.loss_gain.swap_advice": [
+      {
+        "if": "holds('紧急逃生座椅') and target_ending!='IV'",
+        "text": "持紧急逃生座椅：当腿很弱，可在失与得按同稀有度换板藤 / 回声玉米 / 一次性喷气背包 / 笼控器（Ⅳ线要它当保底出口时别换）",
+        "cite": "幻天冥 BV1D9Wb6wEiY 核心结论 4（16:00–19:05）"
+      },
+      {
+        "if": "holds('涂装阿戈尔') and floor==5",
+        "text": "五层失与得：把涂装阿戈尔换掉（换 R 级加工品 / 自然物；之后没有失与得了），后面还有得偿所愿就去黄店买涂装佩洛",
+        "cite": "Benren BV1MLtM6VE79 二层·概念体、五层"
+      }
+    ],
+    "relic_by_ending.IV.want": [
+      "《杜林地上环游记》",
+      "《旧高卢地名源流考》",
+      "碎片大厦的回忆",
+      "文明的存续",
+      "小格兰法洛",
+      "荣耀套餐",
+      "洁白的舞鞋",
+      "特殊抑制器"
+    ],
+    "shops.secret_merchant.sell.conditional": [
+      {
+        "item": "霜晶树",
+        "if": "next_node_narrow_duel and not duel_sure",
+        "note": "狭路「搏杀」打输不扣生命但霜晶树必碎（有护盾也碎）（手册06 §2.1 GShan、鸽子）"
+      },
+      {
+        "item": "恋心草",
+        "if": "life<=7 or unstable_battles",
+        "note": "漏怪多扣的生命按株数叠加（w咸瑜 BV11onB6gEh3、白樱 BV12gnV6vEbt）"
+      },
+      {
+        "item": "光彩松露",
+        "if": "difficulty<9",
+        "note": "不涨价（32）→ 下一家店卖；N9+ 留着当不扣税的估价（金乌，blackflow.md §5.2 L584 / §5.4 L622）"
+      }
+    ],
+    "conflicts": [
+      "C-SH-01 白樱评论「三、四层攒到 ≥180 锭进一个绿店花约 100、搬空约 200」（单源）vs #64 / awsdf9 清店阈值 500 / 340 → 不改（多源阈值胜），shops.strange_merchant.mid_spend 只记录",
+      "C-SH-02 手册02 本章待验证 #8「下次取前瞻性投资时数点击、截余额」→ 用户规则 H-02 永不存取，pilot 永不执行这项验证，问题保持 moot；一层绿店「必进为了投资」同样不适用（blackflow.md §4.3）",
+      "C-SH-03 祭日之契：R2 3 票「加工品用一次即损毁，果腹 / 复得之轮不生效」vs AU-148 弹幕「最后 1 耐久照常触发」→ endings.IV.sun_pact_item_order 保持 data_only、不接线",
+      "C-SH-04（C-05b）应急助力标价：R3 #196 恶犬截图读作希望（5★=0）vs 手册 / 实战4 源石锭（6★ 4）→ 默认锭（C-05）；跨区：choose_hire 按页面货币图标 / 顶栏变化判断，看到希望就按希望门槛或 stop_and_ask",
+      "C-SH-05 浪花：真人不露相 + lubiao「每步期望 +1，宜长留」vs R-SH-28（阿泽 / 手册06）「二三十锭就卖」→ 不改（背包紧时优先腾格）",
+      "C-SH-06 用户一层绿店打分表（Q-11）与废铁勋章 100/80 vs skip（Q-12）→ 仍等用户回答，没有并入 floor1_priority",
+      "C-SH-07 三层黄店刷新：重生之冰「刷一次就够」vs R-SH-13「三层最多 2 次」→ 条件化：remaining_high_value_nodes ≤2 时上限 1，否则仍 2",
+      "C-SH-08 鸡尾酒针：金乌「一层看情况买，只有红 / 迷藏必买」vs 默认 conditional must（'文明开化' in squad）→ 不改（默认表胜，profile civ_note 已记）；CIV-14 出店 ≥20 锭照旧",
+      "C-SH-09 金乌「六层存 30 锭进投资」（CIV-61）→ H-02 永不存取，也不当每局问题问用户（跨区：profile 文本改「不存；不问」）",
+      "C-SH-10 美味猫猫头「医者-新典训给诺威尔（塔露拉火雨）」→ 仍等 Q-16 / C-31 用户回答，dianxun_targets 不改",
+      "C-SH-11 N9 过层税在五层：「把现金换成玉米到 <10」vs 五层起黄店只买行动力 / 移动件、现金留给六层清店（AU-45 / CIV-54）→ 过层税只用到四层",
+      "C-SH-12 白模坎诺特：伯爵「先刷完再卖」/ 白樱「超大杯」vs 里雪「战力够可丢」（C-22）→ 接上买入条件和卖出时机，评价冲突保留在交接",
+      "C-SH-13 结局Ⅱ沙盘：小鬼卡比 BV16HKn6gEN1 / BV16VKt6fExD「只拿沙盘α（+2 费），β +3 太重」、白樱 BV1GdKk64Eo9 评论区「β 只在一二层诡意行商出、+3 太狠」vs 裁定 #67「沙盘β 第一页见到就买、只要一个」→ 默认不改（α 只能靠线人，不一定遇到）；开关 relic_by_ending.II.sandbox_pref（flags.prefer_sandbox_alpha，默认关）等用户回答 Q-SH-01",
+      "C-SH-14 文明开化：白樱 BV16QJY6LEb7「旅行绒 / 生逝收益稳定，有空位就带；N16 刷新加价也别舍不得刷」vs 伯爵 / 凉笙（natural_rank_by_floor 2–5 旅行绒排最后、多边 profile「N16 没 40 锭不刷」）→ 不改（多源排序胜）",
+      "C-SH-15 妹抖鸦 BV1CYtv6yEs3：结局Ⅲ一层绿店只买悲伤的红 / 湖中神盾 / 猎犬咖啡、钱留给二层秘境行商玉米、二三层不进诡意行商 vs R-SH-20 一层绿店顺序 + node_value → 不改（来源自述 DLC0 时期；12 锭档已覆盖）",
+      "C-SH-16 C-39 第二来源：维云斯 BV1CCJ963Eqv 3:18「一层没腿又不确定能遇到黄店 → 钱换战力」（同游游水豚）vs 一层出店 ≥20（#75）→ 不改；文明开化 CIV-C05 例外仍默认关",
+      "C-SH-17 H-02（永不存取前瞻性投资）不执行的来源补充：柠檬味の小小猪 BV1DssX6AEsY「一层步数多原地再进店取 12」、糯米没有球 BV1EWxd6sEVn「一层诡意行商余额提取」、忙的焦头烂额的阿鱼 BV1DtKA6GETz「特勤+精二机械师烧水+存钱后退出」（还违反 R-F-69 不放弃）、Benren BV1MLtM6VE79「一层适当取钱、六层存回」、昀屿 BV1RPum67Efg「一层取约 8 买大藏」/ BV1VpMB6nEp2「一层取 8」、重生之冰 BV1RaYW65EbW「取 1 锭买异香角」、豹猫爱喝鸡尾酒 BV1TP4q6JE7V「一层买沙盘取 12」→ 全部不实现（用户规则）；异香角改为不取钱时按条件评级买",
+      "C-SH-18 霜晶树排序：翎樱 BV1HzbX6tEfR（地质调查：板藤 > 玉米 ≥ 霜晶树 > 苔藓 / 浪花；三层起黄店最多刷 2 次）、白樱 BV1GdKk64Eo9 N15 一层买霜晶树 vs 昀屿 BV1VpMB6nEp2 / 真人不露相 / 幻天冥「霜晶树别多拿、碎了就没」vs R-SH-14 四五层「板藤>玉米>恋心草>霜晶树>苔藓」（C-27）→ 两边都有票，保持 R-SH-14；地质调查专属排序要改 squad_profile_通用（跨区）",
+      "C-SH-19 装饰性佯谬：凉笙づ BV1KgJ862EUj 21:09「小箱（10 格）局可拿」vs relic_tiers.skip（手册06§9.1）→ 不改（单源；没有箱子容量变量进条件）",
+      "C-SH-20 绿店清店门槛：Benren BV1MLtM6VE79 核心结论 10 / 融合总手册§0「单店 ≥400 全买（搬空一店≈400）」vs thresholds.green_shop_clear_all_cash 500（#64 / awsdf9）→ 不改；持锈蚀的铁锤时另有 200 / 140（shops.strange_merchant.clear_thresholds_hammer）",
+      "C-SH-21 一层出店：Benren BV1MLtM6VE79 核心结论 4「至少 8、最好 12，绝不 0 锭离店」vs thresholds.floor1_exit_cash 20（#75）→ 不改（更保守的 20 胜）",
+      "C-SH-22 商店队医者-新典训：手册03§7.2 凯尔希·思衡托 vs 昀屿 BV1RPum67Efg（商店队本人，54:01）/ 重生之冰 BV1RaYW65EbW（26:27）乌啾 → dianxun_targets 不改：policy_shop._dianxun_score 把各分队名单合并，乌啾在商店队已可生效，只差两人都在且都没精二时的顺序；用户口径「乌啾 ≈ 凯尔希·思衡托」→ 并入 Q-16",
+      "C-SH-23 金乌 BV1S8Jd6ZEyq 评论区「前三层多打架、钱先投绿店买战力藏」vs 金乌主视频 10:24 / CIV-70（二～四层不进诡意行商，power_short 时进）；阿泽40K BV1SfpF6GEzC（DLC0 N12）二层黄店「≥3 自然物、≥2 玉米或霜晶树，玉米>树>苔藓>草>浪花」vs 二层不买霜晶树 → 都不改（power_short 接上后自然覆盖；DLC0 数据过时）",
+      "C-SH-24 笼控器去向：有精二就能杀攻略组 BV1YRNf6MEE8「遇到不要卖，留给红苔 / 愈创之心（持到四层 +5 行动力）」vs 裁定 #69「二三层黄店卖 16」vs 重生之冰 BV1Z3b16YEjB「一层黄店就卖、一层绿店按 +16 预算」→ 默认 #69 不改；卖出层数已数据化 shops.secret_merchant.sell.cage_floors（等用户回答 Q-SH-02 改一行即可）",
+      "C-SH-25 白甘886 BV1Uent6LEWh（踏足遍历）「造神局绿店只买 16 锭藏、清空后刷新抽空 SR 池」vs R-SH-21「钱很多才买 16 锭档」（C-33 补充；单源、机制无出处）→ 不改",
+      "C-SH-26 二层霜晶树：重生之冰 BV1Z3b16YEjB「行动力溢出且本层还有 ≥3 仗可买，打完回黄店卖」vs R-SH-14 / floor2_targets.no_buy → 条件化：路线器给出 ap_surplus≥2 且 planned_battles_left_floor≥3（且非 unstable_battles）时才买，三层起卖回；变量缺失时仍不买",
+      "C-SH-27 四层「藏品太少 → 先卖草 / 玉米再卖板藤，连刷 4/8/12/16 把藏品买到底」（阿泽40K BV1cd4A62EGv 逐帧_P6-P8 核心新增 3，单源）vs 清店门槛 500 / 340（#64 / awsdf9）和板藤长线增值 → 不接线，只记 shops.strange_merchant.plank_burst（data_only；ending_relic_target 没有来源）",
+      "C-SH-28 H-02（永不存取前瞻性投资）不执行的来源补充：阿泽40K BV1cd4A62EGv 逐帧_P9-P11 核心新增 2「连续提取 / 先取钱买悲伤的红再出店进店再取（530→509）」、柏喙攻略组 BV1dEHe6CEWg 核心结论 5 取钱技巧、awsdf9 BV1nHYc6XEFF P2 第 3 条「每进一次取 5、六层存回约 25」/ P3 技巧 10①「一层取 8–10」（三档技巧汇总冲突表 #22）、大纯哥哥 BV1o1nG6QEdo 核心结论 3「二层反复提取吸钱」→ 全部不实现（用户规则 H-02 / R-SH-02 / C-02）；POLICY.md C-02 的引用补充是跨区文档",
+      "C-SH-29 种子：R-SH-12「不买种子」vs 里雪りあ BV1fL8d6eEx8 核心结论 3 / by_shop_type（AU-45）「自然物型黄店买种子（店里板藤 / 结构性原理 / 遥控器的唯一来源）、不刷」→ 条件化：只在自然物型店（货架自然物 + 种子 ≥3）、现金 ≥ 预留 + 8、零件箱有空格时买种子（shops.secret_merchant.shop_type_rules），其余店仍不买",
+      "C-SH-30 白哲pure BV1e8xg6XEqz 核心结论 8「重弹簧 / 小八界 / 一次性喷气背包有多少买多少，标准引擎只买 1 个」vs R-F-51（重弹簧 / 小八界只在本层还有要走的节点时）/ R-F-57（引擎 2 个、已有全图飞时喷气背包 30）/ spring_bagua_no_stack（某中二的鸽子）→ 默认不改（多源）；外骨骼 / 气垫二选一两边一致",
+      "C-SH-31 典训栏：五十块芝士卷 BV1gJgG65Es2「三层起每店 1 格固定典训、池 8 本、买别的推进池子、买空变热水壶」vs dianxun_slot.refresh_changes_class / two_visits_guarantee_medic（金乌单源）→ 两条并存：推进（买没用的典训）只在三层起、想要的典训对象在队且未精二、买完仍留 预留 + 20 时做（shops.strange_merchant.dianxun_slot.push）",
+      "C-SH-32 回声玉米叠层的店内顺序：流流vov BV1gGYX6DEsb「绿店招募前先卖掉一件物品，否则玉米不涨」vs 有精二就能杀攻略组 BV1hAhV6qE6s「直接买券招募即叠（DLC0）」vs R-SH-24 / corn_bug「买券后再买一件藏品然后刷新」→ 三方共同点接线：有要买的券时玉米放在本店所有购买 / 刷新之后再卖（corn_sell_after_recruit）；三种绕法只记 corn_bug_alt，交接里提示观察估价",
+      "C-SH-33 背包配比：有精二就能杀攻略组 BV1hAhV6qE6s「12 格 = 6 自然物 + 6 加工品；14 格 = 6 玉米 + 8 加工品；玉米最多 6；喷气 <2 买融雪」vs 手册 4:5:3 / MB-17 → 不改，只记 items.box_composition.alt_no_plank（data_only）",
+      "C-SH-34 薄葬草：阿巴阿ba阿baa BV1hLp16uEAX（DLC1 预告解析，上线前观点）「一二层早见就买、带去失与得换稀有自然物」vs natural_rank.never_buy_normally + #175 例外（N16 + 断腿 + 计划失与得）→ 保留 #175，不加例外",
+      "C-SH-35 二层黄店刷新：awsdf9 BV1nHYc6XEFF P2 第 4 条（5:01）/ 三档技巧汇总 §B-5「二层只刷 1 次（第二次 8 锭也不一定出有效自然物），一定不要多刷」vs MB-14（凉笙A，推断：持板藤或 ≥2 多生苔藓二、三层各 +1）→ awsdf9（3 份文档）胜：MB-14 的额外刷新只用在三层（shops.secret_merchant.multitrade_extra_refresh_floors=[3]）",
+      "C-SH-36 多边一层绿店：awsdf9 BV1nHYc6XEFF P2 第 3 条「只买招募券（为精二主 C）/ 加工品 / 迷藏 / 悲伤的红，其余什么都不买，最多刷 1 次」vs 手册 §3「一层可买咖啡等」+ 默认 floor1_priority（鸭力板 / 薄行囊 / 失落之钥 / 高卢）→ 多边贸易按 awsdf9（shops.strange_merchant.floor1_only_listed.多边贸易），其他分队不变",
+      "C-SH-37 卖序：八云月YakumoTsuki BV1rTJd6yE4U 三层（1:36）Ⅳ生吃线「恋心草 / 玉米 > 霜晶树 / 生逝 > 橙 / 雾滚草 / 浪花，卖已涨价的、买没涨价的」vs sell_order_when_tight（玉米最后卖）+ R-SH-14 玉米长期持有 5 票 → 默认不改；变体记在 sell_order_when_tight_by_line.IV_raw_eat（data_only），等用户回答 Q-SH-03",
+      "C-SH-38 空床：昀屿 BV1shtW67EdU 核心结论 7（N0，3:39/3:50 选了空床）「零件箱 ≥4 空栏时全体部署费用 −6，很强；和血孩子互斥」vs relic_tiers.skip（手册06§9.1、PRTS「要 4 格空位，和满背包理财冲突」）→ 默认仍 skip；条件评级 good 只在 box_free≥4 且难度 ≤9 且没有血孩子时（relic_tiers.conditional）",
+      "C-SH-39 昀屿 BV1shtW67EdU「圆石祭坛 / 零食盒是垃圾、瓶中火弱」（作者个人看法）vs 圆石祭坛数据（战后概率永久攻防 +5%，最多 10 层）和零食盒银灰配方 → 不改（chunk1 good / 条件评级保留）；瓶中火在 rc_relics 查不到，不评级",
+      "C-SH-40 金酒之杯：PRTS 用户表 70 分 / text_guides_summary「只在囤钱时强，和花钱冲突」（提案：cash≥40 且 floor≤4）vs Zackrein / 萧然Q BV1aGng6qEio 后期 ≥200 锭专门刷新找它（chunk3）→ 按现金判断：买完仍 ≥40 锭（或有凛御银灰）才按 good，否则封顶 35（relic_tiers.hoard_only）；不加 floor≤4，后期 ≥200 锭也算囤钱",
+      "C-SH-41 清风常入梦 BV1tZnJ6oExW 核心结论 7「后期砸钱刷绿店钓攻击藏收效差（两次各约 200 锭只出 1 个猎犬咖啡）」→ 和现行一致：绿店二层起只为清店 / 金酒之杯 / 薄行囊 / 典训刷新（shops.strange_merchant.late_refresh_targets.not_for_damage_relics）；文明开化 profile CIV-54 的文字说明是跨区",
+      "C-SH-42 明光子 BV1wbnK6gE5A 核心结论 9（5:40）「文明开化四层进一次绿店买猎犬咖啡 / 悲伤的红（五层余径的关阴）」vs 金乌 CIV-70「二～四层不进诡意行商，power_short 时进」→ 采用金乌 + power_short 例外；profile conflicts 加 CIV-C23 是跨区",
+      "C-SH-43 白模坎诺特：不下雪呦 cv53539910「只在马上要卖 ≥50 锭自然物时买，不当常驻件」vs white_kannote.buy_if「估价 ≥50 或多边贸易」（伯爵 / 白樱 / 里雪）→ 不改（多源）",
+      "C-SH-44 典训：不下雪呦 cv53539910「每职业全局只出一本 → 绿店见到都买」vs dianxun_targets.rule「目标在队才买」+ chunk3 dianxun_slot.push（三层起有余钱时推进池子）→ 不改，等用户回答 Q-SH-05",
+      "C-SH-45 得偿所愿涂装佩洛：不下雪呦 cv53539910「不拿」vs 凉笙（多边 profile buy_priority_by_floor.2「二层钱花不完投涂装佩洛」）→ 保持凉笙；多边 profile conflicts 加 MB-C17 是跨区",
+      "C-SH-46 不下雪呦 cv53539910「没板藤时五层留 1–2 个便宜玉米 / 恋心草进六层」：玉米已经保留（multitrade_f5_sell.keep、五层估价卖出也留玉米）；恋心草部分 vs R-END-02 / R-SH-14「打结局 / 会漏怪的图前卖恋心草」（每株让漏怪多扣 1 生命）→ 恋心草不留",
+      "C-SH-47 浪花：贴吧 p/10886178049（text_tieba_明日方舟吧_技巧与路线 §1 #3）「每节点约 +1 锭，卖价 ≥15 就卖」vs thresholds.short_natural_sell.at 20（阿泽40K 10–20）→ 不改（和 C-SH-05 同组）",
+      "C-SH-48 N9+ 过层：text_guides_summary §5 / bwiki 难度表「过层前把钱花到 <10」vs R-SH-05 / thresholds.n9_cash_float_keep 30–40（手册01§4，要留钱给仙女 3 / 地鼠 10 等门槛）→ 不改（n9_tax 已在最后一家店换玉米）",
+      "C-SH-49 H-02 来源补充：round2_运营路线 §1.3 吸钱 / §3 冲突 15（7 票：一层取前瞻性投资买迷藏 / 悲伤的红、二层刷新）→ 用户规则 H-02 永不存取，不实现",
+      "C-SH-50 应急雇佣：金乌 BV1L3hG6GEkA P8 / P12 普通黑流地脉节点就用掉应急雇佣的机械师 vs policy_ops.choose_hire「只打一场 → 留到 boss」（手册 L1736）→ 不改（用户规则只允许雇推荐强力六星，当前裁定留给 boss），问题记 Q-SH-04"
+    ],
+    "open_questions": [
+      "Q-SH-01 结局Ⅱ沙盘：要不要打开 flags.prefer_sandbox_alpha（一二层不买沙盘β +3 费，等线人给沙盘α +2 费；三层仍没有再买 β）？默认关 = 裁定 #67（C-SH-13）",
+      "Q-SH-02 笼控器：非文明开化分队一层黄店就卖（重生之冰）还是保持二三层卖（#69），或留到四层愈创之心（有精二）？改 shops.secret_merchant.sell.cage_floors.default 一行（C-SH-24）",
+      "Q-16 补充（C-SH-22）：商店队的医者-新典训，乌啾和凯尔希·思衡托都在且都没精二时先给谁？（昀屿 / 重生之冰：乌啾；手册03§7.2：凯尔希）",
+      "Q-SH-03 结局Ⅳ生吃线的卖序：要不要按八云月「先卖已涨价的恋心草 / 玉米，买没涨价的」（sell_order_when_tight_by_line.IV_raw_eat）？默认玉米最后卖（C-SH-37）",
+      "Q-SH-04 应急雇佣的机械师（只打一场）：没有正式机械师时，黑流地脉狗图要不要直接用掉，而不是留到 boss？（金乌 BV1L3hG6GEkA P8 / P12；C-SH-50）默认留到 boss",
+      "Q-SH-05 典训：多边贸易四层起钱多时，绿店见到典训都买（不下雪呦：每职业全局只一本）还是只买目标在队的？（C-SH-44）默认只买目标在队的"
+    ]
+  }
+}

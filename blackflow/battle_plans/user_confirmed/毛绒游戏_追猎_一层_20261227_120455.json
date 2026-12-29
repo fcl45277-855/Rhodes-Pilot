@@ -1,0 +1,306 @@
+{
+  "stage": "毛绒游戏",
+  "stage_id": "ro6_c_1_b",
+  "floor": 1,
+  "variant": "normal",
+  "node_kind": "追猎",
+  "initial_dp": 30,
+  "elite": {
+    "维什戴尔": 2,
+    "机械师": 2
+  },
+  "box_layout": "empty",
+  "checked_slots": [],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "毛绒游戏.20261227-1204.json",
+  "result_outcome": "win",
+  "skills": {
+    "维什戴尔": 3,
+    "机械师": 2
+  },
+  "minimum_elite": {
+    "维什戴尔": 2,
+    "机械师": 2
+  },
+  "levels": {
+    "维什戴尔": 90,
+    "机械师": 90
+  },
+  "skill_names": {
+    "维什戴尔": "爆裂黎明",
+    "机械师": "协防术式"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "沙盘β",
+      "散轶诗简",
+      "断杖-新典训",
+      "高卢银行支票",
+      "生命之水"
+    ],
+    "collectibles_hud_count": 5,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "散轶诗简": "【召唤物】的部署费用-5、生命值+30%、攻击力+30%，并且不再消耗部署位",
+      "断杖-新典训": "立即进阶一个【术师】干员（不消耗希望），并使其：攻击时降低目标5点法术抗性（最多降低25）",
+      "高卢银行支票": "所有干员的初始技力+12",
+      "生命之水": "初始技力+3，所有攻击和受击回复的技能每2.5秒回复1点技力"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 2,
+    "shield": 1,
+    "utopia": null,
+    "area": "玻利瓦尔肤层",
+    "parts_before_move": [
+      "报废假肢",
+      "结构性原理",
+      "种子",
+      "种子",
+      "笼控器"
+    ],
+    "parts_after_activation": [
+      "报废假肢",
+      "结构性原理",
+      "种子",
+      "种子",
+      "笼控器"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 5,
+    "entry_part": null,
+    "travel": "沉寂之屋后行动力耗尽，追猎",
+    "activated_parts": [],
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "buff_target": {
+      "断杖-新典训": "卡达"
+    },
+    "buff_note": "沙盘β部署费加3。散轶诗简使召唤物费用减5、攻血各加30%且不占部署位。卡达未部署。高卢银行支票和生命之水合计增加15点初始技力。探测先锋为战后获得。"
+  },
+  "note": "一层追猎，只学习。维什戴尔向下、机械师向右，先开机械师二技能，再开维什戴尔三技能，最后结构性原理向右。无撤退、无手动停技。",
+  "timing": "费用钟按动作前费用加累计已花减30计算，1费每秒，另存自首帧起的触摸秒数。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 1
+      },
+      "gestures": [
+        2,
+        3
+      ],
+      "frames": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "wall_offset_s": 1.975,
+      "direction": "down",
+      "min_dp": 27,
+      "observed_kills": 0,
+      "dp_before": 31,
+      "paid_before": 0,
+      "confirm_offset_s": 3.099
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        2,
+        1
+      ],
+      "trigger": {
+        "time": 22
+      },
+      "gestures": [
+        4,
+        5
+      ],
+      "frames": [
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "wall_offset_s": 13.391,
+      "direction": "right",
+      "min_dp": 25,
+      "observed_kills": 1,
+      "dp_before": 25,
+      "paid_before": 27,
+      "confirm_offset_s": 14.279
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        2,
+        1
+      ],
+      "trigger": {
+        "time": 25
+      },
+      "gestures": [
+        6,
+        7
+      ],
+      "frames": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "wall_offset_s": 15.927,
+      "note": "落地后马上点机械师和技能键。第23帧就绪，第24帧变为持续施放标记并出现金色屏障，原摘要漏记。",
+      "observed_kills": 1,
+      "dp_before": 3,
+      "paid_before": 52,
+      "confirm_offset_s": 16.599
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 33
+      },
+      "gestures": [
+        8,
+        9
+      ],
+      "frames": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "wall_offset_s": 20.376,
+      "note": "选中时2杀9费，点击爆裂黎明时3杀11费。左右各增一只魂灵之影。",
+      "observed_kills": 3,
+      "dp_before": 11,
+      "paid_before": 52,
+      "confirm_offset_s": 20.979
+    },
+    {
+      "n": 5,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        2
+      ],
+      "trigger": {
+        "time": 92
+      },
+      "gestures": [
+        10,
+        11
+      ],
+      "frames": [
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "wall_offset_s": 50.259,
+      "owner": "机械师",
+      "note": "部署前16杀70费，部署后17杀62费，不额外占部署位。",
+      "direction": "right",
+      "min_dp": 8,
+      "observed_kills": 16,
+      "dp_before": 70,
+      "paid_before": 52,
+      "confirm_offset_s": 51.247
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        4,
+        3
+      ],
+      "frames": [
+        5,
+        6,
+        7
+      ],
+      "note": "天赋生成"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        5,
+        2
+      ],
+      "frames": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "note": "爆裂黎明生成"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        5,
+        4
+      ],
+      "frames": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "note": "爆裂黎明生成"
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      1
+    ],
+    "frames": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": []
+}

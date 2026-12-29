@@ -1,0 +1,232 @@
+{
+ "_meta": {
+  "area": "v10 (2026-11-13): macro / learning-record / user-rule integration (not 实托邦; that is overlay 88)",
+  "sources": [
+   "knowledge/宏观路线规划_全攻略汇总.md §3 / §7 / §8 / 第三轮",
+   "knowledge/学习记录_2026-11-13.md §1-§7",
+   "~/.claude/projects/E------1/memory/arknights-play-preferences.md (user rules)"
+  ],
+  "specs": [
+   "M8-3",
+   "M8-10",
+   "LR2-UNKNOWN-INFER",
+   "R3-1-INFER",
+   "R3-2-NO-BLIND-F2-AP",
+   "R3-3-ITEMS-MORE-NODES",
+   "R3-6-SHOPS",
+   "LR4-LOVEGRASS",
+   "LR1-DIFFICULTY",
+   "LR6-BATTLE",
+   "LR1-ENDING-ORDER"
+  ]
+ },
+ "merge": {
+  "route_hints": {
+   "start_shop_radius": {
+    "radius": 4,
+    "weight": 2.0,
+    "cite": "宏观 第三轮 要点1 / MR3-mb_long-003: 起点4格内必有商店（应急助力也算）"
+   },
+   "f2_shop_arrive_ap": 2,
+   "f2_shop_arrive_ap_cite": "宏观 第三轮 要点2 / MR3-routing-003: 二层到黄店至少留 2 行动力（店里买的重弹簧/小八界要用）",
+   "zero_ap_item_min_ap": 3,
+   "zero_ap_item_min_ap_cite": "宏观 第三轮 要点3 / MR3-routing-016: 用 0 行动力件时自己至少还有 3 行动力"
+  },
+  "thresholds": {
+   "deploy_minus_from_difficulty": 10
+  },
+  "formation_templates": {
+   "squad_general_tips": [
+    {
+     "id": "G-MECH-S2-CAGE",
+     "ops": [
+      "机械师"
+     ],
+     "text": "开 S2 的机械师不要贴着刺箱 / 恶笼草部署（卡死 bug）",
+     "cite": "学习记录 §6 通用"
+    }
+   ]
+  },
+  "endings": {
+   "III": {
+    "prereq_meta": [
+     "生命游戏 眼睛",
+     "cleared I"
+    ]
+   }
+  },
+  "macro_plan": {
+   "passive_parts": {
+    "白模鸟": {
+     "trigger": [
+      "BATTLES"
+     ],
+     "bonus": 25,
+     "once": true,
+     "if": "not (target_ending=='I' and floor==5)",
+     "cites": [
+      "用户 2026-11-12 收藏品数量优先",
+      "阿泽 / awsdf9: 黄店 4 锭白模 = 1 藏",
+      "宏观 §8.3 / §7 白模鸟立刻触发"
+     ]
+    }
+   },
+   "relic_route": {
+    "可疑的集点卡": {
+     "new_kind_bonus": 8,
+     "new_kind_scope": [
+      "EVENTS"
+     ],
+     "cite": "融合总手册: 每种新的非作战节点 → 作战锭 +10%"
+    },
+    "锈蚀的铁锤": {
+     "node": [
+      "secret_merchant",
+      "strange_merchant"
+     ],
+     "bonus": 15,
+     "cite": "融合总手册: 清店 ≈244 vs 448"
+    },
+    "四叶草化石": {
+     "node": [
+      "wish"
+     ],
+     "bonus": 6,
+     "cite": "融合总手册: 得偿所愿看到 6 个"
+    }
+   },
+   "rule_overrides": {
+    "MR3-mb_cup-006": {
+     "disabled": true,
+     "disabled_why": "conflicts with user rule R-F-13 / M-19 (最后一点行动力不进店), v10 R3-6"
+    },
+    "MP-MB-F5-C04": {
+     "effect": {
+      "check": "count('恋心草')==0"
+     }
+    },
+    "MP-CIV-F5-C04": {
+     "effect": {
+      "check": "count('恋心草')==0"
+     }
+    },
+    "MP-GN-F5-C02": {
+     "effect": {
+      "check": "count('恋心草')==0"
+     }
+    },
+    "MP-CIV-F6-C02": {
+     "effect": {
+      "check": "count('恋心草')==0"
+     }
+    }
+   }
+  }
+ },
+ "append": {
+  "macro_plan.rules": [
+   {
+    "id": "MR4-LOVE-01",
+    "type": "shop_sell",
+    "floor": [
+     5,
+     6
+    ],
+    "ending": [
+     "III",
+     "IV"
+    ],
+    "squad": "any",
+    "item": "恋心草",
+    "when": "True",
+    "priority": 1,
+    "text": "会漏怪的结局（Ⅲ畸症/Ⅳ熄日）前卖掉恋心草",
+    "cites": [
+     "学习记录 §4",
+     "宏观 §6"
+    ]
+   },
+   {
+    "id": "MR4-LOVE-02",
+    "type": "shop_sell",
+    "floor": "any",
+    "ending": "any",
+    "squad": "any",
+    "item": "恋心草",
+    "when": "life_raw<=10",
+    "if": "life_raw<=10",
+    "priority": 2,
+    "text": "生命≤10 时卖掉恋心草（每株让漏怪多扣 1 血）",
+    "cites": [
+     "学习记录 §4"
+    ]
+   },
+   {
+    "id": "MR4-LEGS-01",
+    "type": "prefer_visit",
+    "floor": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "ending": "any",
+    "squad": "any",
+    "node": [
+     "settlement",
+     "emergency"
+    ],
+    "if": "count('标准引擎')+count('外骨骼')+count('气垫底座')+count('假肢')+count('轮子')==0 and box_free>=2",
+    "effect": {
+     "bonus": 8
+    },
+    "text": "没腿就进据点 / 紧急找加工品",
+    "cites": [
+     "宏观 第三轮 要点3"
+    ]
+   },
+   {
+    "id": "MR4-ORD-F4-SHOPLAST",
+    "type": "order",
+    "floor": 4,
+    "ending": "any",
+    "squad": [
+     "通用",
+     "多边贸易"
+    ],
+    "effect": {
+     "before": [
+      "narrow",
+      "wonderland",
+      "settlement",
+      "encounter"
+     ],
+     "after": [
+      "strange_merchant"
+     ]
+    },
+    "text": "四层把绿店放在本层最后几步（黄店不卡: 多边在那补加工品）",
+    "cites": [
+     "宏观 第三轮 要点6 / MR3-nodes-037"
+    ]
+   },
+   {
+    "id": "MR4-F5-CASH",
+    "type": "target",
+    "floor": 5,
+    "ending": [
+     "III",
+     "IV"
+    ],
+    "squad": "any",
+    "effect": {
+     "cash_goal": 230
+    },
+    "text": "五层末清空商店，带约 230 锭进六层",
+    "cites": [
+     "宏观 第三轮 要点6 / MR3-nodes-042"
+    ]
+   }
+  ]
+ }
+}

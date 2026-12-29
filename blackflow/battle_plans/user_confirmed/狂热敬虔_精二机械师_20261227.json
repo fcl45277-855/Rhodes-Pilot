@@ -1,0 +1,229 @@
+{
+  "stage": "狂热敬虔",
+  "stage_id": "ro6_b_3",
+  "variant": "boss",
+  "floor": 3,
+  "initial_dp": 10,
+  "elite": {
+    "机械师": 2,
+    "酒神": 2,
+    "予愿安洁莉娜": 2,
+    "赤刃明霄陈": 2,
+    "褐果": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [],
+  "replay_status": "learning_only",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 3,
+    "酒神": 2,
+    "予愿安洁莉娜": 3,
+    "赤刃明霄陈": 3,
+    "褐果": 1
+  },
+  "minimum_elite": {
+    "机械师": 2,
+    "酒神": 2,
+    "予愿安洁莉娜": 2,
+    "赤刃明霄陈": 2,
+    "褐果": 1
+  },
+  "skills_by_name": {
+    "机械师": "工程学十字星",
+    "酒神": "群体性谵妄",
+    "予愿安洁莉娜": "酸橙的心事",
+    "赤刃明霄陈": "赤霄·天喟",
+    "褐果": "积微成著"
+  },
+  "levels": {
+    "机械师": 90,
+    "酒神": 90,
+    "予愿安洁莉娜": 90,
+    "赤刃明霄陈": 90,
+    "褐果": 60
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "timing": "开局从1倍切至2倍。费用钟按画面费用加累计实付减初费10估算。机械师落地前24费，落地0费，须等25费。机械师开技前后7至9费。所有部署均在满费前。",
+  "conditions": {
+    "squad": "地质调查分队",
+    "difficulty": 13,
+    "target_ending": "II",
+    "life": 8,
+    "shield": 9,
+    "collectibles": [
+      "黑流树海笔记",
+      "沙盘β",
+      "铁卫-新典训",
+      "基础物联终端",
+      "《光耀卡西米尔》",
+      "贵族刺剑",
+      "设计师量尺",
+      "坚御之手",
+      "高级物联终端",
+      "《旧高卢地名源流考》",
+      "铁卫-侵掠",
+      "圆石祭坛",
+      "折戟-浴血",
+      "支柱-新典训",
+      "锈刃-突破"
+    ],
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "collectibles_hud_count": 15,
+    "collectibles_complete": true,
+    "collectibles_source": "reconstructed",
+    "collectibles_at": "battle_start"
+  },
+  "note": "三层仅学习，不授权回放。关卡ID按实录解析的12×8基础地图索引。DLC1同名图的地格、路径和出怪相同，画面不能区分内部资源编号。机械师凭十字范围远程金色落击及持续时间确认为三技能。无需部署结构性原理或酒神召唤物。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        2,
+        7
+      ],
+      "trigger": {
+        "time": 15.0
+      },
+      "observed_kills": 0,
+      "gestures": [
+        7,
+        8
+      ],
+      "estimated_dp": 25,
+      "dp_bracket": [
+        24,
+        25
+      ],
+      "direction": "left",
+      "min_dp": 25
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "酒神",
+      "tile": [
+        4,
+        4
+      ],
+      "trigger": {
+        "time": 35.0
+      },
+      "observed_kills": 2,
+      "gestures": [
+        9,
+        10
+      ],
+      "observed_dp": 20,
+      "direction": "down",
+      "min_dp": 19
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        2,
+        7
+      ],
+      "trigger": {
+        "time": 42.0
+      },
+      "observed_kills": 2,
+      "gestures": [
+        11,
+        12
+      ],
+      "estimated_dp": 8,
+      "dp_bracket": [
+        7,
+        9
+      ]
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        9
+      ],
+      "trigger": {
+        "time": 53.0
+      },
+      "observed_kills": 3,
+      "gestures": [
+        13,
+        14
+      ],
+      "observed_dp": 19,
+      "direction": "left",
+      "min_dp": 18
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        9
+      ],
+      "trigger": {
+        "time": 66.0
+      },
+      "observed_kills": 5,
+      "gestures": [
+        17,
+        18,
+        19
+      ],
+      "observed_dp": 14
+    },
+    {
+      "n": 6,
+      "type": "deploy",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        5,
+        7
+      ],
+      "trigger": {
+        "time": 146.0
+      },
+      "observed_kills": 13,
+      "gestures": [
+        23,
+        24,
+        25
+      ],
+      "observed_dp": 94,
+      "direction": "down",
+      "min_dp": 24
+    },
+    {
+      "n": 7,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        4,
+        8
+      ],
+      "trigger": {
+        "time": 150.0
+      },
+      "observed_kills": 13,
+      "gestures": [
+        26,
+        27
+      ],
+      "observed_dp": 74,
+      "direction": "left",
+      "min_dp": 15
+    }
+  ],
+  "dated_plan": "狂热敬虔.20261227-0113.json"
+}

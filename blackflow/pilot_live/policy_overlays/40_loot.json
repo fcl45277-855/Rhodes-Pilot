@@ -1,0 +1,269 @@
+{
+ "_meta": {
+  "area": "loot_discard",
+  "why": "知识集成 2026-11-11（loot_discard 区）：战利品 / N选1 / 零件箱 / 丢弃。discard_exceptions 整表由本文件维护（基表那 5 条原样保留，只改了试作外骨骼的来源说明）；其余都是新增键或 append。读取代码：bfpilot/policy_loot.py；测试：tests/test_v07_k_loot_discard.py；记录：pilot_specs_pending/integration/loot_discard.md",
+  "sources": [
+   "knowledge/blackflow_playbook.md §4 L600、§7-32 L800、R2 #157 L940",
+   "某中二的鸽子 BV13ft264EbS 背包栏位分配与多次进黄店 核心结论 1-3",
+   "重生之冰 BV1RaYW65EbW 做减法运营复盘 核心结论 3、三层 17:58",
+   "重生之冰 BV1Z3b16YEjB 胡局种滚雪球运营 三层末",
+   "凉笙づ BV1KgJ862EUj 文明开化蓝图全追猎四结局 核心结论 9（13:49）",
+   "凉笙づ BV1VA8a6xE93 多边贸易均藏200 核心结论 #6",
+   "凉笙づ BV1D7Nf6YE6E 多边贸易300物品 核心结论 9",
+   "昀屿 BV1VpMB6nEp2 洁开地质队百藏 三层 52:45",
+   "awsdf9 BV1nHYc6XEFF P3 高阶200 技巧 3 / 商店队藏品运营全3P B2-3、B3、评论区要点 4",
+   "小黑指挥官 BV1zdKT6zE4g 果腹复得之轮电表倒转 核心结论 1-4",
+   "泥萌都是托 BV1JaKP6bE6e 核心结论 5；萧然Q BV1aGng6qEio 核心结论 6；阿泽40K BV1cd4A62EGv；有精二就能杀攻略组 BV1hAhV6qE6s"
+  ]
+ },
+ "merge": {
+  "discard_exceptions": [
+   {
+    "item": "紧急逃生座椅",
+    "keep_if": "target_ending=='IV' and need_backup_exit"
+   },
+   {
+    "item": "雾滚草",
+    "move_later_if": "valuation_of_item>=20"
+   },
+   {
+    "item": "白模鱼",
+    "keep_if": "target_ending=='IV'"
+   },
+   {
+    "item": "试作外骨骼|气垫底座",
+    "keep_if": "count('试作外骨骼')+count('气垫底座')<=1",
+    "why": "两次件合计保留1",
+    "note": "来源少：险路尽头、秘境行商（黄店）、诡意行商（绿店）零件格各约 2.9% → 两件合计至少保留 1 个（AU-37）。合计判断已由 policy_loot.discard_choice_explained 执行（count() 计数，不再逐件保留）",
+    "cite": "AU-37; playbook R2 #157（里雪池：诡意行商零件格也卖，各约 2.9%）"
+   },
+   {
+    "item": "涂装坎诺特",
+    "keep_if": "floor<=3",
+    "note": "C-21：白樱「大杯 / 区之间」、伯爵「一~三层留一个」→ 从 never_discard 移出（AU-63）。policy_loot.never_discard 仍把所有『涂装』前缀当永不丢 → needs code"
+   },
+   {
+    "item": "薄葬草",
+    "keep_if": "floor>=2 and floor<=5 and loss_gain_ahead and not (floor==3 and boss=='光荣远征')",
+    "why": "后面有失与得，薄葬草能稳定换 SR 自然物",
+    "note": "层数 2–5（复核 2026-11-11：原写 3–5，但北城「二层失与得有薄葬草才去」、维云斯「二层失与得 3–5 步，两个薄葬草换两个光彩松露」都是二层用）。loss_gain_ahead = ctx.vars/flags（loss_gain_ahead / plan_loss_gain）或本层地图记忆里未走的失与得。三层 boss 是光荣远征时它必给 32 锭光彩松露，可代替薄葬草上供（重生之冰）",
+    "cite": "凉笙づ BV1KgJ862EUj 核心结论9 / 物品表 薄葬草（13:49）; 维云斯 BV1CCJ963Eqv 核心结论 5; 北城 BV1Dd4V6xEwV 二层; 重生之冰 BV1Z3b16YEjB 三层末"
+   },
+   {
+    "item": "白模鱼",
+    "drop_earlier_if": "floor==3 and boss=='光荣远征' and target_ending!='IV'",
+    "why": "光荣远征必给 32 锭光彩松露可交失与得 →「留鱼就是卡自己」",
+    "cite": "重生之冰 BV1Z3b16YEjB 三层末"
+   },
+   {
+    "item": "加工品",
+    "uses_left": 1,
+    "move_later_if": "holds('果腹') and not holds('祭日之契')",
+    "why": "持果腹时加工品最后一次移动不耗行动力 → 只剩 1 次的加工品不先丢",
+    "note": "祭日之契（四结局）：使用加工品移动后使其损毁（DB rl_effects scrap_broken_on_use），不触发果腹 → 持契约时不挪（复核 2026-11-11 补进条件）；契约前把加工品用完（路线侧见 跨区需求）",
+    "cite": "小黑指挥官 BV1zdKT6zE4g 核心结论 1-4"
+   }
+  ],
+  "discard_low_durability": {
+   "enabled": true,
+   "before": "报废轮子",
+   "min_other_legs": 2,
+   "skip_if": "holds('果腹') and not holds('祭日之契')",
+   "rule": "常规腿（相邻 / 曼哈顿 / 十字 / 直线、可用 ≥2 次的件）只剩 1 次、同名只有这一件、另外还有 ≥2 条 ≥2 次的腿 → 在丢弃顺序里排到报废轮子之前；别囤一堆低耐久件卡背包。持果腹时不提前（最后一次免费）",
+   "cite": "某中二的鸽子 BV13ft264EbS 核心结论 3",
+   "live_note": "复核 2026-11-11：live 里零件箱页不显示剩余次数（state._absorb_box 写 PartEntry.uses_left=None；剩余次数只在地图「选择移动方式」面板上），所以这条规则现在只在 uses_left 已知时生效 → 跨区需求：state 记下移动面板的剩余次数"
+  },
+  "items": {
+   "box_composition": {
+    "ratio_by_slots": {
+     "10": {
+      "move_min": 4,
+      "natural_max": 4,
+      "concept_max": 3,
+      "free": 1,
+      "note": "腿 = 可用 ≥2 次的常规移动件（标准引擎 / 气垫底座 / 试作外骨骼 / 方向盘）；报废假肢、报废轮子、重弹簧、鸣笛这类单次件不算（鸽子「单次件不算在 4 格里的腿」、重生之冰「多次使用的移动件约 4」；复核 2026-11-11 修正，原代码把单次常规件也算成腿）。非商店队 10 格：加工品 4（常规腿，一次性大飞另算）: 自然物 4 : 概念体 1 + 1 机动（阿泽40K、逐晓 文明开化，playbook §7-32 R2 裁定）；鸽子 4:5:1 / 4:4:2 / 4:3:3；重生之冰 自然物 3–4 封顶、多次移动件约 4、概念体 1–3、怕断腿多留加工品。取交集：腿 ≥4、自然物 ≤4、概念体 ≤3",
+      "cite": "playbook §4 L600 / §7-32 L800; 某中二的鸽子 BV13ft264EbS 核心结论 1-2; 重生之冰 BV1RaYW65EbW 核心结论 3"
+     },
+     "12": {
+      "move_min": 4,
+      "natural_max": 5,
+      "concept_max": 3,
+      "note": "手册 12 格 4 加工品 / 5 自然物 / 3 概念体；扩容后多给自然物和概念体，加工品不增加",
+      "cite": "playbook §4 L600"
+     },
+     "used_by": "policy_loot.discard_choice_explained：要丢的是腿、腿数 ≤ move_min、而自然物 / 概念体超额 → 改丢超额类里第一个可丢的。注意：基表 discard_order 本来就把可丢的自然物 / 概念体排在多次腿前面，所以这条只在别的规则（discard_low_durability）把腿提前时才改结果"
+    },
+    "keep_fullmap_flights": {
+     "value": 2,
+     "data_only": true,
+     "note": "阿泽40K「尽量保留 2 次全图飞救急」（playbook L600）vs R-F-54 每层留 1 个 → 只记录，路线区决定"
+    },
+    "settlement_free_slots": {
+     "value": 2,
+     "data_only": true,
+     "note": "居民据点掉 2 个零件：进之前留 2 格 / 想好怎么放（读取代码在 policy_nodes，见 跨区需求）",
+     "cite": "Benren BV1MLtM6VE79 四层"
+    },
+    "pre_emergency_free_slot": {
+     "value": 1,
+     "data_only": true,
+     "note": "紧急作战必掉 1 个零件：箱满时先用一个快用完的加工品走进紧急 → 腾格子 + 触发攻速涂装（读取代码在 policy_nodes，见 跨区需求）",
+     "cite": "自在道爷 knowledge/blackflow_decisions.md L420 §3.9"
+    }
+   }
+  },
+  "loot_pick_overrides": [
+   {
+    "prefer": "重弹簧",
+    "over": "涂装阿戈尔",
+    "if": "multitrade and spring_reaches_unknown_secret and not secret_shop_seen",
+    "why": "多边贸易：弹簧能保证走到可能是黄店 / 小径的未知诡秘",
+    "note": "spring_reaches_unknown_secret = 本层地图记忆里重弹簧射程（曼哈顿 2）内有未走的未知的诡秘 [推断]；secret_shop_seen = 本层已见秘境行商",
+    "cite": "凉笙づ BV1VA8a6xE93 核心结论 #6"
+   }
+  ],
+  "special_nodes": {
+   "loss_gain": {
+    "filter_mode": {
+     "priority": [
+      "湖中仙女",
+      "无效验尸",
+      "失与得"
+     ],
+     "stop_if": "fairy_done",
+     "pool_bonus": {
+      "湖中仙女": 10,
+      "无效验尸": 5,
+      "失与得": 3
+     },
+     "targets": [
+      "果腹",
+      "复得之轮",
+      "锈蚀的铁锤",
+      "薄行囊",
+      "四叶草化石"
+     ],
+     "enable_flag": "relic_filter_mode（state.flags / ctx.vars；默认关）",
+     "example": "三层 boss 三选一：开筛藏时拿赤金的远征（仙女池）不拿璀璨悲泣（失与得池）",
+     "pools": {
+      "湖中仙女": [
+       "迷梦香精",
+       "老近卫军之锋",
+       "损坏的左轮弹巢",
+       "缠梦古堡模型",
+       "赤金的远征",
+       "湖中神盾",
+       "金酒之杯",
+       "涌动之餐",
+       "《大静谧》",
+       "锈蚀的铁锤",
+       "复得之轮",
+       "果腹",
+       "猎犬病特效药",
+       "垂降劫掠装置",
+       "仇名录"
+      ],
+      "无效验尸": [
+       "复仇者",
+       "文明的存续",
+       "银餐叉",
+       "损坏的左轮弹巢",
+       "缠梦古堡模型",
+       "荣耀套餐",
+       "城墙之子",
+       "至宝指环",
+       "《大静谧》",
+       "锈蚀的铁锤",
+       "古老壁画",
+       "万星园之辉",
+       "《光耀卡西米尔》",
+       "佣兵的饰物",
+       "三尺万象",
+       "薄行囊",
+       "红日冠冕",
+       "黑夜披肩",
+       "撕咬的渴望",
+       "异香角",
+       "种植者保单",
+       "赐福新生",
+       "染血辞典",
+       "天师锦囊",
+       "冰中火",
+       "猎犬病特效药",
+       "指中狼",
+       "幸运饼干"
+      ],
+      "失与得": [
+       "迷梦香精",
+       "复仇者",
+       "璀璨悲泣",
+       "古旧的蒸汽甲胄",
+       "老近卫军之锋",
+       "损坏的左轮弹巢",
+       "缠梦古堡模型",
+       "精神治疗录像带",
+       "重力蔑视机关",
+       "古人的馈赠",
+       "涌动之餐",
+       "迷迭香之拥",
+       "《大静谧》",
+       "未知仪器",
+       "皇家利口酒",
+       "《第二经济改革法》",
+       "紧急活性剂",
+       "阿猛",
+       "锈蚀的铁锤",
+       "四叶草化石",
+       "《归来》",
+       "岩角号",
+       "《雅集》",
+       "空床",
+       "红日冠冕",
+       "黑夜披肩",
+       "战术背心",
+       "热辣可可",
+       "猎犬病特效药",
+       "第一法则"
+      ]
+     },
+     "pools_note": "幻灯片截图转写。复核 2026-11-11：原表 11 个截断 / 错字名对不上游戏名（近卫军之锋、迷梦古堡模型、空降劫掠装置、左轮弹巢、荣耀卡西米尔、旧日的蒸汽甲胄、治疗录像带、经济改革法 等），已按 blackflow.db rc_items 改成游戏名；力魔机关 → 重力蔑视机关、迷迭香之瓶 → 迷迭香之拥 是 [推断]（DB 里唯一含「机关」/「迷迭」的藏品）；古人的馈赠 DB 里没有 [待查]。用在 policy_loot.relic_filter_bonus（非 must 藏品 +pool_bonus；比较时去掉引号和书名号）",
+     "pools_unresolved": [
+      "古人的馈赠"
+     ],
+     "cite": "awsdf9 BV1nHYc6XEFF P3 技巧 3（三张池表）; 商店队藏品运营全3P B2-3"
+    }
+   }
+  }
+ },
+ "append": {
+  "relic_tiers.conditional": [
+   {
+    "relic": "璀璨悲泣",
+    "tier": "good",
+    "if": "main_c in ['圣聆初雪','逻各斯','真言','塔露拉']",
+    "note": "三层 boss 奖励二选一：主 C 法伤 → 璀璨悲泣（敌方受到法伤 +40%）",
+    "cite": "昀屿 BV1VpMB6nEp2 三层 52:45; 阿泽40K 手册06§9.1（塔露拉）"
+   },
+   {
+    "relic": "迷梦香精",
+    "tier": "good",
+    "if": "main_c not in ['圣聆初雪','逻各斯','真言','塔露拉']",
+    "note": "三层 boss 奖励二选一：主 C 物理、技能自然回复（维什戴尔 S3 / 机械师 S2 / 酒神 S2 都是自动回复，blackflow.db op_skills）→ 迷梦香精（自然回复技力 +0.5/秒）",
+    "cite": "昀屿 BV1VpMB6nEp2 三层 52:45"
+   }
+  ],
+  "conflicts": [
+   "C-LD-01 零件箱配比：手册 12 格 4:5:3 vs 阿泽40K / 逐晓 10 格 4:4:1+1 vs 鸽子 4:5:1 / 4:4:2 / 4:3:3 vs 重生之冰 自然物 3–4 封顶 → 按格数分表（items.box_composition.ratio_by_slots，10 格取交集 腿≥4 / 自然物≤4 / 概念体≤3）；「留 2 次全图飞」（阿泽）vs R-F-54 每层留 1 → 只记录（loot_discard 2026-11-11）",
+   "C-LD-02 最后 1 点行动力：凉笙 BV1D7Nf6YE6E「先打紧急再进商店」vs POLICY L96「最后一点行动力不进商店」→ 不改（用户规则：最后 1 步走进出口）；凉笙箱满不丢多生苔藓 / 板藤 / 触须 vs discard_order 里有多生苔藓（板藤、触须已在 never_discard）→ 不改，待用户裁定",
+   "C-LD-03 狭路相逢左档：泥萌都是托 BV1JaKP6bE6e 高赞评论「左档 = 加工品，缺腿时可考虑」vs R-L-10「左档永远不选」→ 保持不选左档（同视频说最左档有贴符卡死 bug + 价值低）",
+   "C-LD-04 涂装坎诺特：萧然Q BV1aGng6qEio「纯纯垃圾别买」给 C-21「不留」一方 +1 票（白樱 / 萧然Q vs 伯爵「一~三层留一个」）→ 默认仍保留 1 个",
+   "C-LD-05 坎诺特特快：阿泽40K BV1cd4A62EGv「垃圾，满了就丢」vs never_discard + R-F-54「留到六层」→ 不改 never_discard（H-11 只增不减）",
+   "C-LD-06 一次性喷气背包：awsdf9 评论「背包里的东西及时用掉，别从二层捏到五层」vs LRG #29⑧ 用户复盘「留作五层 boss 0 行动力入场件」→ 用户复盘优先，不改",
+   "C-LD-07 涂装阿戈尔：awsdf9 评论「四层失与得后就卖（五层一般只有 1 个失与得）」vs 北城「五层一定两个失与得 → 带两条」→ 不改；以后按五层实际看到的失与得数量决定",
+   "C-LD-08 裤带眼球：重生之冰 BV1RaYW65EbW 17:58「裤带眼球直接扔」（AI 字幕，推断 = 洛伦茨之眼，单源）vs part_value.lorenz_eye（AU-64；白樱、里雪：在起点 / 羽瞰点用来看全图、Ⅳ线看余径）→ 不加进 discard_order 前列；policy_loot 现在把洛伦茨之眼当概念体（箱满时和要丢的件比价）"
+  ],
+  "open_questions": [
+   "Q-LD-01 狭路相逢右档：有精二就能杀攻略组 BV1hAhV6qE6s「右档只在显示『两个隐藏』（= 三个藏品）时打」[待查「两个隐藏」指什么，单源] → 要不要加进 R-L-10 右档条件（狭路页需要解析隐藏数）"
+  ]
+ }
+}

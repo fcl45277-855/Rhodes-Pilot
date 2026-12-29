@@ -1,0 +1,147 @@
+{
+  "stage": "遗忘时间",
+  "variant": "normal",
+  "result_outcome": "win",
+  "timing": "费用钟（开局费用 10，回费 1/s，记录器 dp_clock ok），来自录像 out/confirmed_20261204/20261204-095208_遗忘时间 plan.json；撤退时间按 touches.jsonl 换算",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 2
+  },
+  "speed": "2X",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        5,
+        1
+      ],
+      "maa": [
+        1,
+        1
+      ],
+      "direction": "right",
+      "trigger": {
+        "time": 11.8
+      },
+      "when": "费用 20 够就放（录像 cost_paid 20，费用钟 0:11.8）；朝右 = 拖动 dx=+352 dy=+33，ark+触摸记录 sure"
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        2,
+        7
+      ],
+      "maa": [
+        7,
+        4
+      ],
+      "direction": "left",
+      "trigger": {
+        "time": 33.5
+      },
+      "when": "录像 0:33.5（击杀 1）召唤物卡拖到右下 2,7 朝左（dx=-284 dy=+25，触摸记录）；旧脚本「召唤物不写进脚本」漏了这一步"
+    },
+    {
+      "n": 3,
+      "type": "retreat",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        2,
+        7
+      ],
+      "trigger": {
+        "time": 36.5
+      },
+      "when": "用户手动撤退：触摸 (951,424) 选中结构性原理 → 0.7 秒后 (618,222) 点面板撤退键（帧 0012 面板有撤退键，帧 0013 召唤物卡进入 39.8 秒冷却）；落点后约 2.4 秒墙钟（2 倍速 ≈ 4.8 游戏秒），记录器 summon_gone 费用钟 0:37.6，撤退在其前约 1.4 游戏秒 → 取 0:36.5。撤退意图用户没说"
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        3,
+        2
+      ],
+      "maa": [
+        2,
+        3
+      ],
+      "direction": "right",
+      "trigger": {
+        "time": 45.0
+      },
+      "when": "录像 0:45.0（击杀 2，cost_paid 18）；朝右 dx=+272 dy=+10，ark+触摸记录 sure"
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        1,
+        2
+      ],
+      "maa": [
+        2,
+        5
+      ],
+      "direction": "up",
+      "trigger": {
+        "time": 68.3
+      },
+      "when": "录像 1:08.3（击杀 5，cost_paid 12）；朝上 dx=+19 dy=-176，ark+触摸记录 sure"
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        3,
+        2
+      ],
+      "trigger": {
+        "time": 74.7
+      },
+      "when": "录像 1:14.7（击杀 6）手动开 S2：触摸 (455,317) 选中 → (831,416) 技能键；就绪后约 1 秒就开（skillat：到点没好就等好了立刻开）"
+    },
+    {
+      "n": 7,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        5,
+        1
+      ],
+      "trigger": {
+        "time": 99.1
+      },
+      "when": "录像 1:39.1（击杀 12）手动开 S2：触摸 (387,175) 选中 → (840,377) 技能键；S2 从约 0:37 起就一直是就绪，用户有意留到这时才开 → 按费用时间，不是好了就开"
+    },
+    {
+      "n": 8,
+      "type": "summon",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        5,
+        3
+      ],
+      "maa": [
+        3,
+        1
+      ],
+      "direction": "right",
+      "trigger": {
+        "time": 127.4
+      },
+      "when": "录像 2:07.4（击杀 18）召唤物卡拖到顶行 5,3 朝右（dx=+181 dy=+6，触摸记录），挡最后的随机组敌人；之后被打掉（没有触摸），旧脚本漏了这一步"
+    }
+  ],
+  "dated_plan": "battle_plans/遗忘时间.20261204-0952.json"
+}

@@ -1,0 +1,153 @@
+{
+  "stage": "在劫难逃",
+  "stage_id": "ro6_c_1_c",
+  "floor": 1,
+  "variant": "normal",
+  "initial_dp": 30,
+  "elite": {
+    "维什戴尔": 1,
+    "机械师": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "在劫难逃.20261227-0846.json",
+  "result_outcome": "win",
+  "skills": {
+    "维什戴尔": 2,
+    "机械师": 2
+  },
+  "minimum_elite": {
+    "维什戴尔": 1,
+    "机械师": 1
+  },
+  "levels": {
+    "维什戴尔": 80,
+    "机械师": 80
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "维什戴尔": "饱和复仇"
+  },
+  "speed": "2X",
+  "timing": "开局30费，维什戴尔27费部署后首读4，第一次开技前后13至17费。机械师等23费上场后余1费。两次后续开技画面余27和53费。排除误报部署，按当前费用+累计实际支出-30估算，禁用未校准的自动费用补正。",
+  "note": "招募列表外补入的维什戴尔按战场面板确认。卡达、酒神和褐果均未使用。两次疑似重装部署为误检，相关时段没有部署触控，余位4，结构性原理始终为一张，费用连续增加。触摸2为倍速，5为预选，8点空地。无撤回或停技。",
+  "collectibles": [
+    "凯旋号角",
+    "沙盘β",
+    "玻璃小鸟"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 1
+      },
+      "gestures": [
+        1
+      ],
+      "frames": [
+        1,
+        2,
+        3
+      ],
+      "direction": "down",
+      "min_dp": 27
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 14
+      },
+      "gestures": [
+        3,
+        4
+      ],
+      "frames": [
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        2,
+        1
+      ],
+      "trigger": {
+        "time": 21
+      },
+      "gestures": [
+        5,
+        6,
+        7
+      ],
+      "frames": [
+        10,
+        11,
+        12
+      ],
+      "direction": "right",
+      "min_dp": 23
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        2,
+        1
+      ],
+      "trigger": {
+        "time": 47
+      },
+      "gestures": [
+        9,
+        10
+      ],
+      "frames": [
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 73
+      },
+      "gestures": [
+        11,
+        12
+      ],
+      "frames": [
+        44,
+        45,
+        46
+      ]
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "_meta": {
+    "area": "user_rule",
+    "added": "2026-11-12 08:50",
+    "source": "本地策略规则"
+  },
+  "merge": {
+    "start": {
+      "opening_trio": {
+        "冬时开": [
+          {
+            "ticket": "先锋",
+            "pick": [
+              "冬时"
+            ],
+            "hope": 0,
+            "note": "用户 2026-11-12：以后先锋冬时开"
+          },
+          {
+            "ticket": "辅助",
+            "pick": [
+              "深海色"
+            ],
+            "hope": 0,
+            "note": "用户 09:15：杰哥 + 冬时 + 深蓝色(深海色) 开局"
+          },
+          {
+            "ticket": "特种",
+            "pick": [
+              "予愿安洁莉娜",
+              "望"
+            ],
+            "hope": 6,
+            "note": "N≥10 / 双沙盘 → 洁；否则 望"
+          },
+          {
+            "ticket": "*",
+            "pick": [
+              "临时"
+            ],
+            "note": "其余券：临时 > 0 希望四星 > 0 希望三星"
+          }
+        ]
+      },
+      "opening_user_override": {
+        "opening": "冬时开",
+        "first_pick": {
+          "ticket": "先锋",
+          "pick": "冬时"
+        },
+        "combo_prefer_ticket": "先锋",
+        "cite": "用户 2026-11-12 08:50",
+        "combo_prefer": [
+          "灵活部署",
+          "先手必胜"
+        ],
+        "combo_note": "灵活部署（先锋+辅助+特种）= 冬时+深海色+洁；页面没给灵活部署 → 先手必胜（冬时+洁），之后第一张辅助券优先招深海色（计划内的人，先于临时）",
+        "squads": [
+          "多边贸易"
+        ],
+        "squads_note": "用户 11-12 在多边贸易局说的；其它分队按结局开局计划（堡垒战术 机械师/凯尔希/卡达 等，用户 11-11）"
+      },
+      "opening_followups": {
+        "深海色": {
+          "ticket": "辅助",
+          "priority": "above_temp",
+          "until": "招到为止",
+          "cite": "用户 2026-11-12 09:15"
+        }
+      }
+    },
+    "skill_prefs": {
+      "user_advice": {
+        "冬时": {
+          "skill": 2,
+          "mastery_target": "S2 专三",
+          "why": "循理归因：攻速+25、每次攻击回 1 费并使目标停顿 1 秒（控制）；S1 数据分析只在持 钝爪-先机 时",
+          "cites": [
+            "我好长一管血条呢 BV1zUtq6GEn3",
+            "有精二就能杀 BV1YFKi66E7L",
+            "爱画画的暮雨 BV1MmK36aEFw",
+            "R8-2 作业 #103033"
+          ]
+        },
+        "予愿安洁莉娜": {
+          "skill": 2,
+          "name": "重力自定义",
+          "why": "用户 2026-11-12 09:17「你技能带错了，我带的是二技能结哥」；攻略洁开也是精一 S2",
+          "cites": [
+            "用户 2026-11-12 09:17",
+            "手册 洁开 洁精一 S2"
+          ]
+        }
+      },
+      "relic_skill_exceptions": {
+        "冬时": {
+          "relic": "钝爪-先机",
+          "skill": 1,
+          "cite": "overlay92 冬时 S1 只在持钝爪-先机 (user_advice.冬时.why; v10 P41)"
+        }
+      },
+      "user_stage_skills": {
+        "陌生旅伴": {
+          "冬时": 1,
+          "cite": "用户 2026-11-12 09:40「这关董事(冬时)带一技能」"
+        },
+        "灌水贤者": {
+          "冬时": 1,
+          "cite": "用户 2026-11-12 22:20「冬时在这关是一技能」(run 21 F1)"
+        },
+        "毛绒游戏": {
+          "机械师": 3,
+          "cite": "用户 2026-11-12 22:50「机械师我带的是三技能」(run 21 F1 追猎)"
+        },
+        "铁腕迷思": {
+          "机械师": 3,
+          "cite": "用户 2026-11-13 run 22 三层 boss 实战机械师 S3（识图 #29 核对）"
+        }
+      }
+    },
+    "recruit": {
+      "user_class_first": {
+        "重装": [
+          "机械师"
+        ],
+        "cite": "用户 2026-11-12 23:00「如果有重装券优先招鹿」(鹿=机械师)"
+      }
+    },
+    "special_nodes": {
+      "forward_step": {
+        "decision": [
+          {
+            "if": "target_ending=='III' and not has_beacon and floor>=4",
+            "option": "尝试探索树的源头",
+            "send": "低星或临时外援",
+            "id": "END-III-BEACON-DEADLINE",
+            "cite": "2026-11-27 结局核查: 手册06§1 表「四层结束前在先行一步选『尝试探索树的源头』… 带回怦然信标」+ endings.III.in_run「最晚四层」; 原表里机械师 / 其他六星 / 主C 的「树的内部」排在信标行前面, 结局Ⅲ在三、四层都拿不到信标。三层仍按用户 2026-11-13 顺序（机械师优先）"
+          },
+          {
+            "if": "mech_in_team and not mech_e2",
+            "option": "尝试探索树的内部",
+            "send": "机械师",
+            "box_free_needed": 3,
+            "cite": "USER-FS-MECH ①机械师 用户 2026-11-13「先行一步一定是机械师优先，其次是看在有主c的情况下放其他六星，如果只有主c六星，放了就没有六星的话，要提前看放了之后能不能尽量避免走战斗节点，能的话可以放六星，这些都不满足的话才看五星四星」"
+          },
+          {
+            "if": "has_other_e1_6star",
+            "option": "尝试探索树的内部",
+            "send": "其他精一六星",
+            "box_free_needed": 3,
+            "cite": "USER-FS-6A ②有主C时派其他精一六星 用户 2026-11-13「先行一步一定是机械师优先，其次是看在有主c的情况下放其他六星，如果只有主c六星，放了就没有六星的话，要提前看放了之后能不能尽量避免走战斗节点，能的话可以放六星，这些都不满足的话才看五星四星」"
+          },
+          {
+            "if": "main_c_e1 and (not only_6star_is_main_c or rest_floor_no_battle)",
+            "option": "尝试探索树的内部",
+            "send": "main_c",
+            "box_free_needed": 3,
+            "cite": "USER-FS-6B ③派主C：派走后队里还有别的六星就可以；主C是唯一六星时，本层剩下的规划没有战斗节点才派"
+          },
+          {
+            "if": "target_ending=='III' and not has_beacon and (floor>=3 or (floor==2 and main_c_e2 and mech_e2))",
+            "option": "尝试探索树的源头",
+            "send": "低星或临时外援"
+          },
+          {
+            "if": "has_e1_useful_5star",
+            "option": "尝试探索树的内部",
+            "send": "精一有用五星",
+            "box_free_needed": 3,
+            "cite": "USER-FS-45 ④五星"
+          },
+          {
+            "if": "has_e1_4star",
+            "option": "尝试探索树的内部",
+            "send": "精一四星",
+            "box_free_needed": 3,
+            "cite": "USER-FS-45 ④四星"
+          },
+          {
+            "else": "休息",
+            "gives": "+2希望"
+          }
+        ],
+        "history": [
+          "2026-11-13 用户重排：机械师 > 其他六星(有主C) > 主C(唯一六星且本层后面不打仗) > 五星/四星；替换 USER-FS-00 派冬时 / USER-FS-01/02 主C先送"
+        ]
+      }
+    }
+  }
+}

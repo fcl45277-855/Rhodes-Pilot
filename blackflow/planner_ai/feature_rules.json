@@ -1,0 +1,3030 @@
+{
+ "_doc": "Stage-feature rules for the 黑流树海 battle planner. tiles = [row, col], row 0 = bottom (MAA [x,y] converted with row = H-1-y, col = x, H = st_levels.height). basis: data = blackflow.db level data (where it CAN appear, with odds); doc = a documented play adjustment. See feature_rules.md for the detection notes and open questions.",
+ "kinds": {
+  "刺箱子": {
+   "ids": [
+    "trap_322_shrbox"
+   ],
+   "related_enemy_ids": [
+    "enemy_10126_rkbomb",
+    "enemy_10126_rkbomb_2",
+    "enemy_1152_dsurch",
+    "enemy_1152_dsurch_2"
+   ],
+   "aliases": [
+    "刺箱",
+    "刺箱子",
+    "反伤宝箱",
+    "反伤箱",
+    "畸变恶笼草",
+    "刺人植物",
+    "恶笼草(手册泛称)",
+    "反伤目标",
+    "反伤虫",
+    "反伤源石虫",
+    "异质源石虫",
+    "异质源石虫·α",
+    "奇趣蛋"
+   ],
+   "what": "宝箱位随机出的畸变恶笼草（技能「刺人植物」：反弹部分受到的伤害，隐藏天赋 atk_scale 0.4；击破 +5 锭）。反伤虫（异质源石虫：受到攻击时对攻击者造成法术伤害，被打数次后失效）和奇趣蛋（爬行者：每掉一定比例生命对周围造成法术+神经损伤）是敌人不是箱子，但手册对它们用同一套反伤规则。",
+   "rules": [
+    {
+     "text": "开 S2 的机械师不贴刺箱 / 恶笼草 / 反伤虫阻挡：护盾爆炸反伤循环会卡死或闪退（硬规则，别故意测）",
+     "ops": [
+      "机械师"
+     ],
+     "source": "knowledge/integrated/03_抓位与养成.md §8.1 用户规定; pilot/policy_overlays/60_battle.json merge.skill_prefs.exec_tips.机械师[0]; knowledge/integrated/04_关卡_一至三层.md §0.2; knowledge/integrated/05_关卡_四至六层.md §0.2"
+    },
+    {
+     "text": "结构性原理别丢在刺箱旁；它只打脚下一格，够不到旁边的刺箱，不能拿它拆箱",
+     "ops": [
+      "机械师"
+     ],
+     "source": "pilot/policy_overlays/60_battle.json formation_templates.mechanics_glossary.机械师 / 结构性原理; knowledge/integrated/06_结局与机制.md §8 召唤物行"
+    },
+    {
+     "text": "维什戴尔天赋「余震」吃刺箱反伤：先派别人拆刺箱，拆完再下维什戴尔",
+     "ops": [
+      "维什戴尔"
+     ],
+     "source": "knowledge/integrated/03_抓位与养成.md §8.1; pilot/policy_overlays/60_battle.json merge.skill_prefs.exec_tips.维什戴尔[0]; formation_templates.general_reminders[2]"
+    },
+    {
+     "text": "塔露拉 S3 火雨最容易误打刺箱、吃反伤：先拆刺箱，或调朝向让火雨避开",
+     "ops": [
+      "塔露拉"
+     ],
+     "source": "knowledge/integrated/03_抓位与养成.md §3.4; pilot/policy_overlays/60_battle.json formation_templates.system_tips.fire_rain; skill_prefs.exec_tips.塔露拉[0]"
+    },
+    {
+     "text": "用高台远程单体拆刺箱（例：灌水贤者卡达 [8,1]← 打 [7,1]，旁边 [8,2] 放奶）",
+     "ops": [
+      "卡达"
+     ],
+     "source": "knowledge/integrated/06_结局与机制.md §8 刺箱行; knowledge/integrated/03_抓位与养成.md §2.8 低星 / §10 刺箱图; knowledge/integrated/04_关卡_一至三层.md §1.4"
+    },
+    {
+     "text": "望的棋子不吃刺箱反伤：反伤目标交给棋子打",
+     "ops": [
+      "望"
+     ],
+     "source": "pilot/policy_overlays/60_battle.json merge.skill_prefs.exec_tips.望[0]; formation_templates.mechanic_tips"
+    },
+    {
+     "text": "望自动下的跟棋会吃反伤：用古米等阻挡单位占住跟棋落点，让手动下的棋子去炸刺箱（单源）",
+     "ops": [
+      "望",
+      "古米"
+     ],
+     "source": "pilot/policy_overlays/60_battle.json formation_templates.op_mechanic_tips「刺箱|反伤宝箱|反伤」(小歪络合物 BV1fMKc67EK6)"
+    },
+    {
+     "text": "反伤虫：干员别普攻它，交给望的棋子；棋子一颗颗慢放，等奶把望奶满再放下一颗",
+     "ops": [
+      "望"
+     ],
+     "source": "pilot/policy_overlays/65_stage_tactics_partials.json formation_templates.op_mechanic_tips「反伤虫|反伤源石虫」(小鬼卡比 P51)"
+    },
+    {
+     "text": "奇趣蛋在冰冻 / 眩晕 / 浮空 / 沉默时不反伤：控制期间打它，或拉开距离打",
+     "ops": [],
+     "source": "knowledge/integrated/05_关卡_四至六层.md §0.2 刺箱/奇趣蛋/反伤虫行; pilot/policy_overlays/60_battle.json formation_templates.mechanic_tips; stage_tips.刺生灾害"
+    },
+    {
+     "text": "奇趣蛋反伤按「累计最深掉血」触发，回血后不重复触发：不用管保育员给蛋回血",
+     "ops": [],
+     "source": "knowledge/integrated/05_关卡_四至六层.md 刺生灾害 视频补学更正; pilot/policy_overlays/60_battle.json formation_templates.note_fixes.刺生灾害[0]"
+    },
+    {
+     "text": "谁都别贴着奇趣蛋站；克莱门莎 / 酒神可以把蛋带走（没有生存藏品时克莱门莎推完就撤）",
+     "ops": [
+      "克莱门莎",
+      "酒神"
+     ],
+     "source": "knowledge/integrated/05_关卡_四至六层.md 刺生灾害 部署（血条呢）; pilot/policy_overlays/60_battle.json formation_templates.stage_tips.刺生灾害"
+    },
+    {
+     "text": "刺箱多的图带赤刃明霄陈 S2 / 麒麟R夜刀 S3 / 焰狐龙梓兰 S3 清箱（活木来源）",
+     "ops": [
+      "赤刃明霄陈",
+      "麒麟R夜刀",
+      "焰狐龙梓兰"
+     ],
+     "source": "knowledge/integrated/05_关卡_四至六层.md §8.4 活木 打法（血条呢）"
+    },
+    {
+     "text": "团结阵线塔露拉体系：特种位用麒麟R夜刀清刺箱",
+     "ops": [
+      "麒麟R夜刀",
+      "塔露拉"
+     ],
+     "source": "knowledge/integrated/02_分队与开局.md §2.4 团结阵线（幻天冥）"
+    },
+    {
+     "text": "反伤虫可以交给召唤物去打（远北猎场）",
+     "ops": [],
+     "source": "knowledge/integrated/04_关卡_一至三层.md §0.4 打不打总表 远北猎场"
+    },
+    {
+     "text": "画面上的刺箱 / 草丛 / 伪装花看不清时先放大截图再决定",
+     "ops": [],
+     "source": "knowledge/integrated/06_结局与机制.md §11.3 我方实战教训"
+    }
+   ]
+  },
+  "箱子": {
+   "ids": [
+    "trap_321_shnbox",
+    "trap_320_shtlbx",
+    "trap_327_shchst",
+    "trap_001_crate"
+   ],
+   "aliases": [
+    "箱子",
+    "宝箱",
+    "木箱",
+    "恶笼草",
+    "丰饶树冢",
+    "50 费箱子",
+    "保险箱",
+    "坎诺特保险柜",
+    "灰色方块",
+    "关卡箱子"
+   ],
+   "what": "恶笼草（诱人珍宝：击破 +2 锭，不反伤）；丰饶树冢（「款到出货」：消耗 50 部署费开启，战后得 1 个零件）；活木 / 死箱 的坎诺特保险柜；咩的朋友 / 灰坑 部署栏里关卡给的可部署障碍（trap_001_crate）。",
+   "rules": [
+    {
+     "text": "画面分不清是恶笼草、畸变恶笼草还是箱型恶笼草时，按刺箱处理（手册硬规则把恶笼草也列为反伤目标）",
+     "ops": [
+      "机械师",
+      "维什戴尔"
+     ],
+     "source": "knowledge/integrated/06_结局与机制.md 本章速查 8（战斗硬规则）; knowledge/integrated/03_抓位与养成.md §8.1 机械师行"
+    },
+    {
+     "text": "开坎诺特保险柜的干员本场被禁用：用 1–3 费炮灰去开",
+     "ops": [],
+     "source": "knowledge/integrated/05_关卡_四至六层.md §8.4 活木 机制 / 打法"
+    },
+    {
+     "text": "关卡给的可部署箱子 / 方块用来封蓝门、拉长敌人路线（咩的朋友、灰坑）",
+     "ops": [],
+     "source": "knowledge/integrated/04_关卡_一至三层.md 咩的朋友（c-2）; knowledge/integrated/05_关卡_四至六层.md §8.5 灰坑"
+    }
+   ]
+  },
+  "宝箱怪": {
+   "ids": [
+    "trap_323_shsbox",
+    "enemy_2152_shezlc"
+   ],
+   "aliases": [
+    "宝箱怪",
+    "箱型恶笼草",
+    "极诱人珍宝",
+    "恶笼草(敌人)",
+    "会跑的箱子"
+   ],
+   "what": "宝箱位随机出的箱型恶笼草（技能「极诱人珍宝」：击破 +10 锭；技能黑板带 branch_id，关卡分支 shsbox_N 会刷出敌人「恶笼草」enemy_2152_shezlc，沿额外路线从这个箱格走到蓝门，进门偷源石锭）。敌人 ELITE、近战步行、移速 0.7、10000 血（四层起部分图 25000）/ 500 防 / 30 法抗，不扣关卡生命，不免疫晕眩 / 冻结 / 沉睡。",
+   "rules": [
+    {
+     "text": "箱型恶笼草放出的恶笼草会从箱格走向蓝门、进门偷源石锭（不扣生命）：在它进门前打死",
+     "ops": [],
+     "source": "blackflow.db en_enemies.enemy_2152_shezlc ability_text; st_levels.branches_json shsbox_N; st_routes extra"
+    },
+    {
+     "text": "它不免疫晕眩 / 冻结 / 沉睡（500 防 30 法抗、移速 0.7）：可以先控住再集火",
+     "ops": [],
+     "source": "blackflow.db en_enemies.enemy_2152_shezlc（stun/frozen/sleep_immune = 0）"
+    },
+    {
+     "text": "宝箱位的东西可能起身（宝箱怪）也可能反伤（刺箱）：没认清种类前两样都防",
+     "ops": [],
+     "source": "knowledge/sources/BV1GQK66HEaA_猫柳KEE_N15低藏速通一结局.md 核心结论 4 / 一层"
+    }
+   ]
+  }
+ },
+ "stages": {
+  "猎犬病原": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 畸变恶笼草 3.37%；[3,5] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 箱型恶笼草 1.44%；[3,5] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 恶笼草 10.10%；[5,1] 丰饶树冢 3.37%；[5,2] 丰饶树冢 3.37%；[3,5] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      1
+     ]
+    ],
+    "note": "刺箱在左上：冬时再部署好了就下冬时去打（洁 + 深海色 + 冬时初始队）",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.squad_rows.猎犬病原[3]（血条呢 BV1xpG36gEex）；「左上」对上数据宝箱位 [5,1]",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "刺箱在中间：最后一只狗时撤洁，把位置让给冬时",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.squad_rows.猎犬病原[3]；「中间」对上数据宝箱位 [3,5]",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "维什戴尔打反伤单位可能把自己打死",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.stage_tips.猎犬病原（自在道爷 P06）",
+    "basis": "doc"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "紧急版中间刷宝箱时初始队会漏：多带一个输出（克莱门莎 / 梅）",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §1.1 规则（血条呢）",
+    "basis": "doc"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [],
+    "note": "有箱子时鹿开改站位：褐果 [2,1] / 布丁 [2,3] / 机械师 [3,4]（MAA [1,4]/[3,4]/[4,3]；没说是哪个宝箱位）",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.note_fixes.猎犬病原[0] / luekai_floor1.猎犬病原（金乌 P8/P9）",
+    "basis": "doc"
+   }
+  ],
+  "遗忘时间": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      4
+     ],
+     [
+      3,
+      7
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,4] 畸变恶笼草 3.37%；[3,7] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      4
+     ],
+     [
+      3,
+      7
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,4] 箱型恶笼草 1.44%；[3,7] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      4
+     ],
+     [
+      3,
+      7
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,4] 恶笼草 10.10%；[5,4] 丰饶树冢 3.37%；[3,7] 恶笼草 10.10%；[3,7] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      3,
+      7
+     ]
+    ],
+    "note": "红门下有刺箱子 = 另一个版本：普通自动打法不用；没有 features 含刺箱子的用户打法 → 开局暂停交给用户，存新打法",
+    "source": "pilot/policy_overlays/93_user_auto_replay.json _meta.rules_20261113[0]; merge.user_rules.stage_features.遗忘时间[0]（用户 run 23）",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "哪边刷刺箱就在哪边下奶",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.stage_tips.遗忘时间（血条呢 BV1nknG6REsy）",
+    "basis": "doc"
+   }
+  ],
+  "急不可耐": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,3] 畸变恶笼草 3.37%；[1,4] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,3] 箱型恶笼草 1.44%；[1,4] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,3] 恶笼草 10.10%；[5,3] 丰饶树冢 3.37%；[1,4] 恶笼草 10.10%；[1,4] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "刺箱可能刷在 MAA [4,5]：S2 机械师别贴着它阻挡，维什戴尔等刺箱拆掉再下",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §1.3 威胁; fighter/fighter_core/rules/stage_mechanics.json 急不可耐.avoid_tiles",
+    "basis": "doc"
+   }
+  ],
+  "灌水贤者": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      7
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,7] 畸变恶笼草 3.37%；[1,3] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      7
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,7] 箱型恶笼草 1.44%；[1,3] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,7] 丰饶树冢 3.37%；[4,7] 恶笼草 10.10%；[3,7] 丰饶树冢 3.37%；[1,3] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "note": "刺箱随机刷 MAA [7,1]/[7,2]/[3,4]：S2 机械师别贴；结构性原理够不到（数据：[7,2] 那格只会出丰饶树冢）",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §1.4 威胁; fighter/fighter_core/rules/stage_mechanics.json 灌水贤者.avoid_tiles[2]",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      7
+     ]
+    ],
+    "note": "卡达 [4,8]（MAA [8,1]）← 最后放，射程覆盖 [7,1] 的刺箱，打掉有锭",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §1.4 部署表（我方第 4 局实战）; fighter/fighter_core/rules/stage_mechanics.json 灌水贤者.must_cover[1]",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      1,
+      3
+     ]
+    ],
+    "note": "新约能天使打法：刺箱在 MAA [3,4] 时技能一直开到拆完",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §1.4 部署表（好开心）",
+    "basis": "doc"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [],
+    "note": "鹿开「收箱子版」：约 100 s 布丁再部署到 [4,8]（MAA [8,1]）",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §1.4 部署表（金乌 P3/P4）",
+    "basis": "doc"
+   }
+  ],
+  "虫虫游戏厅": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,2] 畸变恶笼草 3.37%；[3,2] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,2] 箱型恶笼草 1.44%；[3,2] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      2
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,2] 丰饶树冢 3.37%；[4,2] 恶笼草 10.10%；[3,2] 丰饶树冢 3.37%；[3,2] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "无主地": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[2,1] 畸变恶笼草 3.37%；[1,8] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[2,1] 箱型恶笼草 1.44%；[1,8] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      6
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,6] 丰饶树冢 3.37%；[3,6] 丰饶树冢 3.37%；[2,1] 恶笼草 10.10%；[1,8] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "本性难移": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      6
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,6] 畸变恶笼草 3.37%；[1,2] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      6
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,6] 箱型恶笼草 1.44%；[1,2] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      6
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,6] 丰饶树冢 3.37%；[4,6] 恶笼草 10.10%；[1,2] 丰饶树冢 3.37%；[1,2] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "箱子可能被换成刺箱：先派别人拆，再下维什戴尔（道爷成型 33 s 刺箱已拆才下她）；S2 机械师别贴（文档没给格子）",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §2.3 威胁 / 部署; pilot/policy_overlays/60_battle.json formation_templates.stage_tips.本性难移",
+    "basis": "doc"
+   }
+  ],
+  "远北猎场": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      8
+     ],
+     [
+      3,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,8] 畸变恶笼草 3.37%；[3,8] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      8
+     ],
+     [
+      3,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,8] 箱型恶笼草 1.44%；[3,8] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      8
+     ],
+     [
+      3,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,8] 恶笼草 10.10%；[4,8] 丰饶树冢 3.37%；[3,8] 丰饶树冢 3.37%；[3,8] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "反伤虫（异质源石虫）交给召唤物",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §0.4 打不打总表",
+    "basis": "doc"
+   }
+  ],
+  "枝头陷阱": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      5
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,5] 畸变恶笼草 3.37%；[1,2] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      5
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,5] 箱型恶笼草 1.44%；[1,2] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      1,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,5] 恶笼草 10.10%；[4,7] 丰饶树冢 3.37%；[1,2] 丰饶树冢 3.37%；[1,2] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "开局刺箱在第一颗棋子位：先拆箱 / 换棋子位、尽量少漏，不重开（用户规则永不放弃本局，C-BB-26）；第一颗棋子位是哪格没写",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.stage_tips.枝头陷阱; append.conflicts[25] C-BB-26; knowledge/integrated/04_关卡_一至三层.md §2.5 判定",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "刺箱在场：机械师 S2 别贴着它，维什戴尔等刺箱拆掉再下",
+    "source": "pilot/policy_overlays/96_user_stage_briefs.json merge.user_stage_briefs.枝头陷阱.plan[5]",
+    "basis": "doc"
+   }
+  ],
+  "木本玉米": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,3] 畸变恶笼草 3.37%；[1,4] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,3] 箱型恶笼草 1.44%；[1,4] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      3
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,3] 丰饶树冢 3.37%；[4,3] 恶笼草 10.10%；[1,4] 丰饶树冢 3.37%；[1,4] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "开局右侧高台刷刺箱或刺卡在关键格 → 手册说绕或重开；重开不实现（C-BB-26 永不放弃本局）；格子没写",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §2.6 判定; fighter/fighter_core/rules/stage_mechanics.json 木本玉米.skip_if[0]; pilot/policy_overlays/60_battle.json append.conflicts[25]",
+    "basis": "doc"
+   }
+  ],
+  "预算否决": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      9
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,9] 畸变恶笼草 3.37%；[2,1] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      9
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,9] 箱型恶笼草 1.44%；[2,1] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      9
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      7
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,9] 丰饶树冢 3.37%；[4,9] 恶笼草 10.10%；[2,1] 恶笼草 10.10%；[1,7] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "生存习性": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      3,
+      9
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,9] 畸变恶笼草 3.37%；[2,3] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      3,
+      9
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,9] 箱型恶笼草 1.44%；[2,3] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      3,
+      9
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,9] 丰饶树冢 3.37%；[3,9] 恶笼草 10.10%；[2,3] 丰饶树冢 3.37%；[2,3] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [],
+    "note": "三层紧急的箱型恶笼草 Lv3 约 43200 血、击杀只 +10 锭：望单核 / 低配局别追",
+    "source": "pilot/policy_overlays/65_stage_tactics_partials.json formation_templates.stage_tips「生存习性|生存习性·补学」",
+    "basis": "doc"
+   }
+  ],
+  "辟路行进": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,4] 畸变恶笼草 3.37%；[3,6] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,4] 箱型恶笼草 1.44%；[3,6] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,4] 丰饶树冢 3.37%；[3,4] 恶笼草 10.10%；[3,6] 丰饶树冢 3.37%；[3,6] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "刺箱一定落在维什戴尔覆盖范围：先派别人拆箱，再下她（文档没给格子）",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §3.3 威胁; fighter/fighter_core/rules/stage_mechanics.json 辟路行进.reveal_first[0]",
+    "basis": "doc"
+   }
+  ],
+  "趁火打劫": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      6,
+      4
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,4] 畸变恶笼草 3.37%；[3,2] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      6,
+      4
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,4] 箱型恶笼草 1.44%；[3,2] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      6,
+      4
+     ],
+     [
+      3,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,4] 丰饶树冢 3.37%；[6,4] 恶笼草 10.10%；[3,2] 丰饶树冢 3.37%；[3,2] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "焦土之家": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      7
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,7] 畸变恶笼草 3.37%；[1,4] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      7
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,7] 箱型恶笼草 1.44%；[1,4] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      7
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,7] 丰饶树冢 3.37%；[5,7] 恶笼草 10.10%；[1,4] 丰饶树冢 3.37%；[1,4] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "黑色逆流": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      6
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,6] 畸变恶笼草 3.37%；[3,5] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      6
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,6] 箱型恶笼草 1.44%；[3,5] 箱型恶笼草 1.44%；放出的恶笼草 10000 血；卡比只记了「有宝箱怪」，没给对策",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      6
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,6] 丰饶树冢 3.37%；[4,6] 恶笼草 10.10%；[3,5] 丰饶树冢 3.37%；[3,5] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "圆石技艺": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      7
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,7] 畸变恶笼草 3.37%；[3,6] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      7
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,7] 箱型恶笼草 1.44%；[3,6] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      7
+     ],
+     [
+      3,
+      6
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,7] 丰饶树冢 3.37%；[4,7] 恶笼草 10.10%；[3,6] 丰饶树冢 3.37%；[3,6] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "场上刷刺箱 → 直接放弃这关（「3 券 6 火 20 锭」认亏）",
+    "source": "knowledge/integrated/04_关卡_一至三层.md §3.7 绝对禁打; fighter/fighter_core/rules/stage_mechanics.json 圆石技艺.skip_if[2]",
+    "basis": "doc"
+   }
+  ],
+  "未来见闻": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      7
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,7] 畸变恶笼草 3.37%；[1,4] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      7
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,7] 箱型恶笼草 1.44%；[1,4] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      7
+     ],
+     [
+      1,
+      4
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,7] 丰饶树冢 3.37%；[5,7] 恶笼草 10.10%；[1,4] 丰饶树冢 3.37%；[1,4] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "余径版：予愿安洁莉娜必须下在右边，刺箱用机械师朝左拦，左线建好后撤洁",
+    "source": "knowledge/integrated/05_关卡_四至六层.md §2.1 部署表 / §8.6; pilot/policy_overlays/60_battle.json remnant_tips.未来见闻",
+    "basis": "doc"
+   }
+  ],
+  "种植园惊魂": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,3] 畸变恶笼草 3.37%；[1,3] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,3] 箱型恶笼草 1.44%；[1,3] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      3
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,3] 恶笼草 10.10%；[5,3] 丰饶树冢 3.37%；[1,3] 恶笼草 10.10%；[1,3] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      1,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "note": "左边有宝箱怪先炸（望单核用棋子；两个宝箱位都在左侧第 3 列）",
+    "source": "knowledge/sources/BV16HKn6gEN1_小鬼卡比_4层.md 种植园惊魂（P38，低置信）",
+    "basis": "doc"
+   }
+  ],
+  "选边站": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,4] 畸变恶笼草 3.37%；[5,6] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,4] 箱型恶笼草 1.44%；[5,6] 箱型恶笼草 1.44%；放出的恶笼草 25000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      6
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,4] 丰饶树冢 3.37%；[5,4] 恶笼草 10.10%；[5,6] 丰饶树冢 3.37%；[5,6] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "可能刷反伤刺箱：大范围输出别蹭到",
+    "source": "knowledge/integrated/05_关卡_四至六层.md §2.3 机制",
+    "basis": "doc"
+   }
+  ],
+  "诞生礼": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      6,
+      6
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,6] 畸变恶笼草 3.37%；[3,1] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      6,
+      6
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,6] 箱型恶笼草 1.44%；[3,1] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      6,
+      6
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,6] 恶笼草 10.10%；[3,1] 恶笼草 10.10%；[2,1] 丰饶树冢 3.37%；[2,2] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "余径版：右上刷刺箱时要奶机械师（精二机械师很好打）",
+    "source": "knowledge/integrated/05_关卡_四至六层.md §2.4 余径; pilot/policy_overlays/60_battle.json remnant_tips.诞生礼",
+    "basis": "doc"
+   }
+  ],
+  "暴力押运": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,2] 畸变恶笼草 3.37%；[3,5] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,2] 箱型恶笼草 1.44%；[3,5] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,2] 恶笼草 10.10%；[3,2] 丰饶树冢 3.37%；[3,5] 恶笼草 10.10%；[3,5] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "塔露拉打法：先处理刺箱，再下塔露拉 [8,3] 朝左（MAA）",
+    "source": "knowledge/integrated/05_关卡_四至六层.md §2.5 部署表（阿泽40K 本源）",
+    "basis": "doc"
+   }
+  ],
+  "长刀寒夜": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      5
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,5] 畸变恶笼草 3.37%；[2,5] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      5
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,5] 箱型恶笼草 1.44%；[2,5] 箱型恶笼草 1.44%；放出的恶笼草 25000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      6
+     ],
+     [
+      2,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,5] 丰饶树冢 3.37%；[4,5] 恶笼草 10.10%；[4,6] 丰饶树冢 3.37%；[2,5] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "侵占家园": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 畸变恶笼草 3.37%；[1,5] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 箱型恶笼草 1.44%；[1,5] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 恶笼草 10.10%；[5,1] 丰饶树冢 3.37%；[1,5] 恶笼草 10.10%；[1,5] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "取景胜地": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,1] 畸变恶笼草 3.37%；[3,8] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,4] 箱型恶笼草 1.44%；[3,8] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,1] 丰饶树冢 3.37%；[3,1] 恶笼草 10.10%；[3,8] 丰饶树冢 3.37%；[3,8] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "安魂节起义": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      3,
+      8
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[3,8] 畸变恶笼草 3.37%；[1,5] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      3,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 箱型恶笼草 1.44%；[3,8] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 恶笼草 10.10%；[5,5] 丰饶树冢 3.37%；[3,8] 恶笼草 10.10%；[1,5] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "一步之遥": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,3] 畸变恶笼草 3.37%；[4,7] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,3] 箱型恶笼草 1.44%；[4,7] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,3] 丰饶树冢 3.37%；[4,3] 恶笼草 10.10%；[4,7] 丰饶树冢 3.37%；[4,7] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "物欲遮天": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      2,
+      8
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[2,8] 畸变恶笼草 3.37%；[1,8] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      2,
+      8
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[2,8] 箱型恶笼草 1.44%；[1,8] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      2,
+      8
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[2,8] 恶笼草 10.10%；[1,2] 丰饶树冢 3.37%；[1,3] 丰饶树冢 3.37%；[1,8] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "恶意讨薪": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      2
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,2] 畸变恶笼草 3.37%；[1,5] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      2
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,2] 箱型恶笼草 1.44%；[1,5] 箱型恶笼草 1.44%；放出的恶笼草 25000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,2] 恶笼草 10.10%；[5,5] 丰饶树冢 3.37%；[1,5] 丰饶树冢 3.37%；[1,5] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "送别仪式": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      9
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,9] 畸变恶笼草 3.37%；[4,1] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      9
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,9] 箱型恶笼草 1.44%；[4,1] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      9
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,9] 恶笼草 10.10%；[4,1] 恶笼草 10.10%；[2,1] 丰饶树冢 3.37%；[1,1] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "彼处水如酒": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      6,
+      1
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,1] 畸变恶笼草 3.37%；[3,10] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      6,
+      1
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,1] 箱型恶笼草 1.44%；[3,10] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      6,
+      1
+     ],
+     [
+      3,
+      10
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,1] 恶笼草 10.10%；[3,10] 恶笼草 10.10%；[2,1] 丰饶树冢 3.37%；[1,1] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "丛林法则": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      5
+     ],
+     [
+      1,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,5] 畸变恶笼草 3.37%；[1,10] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      5
+     ],
+     [
+      1,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,5] 箱型恶笼草 1.44%；[1,10] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      6,
+      10
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      1,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,10] 丰饶树冢 3.37%；[6,11] 丰饶树冢 3.37%；[4,5] 恶笼草 10.10%；[1,10] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "过度繁殖": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      2,
+      8
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[2,8] 畸变恶笼草 3.37%；[1,8] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      2,
+      8
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[2,8] 箱型恶笼草 1.44%；[1,8] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[2,1] 丰饶树冢 3.37%；[2,8] 恶笼草 10.10%；[1,1] 丰饶树冢 3.37%；[1,8] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "灵魂归宿": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 畸变恶笼草 3.37%；[5,7] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 箱型恶笼草 1.44%；[5,7] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[5,1] 丰饶树冢 3.37%；[5,1] 恶笼草 10.10%；[5,7] 丰饶树冢 3.37%；[5,7] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "刺生灾害": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      6,
+      8
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,8] 畸变恶笼草 3.37%；[1,5] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      6,
+      8
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,8] 箱型恶笼草 1.44%；[1,5] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      6,
+      8
+     ],
+     [
+      1,
+      5
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,8] 恶笼草 10.10%；[6,8] 丰饶树冢 3.37%；[1,5] 恶笼草 10.10%；[1,5] 丰饶树冢 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      4
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      2,
+      8
+     ]
+    ],
+    "note": "紧急版蓝门上方 3×5 方阵外列 6 个奇趣蛋（MAA [4,3..5]/[8,3..5]）：从边缘啃、先右后左，谁都别贴蛋",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.stage_tips.刺生灾害（金乌 BV1sFJd6JEXt）",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "先杀左上红门精锐圣堂射手和奇趣蛋，剩下保育员没威胁",
+    "source": "knowledge/integrated/05_关卡_四至六层.md 刺生灾害 打法核心; pilot/policy_overlays/60_battle.json stage_tips.刺生灾害",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "余径版：探险家 [9,6] 会吃奇趣蛋余波，要推走 / 击飞；复活后 [10,1] 更差（接近默认别进）",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.remnant_explorer.刺生灾害 / remnant_tips.刺生灾害",
+    "basis": "doc"
+   }
+  ],
+  "命运共享": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      7
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,7] 畸变恶笼草 3.37%；[1,8] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      7
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,7] 箱型恶笼草 1.44%；[1,8] 箱型恶笼草 1.44%；放出的恶笼草 25000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[7,2] 丰饶树冢 3.37%；[7,3] 丰饶树冢 3.37%；[4,7] 恶笼草 10.10%；[1,8] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "同域共存": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      4,
+      1
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,1] 畸变恶笼草 3.37%；[3,10] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      4,
+      1
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,1] 箱型恶笼草 1.44%；[3,10] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      3,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[4,1] 丰饶树冢 3.37%；[4,1] 恶笼草 10.10%；[4,3] 丰饶树冢 3.37%；[3,10] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "贫瘠行军": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      7,
+      10
+     ],
+     [
+      4,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[7,10] 畸变恶笼草 3.37%；[4,10] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      7,
+      10
+     ],
+     [
+      4,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[7,10] 箱型恶笼草 1.44%；[4,10] 箱型恶笼草 1.44%；放出的恶笼草 10000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      7,
+      10
+     ],
+     [
+      4,
+      10
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[7,10] 丰饶树冢 3.37%；[7,10] 恶笼草 10.10%；[4,10] 丰饶树冢 3.37%；[4,10] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "不解之缘": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      6,
+      11
+     ],
+     [
+      2,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,11] 畸变恶笼草 3.37%；[2,8] 畸变恶笼草 3.37%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "宝箱怪",
+    "tiles": [
+     [
+      6,
+      11
+     ],
+     [
+      2,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,11] 箱型恶笼草 1.44%；[2,8] 箱型恶笼草 1.44%；放出的恶笼草 25000 血",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      11
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      2,
+      8
+     ]
+    ],
+    "note": "随机宝箱位（关卡数据，开局就出现；随机组 t1、t2 各出 0–1 个，81.73% 不出）：[6,1] 丰饶树冢 3.37%；[6,11] 恶笼草 10.10%；[2,4] 丰饶树冢 3.37%；[2,8] 恶笼草 10.10%",
+    "source": "blackflow.db st_predefines + st_spawns(ACTIVATE_PREDEFINED)",
+    "basis": "data"
+   }
+  ],
+  "赤金厄运": [
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "斩业星熊能收三层「赤金厄运」的刺箱（评论；关卡数据里这关没有宝箱位）",
+    "source": "knowledge/integrated/03_抓位与养成.md §2.1 重装 视频补学",
+    "basis": "doc"
+   }
+  ],
+  "咩的朋友": [
+   {
+    "kind": "箱子",
+    "tiles": [],
+    "note": "部署栏里有关卡给的可部署障碍 trap_001_crate（没有固定格子）",
+    "source": "blackflow.db st_predefines (row/col 为空 = 卡牌)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      6
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      3,
+      7
+     ]
+    ],
+    "note": "开局用关卡给的 10 费 ×4 灰色方块封蓝门三面（左 [6,3]、右 [8,3]、上 [7,2] 或下 [7,4]，MAA），机械师守剩下一面开 S2",
+    "source": "knowledge/integrated/04_关卡_一至三层.md 咩的朋友（c-2）; pilot/policy_overlays/60_battle.json append.conflicts[49] C-BB-50（先方块或先机械师都行）",
+    "basis": "doc"
+   }
+  ],
+  "灭身": [
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "开局 22 只异质源石虫·α：机械师 [7,5] 开 S2 清平民路线上的源石虫，约 28–31 s 撤；炸盾前先拆机械师附近一两只",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.hunt_notes.灭身; knowledge/integrated/05_关卡_四至六层.md §7.3 错题",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "逃课：左下高台放望 / 酒神猫 / 机械师勾熊，让熊一路往下把反伤虫清掉",
+    "source": "knowledge/integrated/05_关卡_四至六层.md §7.3 视频补学（梦马君）; pilot/policy_overlays/60_battle.json hunt_notes.灭身",
+    "basis": "doc"
+   }
+  ],
+  "灰坑": [
+   {
+    "kind": "箱子",
+    "tiles": [],
+    "note": "部署栏里有关卡给的可部署障碍 trap_001_crate（没有固定格子）",
+    "source": "blackflow.db st_predefines (row/col 为空 = 卡牌)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      3,
+      7
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      2,
+      8
+     ]
+    ],
+    "note": "两个关卡箱子默认放探险家左侧 MAA [7,4]（或 [6,4]）和下方 [8,5]（推断）；本源塔露拉局不放",
+    "source": "knowledge/integrated/05_关卡_四至六层.md §8.5 灰坑; knowledge/integrated/06_结局与机制.md §6.1; pilot/policy_overlays/60_battle.json squad_rows.灰坑[3]/[4]",
+    "basis": "doc"
+   }
+  ],
+  "枯枝": [
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      7
+     ]
+    ],
+    "note": "固定物件（关卡数据）：丰饶树冢 ×1",
+    "source": "blackflow.db st_predefines (hidden=0)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      7
+     ]
+    ],
+    "note": "50 费箱子（丰饶树冢）：攒满 50 费（沙盘约 55）在居民格换零件前不攻击 → 会自动攻击的干员别先放",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.stage_tips.枯枝; knowledge/integrated/04_关卡_一至三层.md 枯枝（t-10）",
+    "basis": "doc"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      4,
+      7
+     ]
+    ],
+    "note": "走下路的羊癫疯两三下就能打掉中路箱子：想保 50 费箱子就拦住它",
+    "source": "knowledge/integrated/04_关卡_一至三层.md 枯枝 视频补学（梦马君 BV1hyuC6eEes）; fighter/fighter_core/rules/stage_mechanics.json 枯枝.rules[2]",
+    "basis": "doc"
+   }
+  ],
+  "败叶": [
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      7,
+      4
+     ]
+    ],
+    "note": "固定物件（关卡数据）：丰饶树冢 ×1",
+    "source": "blackflow.db st_predefines (hidden=0)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      7,
+      4
+     ]
+    ],
+    "note": "败叶也有 50 费箱子：杀完羊后先卡住树，攒够 50 费再杀（弹幕单源）",
+    "source": "knowledge/integrated/05_关卡_四至六层.md §6.3 败叶; pilot/policy_overlays/60_battle.json stage_tips.败叶",
+    "basis": "doc"
+   }
+  ],
+  "死箱": [
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "note": "固定物件（关卡数据）：坎诺特保险柜 ×7",
+    "source": "blackflow.db st_predefines (hidden=0)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      6
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "note": "坎诺特保险柜：没有精二维什戴尔 / 精二机械师就别追小偷、别拆箱，只清小怪接受被偷 99 锭",
+    "source": "pilot/policy_overlays/60_battle.json formation_templates.stage_tips.死箱（自在道爷 P62）",
+    "basis": "doc"
+   }
+  ],
+  "活木": [
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      5,
+      2
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "note": "固定物件（关卡数据）：丰饶树冢 ×2",
+    "source": "blackflow.db st_predefines (hidden=0)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      6,
+      8
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "note": "固定物件（关卡数据）：畸变恶笼草 ×11",
+    "source": "blackflow.db st_predefines (hidden=0)",
+    "basis": "data"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "固定物件（关卡数据）：坎诺特保险柜 ×10",
+    "source": "blackflow.db st_predefines (hidden=0)",
+    "basis": "data"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      6,
+      8
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      8
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      6
+     ]
+    ],
+    "note": "固定 11 个畸变恶笼草：带赤刃明霄陈 S2 / 麒麟R夜刀 S3 / 焰狐龙梓兰 S3；留一个假红门让战斗不结束，慢慢清刺箱",
+    "source": "knowledge/integrated/05_关卡_四至六层.md §8.4 活木 机制 / 打法（血条呢）",
+    "basis": "doc"
+   },
+   {
+    "kind": "箱子",
+    "tiles": [
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      5,
+      5
+     ],
+     [
+      4,
+      5
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "note": "坎诺特保险柜：先用 1–3 费炮灰抢它路线中间 2 个和右侧 3 个地面保险；开箱干员本场禁用",
+    "source": "knowledge/integrated/05_关卡_四至六层.md §8.4 活木 打法",
+    "basis": "doc"
+   }
+  ],
+  "强买强卖": [
+   {
+    "kind": "刺箱子",
+    "tiles": [
+     [
+      2,
+      5
+     ],
+     [
+      2,
+      6
+     ]
+    ],
+    "note": "海嗣版开局第一时间用远程点掉下排中央 2 个奇趣蛋（MAA [5,4]/[6,4]）；望单核：棋子全丢这两个蛋，蛋清掉后才补 [8,4]←",
+    "source": "knowledge/integrated/04_关卡_一至三层.md 强买强卖 规则; pilot/policy_overlays/65_stage_tactics_partials.json append.formation_templates.squad_rows.强买强卖[0]（小鬼卡比 P36）",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "结城理初始队 3 人 + 1 工具人：奇趣蛋版最后用第 4 人拦蛋",
+    "source": "knowledge/integrated/04_关卡_一至三层.md 强买强卖 规则",
+    "basis": "doc"
+   }
+  ],
+  "进退趋同": [
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "反伤虫版：望 [8,2]←（别放 [7,2]），后勤紧挨望；重装 [7,6]←、第二后勤 [7,5]←；上路挡桃金娘 [9,1]（坐标 MAA）",
+    "source": "pilot/policy_overlays/65_stage_tactics_partials.json append.formation_templates.squad_rows.进退趋同[1]（小鬼卡比 P51）; fighter/fighter_core/rules/stage_mechanics.json 进退趋同.rules[2]",
+    "basis": "doc"
+   },
+   {
+    "kind": "刺箱子",
+    "tiles": [],
+    "note": "反伤虫用棋子炸，别让干员普攻它",
+    "source": "fighter/fighter_core/rules/stage_mechanics.json 进退趋同.rules[2]; pilot/policy_overlays/65_stage_tactics_partials.json op_mechanic_tips「反伤虫」",
+    "basis": "doc"
+   }
+  ]
+ }
+}

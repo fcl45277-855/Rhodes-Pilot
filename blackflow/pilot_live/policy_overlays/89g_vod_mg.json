@@ -1,0 +1,158 @@
+{
+ "_meta": {
+  "area": "vod_learning 幻术杯 摩根和外公 BV1onWD6PE9e (多边贸易 望开 结局Ⅳ 146–149 藏)",
+  "covers": {
+   "VOD-YY-EV-02": "金色凝滞层首 +2 行动力 = 89f BUG-YY-06 dist_to_exit + 本文件 pick2_rank (tests/test_v12_vod_handover.py 用 run 25 四层真实进层图测)",
+   "VOD-QY-EV-05": "金色凝滞按状态 (生命 ≤7 坐下休息 / 五层 +2 行动力 / 六层 采样金色泉水 = 89o 新行)",
+   "VOD-PD-EV-02": "多边二层命满 整理行囊 = 89o 新行",
+   "VOD-XL2-SC-01": "箱满 → 整理行囊 = pick2_rank box_free < 2",
+   "VOD-JW-XH-006": "文明开化前三层 零件箱+1 > +2行动力 = specs/squad_profile_文明开化.json pick2_rank",
+   "_note": "VOD 学习总交接 2026-11-14 §5；pick2_rank 现在由 89o 整表重写（本文件的行原样保留 + 2 行）"
+  },
+  "sources": [
+   "pilot_specs_pending/vod_learning/BV1onWD6PE9e.json",
+   "knowledge/sources/BV1onWD6PE9e_幻术杯_摩根和外公_多边贸易望_vod决策.md"
+  ],
+  "date": "2026-11-13",
+  "tests": "tests/test_v12_vod_mg.py",
+  "not_done": "VOD-MG-EV-02 (沉重的契约 推翻石磨 半生命 +5 AP) and VOD-MG-LP-01 (概念体 2选1 收藏品件优先于熄日进场件) wait for the user; VOD-MG-OP-01 (望开) is a user opening choice, not a default"
+ },
+ "merge": {
+  "vod_mg": {
+   "portal_enter_late": {
+    "id": "VOD-MG-EV-01",
+    "floors": [
+     4,
+     5
+    ],
+    "fogs": [
+     "red"
+    ],
+    "enter_if": "has_e2_carry",
+    "note": "四五层溯源（红雾「趋利避害」战斗洞，R-F-66 默认不进）：有精二主C、交一件多余加工品后仍 ≥3 次全向移动 → 进误入奇境。生命 >7 / portal_entry_ok / 不交结构性原理等永不丢弃件 / ≥3 次全向移动 这些门槛照旧（policy_nodes._portal）",
+    "cite": "摩根和外公 BV1onWD6PE9e 1:11:56–1:12:03（四层交气垫底座进「未萌生的摇篮」：克莱门莎精二 + 三角初华 + 湖中仙女 + 小八界落绿店 +13 藏）；绵阳怪兽 BV1i8Wa6LE4k 2:13:33（五层）"
+   },
+   "agir_unknown": {
+    "id": "BUG-MG-01",
+    "max_floor": 5,
+    "value": 40,
+    "note": "概念体估值：涂装阿戈尔在还没看到失与得时原来 25 分，输给表外概念体兜底 30 分（拿了没用的涂装坎诺特）。三~五层几乎每层都有失与得 → 五层及以前按有望算 40",
+    "cite": "摩根和外公 BV1onWD6PE9e 40:12（L3 涂装坎诺特 vs 涂装阿戈尔，选手拿阿戈尔；四层进层 3 步、五层 2 步就有失与得）"
+   },
+   "safe_corner_multitrade": true,
+   "safe_corner_note": "VOD-MG-EV-03：多边贸易 金色凝滞 = +2 行动力（行动力不够，规则 ap - dist_exit <= 2；ap 用状态里最后读到的值）→ 否则零件箱 ≥70% 整理行囊 → 都比坐下休息强（坐下休息只在生命 ≤7 时，用户生命规则优先）",
+   "shop_no_leave_waits": 2,
+   "shop_no_leave_note": "BUG-MG-03：诡意行商进店第一帧（投资面板叠层 / 小八界落店）读不到离开 → 先等 2 秒再看，最多 2 次，然后才停下来问",
+   "confirms_checked": {
+    "VOD-MG-SH-01": "已有：VOD-YY-SH-01 policy_shop.hammer_refresh_cfg（持锈蚀的铁锤四~六层诡意行商每次进店刷新到 4 次）",
+    "VOD-MG-SH-02": "已有：VOD-YY-END-01 policy_shop._final_rob（六层最后一家：先卖 → 金乌 30 锭存款 → 抢店交给用户）",
+    "VOD-MG-EC-01": "部分已有：VOD-HX-EC-01 ripe_natural_sales（多边三~五层每种只卖一株 ≥30 锭的，玉米留 ≥1）；「恋心草留到五六层」= VOD-YY-ECO-01 仍未做（待用户）",
+    "VOD-MG-RT-01": "已有：VOD-ECON-GS-01 strange_goal（三~五层每层一家诡意行商，多边带 80 锭进店，黄店卖货在前）"
+   }
+  },
+  "events": {
+   "鸭托邦": {
+    "rules": [
+     {
+      "if": "life>7 and has_e2_carry and user_ok_event_battle",
+      "option": "故意挑事",
+      "id": "VOD-MG-EV-04",
+      "leads_to_battle": "开业剪彩(艰难/紧急, 鸭爵 +1 藏)",
+      "cite": "摩根和外公 BV1onWD6PE9e 36:59–40:36（三层望精二：故意挑事 → 区区商人！ → 打赢 损坏的左轮弹巢 + 高卢银行支票 + 2选1 + 特种券）；解说 37:00「有小鸟有望随便打」",
+      "note": "仍是事件战斗：Q-10 先问用户（NEEDS_USER_TITLES，pilot 只给建议）；用户打；生命 ≤7 不选"
+     },
+     {
+      "if": "mech_in_team and life>7 and user_ok_event_battle",
+      "option": "呛一句",
+      "leads_to_battle": "开业剪彩(普通)"
+     },
+     {
+      "else": "无事选项"
+     }
+    ],
+    "never_without_user": [
+     "区区商人！"
+    ],
+    "never_without_user_note": "VOD-MG-EV-04：「故意挑事」不再是 never（规则会选它，NEEDS_USER_TITLES 仍要用户同意：POLICY §3 艰难版只在用户同意时）；后续页「区区商人！」只有用户同意了故意挑事（flags.event_battle_commit）才按 forced 继续"
+   },
+   "传奇团伙": {
+    "rules": [
+     {
+      "if": "floor>=5 and life>7 and e2_count>=3 and not last_battle_failed and user_ok_event_battle",
+      "option": "扎穿货车车胎",
+      "id": "VOD-MG-EV-05",
+      "leads_to_battle": "合伙人会议(紧急, 79 敌 + 汉科)",
+      "cite": "摩根和外公 BV1onWD6PE9e 2:33:00–2:37:41（六层成型队：扎穿货车车胎 → 就挑衅，怎么了？ → 合伙人会议 +6 藏 +6 锭 + 医疗券）",
+      "note": "选项约在 ≥50 锭时才出现；画面上没有就按下面的旧规则。仍是事件战斗（Q-10 gate），用户打"
+     },
+     {
+      "if": "cash>=51 and strong_team and anti_stealth and life>7 and user_ok_event_battle",
+      "option": "扎穿货车车胎"
+     },
+     {
+      "if": "life>7 and user_ok_event_battle",
+      "option": "原地坐下"
+     },
+     {
+      "else": "ask_user"
+     }
+    ]
+   }
+  },
+  "special_nodes": {
+   "safe_corner": {
+    "pick2_rank": [
+     {
+      "option": "高级配给券",
+      "if": "not main_c_e2 or (mech_in_team and not mech_e2)"
+     },
+     {
+      "option": "+2行动力",
+      "if": "ap - dist_exit <= 2"
+     },
+     {
+      "option": "零件箱+1",
+      "if": "box_free < 2"
+     },
+     {
+      "option": "目标生命上限+3",
+      "if": "life <= 7 or (target_ending=='IV' and not vod_mg_ev03)"
+     },
+     {
+      "option": "零件箱+1",
+      "if": "vod_mg_ev03 and box_fill >= 0.7",
+      "id": "VOD-MG-EV-03",
+      "cite": "摩根和外公 BV1onWD6PE9e 2:02:09（五层 12/16 → 整理行囊）；青岛萌香（收藏品综合 M7）"
+     },
+     {
+      "option": "尝试发出求援信号(存券)",
+      "if": "stored_tickets_count>0 and lifegame_vessel",
+      "lift_never": true,
+      "cite": "text_bwiki_难度支援生命游戏 §4 血管「安全的角落可以用留存的券招募」；text_guides_summary §4 安全的角落行（route_nodes chunk 5）"
+     },
+     {
+      "option": "+2行动力"
+     },
+     {
+      "option": "零件箱+1",
+      "if": "vod_mg_ev03",
+      "id": "VOD-MG-EV-03",
+      "note": "多边贸易：整理行囊排在坐下休息前（选手两次都没坐下休息）"
+     },
+     {
+      "option": "+3希望"
+     },
+     {
+      "option": "可携带+1"
+     },
+     {
+      "option": "目标生命上限+3"
+     },
+     {
+      "option": "零件箱+1"
+     }
+    ]
+   }
+  }
+ }
+}

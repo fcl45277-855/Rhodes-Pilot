@@ -1,0 +1,139 @@
+{
+ "_meta": {
+  "area": "postrun_lifegame",
+  "why": "知识审计 2026-11-11 postrun_lifegame 区：生命游戏补节点（BWiki 全节点表）、局后复盘的干员表现表、所有「要主动退出 / 放弃本局」的刷法记成冲突（用户规则：永不放弃本局、不存取前瞻性投资、鳍先买）。lifegame.priority 是用户键，本文件不碰；补的节点放在 lifegame.priority_extra，postrun._apply_priority_extra 只会把它们插在「鳍」之后。",
+  "sources": [
+   "knowledge/sources/text_bwiki_难度支援生命游戏.md §1 分裂/卵生/胎生, §4 生命游戏全节点",
+   "knowledge/blackflow_decisions.md §3.1 L53（每局记录干员表现）, §3.12 L528-L529（suki BV1yUKr6GEwo 科技树顺序 / 烧水）",
+   "knowledge/blackflow_playbook.md L754-L759 §6 机械师解锁链 / 速刷（低配挂机研讨会）",
+   "knowledge/sources/BV16GNd6gEYn_凌海丿丶_速通N0新机制细节.md 核心结论 5",
+   "knowledge/sources/BV15aNZ6NE89_泥萌都是托_无战斗速刷与刷襁褓.md 核心结论 1/2/4",
+   "knowledge/sources/BV1HLuE67EqP_认真的恶犬_公式化速刷.md 核心结论 6",
+   "knowledge/sources/BV1n6az6cEyo_亚塔Altar_谬因实践者列表.md 核心结论 1-8",
+   "BV1shtW67EdU 昀屿 核心结论 9 / 冲突 3",
+   "knowledge/sources/BV1yahH6UE3q_応为_四分钟速刷900分.md; BV1zUKA6ZEAw_低配挂机研讨会_超级逃课速刷与机械师boss打法.md",
+   "knowledge/stages/03_二结局boss：混沌源阶理论.md ## 打不打 / 何时跳过 (7:34-7:45)",
+   "knowledge/stages/04_三结局boss：畸症.md ### 解锁三结局 第1条 (0:00-0:33)"
+  ]
+ },
+ "merge": {
+  "lifegame": {
+   "priority_extra_doc": "用户的 lifegame.priority 没列到的节点（BWiki 生命游戏全节点）。postrun.lifegame_priority 读它：已有名字只提高 repeat、不移动；新名字插在 after 指定节点之后（绝不在「鳍」之前），没有 after 就排到最后；optional=true 的节点找不到 / 还锁着 / 面板读不到花费 / 面板花费比这里写的高 / 现在买不起就跳过（复核 2026-11-11），不会停下来也不会因为它存算子、挡住后面用户列表里的节点。分裂 / 卵生 / 胎生 花费 0（保密等级 3 / 6 / 9 起生效），放在鳍之后不会拖慢鳍。",
+   "priority_extra": [
+    {
+     "name": "分裂",
+     "cost": 0,
+     "after": "鳍",
+     "optional": true,
+     "why": "免费：指挥分队强化、源流 +2%、羽瞰点视野变大（N3+ 生效）",
+     "cite": "BWiki 生命游戏 §1（text_bwiki_难度支援生命游戏.md L35）"
+    },
+    {
+     "name": "卵生",
+     "cost": 0,
+     "after": "鳍",
+     "optional": true,
+     "why": "免费：后勤分队强化、源流 +2%、诡意行商多卖 2 件（N6+ 生效）",
+     "cite": "BWiki 生命游戏 §1 L35"
+    },
+    {
+     "name": "胎生",
+     "cost": 0,
+     "after": "鳍",
+     "optional": true,
+     "why": "免费：矛头强化、源流 +2%、出口进下一层目标生命上限 +2（N9+ 生效）",
+     "cite": "BWiki 生命游戏 §1 L35"
+    },
+    {
+     "name": "蹄",
+     "cost": 2,
+     "optional": true,
+     "why": "解锁开拓者分队（前置 壳；字幕「体」）",
+     "cite": "BWiki §4 L63; playbook L756（低配挂机研讨会）"
+    },
+    {
+     "name": "角",
+     "cost": 5,
+     "optional": true,
+     "why": "开拓者强化（前置 蹄）",
+     "cite": "BWiki §4 L63"
+    },
+    {
+     "name": "睑板",
+     "cost": 3,
+     "optional": true,
+     "why": "开局加工品更稀有 + 旅行绒（前置 角）",
+     "cite": "BWiki §4 L63"
+    },
+    {
+     "name": "子宫",
+     "cost": null,
+     "optional": true,
+     "why": "源流样本 +2%（花费 / 个数未知：读面板）",
+     "cite": "BWiki §4 L64"
+    },
+    {
+     "name": "甲壳",
+     "cost": 3,
+     "repeat": 2,
+     "why": "初始 +4 锭，有两个：第二个也买（只提高原条目的 repeat，不移动）",
+     "cite": "BWiki §4 L61"
+    }
+   ],
+   "rejected_orders": [
+    {
+     "order": "suki：先行一步 → 步入其境(育儿袋) → 前瞻性投资上限尽早点满 → 战斗经验 → 施与得 +1 → 先行一步额外零件(喙) → 一层行动力+1(翅膀) / 牙齿 → 可部署人数+1(信息素)；最安全的角落(血液 / 血管)最后",
+     "decision": "不采用：用户规则「鳍先买」（眼睛→鳃→鳍…），其余按 手册02§7.1；suki 单源、和 02§7.1 不同",
+     "cite": "blackflow_decisions.md §3.12 L528 (suki BV1yUKr6GEwo)"
+    },
+    {
+     "order": "昀屿（新号）：先行一步(眼睛)先点，再 诡意行商刷新(脊髓) 和 出售零件(额叶)",
+     "decision": "不采用：用户规则「鳍先买」覆盖（N0 低权重建议；眼睛已点）",
+     "cite": "BV1shtW67EdU 昀屿 核心结论 9 / 冲突 3"
+    }
+   ]
+  },
+  "endings": {
+   "II": {
+    "go_gate": {
+     "if": "healer_count < 2 or not (has_lorenz_control or has_e2_ranged_burst) or relies_on_attack_speed_parts",
+     "action": "ask_user",
+     "text": "结局Ⅱ门槛不够：要 2–3 个能覆盖左 / 右 / 下三处高台的奶（或一个远程奶羊）+ 处理洛伦茨的手段（高额远程或推拉控制）；缺一项或靠攻速零件撑 → 停下来问用户改走结局Ⅰ",
+     "status": "data_only（needs code：healer_count / has_lorenz_control / relies_on_attack_speed_parts 变量，见 integration/postrun_lifegame.md 跨区需求）",
+     "cite": "stages/03_二结局boss：混沌源阶理论.md ## 打不打 / 何时跳过 (7:34-7:45)"
+    }
+   },
+   "III": {
+    "prereq_meta_note": "「cleared I」= 至少通关一次结局Ⅰ后三结局的选项和藏品才会出现（自在道爷单源，verified:false；手册06「不需先通Ⅱ」与此不冲突）。用户第 7 局已通关结局Ⅰ，现在不影响运行。",
+    "prereq_meta_cite": "stages/04_三结局boss：畸症.md ### 解锁三结局 第1条 (0:00-0:33)"
+   }
+  }
+ },
+ "append": {
+  "endings.III.prereq_meta": [
+   "cleared I"
+  ],
+  "data_only_keys.keys": [
+   "endings.II.go_gate",
+   "endings.III.prereq_meta",
+   "lifegame.rejected_orders"
+  ],
+  "misc_notes": [
+   "生命游戏 suki 科技树顺序（前瞻性投资上限早点、信息素 = 可部署 +1 偏后、最安全的角落最后）与 02§7.1 / 用户「鳍先买」不同 → 记录不采用（lifegame.rejected_orders，C-PL3）",
+   "局后复盘草稿多了「干员表现」表（招募层 / 精二层 / 出场 / 阵亡）：postrun 在结算页生成，出场 / 阵亡等 battleflow 记录 deployed / lost 前由用户填（blackflow_decisions §3.1）"
+  ],
+  "conflicts": [
+   "C-PL1 机械师解锁链「招募精通二」卖零件循环（开拓者开局 → 一层诡意行商买零件卖光 → 退出重复）与源流速刷（特勤 + 结构性原理飞尽头、到五层就退）都要主动退出本局 vs 用户规则「绝不放弃本局」→ 不做，只能用户自己操作（playbook L754-L759 低配挂机研讨会）",
+   "C-PL2 烧水刷源流经验（特勤 + 精通机械师开局直接飞险路尽头，确认后马上退出，约 1 分钟一轮）= 放弃本局 vs 用户规则「永不放弃本局」→ 不实现（decisions §3.12 L529 suki / §3.7）",
+   "C-PL3 suki 生命游戏顺序（先行一步 → 步入其境 → 前瞻性投资上限点满 → … → 可部署 +1，最安全的角落最后）vs 用户规则「鳍先买」+ 手册02§7.1 → 不采用（decisions §3.12 L528 suki BV1yUKr6GEwo）",
+   "C-PL4 主动结束本局刷强力襁褓 / 存前瞻性投资后放弃探索刷钱 / N0-N3 开局拿到强藏品前反复退出 vs 用户规则「不放弃本局」「不存取前瞻性投资」→ 不实现（凌海丿丶 BV16GNd6gEYn 结论5；泥萌都是托 BV15aNZ6NE89 结论1/2/4）",
+   "C-PL5 公式化速刷刷分：行动力用完后随便进一个战斗（或误入奇境）直接退出结算 = 主动放弃本局 vs 用户规则 → 不实现，只能用户自己操作（认真的恶犬 BV1HLuE67EqP 结论6）",
+   "C-PL6 实践者列表（谬因任务）：速刷很多战斗、术师券精二谬因、开关 S3 十次，然后退出本局领奖励 vs 用户规则「不放弃本局」「用户打每一场仗」→ 不做；postrun DENY_WORDS 已拦「实践者」（亚塔Altar BV1n6az6cEyo）",
+   "C-PL7 新号生命游戏先点先行一步、再诡意行商刷新 / 出售零件（昀屿 BV1shtW67EdU 结论9）vs 用户规则「鳍先买」→ 不采用，用户规则胜（低权重 N0 建议）",
+   "C-PL8 四分钟速刷 900 分（重辅 / 特勤 + 精二机械师拿结构性原理，二层黄店买件、三四层飞树洞、三层 boss 清小怪、进过两次洞后五层退出）vs 用户规则「不放弃本局」/ config_defaults.abandon_run_without_user → 不做刷分模式；用户点名速刷时由用户自己退出（応为 BV1yahH6UE3q；低配挂机研讨会 BV1zUKA6ZEAw）"
+  ],
+  "open_questions": [
+   "Q-PL1 实践者列表 / 速刷刷分 / 烧水：这些都要主动退出本局（C-PL1/2/5/6/8）。pilot 永不放弃本局；用户若想刷，需要用户自己点退出 —— 只有用户明确要求时才考虑加「到五层停下来问用户」的只读刷分档"
+  ]
+ }
+}

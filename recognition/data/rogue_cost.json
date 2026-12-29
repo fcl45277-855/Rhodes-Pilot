@@ -1,0 +1,387 @@
+{
+"猎犬病原": {
+"init": 15,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"遗忘时间": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"急不可耐": {
+"init": 20,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"灌水贤者": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"虫虫游戏厅": {
+"init": 15,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"无主地": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"本性难移": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"远北猎场": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"枝头陷阱": {
+"init": 20,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"木本玉米": {
+"init": 20,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"预算否决": {
+"init": 12,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"生存习性": {
+"init": 15,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"辟路行进": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"趁火打劫": {
+"init": 12,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"焦土之家": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"黑色逆流": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"圆石技艺": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"未来见闻": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"种植园惊魂": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"选边站": {
+"init": 15,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"诞生礼": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"暴力押运": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"长刀寒夜": {
+"init": 15,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"侵占家园": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"取景胜地": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"安魂节起义": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"一步之遥": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"物欲遮天": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"恶意讨薪": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"送别仪式": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"彼处水如酒": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"丛林法则": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"过度繁殖": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"灵魂归宿": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"刺生灾害": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"命运共享": {
+"init": 15,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"同域共存": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"贫瘠行军": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"不解之缘": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"哀悼铁腕": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"铁腕迷思": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"赤金厄运": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"光荣远征": {
+"init": 15,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"冰冷流亡": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"狂热敬虔": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"痛苦将息": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"永无安宁": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"失恒常量": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"混沌源阶理论": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"畸症": {
+"init": 0,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"熄日": {
+"init": 15,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"毛绒游戏": {
+"init": 30,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"在劫难逃": {
+"init": 30,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"血夜回魂": {
+"init": 30,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"咩的朋友": {
+"init": 20,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"外显尖牙": {
+"init": 15,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"一视同仁": {
+"init": 20,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"“闹乐”": {
+"init": 20,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"“纵怒”": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"“灭身”": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"易燃隐患": {
+"init": 20,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"晶矿惊蝗": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"搏杀": {
+"init": 20,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"共斗": {
+"init": 30,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"灰坑": {
+"init": 20,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"陌生旅伴": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"枯枝": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"败叶": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"无效验尸": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"安保措施": {
+"init": 0,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"开业剪彩": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"合伙人会议": {
+"init": 0,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"湖中魇": {
+"init": 0,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"死箱": {
+"init": 20,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"活木": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"强买强卖": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+},
+"进退趋同": {
+"init": 10,
+"max": 99,
+"sec_per_cost": 1.0
+}
+}

@@ -1,0 +1,1394 @@
+{
+ "squad": "多边贸易分队",
+ "squad_key": "多边贸易",
+ "abbr": "MB",
+ "game_id": {
+  "鳃": "rogue_6_band_19",
+  "鳍": "rogue_6_band_20",
+  "鳔": "rogue_6_band_27"
+ },
+ "version": "2026-11-10",
+ "date": "2026-11-10",
+ "tier": "T0（手册02 §2.2 第一档，与文明开化并列）",
+ "authority": "凉笙づ BV1VA8a6xE93 为主（DLC0 口径；和 DLC1 来源冲突时按 DLC1：不下雪 cv53539910、幻天冥 BV1D9Wb6wEiY、八云月 BV1rTJd6yE4U）；凉笙 BV1D7Nf6YE6E、八云月 BV1GDgy6VEZk、昀屿、真人不露相、暴力澄闪、awsdf9 为辅；游戏数据 blackflow.db；手册 黑流树海_融合总手册.md（L 行号）",
+ "doc": "多边贸易分队策略文件（T0 专属；用户规则 specs/USER_SQUAD_RULE.md：T0 各自一份，其余分队共用 squad_profile_通用）。人读版：specs/squad_profile_多边贸易.md。键的排法照 specs/squad_profile_文明开化.json：分队名含「多边贸易」且已点鳍时由 overlay 合并进 policy_data；没写的键一律走默认。条件字符串用 policy_data 的表达式语言（vars + has / holds / count）；缺变量 = 未知 → 走保守分支。policy_overrides 只放无条件的值；带条件的放 conditional_overrides（需要 CC-MB-05）。标 inferred / [推断] / 单源 / 待验证 的不要当硬规则；「D0」= DLC1 之前。用户规则 H-01..H-14 一律优先（不取投资、战斗交给用户、技能固定）。规则 MB-xx，冲突 MB-Cxx，代码改动 CC-MB-xx。",
+ "completeness": "高：一到六层、商店、结局都有来源（凉笙 ×2、八云月 ×2、幻天冥、昀屿、真人不露相、菠萝、不下雪、暴力澄闪、awsdf9）。D0（DLC1 前）来源占多数，DLC1 差异逐条标出。",
+ "overlay": {
+  "activate_if": "'多边贸易' in squad and lifegame_fin",
+  "when": "选择分队确认后（state.squad_name 已写入、卡片说明已读出档位）、选择支援之前生效；新一局开始时撤销；只点鳃（lifegame_fin 为假）不激活 → 按 squad_profile_通用",
+  "merge_rules": [
+   "dict → 递归合并",
+   "list / 标量 → 整体替换",
+   "键名以 '+' 结尾 → 追加到同名列表末尾（去掉 '+'）",
+   "值为 null → 删除原键"
+  ],
+  "targets": {
+   "opening.support_exceptions": "start.support_exceptions",
+   "opening.combo": "start.recruit_combo_by_squad.多边贸易",
+   "opening.opening_trio": "start.opening_trio.多边贸易",
+   "opening.opening_choice": "start.opening_choice（多边局整体替换，data_only 直到 CC-MB-04）",
+   "floors.<n>.node_value_overrides": "node_value.<n>（递归合并）",
+   "floors.<n>.hunt_policy": "hunt_policy.<n>（递归合并；null = 不动）",
+   "node_value_modifiers+": "node_value.modifiers（追加）",
+   "policy_overrides.<dotted.path>": "policy_data 同名路径（按 merge_rules）",
+   "conditional_overrides": "求值后再按 policy_overrides 合并（needs code CC-MB-05）",
+   "vars": "注入 rule_vars / build_vars 的默认值（state.flags 和页面读数优先）"
+  }
+ },
+ "unlock": "生命游戏「鳃」(2 点) 解锁分队 = band_19；「鳍」(5 点) 升到 band_20（零件箱 +4、进行商送枯苔藓球）；「鳔」(3 点) 升到 band_27（开局 3 个枯苔藓球）[游戏数据 rc_squads；手册02 L1269、L1647]。「鳍」可能排在免费节点「胎生」（N9）之后才能点 [手册02 L1659，推断，待验证]。我方账号截至手册记录只点了眼睛、心脏、信息素（L1661），鳃 / 鳍 / 鳔都没有记录 → 进游戏确认；pilot postrun 按「育儿袋 → 脊髓 / 额叶 / 声带 → 鳃 → 鳍 …」的顺序自动加点（bfpilot/postrun.py DEFAULT_LIFEGAME_PRIORITY）。",
+ "effect": {
+  "鳃": "零件箱容量 +2；同一个行商节点卖出 3 个零件后 +8 锭（band_19）",
+  "鳍": "零件箱容量 +4；同上 +8；每次进入行商节点（黄店、绿店）获得 1 个枯苔藓球（band_20）",
+  "鳔": "鳍的全部效果 + 初始携带 3 个枯苔藓球（band_27）",
+  "numbers": {
+   "box_bonus": {
+    "鳃": 2,
+    "鳍": 4,
+    "鳔": 4
+   },
+   "box_at_N7": "N7 起基础零件箱 8 格（N7 −2）→ 多边 12 格；招 / 进阶机械师 +2 → 14；空间租赁 +2；薄行囊 +4；安全的角落 +1 [手册01 L728、02 L1624；实战4 已招机械师 10 格]",
+   "sell3_bonus_cash": 8,
+   "sell3_limit_per_node": 1,
+   "sell3_note": "shop_recycle_reward limit=1：每个行商节点只触发一次。离开后再进同一节点会不会重新计数：待验证（凉笙B 1:10:36「这家店卖过了，好像一天只能卖一次」；awsdf9 / 凉笙C「一层剩 1 行动力再进一次诡意行商补齐」说的是第一次没卖满 3 件的情况）",
+   "moss_per_shop_entry": 1,
+   "moss_shop_nodes": "BATTLE_SHOP,SCRAP_SHOP（黄店、绿店都送）",
+   "initial_moss": {
+    "鳔": 3,
+    "其他档": 0
+   },
+   "moss_sell_price": 2,
+   "processed_item_sell_price": 1,
+   "per_shop_visit_value": "送苔藓 2 + 卖 3 件 8 ≈ +10 锭（凉笙A 0:48；手册02 L1343）；卖 3 个苔藓球 = 6 + 8 = 14 锭（真人 1:12）。对比：一场紧急约 4 锭",
+   "start_resources_all_N": "开局希望 6、源石锭 8（N0–N16 相同）；目标生命 N1–N9 = 6、N10+ = 4 [rc_difficulties]",
+   "basis": "rc_squads band_19/20/27 buffs_json（immediate_reward max_weight、shop_recycle_reward count 8 sell_count 3 limit 1、node_into_reward scrap_G_08 node BATTLE_SHOP,SCRAP_SHOP）；rc_items scrap_G_08 sell_price 2；手册01 L796"
+  },
+  "cite": "blackflow.db rc_squads rogue_6_band_19 / 20 / 27；rc_items scrap_G_08；手册02 L1269、L1343"
+ },
+ "when_to_pick": [
+  {
+   "rule": "结局Ⅳ：首选（★★★），前提已点「鳍」。文明开化 CIV-01 四项（已解锁、鸣管、机械师能精二、用户确认熟悉追猎图）都成立时文明在前（squad_selection SEL-06 / 文明开化 CC-14）。",
+   "cite": "手册02 §2.3 L1302、L1228；squad_selection.json SEL-05/06；squad_profile_文明开化 CIV-01"
+  },
+  {
+   "rule": "结局Ⅱ / Ⅲ：★★，排在堡垒战术（★★★）之后的第一备选；堡垒不可用（未解锁 / 机械师不可用）时选多边。",
+   "cite": "手册02 §2.3 裁定 #87；squad_selection SEL-04"
+  },
+  {
+   "rule": "结局Ⅰ：★★，不默认（远程战术 ★★★ 且我方验证过）。",
+   "cite": "手册02 §2.3；实战4、实战5"
+  },
+  {
+   "rule": "用户明确要「胡」（追藏品数 / 均藏）时，结局Ⅰ–Ⅲ 也先选多边（运气好时上限最高）。",
+   "cite": "USER_SQUAD_RULE「最容易胡」；虎杖（手册02 L1284）「运气好时绝对最强」；凉笙A 0:13 均藏约 200；真人 0:14「上限最高」；squad_selection SEL-08"
+  },
+  {
+   "rule": "硬前提：生命游戏点到「鳍」（零件箱 +4、进店送苔藓）；只点鳃时箱子 +2、没有苔藓 → 不按 T0 处理。",
+   "cite": "手册02 L1275 裁定；昀屿评论；カワカミ ×2"
+  },
+  {
+   "rule": "下限说明：「下限高、发育后置、三四层战斗压力大，最适合新手开荒」[不下雪]；「运气好时最强，下限不如文明」[虎杖]；「二层能找到黄店基本就赢」[评论 雨浸纱衣]。三层是商店队最容易翻车的一层 [八云月 1:36]。",
+   "cite": "手册02 L1284、L1348；不下雪 cv53539910；八云月 BV1GDgy6VEZk"
+  }
+ ],
+ "opening": {
+  "support_rank": [],
+  "support_rank_why": {
+   "default": "空表 = 用默认 start.support_rank（襁褓天马 ≥ 空间租赁 > 林间代步 > 调查预付款 > 未编号物）；昀屿 N15 同样零件箱 +2 第一"
+  },
+  "support_never": [],
+  "support_exceptions": [
+   {
+    "if": "difficulty>=16",
+    "prefer": "空间租赁",
+    "why": "VOD-HX-SUP-01（2026-11-13 20:30）：多边贸易开局支援选「二包开」（空间租赁，零件箱 +2），不选「加工品开」（林间代步）——零件箱二到四层常年满，被迫提前卖没长起来的玉米 / 恋心草；「加工品和二包无非一个保下限一个保上限」。旧：幻天冥 R-S-09 林间代步（N16 险路尽头不给加工品）→ 被 VOD-HX-SUP-01 + 不下雪 / 八云月 N16「零件箱优先」取代",
+    "cite": "解说(幻术杯) BV1aqWa66EUV 2:36:24–2:38:20；青岛萌香 BV1aqWa66EUV 23:39（零件箱超载 15/14）；不下雪 cv53539910 / 八云月 N16 零件箱优先；旧 幻天冥 2:28–3:31 R-S-09"
+   }
+  ],
+  "support_rank_variants": [],
+  "support_notes": [
+   "N≤15：默认排序（襁褓天马 ≥ 空间租赁 > 林间代步 > 调查预付款 > 未编号物）。昀屿 N15 同样是零件箱 +2 第一。",
+   "调查预付款提前（R-S-09 第二条）对多边一般用不上：开局 3 个苔藓球已经够凑谒日之祈的 10 锭 [手册02 L1344]。",
+   "反方（只记录）：不下雪 N16「零件箱 > 加工品 > 锭」、八云月 N16「零件箱、行动力优先」。"
+  ],
+  "combo": "灵活部署",
+  "combo_alt": [
+   {
+    "if": "灵活部署不在页面上",
+    "combo": "先手必胜",
+    "note": "狙击位放梅"
+   },
+   {
+    "if": "两者都没有",
+    "combo": "坚不可摧",
+    "note": "走 opening_trio_variants.鹿开（兜底）"
+   }
+  ],
+  "opening_trio": [
+   {
+    "ticket": "特种",
+    "pick": "予愿安洁莉娜",
+    "hope": 6,
+    "note": "精一 S2「重力自定义」；潜能无影响 [澈澈]；我方精二 90"
+   },
+   {
+    "ticket": "辅助",
+    "pick": "深海色",
+    "hope": 0
+   },
+   {
+    "ticket": "先锋",
+    "pick": "桃金娘",
+    "hope": 0,
+    "note": "模板原是冬时；我方冬时 精零 Lv1（roster 2026-11-09）→ 换桃金娘（精二 70）"
+   }
+  ],
+  "opening_trio_note": "overlay 只能放一个列表 → 放多边主用途（结局Ⅳ，N10）的洁开；望开 / 鹿开在 opening_trio_variants，按 opening_choice 选（needs code CC-MB-04）",
+  "opening_trio_variants": {
+   "望开": [
+    {
+     "ticket": "特种",
+     "pick": "望",
+     "hope": 6,
+     "note": "精一；一层所有普通作战可单核 [八云月 0:05–0:22]。本局第一优先是尽快精二望（MB-30）。我方望 精二 90 潜 3；来源说的是借满潜助战，我方潜能够不够待验证"
+    },
+    {
+     "ticket": "辅助",
+     "pick": "深海色",
+     "hope": 0
+    },
+    {
+     "ticket": "先锋",
+     "pick": "桃金娘",
+     "hope": 0,
+     "alt": "梅（先手必胜时放狙击位）/ 豆苗（真人：前两层强于桃金娘）"
+    }
+   ],
+   "洁开": [
+    {
+     "ticket": "特种",
+     "pick": "予愿安洁莉娜",
+     "hope": 6,
+     "note": "精一 S2「重力自定义」；潜能无影响 [澈澈]；我方精二 90"
+    },
+    {
+     "ticket": "辅助",
+     "pick": "深海色",
+     "hope": 0
+    },
+    {
+     "ticket": "先锋",
+     "pick": "桃金娘",
+     "hope": 0,
+     "note": "模板原是冬时；我方冬时 精零 Lv1（roster 2026-11-09）→ 换桃金娘（精二 70）"
+    }
+   ],
+   "鹿开（兜底）": [
+    {
+     "ticket": "重装",
+     "pick": "机械师",
+     "hope": 2
+    },
+    {
+     "ticket": "医疗",
+     "pick": "褐果",
+     "hope": 0
+    },
+    {
+     "ticket": "术师",
+     "pick": "卡达",
+     "hope": 0,
+     "note": "以当前玩家实际练度为准"
+    }
+   ]
+  },
+  "opening_choice": {
+   "doc": "多边版的 start.opening_choice（默认版是 data_only：0 盘望开、2 盘洁开、其余鹿开）",
+   "rules": [
+    {
+     "if": "sandbox==2",
+     "opening": "洁开",
+     "cite": "凉笙A 1:22、36:17（双沙盘洁开优于望开）；手册01 L4465（沙盘加费作用于望的棋子）"
+    },
+    {
+     "if": "target_ending=='IV' or difficulty>=10",
+     "opening": "洁开",
+     "cite": "手册02 L1516（望开 N10+、四结局掉价）、L1347（DLC1 商店队改洁开：暴力澄闪、流流vov）、L1530 #93（洁开对新手更省轴）[推断：把两条合起来用于多边]"
+    },
+    {
+     "else": "望开",
+     "cite": "八云月 0:02–0:22；凉笙A 1:16；昀屿 0:00:48；手册02 L1516（D0 主流 4 票）"
+    }
+   ],
+   "never": "一局不同时出望和洁（R-S / operator_tiers.rules）"
+  },
+  "temp_mechanic": "望开 / 洁开 → 临时机械师留到二层紧急 / 据点 / 远北猎场，别留过二层，用掉后第一张重装券招正式机械师；鹿开（兜底）→ 第一战用掉（R-S-16，手册02 L1543 #76）",
+  "lifegame": [
+   "鳍（必需：零件箱 +4、进店送苔藓）",
+   "鳔（开局 3 苔藓球：一层第一个店就能卖 3 件 +8）",
+   "鳃 → 鳍 → 鳔 按 postrun DEFAULT_LIFEGAME_PRIORITY 自动加点；鳍可能要先到 N9（待验证）"
+  ],
+  "notes": [
+   "开局零件箱：N7 起 8 + 4 = 12 格；鳔档开局 3 个枯苔藓球占 3 格。",
+   "临时机械师的异议（都不采用）：凉笙A 1:45「第一战就用掉」（缺字推断读法）；昀屿「一层用掉」（背包小时的做法）；八云月 N16「一层别用，留到二三层保命」；克林霉喵 BV1FbKP6aEdn #7「留到难关」；猫柳KEE BV1GQK66HEaA #2「堡垒酒神开卸下留到结局」（反方：机械师在支援位时重装券招不到正式机械师 → 支持早用；通用 profile GN-C14）。",
+   "反方：八云月 N16、幻天冥 N16 结局Ⅳ都用望开并通关 → 望开打Ⅳ不是不行，只是本文件按手册 L1516 取洁开。用户指定望开时照用户。"
+  ],
+  "cite": "凉笙A 1:16–2:52；八云月 0:02–0:22；昀屿 0:00:48；幻天冥 1:44、2:28–3:31；手册02 §3–§5"
+ },
+ "floors": {
+  "1": {
+   "phase": "起步",
+   "goal": "过诡意行商（一层必有 1–2 个）：拿苔藓、卖 3 件 +8；能到出口的前提下打 2–3 场；保住 / 拿到加工品当二层的腿；N≤15 走险路尽头。",
+   "order": [
+    "进诡意行商：拿苔藓、按 MB-07 / MB-08 卖 3 件 +8",
+    "能到尽头的前提下打 2–3 战（M-03）",
+    "诡秘 ≥3 → 给黄店 / 险路小径留路线（M-01）、绿店少花",
+    "剩 1 行动力 → 再进诡意行商补齐卖 3 件、拿苔藓",
+    "出口：险路尽头（N≤15）；N16 小径也可"
+   ],
+   "node_value_overrides": {},
+   "hunt": "never（N16 条件允许）",
+   "hunt_policy": {
+    "allow": "difficulty>=16 and legs>=1 and hunt_extra_nodes>=2",
+    "ask_user_if": "difficulty>=16（打不打得过追猎图由用户判断）",
+    "note": "替换默认 hunt_policy.1.allow 里的 difficulty>=16 分支：多边 N16 一层追猎要三条同时满足（不下雪 单源）",
+    "var_source": "hunt_extra_nodes = 追猎比不追多走的有效节点数，needs code（CC-MB-06）"
+   },
+   "hunt_note": "difficulty<=15：不追（少尽头 1 件加工品 → 二层断腿找不到黄店）[不下雪、菠萝、八云月、真人 10:52]。difficulty>=16：只在 ①追猎比不追多走 ≥2 个有效节点 ②打得过追猎图 ③手上 ≥1 件加工品 三条都满足时追 [不下雪 单源；凉笙A 9:22「考虑追猎至少带 1 个加工品」]。",
+   "exit": "dead_end（N≤15）；difficulty>=16 时险路小径也可（小径仍给加工品，R-F-20）",
+   "ap_plan": "default（R-F-10 / R-F-11：行动力 ≤2 只走向出口）",
+   "checklist": [
+    "打了 2–3 战",
+    "现金 ≥5（目标 ≥10；Ⅳ 线一层拿谒日之祈时另加 10）",
+    "≥1 移动件",
+    "零件箱空 ≥2",
+    "没有鳔时：苔藓球留着进二层"
+   ],
+   "notes": [
+    "一层看到 ≥3 个诡秘（不算尽头）→ 大概率有黄店或险路小径：路线给它们留变化，绿店少买、给一层黄店留启动资金 [凉笙A 3:31；手册01 L793]。",
+    "一层剩 1 行动力 → 再进一次诡意行商，补齐卖 3 件并拿免费苔藓（第一次已触发 +8 时只拿苔藓）[awsdf9 / 凉笙C；POLICY R-SH-10]。",
+    "一层掉落「苔藓 / 轮子」二选一 → 苔藓 [凉笙A 6:15；part_value.floor1_loot]；一层的假肢 / 轮子留给二层找黄店（R-F-56）。",
+    "紧急掉落「阿戈尔 / 种子」二选一 → 涂装阿戈尔（三层及以前来的都值得投，一层来的最多吃 4 次 = 8 藏）[凉笙A 6:27–6:46]。"
+   ],
+   "rules": [
+    "MB-07",
+    "MB-08",
+    "MB-09",
+    "MB-10",
+    "MB-11",
+    "MB-28"
+   ],
+   "cite": "凉笙A 2:52–9:39；不下雪 §一；八云月 第 2 条；真人 10:16–11:02；手册01 L1012–1021"
+  },
+  "2": {
+   "phase": "找黄店",
+   "goal": "找到黄店 = 整局根本：先推演一条最快 3 步、最慢 5 步能确定黄店的走法；第一次进黄店决定整局基调（种子、卖 3 件、玉米 / 苔藓 / 腿）；居民据点、先行一步顺路拿；Ⅳ 线二层尽头最晚留 10 锭拿谒日之祈。",
+   "order": [
+    "进层先推演最快 3 步、最慢 5 步定位黄店（MB-12）",
+    "第一次进黄店按 shops.secret_merchant.visit_order（MB-14 / MB-15）",
+    "居民据点 > 先行一步（望没精二时优先）> 紧急 > 流窜居民 > 普通",
+    "Ⅳ 线二层尽头最晚留 10 锭拿谒日之祈（MB-28）",
+    "有回声玉米 / 恋心草且看到了黄店 → 先打 ≤2 场作战再进黄店（自然物涨价，RN-R38；route_nodes 跨区 chunk 4）",
+    "出口：险路尽头"
+   ],
+   "node_value_overrides": {
+    "strange_merchant": 30,
+    "wish": 20,
+    "loss_gain": 15
+   },
+   "node_value_overrides_note": "loss_gain 15：持涂装阿戈尔时 M-12 +25 → 40（不下雪呦 cv53539910 核心结论 4；route_nodes 跨区 chunk 4）",
+   "hunt": "never",
+   "hunt_policy": {
+    "allow": false
+   },
+   "hunt_note": "N16 也不追（三层节点质量高得多）[不下雪]。",
+   "exit": "dead_end（Ⅳ 线在尽头拿谒日之祈；有存券时偏尽头 R-F-14）",
+   "ap_plan": "default",
+   "checklist": [
+    "种子种完（R-SH-12 例外）",
+    "自然物 ≥3、其中玉米 ≥2",
+    "常规腿 ≥2 + 1 全图飞",
+    "主 C 或机械师已 / 将精二",
+    "指挥 3 级",
+    "出店零件箱留 ≥1 空格"
+   ],
+   "notes": [
+    "二层路线分两段：出生点 → 黄店，黄店 → 出口。每层行动前先推演 [凉笙A 20:18–20:40]。黄店离起点 2–6 步（手册01 L497）。",
+    "流窜居民不进险路尽头、两种商店、曲折密道、狭路相逢 → 未知诡秘挡住居民路径时，那里多半是商店（route_hints.residents）[凉笙A 16:46；真人 11:44]。",
+    "居民占着的节点保留原性质：占羽瞰点 → 打它不耗行动力（打完这个羽瞰点不再揭露）；占失与得 / 得偿 → 用加工品移进去仍触发涂装 [凉笙A 17:01–17:28；手册01 L581]。",
+    "望开且望没精二 → 优先走有先行一步的路线把望送去精二（M-09 / special_nodes.forward_step）[八云月 0:46]。",
+    "外面高价值节点走完、步数富余 → 用轮子去打「可能是紧急」的点，不用白模狗刷藏 [凉笙A 27:15]。",
+    "node_value_overrides 的 30 / 20 和 M-MB-01 的 10 是序数换算 [推断]：来源只说二层「一般不考虑绿商店、应急、得偿」「应急助力只在 3 玉米及以上时作为连接路线可走」[不下雪 §二、节点讲解「应急助力」]，没给分值。"
+   ],
+   "rules": [
+    "MB-12",
+    "MB-13",
+    "MB-14",
+    "MB-15",
+    "MB-16",
+    "MB-18",
+    "MB-28"
+   ],
+   "cite": "凉笙A 9:42–31:02；不下雪 §二；八云月 第 3–4 条；昀屿 0:07:24–0:09:52"
+  },
+  "3": {
+   "phase": "定发育",
+   "goal": "黄店必走并在这层定发育思路（板藤 / 玉米 / 苔藓 / 涂装阿戈尔）；狭路二档、树洞每层能走就走；进 boss 前精二主 C、生命 ≥8；Ⅲ 线最晚这层拿先行一步信标（优先，最晚四层）。",
+   "order": [
+    "黄店必走：现金 + 进店苔藓 2 + 卖 3 件 8 ≥25 锭（即进店前约 ≥15）进黄店，不够 / 没精二主 C 先绿店（MB-21）",
+    "狭路二档 / 树洞（先补件再进洞，MB-23）",
+    "先行一步：Ⅲ 线信标优先这层拿",
+    "不稳时不打紧急（MB-22）",
+    "先保到 boss 的行动力；用加工品进 boss"
+   ],
+   "node_value_overrides": {
+    "secret_merchant": 95
+   },
+   "hunt": "default",
+   "hunt_policy": null,
+   "hunt_note": "默认：只有铁腕迷思且有精二主 C 才追。补充只记录：不下雪「持谒日之祈时三层 boss 会加强」；八云月N16「追猎进的三层 boss 没有金条」。",
+   "exit": "boss（R-F-23：用加工品进 boss 触发白模鸟 / 涂装黎博利）",
+   "ap_plan": "default（R-F-04：先保证到 boss 的行动力 / 全图飞）",
+   "checklist": [
+    "精二主 C",
+    "生命 ≥8",
+    "到 boss 的步数 / 大飞",
+    "涂装阿戈尔留 1–3 条（换心联结树洞只在三层）"
+   ],
+   "notes": [
+    "三层进黄店的现金：有 25+ 锭（原文「触发分队特效的2+8源石锭后」，即算上进店苔藓 2 + 卖 3 件 8）且零件箱空位多 → 进黄店；缺战力或行动力快用完 → 进绿店 [八云月 1:29，D0]。来源笔记 md 写成「不算 +8」，与原文相反，按原文（MB-C16）。",
+    "节点分（secret_merchant 95 等）是 node_value 0–100 序数分的换算：来源只给相对顺序，数值是推断。",
+    "三层没有发育核心自然物 → 先打一两个狭路 / 紧急赚启动资金，再早点进黄店 [不下雪]。",
+    "狭路相逢、误入奇境：身边探明就优先走 [凉笙A 31:08–31:17]。",
+    "三层绿店：没有精二主 C 时照默认进绿店补券（R-SH-25 放宽）；有精二主 C 时只在持无缘果时进 [不下雪]。"
+   ],
+   "rules": [
+    "MB-19",
+    "MB-20",
+    "MB-21",
+    "MB-22",
+    "MB-23",
+    "MB-16"
+   ],
+   "cite": "凉笙A 31:08–32:30；不下雪 §三；八云月 1:26–1:36；昀屿 0:10:37–0:36:00；手册01 L606"
+  },
+  "4": {
+   "phase": "发育",
+   "goal": "最重要的发育层：树洞 / 狭路必走、据点（2 零件 + 1 藏 + 1 券）、按门槛筛不期；钱多就开始清绿店；Ⅲ 线这是拿信标的最后一层；为五层留腿（≥2 个任意门，或留 2 行动力）；层末身上 ≥51 锭（四、五层不期可能是传奇团伙紧急版，要 51 锭；手册02 L1346）。",
+   "order": [
+    "树洞 / 狭路",
+    "黄店（开始分批卖、提现去绿店）",
+    "居民据点 > 紧急；不期按门槛（R-E-01）",
+    "钱多就清绿店（MB-25）",
+    "层末 ≥51 锭、≥2 个任意门（或留 2 行动力）",
+    "出口：险路小径优先"
+   ],
+   "node_value_overrides": {},
+   "hunt": "never",
+   "hunt_policy": {
+    "allow": false
+   },
+   "hunt_note": "四层无论如何不追（五层行动力紧 / 要在余径发育）[不下雪]。",
+   "exit": "path_exit 优先（R-F-20 四层倾向小径）",
+   "ap_plan": "进五层前背包有 ≥2 个任意门零件；没有就留 2 行动力；剩 1 行动力时先把小八界乱飞完再进门 [不下雪 核心结论 7]",
+   "checklist": [
+    "不期门槛（R-E-01）",
+    "给五层留腿和大飞",
+    "Ⅲ 线未拿信标 → 本层找先行一步",
+    "层末现金 ≥51（传奇团伙紧急版：手册02 L1346「四层末留 ≥50」；暴力澄闪原话是「四、五层进不期前身上 ≥50」；51 = thresholds.legend_gang_emergency_cash）"
+   ],
+   "notes": [
+    "紧急优先级从四层起明显下降：居民据点 > 紧急 [凉笙A 17:49；与 node_value.4 一致]。",
+    "储藏室实托邦：先打掉理想源再进任何商店（进了再清，栏位仍少）[幻天冥 1:04:20；M-22]。",
+    "据点从四层起要守 3 路：机械师 + 结构性原理能守 2 路 [幻天冥 1:14:39]。"
+   ],
+   "rules": [
+    "MB-24",
+    "MB-25",
+    "MB-29",
+    "MB-23"
+   ],
+   "cite": "幻天冥 1:31:52；不下雪 §三；八云月 1:46–1:56；凉笙A 17:49"
+  },
+  "5": {
+   "phase": "兑现",
+   "goal": "兑现：先进黄店让板藤 / 苔藓最后增值一轮再提现（黄店至少进 2 次、分批买），腾格子拿行动力件；绿店清空；给六层留 1 个任意门；Ⅱ 线留 3 行动力 + 全图飞；Ⅳ 线余径发育 + 灰坑放最后。",
+   "order": [
+    "黄店 ≥2 次：先增值、再提现、找 0 行动力件",
+    "绿店清空",
+    "给六层留 1 个任意门",
+    "Ⅱ：留 3 行动力 + 全图飞；Ⅳ：余径发育、灰坑放最后"
+   ],
+   "node_value_overrides": {},
+   "hunt": "default",
+   "hunt_policy": null,
+   "hunt_note": "默认（痛苦将息可接受，阵容门槛 lineup_gate）。",
+   "exit": "boss（Ⅳ 线：打普通「永无安宁」进六层也能拿Ⅳ —— 幻天冥）",
+   "ap_plan": "结局Ⅰ/Ⅲ：2（thresholds.floor5_reserve_ap_before_boss_I_III）；结局Ⅱ：3 + 1 个全图飞（floor5_reserve_ap_ending_II）；Ⅳ 二四连打：2–3 个任意门（一个跳余径、一个跳回打结局 boss、一个六层进店）[不下雪 核心结论 10]",
+   "checklist": [
+    "黄店进过 ≥2 次",
+    "绿店清过（估价 >300 时五层清一次）",
+    "结局需要的行动力 / 大飞",
+    "会漏怪的结局前卖恋心草"
+   ],
+   "notes": [
+    "五层只留玉米进树洞商店，其他自然物卖掉；先数本层黄 / 绿店和失与得 / 得偿再分行动力（awsdf9；shops.secret_merchant.floor5）。",
+    "五层失与得可能有两个 → 带两条涂装阿戈尔约 +8 藏（「一定」还是「可能」待验证）[北城；手册01 L921]。"
+   ],
+   "rules": [
+    "MB-26",
+    "MB-25"
+   ],
+   "cite": "不下雪 §五、核心结论 10；awsdf9；八云月 2:01–2:26；幻天冥 4:22"
+  },
+  "6": {
+   "phase": "收尾",
+   "goal": "boss 前最后一个节点是商店：清空绿店、自然物全卖（玉米最后）、买轮子 / 假肢叠悲伤的红；剩余步数走不期（鸭本 / 跳舞），现金 <50 时不为鸭本多走不期（M-25）。",
+   "order": [
+    "商店：清空自然物（玉米最后）、买轮子 / 假肢叠悲伤的红",
+    "剩余行动力走不期只在现金 ≥50 时（M-25）",
+    "boss"
+   ],
+   "node_value_overrides": {},
+   "hunt": "default",
+   "hunt_policy": null,
+   "hunt_note": "追猎进 boss 只损失白模鸟 / 涂装黎博利触发 [不下雪]。",
+   "exit": "boss",
+   "ap_plan": "default（最后一点行动力不进商店，R-F-13）",
+   "notes": [
+    "Ⅳ 六层：先抢商店（坎诺特战，最多装 5 个保险箱，多的消失）再打熄日，两个紧急打不过就跳 —— 抢店仍按 R-SH-31 要用户同意 [幻天冥 2:31–2:45]。"
+   ],
+   "rules": [
+    "MB-27"
+   ],
+   "cite": "八云月 2:51；不下雪 §五；昀屿 1:53–2:10；幻天冥 2:31–2:45"
+  }
+ },
+ "node_value_modifiers+": [
+  {
+   "id": "M-MB-01",
+   "if": "'多边贸易' in squad and floor==2 and count('回声玉米')<3",
+   "node": "emergency_aid",
+   "set": 10,
+   "inferred": true,
+   "note": "二层应急助力只在 ≥3 玉米时当连路；分值是序数换算（推断）",
+   "cite": "不下雪 §二、节点讲解「应急助力」"
+  },
+  {
+   "id": "M-MB-02",
+   "if": "'多边贸易' in squad and floor==3 and not steady_enough_to_clear",
+   "node": "emergency",
+   "set": 30,
+   "inferred": true,
+   "note": "三层是商店队最容易死的一层，没把握就不打紧急（原文「避战也不失为一种选择」；分值是序数换算，推断）",
+   "cite": "八云月 1:36（D0）"
+  },
+  {
+   "id": "M-MB-03",
+   "if": "'多边贸易' in squad and target_ending=='IV' and floor==3 and not dev_done",
+   "node": "remnant",
+   "set": 30,
+   "inferred": true,
+   "note": "发育后置：三层发育完、刷完绿店后恢复默认（原文「常规局三四层都不考虑来这块打作战」；分值是序数换算，推断）",
+   "cite": "不下雪 §三；八云月N16 第 8 条"
+  },
+  {
+   "id": "M-MB-04",
+   "if": "'多边贸易' in squad and target_ending=='IV' and floor==4 and not dev_done",
+   "node": "remnant",
+   "set": 40,
+   "inferred": true,
+   "note": "同上（分值是序数换算，推断）",
+   "cite": "不下雪 §三"
+  }
+ ],
+ "policy_overrides": {
+  "events_table_conds.洞中宝": {
+   "一定是错觉": "strong_team and life>7 and user_ok_event_battle"
+  },
+  "shops.secret_merchant.visit_order": [
+   "进店拿免费枯苔藓球；sell3_done_here 为假 → 卖苔藓球 / 要砍的自然物 / 多余加工品凑满同店 3 件 +8；不足 3 件 → 买一个 2 锭零件当场卖",
+   "货架有多生苔藓且打算买 → 先买苔藓再种种子",
+   "种完所有种子（R-SH-12 例外：曾持笼控器、现不持有、层 ≤4 → 留 1 颗）",
+   "本层用得上的免费件（重弹簧 / 小八界 / 喷气背包，ap>=1）",
+   "常规腿：标准引擎 + 外骨骼（没有就轮子 / 底座）+ 1 个全图飞",
+   "自然物：按 natural_rank_by_floor（多边版见 MB-15 / MB-20）",
+   "概念体：涂装阿戈尔（三层前都投）、白模坎诺特（多边局买）；涂装佩洛只在行动力富余",
+   "刷新（MB-14 的刷新规则）",
+   "出店前：持多生苔藓 → 零钱买卖一个 2 锭零件存进苔藓（R-SH-27）；零件箱留 ≥1 空格"
+  ],
+  "shops.secret_merchant.multitrade": [
+   "每进一个行商（黄 / 绿）先拿免费枯苔藓球；本节点没触发过 +8 → 卖苔藓球 / 要砍的自然物 / 多余加工品凑满同店 3 件（加工品卖 1 锭）",
+   "可卖的不足 3 件 → 买一个 2 锭零件当场卖掉凑 +8（一层绿店只有 1 个零件格）",
+   "一层剩 1 行动力 → 再进一次诡意行商补齐卖 3 件并拿免费苔藓",
+   "同一节点已经触发过 +8 → 再进只拿苔藓，不为 +8 卖东西（limit=1，待验证）",
+   "开局带 3 个苔藓球（鳔）→ 一层第一个店卖 3 个拿 +8，多出来的苔藓留到二层"
+  ],
+  "natural_rank_by_floor.3": [
+   "板藤",
+   "回声玉米",
+   "多生苔藓",
+   "雾滚草",
+   "浪花",
+   "旅行绒"
+  ],
+  "thresholds.floor1_exit_cash_multitrade": 10,
+  "thresholds.floor1_exit_cash_multitrade_target": 20,
+  "start.recruit_combo_by_squad.多边贸易": "灵活部署"
+ },
+ "conditional_overrides": [
+  {
+   "key": "shops.strange_merchant.floor1_keep_tutorial_moss",
+   "value": false,
+   "applies_if": "starts_with_moss",
+   "else": true,
+   "note": "有鳔：一层卖 3 个苔藓拿 +8（多出的留到二层）；没鳔：照 #75 留到二层",
+   "rule": "MB-08",
+   "status": "needs code（CC-MB-05）"
+  },
+  {
+   "key": "shops.secret_merchant.refresh_max_by_floor",
+   "value": {
+    "2": 2,
+    "3": 3
+   },
+   "applies_if": "count('板藤')>=1 or count('多生苔藓')>=2",
+   "else": "default {2: 1, 3: 2}",
+   "inferred": true,
+   "rule": "MB-14",
+   "status": "needs code（CC-MB-05）"
+  },
+  {
+   "key": "thresholds.first_secret_shop_min_cash",
+   "value": "cash + (0 if sell3_done_here else 8) + 2*sellable_moss >= 20",
+   "applies_if": "'多边贸易' in squad",
+   "inferred": true,
+   "note": "默认 20 按进店后可用的钱算",
+   "rule": "MB-07",
+   "status": "needs code（CC-MB-05）"
+  },
+  {
+   "key": "thresholds.floor3_secret_shop_min_cash",
+   "value": "cash + (0 if sell3_done_here else 8) + 2 >= 25",
+   "applies_if": "'多边贸易' in squad and floor==3",
+   "note": "八云月 1:29「有25+源石锭（触发分队特效的2+8源石锭后）且零件箱空位较多时，进入黄商店」：25 含进店苔藓 2 + 卖 3 件 8 → 进店前约 ≥15。来源笔记 md 写成「不算 +8」，与原文相反（MB-C16）。决策在进店前做，所以写成条件式",
+   "rule": "MB-21",
+   "status": "needs code（CC-MB-05）；之前是 policy_overrides 里的标量 25（会被当成进店前现金）"
+  },
+  {
+   "key": "exits.dead_end_options_order[0].if",
+   "value": "target_ending=='IV' and option_present and cash-10>=5",
+   "applies_if": "'多边贸易' in squad",
+   "inferred": true,
+   "note": "多边出一层店线是 5（#75），不是 20",
+   "rule": "MB-28",
+   "status": "needs code（CC-MB-07）"
+  }
+ ],
+ "vars": {
+  "lifegame_fin": null,
+  "starts_with_moss": null,
+  "sell3_done_here": false,
+  "sellable_moss": 0,
+  "dev_done": false,
+  "hunt_extra_nodes": null
+ },
+ "vars_doc": {
+  "lifegame_has(x)": "生命游戏节点 x 是否已点；最简单的读法是选分队页卡片说明：含「每次进入行商节点时获得1个<枯苔藓球>」= 已点鳍，再含「初始携带3个<枯苔藓球>」= 已点鳔",
+  "starts_with_moss": "开局零件箱里有 3 个枯苔藓球（= 鳔）",
+  "sell3_done_here": "本行商节点已经触发过「卖 3 件 +8」",
+  "sellable_moss": "手里可以直接卖的枯苔藓球数",
+  "planned_sandboxes": "本局打算拿几个沙盘；就是 policy 的 state_vars.sandbox（0 / 1 / 2）",
+  "dev_done": "本局发育已成型（主要自然物到位、绿店刷完）；代码判断不了时按 false，由用户标记",
+  "count_secrets": "沿用 policy modifiers M-01 的写法（本层未知诡秘数，不算尽头）",
+  "count(x) / holds(x)": "沿用 policy 的写法",
+  "lifegame_fin": "已点鳍：选分队页卡片说明含「每次进入行商节点时获得1个<枯苔藓球>」（CC-MB-01）；null = 未知 → overlay 不激活",
+  "hunt_extra_nodes": "追猎比不追多走的有效节点数（route planner，CC-MB-06）"
+ },
+ "shops": {
+  "buy_priority_by_floor": {
+   "1": "诡意行商：先拿苔藓并按 MB-08 卖 3 件 → 沙盘β（打Ⅱ，第一页见到就买，1 锭）→ 望开且望未精二：特种券（进阶 3 希望）/ 锈刃-新典训 → 迷藏 > 悲伤的红 > 回声玉米 > 加工品（凉笙A：几乎无条件买）> 其余按默认 floor1_priority；刷新最多 1 次（N16 没 40 锭不刷）。N7 低难度货架可能 0 件藏品（AU-40）→ 只卖 3 件、看券。出店 ≥5（目标 ≥10）。",
+   "2": "秘境行商：按 visit_order；目标自然物 ≥3、其中玉米 ≥2；雾滚草 > 霜晶树（二层不买霜晶树）；血蕈 / 雾滚草 / 血橙 = 三层黄店的启动资金；浪花放最后；没有玉米 / 苔藓 / 喷包等高价值货、钱花不完 → 投涂装佩洛 [凉笙A 21:13]。",
+   "3": "秘境行商：最晚这层定发育思路 —— 有板藤 → 倒转（MB-19）；没板藤、凑不到 3 个玉米 → 多拿涂装阿戈尔走失与得；低收益自然物进店就卖当启动资金 [不下雪]。",
+   "4": "秘境行商：开始卖贵的提现去绿店；诡意行商：先买数值藏 / 典训，≥2 玉米时券全买；钱多（可用钱 ≥500 或估价 ≥500）四层就清店 [凉笙A 34:41–34:53；R-SH-22]。",
+   "5": "秘境行商：找 0 行动力件（小八界 / 重弹簧 / 喷气），板藤 / 苔藓最后增值后提现，至少进 2 次分批买；诡意行商：清空。",
+   "6": "诡意行商：清空自然物（玉米最后），买轮子 / 假肢叠悲伤的红。"
+  },
+  "sell_rules": [
+   "每进一个行商都凑满「同店卖 3 件 +8」：先卖免费苔藓球 / 要砍的自然物 / 多余加工品（加工品卖 1 锭）；不足 3 件买 2 锭零件当场卖（R-SH-10；真人 1:20）。本节点已触发过就不再为 +8 卖东西。",
+   "苔藓倒转：黄店里每买一个零件，多生苔藓各 +1、板藤各 +4 → 买卖成本 < 4×板藤 + 苔藓数 的零件就赚（R-SH-15）。2 苔藓时买卖 ≤2 锭零件不亏；2 苔藓 + 1 板藤时 ≤6 锭不亏 [真人 1:28–1:44]。",
+   "多生苔藓只在黄店里涨：没有多个苔藓或板藤配合时，离开黄店前卖掉当启动资金 [凉笙A 33:12]。",
+   "长线只养玉米、苔藓、板藤；三层前用来理财的小自然物（血蕈 / 雾滚草 / 浪花）到二三十锭就卖 [凉笙A 32:35；真人 8:54]。",
+   "四层起分批卖；保留顺序 苔藓 / 浪花 / 雾滚草 → 霜晶树 → 板藤 → 玉米（sell_order_when_tight）。"
+  ],
+  "refresh": "默认 R-SH-13（一、二层最多 1 次，三层最多 2 次，四层起最多 4 次；N16 没 40 锭不刷）。多边例外 [推断]：持板藤或 ≥2 个多生苔藓时二、三层各可多刷 1 次（每买一件都给它们涨价）[手册01 L796「除非有多个苔藓 / 板藤 / 多余锭」；凉笙A 21:55 二层第一家黄店看了 3 面]。最后一轮货少时刷新会亏（幻天冥 17:52）；打算回来的店别刷完。",
+  "special": [
+   "商店当第二个背包：第一次进店买便宜自然物和一次性件，出去用掉 / 吃概念体，回店再买（手册01 L802，5 票）。",
+   "白模坎诺特：多边局买（shops.secret_merchant.white_kannote.buy_if 已含 '多边贸易' in squad）。",
+   "钱要能花完才算有效运营：一家绿店约 400 锭，只靠六层一家店花不完 → 钱多的局四层起清绿店 [凉笙A 34:41–34:53；暴力澄闪]。",
+   "N9 起每层过层扣 10% 现金：过层前把现金换成回声玉米或存进苔藓；多余的券招工具人给玉米叠估价 [凉笙B 17:13；R-SH-27]。",
+   "储藏室实托邦先清理想源再进店（M-22）。"
+  ],
+  "visit_order": "见 policy_overrides.shops.secret_merchant.visit_order"
+ },
+ "events": {
+  "see": "默认 events；多边不改事件选项，只有下面这些说明",
+  "summary": {
+   "沉寂之屋（笼控器）": "默认（拿笼控器，二三层黄店卖 16 当启动资金）。例外：持涂装阿戈尔、本层或下层有失与得、打算赌上限 → 可以留着当珍贵零件去换板藤 / 遥控器（珍贵池板藤 9.1%、遥控器 15.6%）[凉笙A 4:21–4:55、14:00–14:51；手册01 L914]",
+   "呼吸的红苔 / 希望的沃土": "默认（events.呼吸的红苔）；多边不需要像文明开化那样避开沃土 [凉笙A 4:30：持笼控器时不需要种子，还额外给锭，部分推断]",
+   "得偿所愿": "一层：默认 special_nodes.wish（第一页没战力 / 发育藏 → 4 锭看第二页）[凉笙A 5:06]；二层起只在持涂装佩洛（M-11）或小八界随机落入时进 [不下雪]。「二面能出铁锤」不采信（路标统计二面铁锤 0%）",
+   "失与得 第 3 项（回滚 / 复原文明）": "只在 target_ending=='III' 且要削弱时选；在四层上供，先卖值钱自然物，用免费苔藓球稀释被抽中的概率（R-N-33）[凉笙A 37:41–39:06]",
+   "不期「击坠神明」（交出全部锭）": "只在 target_ending=='III' 要削弱、且身上 0 锭时进 [八云月 2:11]",
+   "安保措施（鸭爵三鼠不期）": "战斗由用户打；交接提示：只有一只是真鼠，假鼠别打（会和车一起掉坑），只守真鼠那一路；放一个有阻挡的单位真鼠会自己跳坑 [凉笙B 19:23–22:54 + 评论]",
+   "安全的角落": "默认 special_nodes.safe_corner（零件箱 +1 在 box_free<2 时；离出口远时 +2 行动力）",
+   "储藏室实托邦": "先清理想源再进店（M-22）"
+  }
+ },
+ "ops": {
+  "pick_overrides": {
+   "重装": "机械师任何情况都优先（前期过渡 + 2 格箱 + 结构性原理）[凉笙A 1:36；八云月 1:14]。临时机械师还在支援位时重装券招不到正式机械师（手册02 L1540）。",
+   "特种": "望开：精二望是第一优先（与机械师并列）[八云月 第 10 条]。洁开：洁精一就够，不送先行一步（operator_tiers）。",
+   "辅助": "穷局酒神、富局灵知 [八云月 1:14]；默认表已有，不改。",
+   "医疗": "天猫 [凉笙A 1:52]。",
+   "先锋": "开局桃金娘；凛御银灰按默认（#99：前三层不在六星先锋上花希望）。异议：凉笙A 1:52、八云月把银灰列为过渡 → 只记录。",
+   "玉米": "≥3 个玉米时买招募券才真赚（2 玉米买 4 张券只赚约 2 锭）；有玉米时多招新人、少用券进阶；给券的节点先拿玉米再拿券 [昀屿 1:39:05；手册01 L863]。"
+  },
+  "promotion": [
+   "精二望（望开）和机械师是第一优先；三层 boss 前必须有精二主 C（硬规则不变）[八云月 第 10 条]。",
+   "望精二途径：一层绿店特种券进阶（3 希望）/ 锈刃-新典训 > 二层先行一步运望 [八云月]。",
+   "二层主力没精二时别把主力送进会打不过的地方（先行一步派出去的人下一层开头才回来，special_nodes.forward_step.pre_checks）[凉笙A 37:24]。"
+  ],
+  "skills": {
+   "望": "只建议、不自行改（H-12 没固定望）：一层陌生旅伴用 S1「取势」；棋子上限 8、技能结束会返还弹药，别打到 0 个棋子 [幻天冥 5:27–5:52、35:36]；精二后一排 3 个棋子才有加成（评论更正）",
+   "机械师": "S2（H-12）",
+   "予愿安洁莉娜": "精一 S2「重力自定义」（模板）"
+  }
+ },
+ "items_relics": {
+  "must": [
+   "悲伤的红（零件箱每个零件全体生命 / 攻击 +8%，多边箱子大）",
+   "薄行囊（零件箱 +4；失与得的首要交换目标）",
+   "锈蚀的铁锤（商店 −50%，决定上限；黄店不卖，来自假命运所指 / 湖中仙女 / 紧急，失与得约 1/30）",
+   "四叶草化石（藏品池压缩一半）",
+   "迷藏（板藤来源；DLC1 变弱，顺路才拿，裁定 #91）"
+  ],
+  "buy_floor1": [
+   "沙盘β（打结局Ⅱ，第一页见到就买，1 锭）",
+   "特种券 / 锈刃-新典训（望开且望未精二）",
+   "迷藏",
+   "悲伤的红",
+   "回声玉米",
+   "加工品（凉笙A 3:52：几乎无条件买）"
+  ],
+  "avoid": [
+   "血孩子（用枯苔藓球塞满零件箱、超上限 1 格）",
+   "白模鱼（除结局Ⅳ生吃线：3 护盾）",
+   "二层的霜晶树、花钱买的浪花"
+  ],
+  "note": "失与得「过手有收益」的一次性藏品（失落之钥、薄行囊、血孩子、林中小手、囊中骨）可以交出去再等它刷回来；交换顺序 薄行囊 > 用过的失落之钥 > 16 锭无用藏 > 其他过手藏（与 special_nodes.loss_gain.relic_swap_order 一致）[凉笙A 13:04–13:42]。；果腹 + 复得之轮（电表倒转）很难同时遇到；只有果腹也能到约 160 总物品 [菠萝 评论]。；紧急逃生座椅当腿很弱，可在失与得按同稀有度换板藤 / 玉米 / 喷气 / 笼控器 [幻天冥 16:00–19:05]。（手册01 §4.6–§4.9；凉笙A 12:19–15:52；凉笙B 1:43–1:56；幻天冥 1:26:00）"
+ },
+ "ending": {
+  "targets": [
+   {
+    "ending": "IV",
+    "rating": "★★★",
+    "note": "主用途。谒日之祈：多边开局 3 苔藓球最容易凑出 10 锭（MB-28）。熄日生吃：生命 + 护盾 ≥31 + 剩余漏怪（thresholds.raw_eat_min）；叠血 = 绿店热水壶（典训栏买完后刷出，每个 +2 上限 +2 希望）+ 险路小径 2 血 + 白模鱼 3 盾 [八云月N16]。",
+    "default": true
+   },
+   {
+    "ending": "II",
+    "rating": "★★",
+    "note": "沙盘只拿一个（β 一层绿店 1 锭）；双沙盘时洁开（MB-04）。五层留 3 行动力 + 1 全图飞（R-F-16）。",
+    "default": false
+   },
+   {
+    "ending": "III",
+    "rating": "★★",
+    "note": "商店队后期战力够 → 默认不拿削弱或只拿无效验尸（MB-29）。先行一步信标优先三层拿，最晚四层（M-10）。",
+    "default": false
+   },
+   {
+    "ending": "I",
+    "rating": "★★",
+    "note": "不默认（远程 ★★★）。",
+    "default": false
+   }
+  ],
+  "boss_prep": [
+   "三结局拿法：主力已精二时二层先行一步就能拿信标；没精二别把主力送进先行一步 [凉笙A 24:43–25:04、37:24]。按默认 M-10 / C-20：优先三层，最晚四层。",
+   "结局Ⅲ 三层 boss 若是光荣远征：提前抓暗索（S1 放蓝门口，赤金条走到暗索前一格时撤）[八云月N16]；或初雪 S1 推金条 [真人 3:40]（需用户同意，H-12；默认 S2 / 阿消 S2，C-BB-01）。",
+   "结局Ⅱ 打法（用户打，交接提示）：天猫 S3；水月 + 阻挡永控洛伦茨；二阶段火陈中路朝上 [八云月 2:36–2:51]。",
+   "结局Ⅲ 畸症（交接提示）：火焰吐息打最高血量单位、目标死了吐息更久；机械师 S2 当坦 [八云月 2:56–3:11]。"
+  ],
+  "cite": "八云月 2:11–3:11；凉笙A 24:43–25:25；真人 12:40–13:14；不下雪；幻天冥 2:42–2:45"
+ },
+ "rules": [
+  {
+   "id": "MB-01",
+   "phase": "选队",
+   "when": "选分队页，页面上有多边贸易",
+   "condition": "not lifegame_fin",
+   "action": "只有分队卡片说明含「每次进入行商节点时获得1个<枯苔藓球>」（= 已点鳍）才按 T0 处理；只点鳃 → 按普通非职业队，不默认选，并在开局报告里写明。",
+   "priority": 1,
+   "cite": "手册02 L1275 裁定；rc_squads band_19 vs band_20；squad_selection SEL-03",
+   "status": "needs code（CC-MB-01 读卡片说明）"
+  },
+  {
+   "id": "MB-02",
+   "phase": "选队",
+   "when": "选分队",
+   "condition": "target_ending in ['I','II','III','IV']",
+   "action": "target_ending=='IV' → 首选（文明开化 CIV-01 四项都成立时排在文明之后）；'II'/'III' → 堡垒战术之后第一备选；'I' → 不默认；用户要求「胡」→ Ⅰ–Ⅲ 也先选。",
+   "priority": 1,
+   "cite": "手册02 §2.3；squad_selection SEL-04/05/08",
+   "status": "data_only（squad_selection.json）"
+  },
+  {
+   "id": "MB-03",
+   "phase": "开局",
+   "when": "选择支援页",
+   "condition": "difficulty>=16",
+   "action": "difficulty<=15 → 默认 support_rank；difficulty>=16 → 空间租赁优先（VOD-HX-SUP-01 幻术杯 解说 2:36–2:38，2026-11-13 20:30；旧：林间代步 R-S-09）。",
+   "priority": 2,
+   "cite": "POLICY R-S-08/09；幻天冥 2:28–3:31",
+   "status": "live（start.support_exceptions 已有）"
+  },
+  {
+   "id": "MB-04",
+   "phase": "开局",
+   "when": "选开法",
+   "condition": "sandbox==2 or target_ending=='IV' or difficulty>=10",
+   "action": "sandbox==2 → 洁开；target_ending=='IV' or difficulty>=10 → 洁开；否则望开。一局不同时出望和洁。用户指定时照用户。",
+   "priority": 1,
+   "cite": "凉笙A 36:17；手册02 L1516、L1347、L1530；八云月",
+   "status": "needs code（CC-MB-04；start.opening_choice 是 data_only）"
+  },
+  {
+   "id": "MB-05",
+   "phase": "开局",
+   "when": "选择招募组合 / 初始招募",
+   "condition": null,
+   "action": "灵活部署：望或洁（特种 6）+ 深海色（0）+ 桃金娘（0）；没有灵活部署 → 先手必胜（狙击位放梅）；都没有 → 坚不可摧鹿开（机械师 2 + 褐果 0 + 卡达 0）。",
+   "priority": 1,
+   "cite": "手册02 §3、§5.2；roster.json（冬时精零、布丁无记录）",
+   "status": "live after overlay（recruit_combo_by_squad / opening_trio）；变体 needs code（CC-MB-04）"
+  },
+  {
+   "id": "MB-06",
+   "phase": "开局",
+   "when": "临时机械师 / 重装券",
+   "condition": "opening in ['望开','洁开']",
+   "action": "望开 / 洁开 → 临时机械师留到二层紧急 / 据点 / 远北猎场，别留过二层；用掉后第一张重装券招正式机械师；重装券永远先给机械师。",
+   "priority": 1,
+   "cite": "POLICY R-S-16；手册02 L1543 #76；凉笙A 1:36",
+   "status": "live（start.temp_mechanic 同义）"
+  },
+  {
+   "id": "MB-07",
+   "phase": "全程",
+   "when": "进任一行商（黄 / 绿）",
+   "condition": "not sell3_done_here",
+   "action": "拿免费苔藓 → not sell3_done_here 时凑满同店卖 3 件 +8（苔藓球 / 要砍的自然物 / 多余加工品；不足就买 2 锭零件当场卖）→ 再按商店规则买东西。",
+   "priority": 1,
+   "cite": "rc_squads band_20（limit=1）；真人 1:02–1:24；手册01 L796；POLICY R-SH-10",
+   "status": "data_only（shops.secret_merchant.multitrade）；计数 needs code（CC-MB-02）"
+  },
+  {
+   "id": "MB-08",
+   "phase": "一层",
+   "when": "第一次进诡意行商",
+   "condition": "starts_with_moss",
+   "action": "starts_with_moss（鳔）→ 卖掉 3 个苔藓球触发 +8（共 14 锭）；没有鳔 → 送的苔藓球不卖，留到二层黄店凑 +8（裁定 #75）。",
+   "priority": 2,
+   "cite": "幻天冥 2:56–3:15、11:15；不下雪（DLC1）vs 手册02 L1344 #75、凉笙A 4:06、八云月 0:35（D0，当时开局没有苔藓）",
+   "status": "needs code（CC-MB-05 conditional_overrides）"
+  },
+  {
+   "id": "MB-09",
+   "phase": "一层",
+   "when": "离开诡意行商",
+   "condition": null,
+   "action": "现金 ≥5（硬），目标 ≥10；打算一层拿谒日之祈时再加 10。不够就少买（不取钱，H-02）。",
+   "priority": 1,
+   "cite": "thresholds.floor1_exit_cash_multitrade；凉笙A 4:13；H-02",
+   "status": "live（thresholds.floor1_exit_cash_multitrade）；目标值 data_only"
+  },
+  {
+   "id": "MB-10",
+   "phase": "一层",
+   "when": "进层看图",
+   "condition": "count_secrets>=3",
+   "action": "大概率有黄店或险路小径：路线留变化（M-01），绿店少买、给一层黄店留启动资金。",
+   "priority": 3,
+   "cite": "凉笙A 3:31；手册01 L793",
+   "status": "live（M-01）；少花钱 data_only"
+  },
+  {
+   "id": "MB-11",
+   "phase": "一层",
+   "when": "规划出口 / 行动力快用完",
+   "condition": "difficulty>=16",
+   "action": "difficulty<=15 → 不追猎、走险路尽头；difficulty>=16 → 只在「多走 ≥2 有效节点、打得过、≥1 件加工品」都满足时追，否则尽头或小径。",
+   "priority": 1,
+   "cite": "不下雪 核心结论 2；菠萝 0:17；凉笙A 9:01–9:39；hunt_policy.1",
+   "status": "needs code（CC-MB-06）"
+  },
+  {
+   "id": "MB-12",
+   "phase": "二层",
+   "when": "进层",
+   "condition": null,
+   "action": "先推演一条最快 3 步、最慢 5 步能确定黄店位置的路线（未知诡秘、居民走位排除法、羽瞰点），再走；必要时打 1 场开视野（M-26）。",
+   "priority": 1,
+   "cite": "凉笙A 20:18–20:40；route_hints.yellow_shop_search / residents",
+   "status": "data_only（route_hints.yellow_shop_search / residents）"
+  },
+  {
+   "id": "MB-13",
+   "phase": "二层",
+   "when": "节点打分",
+   "condition": null,
+   "action": "节点分覆盖（分值是 node_value 序数换算，来源只给相对顺序，推断）：strange_merchant 30；emergency_aid 10（玉米 <3 时）；wish 20（持涂装佩洛时 M-11 照加）。居民据点 > 紧急；流窜居民 > 普通。",
+   "priority": 2,
+   "cite": "不下雪 §二（「一般不考虑绿商店、应急、得偿」）、节点讲解「应急助力」（「只在3玉米及以上时作为连接路线可走」）；凉笙A 16:42–17:49",
+   "status": "live after overlay（floors.2.node_value_overrides、M-MB-01）"
+  },
+  {
+   "id": "MB-14",
+   "phase": "全程",
+   "when": "进秘境行商",
+   "condition": null,
+   "action": "按 shops.visit_order_secret_merchant；刷新按 R-SH-13，持板藤或 ≥2 多生苔藓时二、三层各可多 1 次 [推断]；打算回来的店别刷完。",
+   "priority": 1,
+   "cite": "凉笙A 10:01–12:19、21:13–21:55；手册01 L796–L808",
+   "status": "live after overlay（visit_order）；刷新例外 needs code（CC-MB-05）"
+  },
+  {
+   "id": "MB-15",
+   "phase": "二层",
+   "when": "在秘境行商买自然物",
+   "condition": null,
+   "action": "自然物 ≥3、其中玉米 ≥2；雾滚草 > 霜晶树（二层不买霜晶树）；血蕈 / 雾滚草 / 血橙当三层启动资金；浪花最后；种出霜晶树的局养到三层（约 +50 锭）可以留。",
+   "priority": 2,
+   "cite": "凉笙A 10:01–11:30、22:06、27:55–28:18；shops.secret_merchant.floor2_targets",
+   "status": "live（shops.secret_merchant.floor2_targets）"
+  },
+  {
+   "id": "MB-16",
+   "phase": "全程",
+   "when": "涂装阿戈尔 / 失与得",
+   "condition": null,
+   "action": "三层及以前见到涂装阿戈尔就投；常态持 2 条（背包格外宽裕时 3–4 条 [不下雪 §三]）；持鱼时用加工品进失与得（M-12）；交换目标三四层先薄行囊、五层后 16 锭无用藏；珍贵零件（笼控器 / 只剩 1 次的结构性原理）只在赌上限时拿去换。",
+   "priority": 2,
+   "cite": "凉笙A 12:19–14:51；不下雪 §三（「全程持有2黄鱼（背包格外宽裕时可拿3-4个）」）、核心结论 9；昀屿 2:12:36；special_nodes.loss_gain",
+   "status": "live（M-12、special_nodes.loss_gain）+ data_only"
+  },
+  {
+   "id": "MB-17",
+   "phase": "全程",
+   "when": "整理零件箱",
+   "condition": null,
+   "action": "12 格按 加工品 4 : 自然物 5 : 概念体 3；加工品只要 1 个标准引擎 + 1 个外骨骼（或轮子 / 底座）+ 免费件，总数 ≤6；扩容后多出的格子给自然物和概念体；层末空 ≥2。",
+   "priority": 2,
+   "cite": "凉笙A 15:55–16:37；手册01 L720；items.box_composition.shop_squad_mid_items_max",
+   "status": "data_only（items.box_composition）"
+  },
+  {
+   "id": "MB-18",
+   "phase": "全程",
+   "when": "离开秘境行商",
+   "condition": "count('多生苔藓')>=1",
+   "action": "零钱买一个 2 锭零件再卖，把现金存进苔藓估价（躲 N9 过层税 / 倾囊资助）；difficulty>=9 过层前把现金换成玉米或存进苔藓。",
+   "priority": 3,
+   "cite": "凉笙A 10:57–11:06；POLICY R-SH-27；手册02 L1346",
+   "status": "data_only（R-SH-27）"
+  },
+  {
+   "id": "MB-19",
+   "phase": "全程",
+   "when": "在秘境行商",
+   "condition": "count('板藤')>=1",
+   "action": "买卖成本 < 4×板藤 + 苔藓数 的零件全买全卖；只有 1 个板藤别早卖；≥2 个板藤时一直循环到钱或格子用完；板藤先买再买小八界等；四层起分批卖、五层卖光（玉米除外）。",
+   "priority": 2,
+   "cite": "R-SH-15；凉笙A 34:57–35:45；凉笙B 1:50:07；幻天冥 1:34:37；手册01 L881–L885",
+   "status": "live（shops.secret_merchant.plank_reversal）"
+  },
+  {
+   "id": "MB-20",
+   "phase": "全程",
+   "when": "买霜晶树前",
+   "condition": "floor<=3 or not holds('恋心草')",
+   "action": "二、三层不买；四层起只在背包有恋心草、作战稳定（完美作战）时才买；作战不稳 / 进居民据点前卖掉。",
+   "priority": 3,
+   "cite": "昀屿 0:43:56；真人 9:10；幻天冥 8:39；AU-62",
+   "status": "live after overlay（natural_rank_by_floor.3）"
+  },
+  {
+   "id": "MB-21",
+   "phase": "三层",
+   "when": "三层选店",
+   "condition": "floor==3",
+   "action": "secret_merchant 95（黄店必走；分值是序数换算，推断）；现金 + 进店苔藓 2 + 卖 3 件 8 ≥25 锭（进店前约 ≥15）且零件箱空位多 → 进黄店；没有精二主 C 或行动力快用完 → 先进绿店。",
+   "priority": 2,
+   "cite": "不下雪 §三；八云月 1:29",
+   "status": "live after overlay（floors.3）；25 锭 needs code（conditional_overrides，CC-MB-05）"
+  },
+  {
+   "id": "MB-22",
+   "phase": "三层",
+   "when": "三层节点打分",
+   "condition": "floor==3 and not steady_enough_to_clear",
+   "action": "紧急降到 30（序数换算，推断）、不打居民据点类硬仗；先保三层 boss（精二主 C、生命 ≥8）。",
+   "priority": 2,
+   "cite": "八云月 1:36；R-F-23",
+   "status": "live after overlay（M-MB-02）；steady_enough_to_clear 是用户 flag"
+  },
+  {
+   "id": "MB-23",
+   "phase": "三～五层",
+   "when": "进误入奇境前",
+   "condition": null,
+   "action": "先进黄店补完加工品；祭品交剩余次数少的标准引擎 / 假肢 / 轮子；交完仍要有外骨骼 + 标准引擎（≥3 次全向移动，wonderland_min_omni_moves_after_sacrifice）；消耗螺旋里小八界当稳定的一步。",
+   "priority": 2,
+   "cite": "凉笙A 31:44–32:30、29:21–30:12；凉笙B 1:53:02；手册01 L606",
+   "status": "live（thresholds.wonderland_min_omni_moves_after_sacrifice）"
+  },
+  {
+   "id": "MB-24",
+   "phase": "四层",
+   "when": "四层全程",
+   "condition": "floor==4",
+   "action": "不追猎；进五层前有 ≥2 个任意门零件（没有就留 2 行动力）；层末现金 ≥51（四、五层不期可能出传奇团伙紧急版，要 51 锭）；Ⅳ 线发育完之前余径 remnant 降到 40（三层 30，分值是序数换算，推断）。",
+   "priority": 1,
+   "cite": "不下雪 §三（「进五层有2个以上任意门」「没有任意门零件留2行动力」）、核心结论 7；手册02 L1346「四层末留 ≥50 锭等传奇团伙紧急版」；暴力澄闪 12:08 / 18:10（四五层进不期前 ≥50）；thresholds.legend_gang_emergency_cash=51；hunt_policy.4",
+   "status": "live（hunt_policy.4、legend_gang_emergency_cash）+ overlay（M-MB-04）"
+  },
+  {
+   "id": "MB-25",
+   "phase": "四五层",
+   "when": "进诡意行商",
+   "condition": "floor>=4",
+   "action": "按 R-SH-22：可用钱 ≥500 清整店、约 340 只买 8/12 档；钱多（估价 ≥500）四层就清 —— 一家绿店约 400 锭，只靠六层花不完。",
+   "priority": 3,
+   "cite": "凉笙A 34:41–34:53；POLICY R-SH-22",
+   "status": "live（R-SH-22）"
+  },
+  {
+   "id": "MB-26",
+   "phase": "五层",
+   "when": "五层全程",
+   "condition": "floor==5",
+   "action": "黄店至少进 2 次：先增值再提现、找 0 行动力件；绿店清空；给六层留 1 个任意门；Ⅱ 线留 3 行动力 + 全图飞；Ⅳ 线余径发育、灰坑放最后。",
+   "priority": 1,
+   "cite": "不下雪 核心结论 10；awsdf9；R-F-15/16",
+   "status": "data_only"
+  },
+  {
+   "id": "MB-27",
+   "phase": "六层",
+   "when": "六层全程",
+   "condition": "floor==6",
+   "action": "boss 前最后一个节点是商店；清空、买轮子 / 假肢叠悲伤的红；剩余行动力走不期只在现金 ≥50 时（M-25）。",
+   "priority": 2,
+   "cite": "八云月 2:51；不下雪 §五",
+   "status": "live（node_value.6、M-25）"
+  },
+  {
+   "id": "MB-28",
+   "phase": "结局",
+   "when": "险路尽头出现「帮助倒下的探险家同伴」",
+   "condition": "target_ending=='IV'",
+   "action": "时机按 AU-33（瘦图一层拿，节点多二层拿）；多边的钱门槛改成「付完仍 ≥5」（不是 ≥20）[推断，按 #75 的多边出店线]；二层尽头最晚拿（四层尽头没有）；拿到前一、二层不用小八界。",
+   "priority": 1,
+   "cite": "exits.dead_end_options_order[0]；手册02 L1344；不下雪 §二；items.小八界.never_if",
+   "status": "needs code（CC-MB-07）"
+  },
+  {
+   "id": "MB-29",
+   "phase": "结局",
+   "when": "要不要拿结局Ⅲ削弱",
+   "condition": "target_ending=='III'",
+   "action": "默认不拿削弱，或只拿无效验尸；必须上供「焚毁文明」时在四层失与得交，先卖值钱自然物、用免费苔藓球稀释；「击坠神明」只在 0 锭时进。",
+   "priority": 2,
+   "cite": "真人 12:40–13:14；凉笙A 25:10–25:25、37:41–39:06；八云月 2:11–2:26；R-N-33",
+   "status": "live（R-N-33）+ data_only"
+  },
+  {
+   "id": "MB-30",
+   "phase": "全程",
+   "when": "招募 / 进阶",
+   "condition": null,
+   "action": "机械师第一；望开时精二望与机械师并列第一（一层特种券 / 锈刃-新典训 > 二层先行一步）；辅助穷局酒神、富局灵知；≥3 个玉米时多招少进阶。",
+   "priority": 2,
+   "cite": "八云月 第 10 条、1:14；凉笙A 1:36–2:04；昀屿 1:39:05",
+   "status": "data_only"
+  },
+  {
+   "id": "MB-31",
+   "phase": "全程",
+   "when": "再进同一个行商节点",
+   "condition": "sell3_done_here",
+   "action": "照样拿免费苔藓；sell3_done_here 为真时不再为 +8 卖东西；第一次没卖满 3 件时这次补齐。",
+   "priority": 3,
+   "cite": "凉笙B 1:10:36（单源）；awsdf9 / 凉笙C；rc_squads limit=1",
+   "status": "needs code（CC-MB-02），待验证"
+  }
+ ],
+ "code_changes": [
+  {
+   "id": "CC-MB-01",
+   "title": "读选分队卡片说明判断多边档位",
+   "where": "bfpilot/policy_ops.py choose_card（选分队步骤）+ state.flags",
+   "what": "卡片说明含「每次进入行商节点时获得1个<枯苔藓球>」→ flags.lifegame_fin=true；含「初始携带3个<枯苔藓球>」→ 鳔；写进开局报告",
+   "serves": [
+    "MB-01",
+    "SEL-02",
+    "SEL-03"
+   ],
+   "tests": "选分队页 fixture：鳃档 / 鳍档 / 鳔档三种卡片文字"
+  },
+  {
+   "id": "CC-MB-02",
+   "title": "「卖 3 件 +8」按行商节点计数",
+   "where": "bfpilot/state.py + policy_shop.py",
+   "what": "进行商节点时记节点坐标；本节点卖出件数累计到 3 → sell3_done_here=true；同节点再进沿用；新节点清零",
+   "serves": [
+    "MB-07",
+    "MB-31"
+   ],
+   "tests": "同节点二进不再卖垃圾；第一次只卖 2 件时二进补 1 件"
+  },
+  {
+   "id": "CC-MB-03",
+   "title": "开局苔藓识别",
+   "where": "bfpilot/policy_opening.py（进入探索后第一次读零件箱）",
+   "what": "零件箱有 3 个枯苔藓球 → starts_with_moss=true",
+   "serves": [
+    "MB-08"
+   ],
+   "tests": "开局零件箱 fixture"
+  },
+  {
+   "id": "CC-MB-04",
+   "title": "多边开法选变体",
+   "where": "bfpilot/policy_opening.py opening_trio()",
+   "what": "squad=多边贸易 时按 opening.opening_choice 选 opening_trio_variants 的 望开 / 洁开 / 鹿开（兜底）",
+   "serves": [
+    "MB-04",
+    "MB-05"
+   ],
+   "tests": "Ⅳ N10 → 洁开；Ⅱ N8 sandbox=1 → 望开；sandbox=2 → 洁开"
+  },
+  {
+   "id": "CC-MB-05",
+   "title": "带条件的覆盖（conditional_overrides）",
+   "where": "文明开化 profile 的 CC-01 overlay loader 扩展",
+   "what": "conditional_overrides 每项在决策时求 applies_if，成立用 value、否则 else；不成立且没有 else 就不覆盖",
+   "serves": [
+    "MB-08",
+    "MB-14",
+    "MB-07",
+    "MB-21"
+   ],
+   "tests": "starts_with_moss 真 / 假两套一层商店决策；三层进店前 cash=16 → 多边进黄店（16+2+8≥25），cash=14 → 不进"
+  },
+  {
+   "id": "CC-MB-06",
+   "title": "N16 一层追猎三条件",
+   "where": "bfpilot/route.py + policy_nodes.py",
+   "what": "算 hunt_extra_nodes（追猎路线比去尽头多走的有效节点数）；与 legs>=1 一起判，满足时仍 ask_user",
+   "serves": [
+    "MB-11"
+   ],
+   "tests": "N16 一层两条路线 fixture"
+  },
+  {
+   "id": "CC-MB-07",
+   "title": "谒日之祈的多边钱门槛",
+   "where": "exits.dead_end_options_order[0] 的条件求值",
+   "what": "squad=多边贸易 时把 cash-10>=20 换成 cash-10>=5",
+   "serves": [
+    "MB-28"
+   ],
+   "tests": "一层尽头 cash=16 → 多边拿、非多边不拿"
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "MB-C01",
+   "topic": "一层苔藓球卖不卖",
+   "primary": "送的苔藓球不卖，攒到二层用（4:06；DLC0，当时开局没有苔藓）",
+   "others": "幻天冥、不下雪（DLC1，有鳔）：第一个店就卖 3 个拿 +8；手册 #75、八云月 D0：留到二层；policy floor1_keep_tutorial_moss=true",
+   "adopted": "有鳔 → 一层卖 3 个、多出的留到二层；没鳔 → 留到二层（MB-08，conditional_overrides）"
+  },
+  {
+   "id": "MB-C02",
+   "topic": "一层出店现金",
+   "primary": ">10 锭（4:13）",
+   "others": "#75 / thresholds：≥5；八云月 0:35「留5块左右进二层」（同句「一层商店可以适当取钱」→ 被 H-02 不取钱覆盖）；不下雪 N16：15–30",
+   "adopted": "硬线 5、目标 10（MB-09）"
+  },
+  {
+   "id": "MB-C03",
+   "topic": "多边开法",
+   "primary": "一般局望开，双沙盘洁开（1:16、36:17）",
+   "others": "手册 L1516 望开 N10+ / 四结局掉价；暴力澄闪、流流vov（DLC1）改洁开；八云月N16、幻天冥 N16 结局Ⅳ望开也通关",
+   "adopted": "双沙盘 / Ⅳ / N≥10 → 洁开，其余望开（推断，MB-04）；用户指定照用户"
+  },
+  {
+   "id": "MB-C04",
+   "topic": "临时机械师",
+   "primary": "第一战用掉（1:45，缺字推断读法）",
+   "others": "R-S-16 / #76：望开洁开留到二层；昀屿一层用；八云月 N16 留到二三层",
+   "adopted": "R-S-16"
+  },
+  {
+   "id": "MB-C05",
+   "topic": "一、二层刷新次数",
+   "primary": "一层剩 25 锭刷 1 次；二层第一家黄店看了 3 面（约 2 次）",
+   "others": "R-SH-13：一、二层最多 1 次",
+   "adopted": "默认；持板藤或 ≥2 多生苔藓时二、三层各 +1（推断，MB-14）"
+  },
+  {
+   "id": "MB-C06",
+   "topic": "一层追猎",
+   "primary": "二战二诡秘吃追猎可以接受，前提带 1 件加工品（7:03、9:22）",
+   "others": "不下雪、菠萝：N≤15 一层不追；hunt_policy.1",
+   "adopted": "N≤15 不追；N16 三条件（MB-11）"
+  },
+  {
+   "id": "MB-C07",
+   "topic": "N16 开局支援",
+   "primary": "只提开局支援 +2 箱（16:03）",
+   "others": "幻天冥：林间代步（R-S-09）；不下雪、八云月 N16：零件箱 / 行动力优先",
+   "adopted": "R-S-09"
+  },
+  {
+   "id": "MB-C08",
+   "topic": "三结局信标在哪层拿",
+   "primary": "主力已精二就二层拿，最晚三层（24:43–25:04）",
+   "others": "柏喙：二层别拿；policy M-10：三、四层（C-20）",
+   "adopted": "默认 M-10，优先三层"
+  },
+  {
+   "id": "MB-C09",
+   "topic": "霜晶树",
+   "primary": "二层优先级极低，会碎（11:30）",
+   "others": "八云月 D0 把「树」列进二层高价值货；昀屿、真人、幻天冥：商店队不推荐",
+   "adopted": "二三层不买，四层起有恋心草且作战稳才买（MB-20）"
+  },
+  {
+   "id": "MB-C10",
+   "topic": "二层普通作战",
+   "primary": "—（没讲）",
+   "others": "不下雪：二层最好打两战出人；重生之冰：二层别打普通；node_value.2.battle=20",
+   "adopted": "默认 + M-04 / M-26 / M-28"
+  },
+  {
+   "id": "MB-C11",
+   "topic": "二层绿店",
+   "primary": "—（没讲）",
+   "others": "不下雪：二层一般不走绿店；多边每进一次行商约 +10 锭",
+   "adopted": "降到 30（仍高于普通作战 20）"
+  },
+  {
+   "id": "MB-C12",
+   "topic": "笼控器",
+   "primary": "推荐长期持有，前期别随手卖（4:21–4:55、14:51）",
+   "others": "policy：二三层黄店卖 16 当启动资金",
+   "adopted": "默认卖；持涂装阿戈尔、要在失与得赌上限时可留（events.summary）"
+  },
+  {
+   "id": "MB-C13",
+   "topic": "同一节点二进能否再拿 +8",
+   "primary": "—（没讲）",
+   "others": "凉笙B 1:10:36：卖过就不行；awsdf9 / 凉笙C：再进一次补齐",
+   "adopted": "没触发过可以补齐，触发过不再触发（MB-31，待验证）"
+  },
+  {
+   "id": "MB-C14",
+   "topic": "紧急 vs 狭路",
+   "primary": "居民据点 > 紧急，四层起紧急降级（17:49）",
+   "others": "凉笙B 1:20:51：紧急 > 狭路；手册：狭路中档 ≥ 紧急",
+   "adopted": "默认"
+  },
+  {
+   "id": "MB-C15",
+   "topic": "得偿所愿二面铁锤",
+   "primary": "二面能过到铁锤（5:12）",
+   "others": "路标统计：二面铁锤 0%",
+   "adopted": "以数据为准"
+  },
+  {
+   "id": "MB-C16",
+   "topic": "三层进黄店的 25 锭算不算 +8",
+   "primary": "八云月 1:29 原文：「有25+源石锭（触发分队特效的2+8源石锭后）且零件箱空位较多时，进入黄商店」→ 25 含进店苔藓 2 + 卖 3 件 8",
+   "others": "knowledge/sources/BV1GDgy6VEZk 笔记 md：「手里有 25 锭以上（不算 +8 那次进账）」（与原文相反）；旧版本文件照笔记写成「不算 +8」",
+   "adopted": "按原文：现金 + 2 + 8 ≥25（进店前约 ≥15），conditional_overrides thresholds.floor3_secret_shop_min_cash（MB-21）"
+  },
+  {
+   "id": "MB-C17",
+   "topic": "得偿所愿涂装佩洛：不拿 vs 二层投",
+   "primary": "凉笙：不拿（保持）",
+   "others": "不下雪呦 cv53539910：二层就投涂装佩洛",
+   "adopted": "保持凉笙（shop_parts_relics C-SH-45）"
+  },
+  {
+   "id": "MB-C18",
+   "topic": "MB-32 四层先进秘境行商的条件",
+   "primary": "零件 <8、持板藤、零件箱快满、≥3 件想卖 → 任一条成立就先进黄店；剩约 3 步时进诡意行商；先买藏品再打鸭 / 熊",
+   "others": "—（单源，路线器只作计划文字）",
+   "adopted": "记录为计划规则（shop_parts_relics chunk 4 跨区；concept_after_overflow 见 30_shop）"
+  }
+ ],
+ "unknowns": [
+  "我方生命游戏是否已点鳃 / 鳍 / 鳔；「鳍」是否要先到 N9 点亮胎生（手册02 待验证 #2）。",
+  "同一行商节点「卖 3 件 +8」离开再进是否重新计数（limit=1 的作用范围）。",
+  "我方自有望（潜 3）能否替代「满潜助战望」单核一层（只影响望开）。",
+  "N7–N9 一层诡意行商货架（低难度可能 0 件藏品，AU-40）对一层花钱的影响。",
+  "免费苔藓球在误入奇境里的商店是否也给；在储藏室实托邦下卖价是否打折（储藏室：零件售价 −10/30/50%）。",
+  "五层「一定两个失与得」还是「可能两个」。",
+  "望开 / 洁开下临时机械师和正式机械师是否冲突（Q-05）。"
+ ],
+ "sources": [
+  {
+   "id": "BV1VA8a6xE93",
+   "up": "凉笙づ",
+   "title": "多边贸易均藏200全局运营（DLC0 口径，39 分钟）",
+   "files": [
+    "knowledge/transcripts/BV1VA8a6xE93.txt",
+    "knowledge/sources/BV1VA8a6xE93_凉笙づ_多边贸易均藏200全局运营.md"
+   ],
+   "role": "primary",
+   "tag": "凉笙A"
+  },
+  {
+   "id": "BV1D7Nf6YE6E",
+   "up": "凉笙づ",
+   "title": "300物品多边贸易全局运营（N9 结局Ⅰ直播，DLC0）",
+   "files": [
+    "knowledge/transcripts/BV1D7Nf6YE6E.txt",
+    "knowledge/sources/BV1D7Nf6YE6E_凉笙づ_多边贸易300物品全局运营.md"
+   ],
+   "role": "secondary",
+   "tag": "凉笙B"
+  },
+  {
+   "id": "cv53539910",
+   "up": "不下雪呦",
+   "title": "多边贸易 DLC1 运营思路（N16 专栏）",
+   "files": [
+    "knowledge/transcripts/cv53539910.txt",
+    "knowledge/sources/cv53539910_不下雪呦_多边贸易DLC1运营思路.md"
+   ],
+   "role": "secondary（DLC1 口径）",
+   "tag": "不下雪"
+  },
+  {
+   "id": "BV1GDgy6VEZk",
+   "up": "八云月YakumoTsuki",
+   "title": "多边贸易望开商店队（DLC0，N15 Ⅱ/Ⅲ 23 连胜）",
+   "files": [
+    "knowledge/transcripts/BV1GDgy6VEZk.txt",
+    "knowledge/sources/BV1GDgy6VEZk_八云月YakumoTsuki_多边贸易望开商店队.md"
+   ],
+   "role": "secondary",
+   "tag": "八云月"
+  },
+  {
+   "id": "BV1rTJd6yE4U",
+   "up": "八云月YakumoTsuki",
+   "title": "N16 四结局逃课望开（DLC1）",
+   "files": [
+    "knowledge/transcripts/BV1rTJd6yE4U.txt",
+    "knowledge/sources/BV1rTJd6yE4U_八云月YakumoTsuki_N16四结局逃课望开.md"
+   ],
+   "role": "support",
+   "tag": "八云月N16"
+  },
+  {
+   "id": "BV1D9Wb6wEiY",
+   "up": "幻天冥",
+   "title": "幻术杯青云 多边贸易望开四结局（DLC1，N16，比赛规则不照抄）",
+   "files": [
+    "knowledge/transcripts/BV1D9Wb6wEiY.txt",
+    "knowledge/sources/BV1D9Wb6wEiY_幻天冥_幻术杯青云多边贸易望开四结局.md"
+   ],
+   "role": "support（DLC1 口径）",
+   "tag": "幻天冥"
+  },
+  {
+   "id": "BV1RPum67Efg",
+   "up": "昀屿",
+   "title": "商店队望开百藏（DLC1 前，N15）",
+   "files": [
+    "knowledge/transcripts/BV1RPum67Efg.txt",
+    "knowledge/sources/BV1RPum67Efg_昀屿_商店队望开百藏.md"
+   ],
+   "role": "support",
+   "tag": "昀屿"
+  },
+  {
+   "id": "BV1K53G6rEV5",
+   "up": "真人不露相-",
+   "title": "学集裁判05 多边贸易详解（DLC0）",
+   "files": [
+    "knowledge/transcripts/BV1K53G6rEV5.txt",
+    "knowledge/sources/BV1K53G6rEV5_真人不露相_学集裁判05多边贸易详解.md"
+   ],
+   "role": "support",
+   "tag": "真人"
+  },
+  {
+   "id": "BV1RcgQ6fEAu",
+   "up": "菠萝_披萨",
+   "title": "局均百藏？轮椅分队多边贸易（DLC0，48 秒）",
+   "files": [
+    "knowledge/transcripts/BV1RcgQ6fEAu.txt",
+    "knowledge/sources/BV1RcgQ6fEAu_菠萝_披萨__多边贸易均百藏.md"
+   ],
+   "role": "weak",
+   "tag": "菠萝"
+  },
+  {
+   "id": "BV1iy8o6eEKa",
+   "up": "暴力澄闪",
+   "title": "商店队全局运营·板藤",
+   "files": [
+    "knowledge/sources/BV1iy8o6eEKa_暴力澄闪_商店队全局运营板藤.md"
+   ],
+   "role": "support",
+   "tag": "暴力澄闪"
+  },
+  {
+   "id": "BV1nHYc6XEFF",
+   "up": "awsdf9",
+   "title": "商店队分档运营 P1–P3",
+   "files": [
+    "knowledge/sources/BV1nHYc6XEFF_awsdf9_P1_基础.md",
+    "knowledge/sources/BV1nHYc6XEFF_awsdf9_P2_中阶160.md",
+    "knowledge/sources/BV1nHYc6XEFF_awsdf9_P3_高阶200.md"
+   ],
+   "role": "support",
+   "tag": "awsdf9"
+  },
+  {
+   "id": "BV1vJeW6jESY",
+   "up": "凉笙づ",
+   "title": "黑流运营精讲·储藏室",
+   "files": [
+    "knowledge/sources/BV1vJeW6jESY_凉笙づ_黑流运营精讲储藏室.md"
+   ],
+   "role": "support",
+   "tag": "凉笙C"
+  },
+  {
+   "id": "manual",
+   "up": "—",
+   "title": "黑流树海_融合总手册（行号 = 2026-11-10 版）",
+   "files": [
+    "knowledge/黑流树海_融合总手册.md"
+   ],
+   "role": "rulings"
+  }
+ ]
+}

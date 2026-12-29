@@ -1,0 +1,30 @@
+{
+  "_meta": {
+    "area": "user_rules",
+    "added": "2026-11-13 00:40",
+    "source": "本地策略规则",
+    "why": "本地策略规则"
+  },
+  "append": {
+    "node_value.modifiers": [
+      {
+        "id": "M-USER-EM-02",
+        "if": "floor in [4,5] and not has_e2_six_star",
+        "node": "emergency",
+        "set": 0,
+        "note": "没有精二六星，四五层不考虑紧急",
+        "cite": "USER-EM-02 2026-11-13"
+      },
+      {
+        "id": "M-USER-NR-01",
+        "if": "1==0",
+        "old_if": "e2_count<1",
+        "disabled_by": "用户 2026-11-13 12:02「以后这个都默认打，不要撤退」覆盖「没有精二干员不打狭路」(v10 P58/LR7)",
+        "node": "narrow",
+        "set": 0,
+        "note": "没有精二干员不打狭路相逢（用户 2026-11-12「…或者在有精二干员时打狭路相逢」）",
+        "cite": "USER-NR-01"
+      }
+    ]
+  }
+}

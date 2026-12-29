@@ -1,0 +1,294 @@
+{
+  "stage": "遗忘时间",
+  "stage_id": "ro6_n_1_2",
+  "floor": 1,
+  "variant": "normal",
+  "initial_dp": 10,
+  "elite": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      5,
+      4
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "occupied_slots": [],
+  "replay_status": "approved",
+  "opening_playbook": true,
+  "dated_plan": "遗忘时间.20261227-1156.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1
+  },
+  "minimum_elite": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1
+  },
+  "levels": {
+    "机械师": 90,
+    "卡达": 60,
+    "褐果": 60
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "卡达": "同步索敌攻击",
+    "褐果": "积微成著"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "沙盘β",
+      "散轶诗简",
+      "断杖-新典训"
+    ],
+    "collectibles_hud_count": 3,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "散轶诗简": "【召唤物】的部署费用-5、生命值+30%、攻击力+30%，并且不再消耗部署位",
+      "断杖-新典训": "立即进阶一个【术师】干员（不消耗希望），并使其：攻击时降低目标5点法术抗性（最多降低25）"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 4,
+    "shield": 1,
+    "utopia": null,
+    "area": "玻利瓦尔肤层",
+    "parts_before_move": [
+      "结构性原理",
+      "种子",
+      "种子",
+      "白模鸟",
+      "白模鸟"
+    ],
+    "parts_after_activation": [
+      "结构性原理",
+      "种子",
+      "种子",
+      "白模鸟",
+      "白模鸟"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 5,
+    "entry_part": null,
+    "travel": "徒步",
+    "activated_parts": [],
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "buff_target": {
+      "断杖-新典训": "卡达"
+    },
+    "buff_note": "沙盘β部署费加3，散轶诗简使召唤物费用减5、攻血各加30%且不占部署位。断杖-新典训选中卡达，每击减5法抗至多25。两只白模鸟未激活。"
+  },
+  "note": "仅一层普通无箱，两格同帧确认空。精二机械师开协防术式，结构性原理朝上。卡达二技能、褐果一技能均未手动开启。没有撤退。",
+  "timing": "费用钟按动作前费用加累计已花减10计算，1费每秒，另存自首帧起的触摸秒数。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        5,
+        1
+      ],
+      "trigger": {
+        "time": 15
+      },
+      "gestures": [
+        13,
+        14
+      ],
+      "frames": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "wall_offset_s": 9.904,
+      "direction": "right",
+      "min_dp": 25,
+      "observed_kills": 0,
+      "dp_before": 25,
+      "paid_before": 0
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        2,
+        7
+      ],
+      "trigger": {
+        "time": 28
+      },
+      "gestures": [
+        15,
+        16
+      ],
+      "frames": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "wall_offset_s": 17.328,
+      "owner": "机械师",
+      "direction": "up",
+      "min_dp": 8,
+      "observed_kills": 1,
+      "dp_before": 13,
+      "paid_before": 25
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        5,
+        1
+      ],
+      "trigger": {
+        "time": 42
+      },
+      "gestures": [
+        17,
+        18
+      ],
+      "frames": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "wall_offset_s": 25.996,
+      "note": "选择机械师开启协防术式，机械师与结构性原理同时获得金色屏障。",
+      "observed_kills": 4,
+      "dp_before": 19,
+      "paid_before": 33
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        4,
+        2
+      ],
+      "trigger": {
+        "time": 65
+      },
+      "gestures": [
+        21,
+        22
+      ],
+      "frames": [
+        59,
+        60,
+        61,
+        62
+      ],
+      "wall_offset_s": 39.22,
+      "direction": "right",
+      "min_dp": 21,
+      "observed_kills": 8,
+      "dp_before": 42,
+      "paid_before": 33
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        3,
+        2
+      ],
+      "trigger": {
+        "time": 67
+      },
+      "gestures": [
+        23,
+        24
+      ],
+      "frames": [
+        62,
+        63,
+        64,
+        65
+      ],
+      "wall_offset_s": 40.912,
+      "direction": "up",
+      "min_dp": 15,
+      "observed_kills": 8,
+      "dp_before": 23,
+      "paid_before": 54
+    }
+  ],
+  "observed_events": [],
+  "preparation": {
+    "gestures": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "frames": [
+      0,
+      1
+    ],
+    "note": "返回地图，重新选中同一作战，编入维什戴尔并开始。她未部署，不列入要求。"
+  },
+  "speed_change": {
+    "gestures": [
+      12
+    ],
+    "frames": [
+      5,
+      6
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        19,
+        20
+      ],
+      "frames": [
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "reason": "卡达第一次拖到低处，点红叉取消。第59帧仍有42费和卡达卡片。"
+    }
+  ]
+}

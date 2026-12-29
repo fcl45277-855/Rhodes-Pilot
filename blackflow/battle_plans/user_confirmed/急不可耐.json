@@ -1,0 +1,73 @@
+{
+  "stage": "急不可耐",
+  "variant": "normal",
+  "result_outcome": "win",
+  "skills": {
+    "予愿安洁莉娜": 2,
+    "冬时": 2
+  },
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        1,
+        2
+      ],
+      "maa": [
+        2,
+        5
+      ],
+      "direction": "up",
+      "trigger": {
+        "time": 6.0
+      },
+      "when": "费用钟 0:06.0"
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        1,
+        2
+      ],
+      "trigger": {
+        "time": 13.9
+      },
+      "when": "费用钟 0:13.9（没好就按 SP 等到好了立刻开）"
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        1,
+        2
+      ],
+      "trigger": {
+        "time": 69.8
+      },
+      "when": "费用钟 1:09.8（没好就按 SP 等到好了立刻开）"
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "冬时",
+      "tile": [
+        1,
+        1
+      ],
+      "maa": [
+        1,
+        5
+      ],
+      "direction": "right",
+      "trigger": {
+        "time": 129.8
+      },
+      "when": "费用钟 2:09.8"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+ "_meta": {
+  "area": "VOD 学习总交接 2026-11-14 §5（25 个 grep 不到的编号）+ §2/§7.3 run-25 基准 + VOD-HO-FISH-01",
+  "source": "user 2026-11-14 「把你目前学到的所有东西给主session，让他学所有攻略，融入到脚本里面」 → knowledge/VOD学习_总交接_2026-11-14.md",
+  "sources": [
+   "knowledge/VOD学习_总交接_2026-11-14.md §3 / §5 / §6",
+   "pilot_specs_pending/vod_learning/BV18yM26MEzE.json (VOD-XL-TS-01)",
+   "pilot_specs_pending/vod_learning/BV1D9Wb6wEiY.json (VOD-QY-EV-04 / VOD-QY-EV-05 / VOD-QY-ECO-02 / VOD-QY-OP-01)",
+   "pilot_specs_pending/vod_learning/BV1y2xh6aEHY.json (VOD-XL2-SHOP-03 / VOD-XL2-SC-01 / VOD-XL2-NR-01 / VOD-XL2-HUNT-01)",
+   "pilot_specs_pending/vod_learning/BV1npW16tEU5.json (VOD-YY-EV-02)",
+   "pilot_specs_pending/vod_learning/BV1BHWa6DEoq.json (VOD-PD-EV-02 / VOD-PD-FS-01 / VOD-PD-RS-01 / VOD-PD-SH-02)",
+   "pilot_specs_pending/vod_learning/BV1aqWa66EUV.json (VOD-HX-EC-03 / VOD-HX-WL-01 / VOD-HX-FS-01)",
+   "pilot_specs_pending/vod_learning/BV1xhHu6bEy3.json (VOD-JW-XH-001 / 006 / 007 / 008)",
+   "pilot_specs_pending/vod_learning/BV1onWD6PE9e.json + BV1f7WD6KEWG.json (VOD-HO-FISH-01 evidence)"
+  ],
+  "date": "2026-11-14",
+  "tests": "tests/test_v12_vod_handover.py",
+  "user_rules_first": "用户规则高于所有作者（memory arknights-play-preferences.md）：不花源石 / 至纯源石 / 合成玉；不用材料提货券；不取前瞻性投资；生命 ≤7 不进居民据点 / 误入奇境；喷气背包只飞 ≥80 节点或出口 / boss，绝不飞商店；招谁按用户顺序、永不放弃招募；狭路相逢都打；用户打所有战斗；回滚文明只换一件藏品。本 overlay 不改其中任何一条。",
+  "implemented": {
+   "VOD-JW-XH-007": "文明开化二层 floor-2-01 五个未揭诡秘按路标工具的二层同生成距离样本计权。金乌 4:27–5:47；坐标、分母和来源见全片决策对照。",
+   "VOD-XL-TS-01": "append macro_plan.rules 的 order 规则（三~五层、所有分队：黄店在树洞之前）+ policy_nodes TS01_SOFT：这个顺序让误入奇境排不进时（不按顺序的路线能进），这次不按顺序（只是顺序偏好，用户 11-13 21:45 奇境优先级更高）",
+   "VOD-QY-EV-04": "vod_handover.portal_sacrifice + policy_nodes._portal / _sacrifice_key：溯源交本层规划（flags.plan_ahead.items）用不上的、剩余次数最少的加工品；never_discard 照旧（结构性原理永不交），只有 last_use_ok 的坎诺特的触须在五层最后一次、本层规划不用时可以交；雾色 / 生命 >7 / portal_entry_ok / 交完 ≥3 次全向移动 这些门槛都不变",
+   "VOD-XL2-SHOP-03": "vod_handover.relics_first + policy_shop.relics_first：四~六层诡意行商，现金 ≥100 或持锈蚀的铁锤 → 值得买的藏品全部排在券前面（阵容缺口券 / ≥80 分的券和新典训不动——用户「缺奶时在商店买医疗券」；只改先后，招谁不变）",
+   "VOD-PD-EV-02": "special_nodes.safe_corner.pick2_rank 新行：多边贸易一二层生命满 → 整理行囊（vod_ho_corner，policy_nodes.SAFE_CORNER_HO）。注意：选手那局 N16 命 4/4，原有的「生命 ≤7 → 坐下休息」行（89g，生命优先）仍排在前面、不改；生命满且 >7 时这行才起作用",
+   "VOD-QY-EV-05": "pick2_rank 新行：多边贸易六层 → 采样金色泉水（可携带+1）；生命 ≤7 坐下休息、五层缺火 +2 行动力 是原有行",
+   "VOD-HO-FISH-01": "vod_handover.fish_first + policy_loot.fish_first_value / offered_fish / fish_vs_collectible：结局Ⅳ（Ⅲ生吃）白模鱼的熄日护盾价值只给第一条、四层起；第二条起 / 三层及以前按 12 分填充；N选1 里收藏品概念体（涂装阿戈尔 / 白模狗 / 涂装佩洛）和白模鱼都马上能触发时收藏品那张赢",
+   "BENCH-ORDER-CYCLE": "run-25 基准发现：多边四层 MR3-ORD-F45-1（诡意行商在不期之前）和 MR4-ORD-F4-SHOPLAST（不期在诡意行商之前）互相卡住，本层唯一的诡意行商永远排不进（run 25 四层确实没进）→ policy_nodes ORDER_GATE_CYCLE_SAFE：先到的规则为准，不再反向卡住",
+   "BENCH-SAFE-DOORS": "run-25 基准发现：R-F-90 的「画面上确认的出口必须保证走得到」不认成对的曲折密道（路线自己却走传送），五层起点旁的诡意行商(3,0) 进店后只能靠密道回 boss → 永远排不进（用户 11-13 21:30「63 锭…却不进诡意行商」）→ route.SAFE_THROUGH_DOORS：成对的密道在 safe_from 里也按传送算"
+  },
+  "covers": {
+   "VOD-PD-FS-01": "policy_ops.forward_step_option（overlay 92 USER-FS-MECH 机械师优先）+ 89m USER-FS-KEEP-CARRY（不派唯一精二主力）；tests/test_v12_keep_only_carry.py + test_v12_vod_handover.py",
+   "VOD-HX-FS-01": "同 VOD-PD-FS-01（机械师 > 有主C时其他精一六星）",
+   "VOD-PD-RS-01": "policy_ops._choose_recruit USER-RR-ORDER（用户 11-13 run 24「就不要存券了」：免费推荐四星先于存券）；例外 89j class_first_keep（BUG-PD-01 重装券机械师希望不足 → Store it）",
+   "VOD-PD-SH-02": "89n VOD-MG-LP-01 concept_soon（编号已在 89n）",
+   "VOD-YY-EV-02": "89f BUG-YY-06 dist_to_exit + 89g VOD-MG-EV-03；本 overlay 用 run 25 四层真实进层地图测（AP 8，最近尽头 7 步 → +2 行动力）",
+   "VOD-XL2-SC-01": "pick2_rank 第 3 行 box_free < 2 → 整理行囊（所有分队），否则 +2 行动力",
+   "VOD-JW-XH-006": "specs/squad_profile_文明开化.json special_nodes.safe_corner.pick2_rank（金乌序：零件箱+1 > +2行动力 > 配给券，97 C-14）",
+   "VOD-QY-OP-01": "开局是用户的选择（默认 予愿+冬时+深海色，overlay 92）；召集同伴页选 望(进阶) = USER-RR-MAINC-E2；险路尽头读「你有N张招募券」= 89h VOD-QY-EV-01。不做默认",
+   "VOD-QY-ECO-02": "policy_data shops.secret_merchant.plank_buy（板藤涨估价：买 2–4 锭加工品再卖回）+ buy_order_first（先买板藤）",
+   "VOD-HX-EC-03": "47_macro_plan macro_plan.goods_parts（恋心草 / 霜晶树 / 血蕈 每进一场作战的估价成长 → 作战节点加分）+ MB2-122 / MR-070 持这些自然物时作战不扣分",
+   "VOD-HX-WL-01": "95 user_wonderland + 95b 奇境 +25 + 89g VOD-MG-EV-01（四五层红雾有精二主C也进）；生命 ≤7 不进（H-06）",
+   "VOD-JW-XH-001": "specs/squad_profile_文明开化.json floors.1.hunt=prefer + hunt_policy（金乌最低阵容门槛）",
+   "VOD-XL2-HUNT-01": "specs/squad_profile_文明开化.json floors.1–4 hunt=prefer（四层要 ≥2 个精二）；只限文明开化",
+   "VOD-JW-XH-008": "policy_nodes CIV_ITEM_COST（文明开化 结构性原理 使用成本 40，五层起不加，融雪 8 / 触须 6）+ macro keep_uses；曲折密道 = config.doors_teleport",
+   "VOD-XL2-NR-01": "overlay 36 events.掠夺成性（BUG-XL2-01：走近金块）+ policy_events 狭路默认打（用户 11-13 12:02）",
+   "BUG-PD-01": "89j class_first_keep"
+  },
+  "not_done": {
+   "BUG-PD-02 / BUG-PD-03 / BUG-VS-MZ-01": "识图 / vodscan 的 bug，不是 pilot 的事"
+  },
+  "fish_evidence": "VOD-HO-FISH-01（VOD session 2026-11-14 按证据定，不是用户规则；和用户「only if used soon / 不囤」一致）：摩根和外公 BV1onWD6PE9e 4 次 2选1 选收藏品概念体 / 熄日进场件而不是白模鱼；特南辛罗 BV1f7WD6KEWG 一层 2选1 报废轮子 > 白模鱼；皮丶蛋丶丶 BV1BHWa6DEoq 带 4 条鱼进熄日没用上（解说 2:46–3:18「你的鱼怎么不丢」「少养一点鱼，多养一点自然物」）"
+ },
+ "merge": {
+  "vod_handover": {
+   "portal_sacrifice": {
+    "id": "VOD-QY-EV-04",
+    "enabled": true,
+    "order": "本层规划用不上 → 剩余次数最少 → SACRIFICE_PREF",
+    "last_use_ok": [
+     "坎诺特的触须"
+    ],
+    "last_use_floors": [
+     5
+    ],
+    "never": "结构性原理等 never_discard 照旧永不交",
+    "cite": "青云 BV1D9Wb6wEiY 1:49:05–1:49:12（五层溯源交只剩 1 次的坎诺特的触须，留 2 次的试作外骨骼和 3 次的标准引擎）；解说 1:49:00「须子也可以交了」"
+   },
+   "relics_first": {
+    "id": "VOD-XL2-SHOP-03",
+    "enabled": true,
+    "floors": [
+     4,
+     5,
+     6
+    ],
+    "cash_min": 100,
+    "relic": "锈蚀的铁锤",
+    "ticket_keep_score": 80,
+    "ticket_keep_note": "阵容缺口券（squad_gaps 84 / 82：没奶 / 没阻挡；用户 11-10 22:45「缺奶时在商店买医疗券」）和 ≥80 分的券不往后排",
+    "cite": "血狼破军 BV1y2xh6aEHY 3:11:40「打架就不会掉 商店里才会掉东西」"
+   },
+   "fish_first": {
+    "id": "VOD-HO-FISH-01",
+    "enabled": true,
+    "from_floor": 4,
+    "first_value": 75,
+    "filler": 12,
+    "collectible_concepts": [
+     "涂装阿戈尔",
+     "白模狗",
+     "涂装佩洛"
+    ],
+    "margin": 1,
+    "cite": "摩根和外公 BV1onWD6PE9e（4 次）；特南辛罗 BV1f7WD6KEWG；皮丶蛋丶丶 BV1BHWa6DEoq 2:46–3:18"
+   }
+  },
+  "special_nodes": {
+   "safe_corner": {
+    "pick2_rank": [
+     {
+      "option": "高级配给券",
+      "if": "not main_c_e2 or (mech_in_team and not mech_e2)"
+     },
+     {
+      "option": "+2行动力",
+      "if": "ap - dist_exit <= 2"
+     },
+     {
+      "option": "零件箱+1",
+      "if": "box_free < 2"
+     },
+     {
+      "option": "目标生命上限+3",
+      "if": "life <= 7 or (target_ending=='IV' and not vod_mg_ev03)"
+     },
+     {
+      "option": "零件箱+1",
+      "if": "vod_mg_ev03 and box_fill >= 0.7",
+      "id": "VOD-MG-EV-03",
+      "cite": "摩根和外公 BV1onWD6PE9e 2:02:09（五层 12/16 → 整理行囊）；青岛萌香（收藏品综合 M7）"
+     },
+     {
+      "option": "零件箱+1",
+      "if": "vod_ho_corner and vod_mg_ev03 and floor <= 2 and life_full",
+      "id": "VOD-PD-EV-02",
+      "cite": "皮丶蛋丶丶 BV1BHWa6DEoq 42:13–42:26（二层命 4/4、箱 11/16 → 整理行囊，不拿配给券、不坐下休息）"
+     },
+     {
+      "option": "可携带+1",
+      "if": "vod_ho_corner and vod_mg_ev03 and floor >= 6",
+      "id": "VOD-QY-EV-05",
+      "cite": "青云 BV1D9Wb6wEiY 2:33:06（六层熄日前 → 采样金色泉水）"
+     },
+     {
+      "option": "尝试发出求援信号(存券)",
+      "if": "stored_tickets_count>0 and lifegame_vessel",
+      "lift_never": true,
+      "cite": "text_bwiki_难度支援生命游戏 §4 血管「安全的角落可以用留存的券招募」；text_guides_summary §4 安全的角落行（route_nodes chunk 5）"
+     },
+     {
+      "option": "+2行动力"
+     },
+     {
+      "option": "零件箱+1",
+      "if": "vod_mg_ev03",
+      "id": "VOD-MG-EV-03",
+      "note": "多边贸易：整理行囊排在坐下休息前（选手两次都没坐下休息）"
+     },
+     {
+      "option": "+3希望"
+     },
+     {
+      "option": "可携带+1"
+     },
+     {
+      "option": "目标生命上限+3"
+     },
+     {
+      "option": "零件箱+1"
+     }
+    ]
+   }
+  }
+ },
+ "append": {
+  "macro_plan.rules": [
+   {
+    "id": "VOD-XL-TS-01",
+    "type": "order",
+    "node": null,
+    "part": null,
+    "floor": [
+     3,
+     4,
+     5
+    ],
+    "ending": "any",
+    "squad": "any",
+    "if": null,
+    "effect": {
+     "before": [
+      "secret_merchant"
+     ],
+     "after": [
+      "wonderland"
+     ]
+    },
+    "text": "树洞（误入奇境）排在本层黄店之后：先黄店拿板藤 / 补加工品，再进洞（只是顺序偏好：按这个顺序会丢掉误入奇境时不按顺序，policy_nodes TS01_SOFT）",
+    "cites": [
+     "血狼破军 BV18yM26MEzE 0:32–0:44"
+    ],
+    "confidence": "推断（AI 字幕不完整）"
+   }
+  ]
+ }
+}

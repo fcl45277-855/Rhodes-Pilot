@@ -1,0 +1,97 @@
+{
+ "_meta": {
+  "area": "vod_learning 幻术杯 皮丶蛋丶丶 BV1BHWa6DEoq (多边贸易 望开 空间租赁 + 灵活部署; 结局Ⅳ 熄日; 结算 194 藏 = 望开最好的一局)",
+  "covers": {
+   "VOD-PD-RS-01": "前两层不存券 = policy_ops._choose_recruit USER-RR-ORDER (用户 11-13「就不要存券了」：免费推荐四星先于存券)；例外 = 本文件 BUG-PD-01 class_first_keep (用户「Store it」)",
+   "VOD-PD-FS-01": "二层先行一步派机械师、不派唯一精二 = 92 USER-FS-MECH + 89m USER-FS-KEEP-CARRY",
+   "VOD-PD-EV-02": "implemented in 89o pick2_rank",
+   "VOD-PD-SH-02": "89n VOD-MG-LP-01 concept_soon",
+   "_note": "VOD 学习总交接 2026-11-14 §5 (89o _meta.covers)"
+  },
+  "sources": [
+   "pilot_specs_pending/vod_learning/BV1BHWa6DEoq.json",
+   "knowledge/sources/BV1BHWa6DEoq_幻术杯_皮丶蛋丶丶_多边贸易望_vod决策.md"
+  ],
+  "date": "2026-11-14",
+  "tests": "tests/test_v12_vod_pd.py",
+  "code": "state.open_battle_leak_check / resolve_battle_leak_check / note_battle_outcome / note_recorder_leaks (每场作战的漏怪 → flags.last_battle_perfect / perfect_streak; context_json.finish 录像漏怪数、battleflow.after_battle 作战失败) + policy_shop.lovegrass_farm / lovegrass_leak_sell / _lovegrass_farm_buy (VOD-PD-ECO-01, sell_list R-SH-11 恋心草分支 + 黄店买分) ; policy_shop.presell_before_strange / presell_picks / _next_plan_shop (VOD-PD-SH-01, sell_list + _next_shop_reserve) ; policy_nodes.wonderland_cash_bonus (VOD-PD-WL-01, user_priority_bonus 第三项) ; policy_ops.class_first_keep (BUG-PD-01, _choose_recruit 职业优先循环)",
+  "not_done": "VOD-MG-EV-02 (推翻石磨) / Q-TN-01 / VOD-MG-LP-01 等用户；Q-QY-01 / Q-QY-02 关闭（维持现状）；VOD-PD-OP-01 / FS-01 / RS-01 / EV-02 / SH-02 不在本次范围",
+  "keeps": "不花源石 / 至纯源石 / 合成玉；不用材料提货券；不取前瞻性投资；生命 ≤7 不进居民据点；不主动追猎；喷气背包只飞 ≥80 / 出口 / boss，不飞商店；招募顺序照用户；从不放弃招募机会（存不了券时照旧招人）；狭路相逢照打；作战由用户打；89i low_life_naturals（2选1 恋心草 10 分 / 黄店低命不买）不变；R-SH-11 霜晶树不变；五层起 / 漏怪图前卖恋心草（R-END-02）不变",
+  "user_decision_2026_11_14": "用户「Store it」：重装券页上 机械师 希望不足 时存券，优先于同页的免费四星（BUG-PD-01 class_first_keep 保持开启）"
+ },
+ "merge": {
+  "vod_pd": {
+   "lovegrass_farm": {
+    "id": "VOD-PD-ECO-01",
+    "enabled": true,
+    "profiles": [
+     "多边贸易"
+    ],
+    "floors": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "need_main_c_e2": true,
+    "keep_min_streak": 1,
+    "sell_life_max": 3,
+    "sell_after_leak": true,
+    "buy_min_streak": 2,
+    "buy_max_price": 8,
+    "buy_life_min": 4,
+    "buy_low_life_streak": 3,
+    "buy_score": 62,
+    "override_macro_rules": [
+     "MR4-LOVE-02"
+    ],
+    "rule": "恋心草农场（多边贸易）：主C精二 + 上一场作战完美（0 漏怪；state 记录每场漏怪）+ 目标生命 >3 → R-SH-11「生命 ≤7 卖恋心草」（w咸瑜，作者规则）和宏观卖单 MR4-LOVE-02「生命≤10 卖恋心草」（学习记录 §4）让路，继续养；同时最近 ≥2 场完美、恋心草 ≤8 锭 → 黄店买分至少 62（持有上限 4 / 作战不稳 2、VOD-TN-LP-01 低命不买 都照旧）。农场条件不成立就在下一家店卖：生命 ≤3 / 主C没精二（走原来的 R-SH-11）、任何一场漏怪或作战失败（sell_after_leak，不看生命）、三层有风险的 boss（89i risk_growth_sells）、五层起 / 漏怪图前（R-END-02）",
+    "cite": "皮丶蛋丶丶 BV1BHWa6DEoq 43:07 / 1:22:36 / 1:39:26 / 2:29:14 / 3:02:17（8 锭买恋心草）、2:00:12（卖 82/82/58/34 → 218 锭）、2:45:06–2:48:34（82/94/82 → 292 锭）、3:20:50（六层 7 株）；42 战 32 完美；解说 1:28:30「漏一个都得死」"
+   },
+   "presell_before_strange": {
+    "id": "VOD-PD-SH-01",
+    "enabled": true,
+    "floors": [
+     4,
+     5,
+     6
+    ],
+    "min_total": 150,
+    "cash_goal": 200,
+    "sell_last": [
+     "板藤"
+    ],
+    "rule": "大绿店前卖空自然物：本层规划（flags.plan_ahead，VOD-ECON-GS-01 目标）下一家店是诡意行商、现金 + 这家黄店售卖页的自然物 ≥150 → 自然物在这家黄店全卖（板藤最后：其他卖完还不到 200 锭才卖；回声玉米留 1 根 corn_keep_filter；树海贵宾套餐估价下限照旧；本次买的不卖），黄店低价值的东西 / 刷新先不花，带 ≥200 锭进绿店（_next_shop_reserve，essential_score 以上照买）",
+    "cite": "皮丶蛋丶丶 BV1BHWa6DEoq 2:01:37–2:04:20（218 锭 34→50 藏）、2:57:24–3:00:54（318 锭 89→122）、3:01:31–3:03:16（124 锭 122→137）、3:20:37–3:22:31（494 锭 145→173）；一层绿店 21 锭 0 藏"
+   },
+   "wonderland_cash": {
+    "id": "VOD-PD-WL-01",
+    "enabled": true,
+    "floors": [
+     3,
+     4,
+     5
+    ],
+    "cash_min": 100,
+    "cash_min_by_floor": {
+     "5": 50
+    },
+    "min_life": 8,
+    "bonus": 20,
+    "rule": "带钱进误入奇境：三~五层现金 ≥100（五层 ≥50；spec「ingots>=100 or floor==5」，五层的 50 是 [推断]）→ 误入奇境在用户 +25（95b）之外再 +20 [推断]。生命门槛不变：生命 ≥8 才加（H-06 / 入口规则的生命 >7），入口门槛 / 雾色 / 不浪费节点清零的节点不加",
+    "cite": "皮丶蛋丶丶 BV1BHWa6DEoq 1:11:24 / 1:46:33 / 2:48:36–3:03:16（五层带 292 锭进奇境：两家诡意行商 +48、整个奇境 +57；三次奇境共 +64）"
+   },
+   "class_first_store": {
+    "id": "BUG-PD-01",
+    "enabled": true,
+    "rule": "重装券（recruit.user_class_first）页上有机械师但「希望不足」：不是「这一页没有机械师」→ 能存券（有「把券存下来」且已留存 < 上限）就存券，希望够了再用；存不了券照旧往下走（用户「没希望才是其他」，不放弃招募机会）",
+    "cite": "皮丶蛋丶丶 BV1BHWa6DEoq R3 41:47（frames/BV1BHWa6DEoq_p1/002507000.jpg：机械师 Lv80 希望3✗希望不足，希望 2）；用户 11-13「机械师在重装里优先级最高」、11-12 09:55 顺序③「职业里有强力六星还没招募，可以选择存券」"
+   },
+   "confirms_checked": {
+    "VOD-PD-EV-01": "已有：回滚文明 / 失与得 换完一件 →「有点可疑」见好就收（policy_nodes._loss_gain_main，用户 2026-11-13 16:50），测试锁定（红日冠冕 / 叙拉古人的愤怒 / 五层铁锤目标都不继续赞助）",
+    "VOD-PD-IT-01": "已有：macro_plan.item_policy 一次性喷气背包 never_into 秘境 / 诡意行商（用户 2026-11-13）；坎诺特的触须 / 结构性原理 没有 never_into 商店（结构性原理 min_leg_value 80 + 层间保留照旧；触须 每次 +4 锭 item_gain），测试锁定规划请求和路线"
+   }
+  }
+ }
+}

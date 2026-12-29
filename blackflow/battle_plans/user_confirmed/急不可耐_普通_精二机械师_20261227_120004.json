@@ -1,0 +1,357 @@
+{
+  "stage": "急不可耐",
+  "stage_id": "ro6_n_1_3",
+  "floor": 1,
+  "variant": "normal",
+  "initial_dp": 20,
+  "elite": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1,
+    "维什戴尔": 2
+  },
+  "box_layout": "急不可耐_5,3",
+  "checked_slots": [
+    [
+      5,
+      3
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "occupied_slots": [
+    [
+      5,
+      3
+    ]
+  ],
+  "replay_status": "learning_only",
+  "dated_plan": "急不可耐.20261227-1200.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1,
+    "维什戴尔": 3
+  },
+  "minimum_elite": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1,
+    "维什戴尔": 2
+  },
+  "levels": {
+    "机械师": 90,
+    "卡达": 60,
+    "褐果": 60,
+    "维什戴尔": 90
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "卡达": "同步索敌攻击",
+    "褐果": "积微成著",
+    "维什戴尔": "爆裂黎明"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "沙盘β",
+      "散轶诗简",
+      "断杖-新典训"
+    ],
+    "collectibles_hud_count": 3,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "散轶诗简": "【召唤物】的部署费用-5、生命值+30%、攻击力+30%，并且不再消耗部署位",
+      "断杖-新典训": "立即进阶一个【术师】干员（不消耗希望），并使其：攻击时降低目标5点法术抗性（最多降低25）"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 4,
+    "shield": 1,
+    "utopia": null,
+    "area": "玻利瓦尔肤层",
+    "parts_before_move": [
+      "报废轮子",
+      "结构性原理",
+      "种子",
+      "种子",
+      "白模鸟",
+      "白模鸟"
+    ],
+    "parts_after_activation": [
+      "结构性原理",
+      "种子",
+      "种子"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 3,
+    "entry_part": "报废轮子",
+    "travel": "加工品跨区",
+    "activated_parts": [
+      "白模鸟",
+      "白模鸟"
+    ],
+    "part_effects": {
+      "报废轮子": "装载后能够移动至直线2格内任意节点（可移动1次）",
+      "白模鸟": "装载加工品移动至作战节点时，本次战斗我方单位攻击速度+50，战斗后获得1个随机收藏品（可激活1次）"
+    },
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "buff_target": {
+      "断杖-新典训": "卡达"
+    },
+    "buff_note": "沙盘β部署费加3，散轶诗简使召唤物费用减5、攻血各加30%且不占部署位。断杖选卡达进阶，每击减5法抗至多25。报废轮子进场触发两只白模鸟，每只描述攻速加50，未实测叠加值。战后零件从6减至3，领取高卢银行支票和生命之水后藏品从3增至5。"
+  },
+  "note": "仅学习。普通上方单箱，先机械师和结构性原理，再开协防术式，随后依次部署卡达、褐果、维什戴尔。全场仅手动开技一次，无撤退。",
+  "timing": "费用钟按动作前费用加累计已花减20计算，1费每秒，另存自首帧起的触摸秒数。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 7
+      },
+      "gestures": [
+        5,
+        6
+      ],
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "wall_offset_s": 4.146,
+      "direction": "right",
+      "min_dp": 25,
+      "observed_kills": 0,
+      "dp_before": 27,
+      "paid_before": 0
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 15
+      },
+      "gestures": [
+        7,
+        8
+      ],
+      "frames": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "wall_offset_s": 9.482,
+      "owner": "机械师",
+      "direction": "down",
+      "min_dp": 8,
+      "observed_kills": 0,
+      "dp_before": 10,
+      "paid_before": 25
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 25
+      },
+      "gestures": [
+        11,
+        12
+      ],
+      "frames": [
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "wall_offset_s": 16.214,
+      "note": "机械师二技能协防术式，机械师与结构性原理同时获得屏障。",
+      "observed_kills": 2,
+      "dp_before": 12,
+      "paid_before": 33
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 38
+      },
+      "gestures": [
+        13,
+        14
+      ],
+      "frames": [
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "wall_offset_s": 23.002,
+      "note": "方向手势向上170像素，朝向模型18帧支持上。单帧向右箭头与手势冲突。",
+      "direction": "up",
+      "min_dp": 21,
+      "observed_kills": 4,
+      "dp_before": 25,
+      "paid_before": 33
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        2,
+        5
+      ],
+      "trigger": {
+        "time": 79
+      },
+      "gestures": [
+        16,
+        17
+      ],
+      "frames": [
+        64,
+        65,
+        66,
+        67
+      ],
+      "wall_offset_s": 44.87,
+      "direction": "left",
+      "min_dp": 15,
+      "observed_kills": 10,
+      "dp_before": 45,
+      "paid_before": 54
+    },
+    {
+      "n": 6,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        2,
+        2
+      ],
+      "trigger": {
+        "time": 83
+      },
+      "gestures": [
+        18,
+        19
+      ],
+      "frames": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "wall_offset_s": 48.178,
+      "direction": "right",
+      "min_dp": 27,
+      "observed_kills": 11,
+      "dp_before": 34,
+      "paid_before": 69
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        1,
+        2
+      ],
+      "frames": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "note": "维什戴尔天赋自动生成，未另行部署或撤退。"
+    }
+  ],
+  "preparation": {
+    "gestures": [
+      1,
+      2,
+      3
+    ],
+    "frames": [
+      0,
+      1
+    ],
+    "note": "打开编队选人界面后返回，四人编队开始行动。"
+  },
+  "speed_change": {
+    "gestures": [
+      4
+    ],
+    "frames": [
+      1,
+      2
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        9,
+        10
+      ],
+      "frames": [
+        18,
+        19,
+        20
+      ],
+      "reason": "第一次查看机械师，技力50/52，点空地退出。"
+    },
+    {
+      "gestures": [
+        15
+      ],
+      "frames": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "reason": "查看维什戴尔，费用继续增加，未部署。"
+    }
+  ]
+}

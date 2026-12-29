@@ -1,0 +1,556 @@
+{
+  "stage": "虫虫游戏厅",
+  "stage_id": "ro6_n_2_1",
+  "floor": 2,
+  "variant": "normal",
+  "initial_dp": 15,
+  "elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "维什戴尔": 2,
+    "莫菲丝": 1
+  },
+  "box_layout": "虫虫游戏厅_3,2",
+  "checked_slots": [
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      2
+    ]
+  ],
+  "occupied_slots": [
+    [
+      3,
+      2
+    ]
+  ],
+  "replay_status": "learning_only",
+  "dated_plan": "虫虫游戏厅.20261227-1711.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "维什戴尔": 3,
+    "莫菲丝": 2
+  },
+  "minimum_elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "维什戴尔": 2,
+    "莫菲丝": 1
+  },
+  "levels": {
+    "机械师": 80,
+    "卡达": 60,
+    "维什戴尔": 90,
+    "莫菲丝": 80
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "卡达": "同步索敌攻击",
+    "维什戴尔": "爆裂黎明",
+    "莫菲丝": "闹钟静悄悄"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "渴血钳兽",
+      "古怪的长笛",
+      "沙盘β",
+      "“小格兰法洛”",
+      "探测先锋"
+    ],
+    "collectibles_hud_count": 5,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "渴血钳兽": "我方干员击倒敌人时，回复10%最大生命",
+      "古怪的长笛": "希望+4，可携带干员+1",
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "“小格兰法洛”": "每次敌人进入保护目标点时，立刻对全场所有敌人造成5秒晕眩",
+      "探测先锋": "完成“追猎”作战后叠加1层并使下个区域初始行动力-1，每层使“猎犬proto”的生命和攻击力+20%"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 4,
+    "shield": 1,
+    "utopia": null,
+    "area": "甜美的伤口",
+    "parts_before_move": [
+      "标准引擎",
+      "坎诺特特快",
+      "种子",
+      "种子"
+    ],
+    "parts_after_activation": [
+      "标准引擎",
+      "坎诺特特快",
+      "种子",
+      "种子"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 4,
+    "travel": "徒步",
+    "entry_part": null,
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "activated_parts": [],
+    "part_effects": {
+      "标准引擎": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "坎诺特特快": "装载后能够移动至任意不期而遇节点，并将其转换为诡意行商（可移动1次）",
+      "种子": "可在秘境行商中培育并获得奖励"
+    },
+    "buff_note": "沙盘β使干员和手动部署的召唤物均加3费。渴血钳兽使我方干员击倒敌人后回复10%最大生命。无零件进场增益。"
+  },
+  "note": "二层普通，仅学习。维什戴尔两开一停。莫菲丝由52、78帧补认，白色卡尔顿不计为魂灵之影。机械师只在最后开技，无撤退。",
+  "timing": "按击杀数及相对录像首帧的手势起止秒数记录。附近帧读数保留帧号。暂停与开技能时的慢速使费用不能作为连续时钟。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        2,
+        9
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        4,
+        5
+      ],
+      "frames": [
+        11,
+        12,
+        13
+      ],
+      "wall_offset_s": 22.008,
+      "observed_dp": 1,
+      "confirm_offset_s": 24.704,
+      "note": "首个落地后读数为1。第11帧仅21费，拖动前未采到准确费用。",
+      "direction": "left",
+      "min_dp": 27,
+      "net_dp_gained_at_reference": 13
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        5,
+        2
+      ],
+      "trigger": {
+        "kills": 6
+      },
+      "gestures": [
+        6,
+        7
+      ],
+      "frames": [
+        21,
+        22,
+        23
+      ],
+      "wall_offset_s": 35.699,
+      "observed_dp": 22,
+      "confirm_offset_s": 37.291,
+      "note": "",
+      "direction": "down",
+      "min_dp": 21,
+      "net_dp_gained_at_reference": 34
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        2,
+        9
+      ],
+      "trigger": {
+        "kills": 7
+      },
+      "gestures": [
+        8,
+        9
+      ],
+      "frames": [
+        26,
+        27,
+        28,
+        29
+      ],
+      "wall_offset_s": 39.743,
+      "observed_dp": 6,
+      "confirm_offset_s": 40.563,
+      "note": "爆裂黎明，随后出现两只魂灵之影。",
+      "net_dp_gained_at_reference": 39
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        4,
+        9
+      ],
+      "trigger": {
+        "kills": 13
+      },
+      "gestures": [
+        10,
+        11
+      ],
+      "frames": [
+        33,
+        34,
+        35
+      ],
+      "wall_offset_s": 49.548,
+      "observed_dp": 25,
+      "confirm_offset_s": 50.987,
+      "note": "",
+      "direction": "left",
+      "min_dp": 23,
+      "net_dp_gained_at_reference": 58
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        5,
+        2
+      ],
+      "trigger": {
+        "kills": 19
+      },
+      "gestures": [
+        12,
+        13
+      ],
+      "frames": [
+        39,
+        40,
+        41,
+        42
+      ],
+      "wall_offset_s": 56.923,
+      "observed_dp": 15,
+      "confirm_offset_s": 57.727,
+      "note": "",
+      "net_dp_gained_at_reference": 71
+    },
+    {
+      "n": 6,
+      "type": "stop_skill",
+      "operator": "维什戴尔",
+      "tile": [
+        2,
+        9
+      ],
+      "trigger": {
+        "kills": 20
+      },
+      "gestures": [
+        14,
+        15
+      ],
+      "frames": [
+        44,
+        45,
+        46,
+        47
+      ],
+      "wall_offset_s": 63.587,
+      "observed_dp": 27,
+      "confirm_offset_s": 64.331,
+      "note": "第45、46帧显示STOP，47帧退出爆裂黎明。",
+      "net_dp_gained_at_reference": 83
+    },
+    {
+      "n": 7,
+      "type": "deploy",
+      "operator": "莫菲丝",
+      "tile": [
+        5,
+        9
+      ],
+      "trigger": {
+        "kills": 22
+      },
+      "gestures": [
+        16,
+        17
+      ],
+      "frames": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "wall_offset_s": 68.423,
+      "observed_dp": 36,
+      "confirm_offset_s": 70.751,
+      "note": "",
+      "direction": "down",
+      "min_dp": 24,
+      "net_dp_gained_at_reference": 92
+    },
+    {
+      "n": 8,
+      "type": "skill",
+      "operator": "莫菲丝",
+      "tile": [
+        5,
+        9
+      ],
+      "trigger": {
+        "kills": 50
+      },
+      "gestures": [
+        18,
+        19
+      ],
+      "frames": [
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "wall_offset_s": 98.311,
+      "observed_dp": 68,
+      "confirm_offset_s": 99.487,
+      "note": "闹钟静悄悄，卡尔顿属于莫菲丝。",
+      "net_dp_gained_at_reference": 148
+    },
+    {
+      "n": 9,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        2,
+        9
+      ],
+      "trigger": {
+        "kills": 60
+      },
+      "gestures": [
+        20,
+        21
+      ],
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "wall_offset_s": 104.271,
+      "observed_dp": 77,
+      "confirm_offset_s": 105.295,
+      "note": "",
+      "net_dp_gained_at_reference": 157
+    },
+    {
+      "n": 10,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        7
+      ],
+      "trigger": {
+        "kills": 82
+      },
+      "gestures": [
+        22,
+        23
+      ],
+      "frames": [
+        107,
+        108,
+        109,
+        110
+      ],
+      "wall_offset_s": 122.671,
+      "observed_dp": 99,
+      "confirm_offset_s": 124.015,
+      "note": "",
+      "owner": "机械师",
+      "direction": "left",
+      "min_dp": 13,
+      "net_dp_gained_at_reference": 179
+    },
+    {
+      "n": 11,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        4,
+        9
+      ],
+      "trigger": {
+        "kills": 83
+      },
+      "gestures": [
+        24,
+        25
+      ],
+      "frames": [
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "wall_offset_s": 125.627,
+      "observed_dp": 89,
+      "confirm_offset_s": 126.383,
+      "note": "结构性原理落地后开协防术式。第58帧机械师仍有就绪标志，无按键。",
+      "net_dp_gained_at_reference": 182
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        8
+      ],
+      "frames": [
+        12,
+        13
+      ]
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        3,
+        8
+      ],
+      "frames": [
+        28,
+        29
+      ]
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        3,
+        9
+      ],
+      "frames": [
+        28,
+        29
+      ]
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "卡尔顿",
+      "owner": "莫菲丝",
+      "tile": [
+        5,
+        8
+      ],
+      "frames": [
+        56,
+        57,
+        58
+      ]
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "卡尔顿",
+      "owner": "莫菲丝",
+      "tile": [
+        4,
+        8
+      ],
+      "frames": [
+        60
+      ]
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "卡尔顿",
+      "owner": "莫菲丝",
+      "tile": [
+        5,
+        8
+      ],
+      "frames": [
+        80,
+        81,
+        82
+      ]
+    },
+    {
+      "kind": "summon_gone",
+      "operator": "卡尔顿",
+      "owner": "莫菲丝",
+      "tile": [
+        5,
+        8
+      ],
+      "frames": [
+        72,
+        73,
+        74,
+        76
+      ],
+      "manual": false
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      2
+    ],
+    "frames": [
+      4,
+      5
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        1
+      ],
+      "frames": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "reason": "恢复暂停。开场至第1帧之间进入暂停，未记录暂停按下时间，场上仍空。"
+    },
+    {
+      "gestures": [
+        3
+      ],
+      "frames": [
+        10,
+        11,
+        12
+      ],
+      "reason": "在莫菲丝卡位短拖后松开，未部署。"
+    }
+  ]
+}

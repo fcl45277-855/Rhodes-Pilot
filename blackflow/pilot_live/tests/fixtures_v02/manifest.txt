@@ -1,0 +1,12 @@
+# v0.2 fixes fixtures: `see` text captured OFFLINE (isolated arkd 17326, load <frame>; see). name  <- source
+rogue8_0113  <- fixtures/rogue8/0113_145553.jpg
+rogue8_0114  <- fixtures/rogue8/0114_145604.jpg
+rogue8_0123  <- fixtures/rogue8/0123_145711.jpg
+rogue8_0155  <- fixtures/rogue8/0155_150119.jpg
+rogue8_0178  <- fixtures/rogue8/0178_150405.jpg
+rogue8_0200  <- fixtures/rogue8/0200_150954.jpg
+rogue8_0241  <- fixtures/rogue8/0241_151323.jpg
+rogue8_0268  <- fixtures/rogue8/0268_151552.jpg
+rogue8_0112  <- fixtures/rogue8/0112_145544.jpg
+rogue8_0154  <- fixtures/rogue8/0154_150100.jpg
+live_175848_0023_map.txt  <- logs/20261110-175848/raw/0023_map.txt (live arkd dump, 步行前往(行动力-12))

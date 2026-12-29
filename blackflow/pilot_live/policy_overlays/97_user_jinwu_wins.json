@@ -1,0 +1,944 @@
+{
+  "_meta": {
+    "area": "user_rule",
+    "added": "2026-11-11 20:00",
+    "source": "本地策略规则",
+    "why": "本地策略规则",
+    "note": "special_nodes.loss_gain.relic_swap_order / swap_advice、start.support_rank 是整表替换（list 不能插队）；swap_advice 是生成时的现表重排 + 金乌行在首位",
+    "generated_by": "scratchpad gen_overlay.py（一次性）"
+  },
+  "merge": {
+    "user_rules": {
+      "jinwu_wins": {
+        "words": "190 were rejected as conflicting with your rules — 如果冲突了，以金乌的为准，不要按我的",
+        "rule": "以金乌为准：金乌的攻略和用户规则 / 别的攻略 / 默认脚本冲突时，金乌的版本是默认；别的作者 vs 用户规则仍按用户规则",
+        "sources": [
+          "BV1S8Jd6ZEyq",
+          "BV1nRhT6qE5D",
+          "BV1qLhN6xECc",
+          "BV1L3hG6GEkA",
+          "BV1vFaH6vErj",
+          "BV1pW3q6rEZL",
+          "BV1xhHu6bEy3 文明开化",
+          "BV11pNo6HEfh",
+          "BV1U6aP6VEta",
+          "BV1Aj3y68EV8",
+          "BV1Dc3d6uE9Q",
+          "BV1xc8y6LELm",
+          "BV12LWw6VETr",
+          "BV1SV3t64En1",
+          "BV1s1K861Eoy",
+          "BV1qBNR6YEVx"
+        ],
+        "scope_note": "金乌只在文明开化视频里说的运营（安全的角落排序、自然物序、鸡尾酒针、六层存款、开局鹿开）按他的语境：分队规则在文明开化 profile；六层存款、骏鹰排序是通用机制 → 全分队",
+        "investment": {
+          "id": "JW-INV-01",
+          "floor": 6,
+          "amount": 30,
+          "keep_after": 0,
+          "withdraw": "never（H-02 的提取部分不变）",
+          "how": "六层商店买完、要离店时现金 ≥30 → 打开银行 → 存款按钮 → 存款框金额 ≤ 还差的数才确认；存款框没录过，读不到金额 / 确认就停下请你手动存",
+          "cite": "金乌 BV1xhHu6bEy3 2:37–2:42（CIV-61「六层存 30 块还能倒赚」）；C-SH-09；用户 2026-11-11 20:00「如果冲突了，以金乌的为准，不要按我的」"
+        },
+        "recruit_allow": {
+          "异客": {
+            "id": "JW-RC-01",
+            "endings": [
+              "III"
+            ],
+            "with_any": [
+              "赤刃明霄陈",
+              "圣聆初雪",
+              "维什戴尔"
+            ],
+            "score": 55,
+            "why": "金乌畸症伤害线 火陈 + 初雪 + 异客 + 维什戴尔（BV11pNo6HEfh，06§5.4 #3）",
+            "cite": "C-BB-05；用户 2026-11-11 20:00「如果冲突了，以金乌的为准，不要按我的」"
+          },
+          "望": {
+            "id": "JW-RC-02",
+            "utopia": "黑流地脉",
+            "floors": [
+              2,
+              3
+            ],
+            "score": 50,
+            "why": "金乌 BV1L3hG6GEkA #5：黑流地脉二三层望反狗，精一够、单核 0 漏",
+            "cite": "C-OSR-20 / C-OSR-07；用户 2026-11-11 20:00「如果冲突了，以金乌的为准，不要按我的」"
+          }
+        },
+        "hire_use": {
+          "id": "JW-HI-01",
+          "ops": [
+            "机械师"
+          ],
+          "utopia": "黑流地脉",
+          "unless_formal": true,
+          "why": "金乌 BV1L3hG6GEkA P8 / P12：黑流地脉普通节点就用掉应急雇佣的机械师",
+          "cite": "C-SH-50 / Q-SH-04；用户 2026-11-11 20:00「如果冲突了，以金乌的为准，不要按我的」"
+        },
+        "opening": {
+          "文明开化": "精一鹿开（金乌 BV1xhHu6bEy3 核心结论 1，CIV-C21）；不再问用户，洁开 / 望开只作另一说",
+          "cite": "C-OSR-19 / C-OSR-36；用户 2026-11-11 20:00「如果冲突了，以金乌的为准，不要按我的」"
+        },
+        "briefing_first": {
+          "陌生旅伴": {
+            "text": "机械师费够就第一个下 [7,4] 朝左，带 S2 时开盾。金乌 N15 首个结构性原理放 [7,1] 压右狙；N16 先放 [6,4] 挡虫，褐果补 [6,2]。两局第二次召唤都放 [6,4]（BV1vFaH6vErj；P11 弹幕另说可朝右）；队里有维什戴尔时按 BV1qLhN6xECc P5：维什戴尔 [7,2] 先下、机械师 [7,4] 约 40 s 后下（16/16）。另一说（手册04§1.5）：先下一人挡晕狙再下机械师",
+            "ids": [
+              "C-BB-35",
+              "C-BB-56",
+              "Q-BB-04"
+            ]
+          },
+          "在劫难逃": {
+            "text": "主 C 约 15 s 就下 [3,4]（P19/P20 无事）；一层追猎顺序：远程主 C / 褐果先下（14–26 s），机械师 [1,4] 后下（22–45 s），近战先下时机械师别晚于约 20 s（BV1S8Jd6ZEyq P13–P31）。另一说（AU-143 / R-B-03）：迫击炮开局在场 → 高台主 C 晚点下、机械师先下",
+            "ids": [
+              "C-BB-45",
+              "C-BB-46"
+            ]
+          },
+          "血夜回魂": {
+            "text": "开局两只狗约 50 s 停在 [1,1]/[2,1] 不动 → 先清右路再处理狗（BV1nRhT6qE5D P1–P3）；轿车开到门前，用 [1,4] 机械师 + [2,4] 近战挡住打（P26–P31 17/17，车从 [9,2] 或 [9,4] 来）；远程主 C / 褐果先下、机械师后下（P13–P31）。另一说（梦马君 ×5）：车没被挡时打掉，挡住打死会召家族士兵",
+            "ids": [
+              "C-BB-47",
+              "C-BB-46",
+              "C-BB-53"
+            ]
+          },
+          "永无安宁": {
+            "text": "只下新约能天使 [7,1] + 维什戴尔 [9,5]，A / C 不放人（金乌 N15 BV1qBNR6YEVx，没被全图晕）。另一说（06§3.3 / 机制库）：A/B/C 三落点 2 格内都要有人",
+            "ops_all": [
+              "新约能天使",
+              "维什戴尔"
+            ],
+            "ids": [
+              "C-BB-22"
+            ]
+          },
+          "外显尖牙": {
+            "text": "精二机械师 + 伊桑草丛控神父「几乎无压力」（BV12LWw6VETr）；N15 版机械师靠门 [8,3] S2、18 费主 C [9,4]、结构性原理 [8,2]、路口 [5,3] 只放工具人（BV1nRhT6qE5D P12）；不放高台干员。另一说（道爷 P45）：吸伤位 + 奶保高台",
+            "ids": [
+              "C-BB-36",
+              "C-BB-37"
+            ]
+          },
+          "无效验尸": {
+            "text": "有精二望 → 「与我无关」死在九宫格棋子里（BV1SV3t64En1，4 藏 55/55）；开局桃金娘 [2,6] 先下回费；boss / 猎犬proto 挡位用结构性原理在右出口 ≈[10,2]；没有望时精二机械师 + 结构性原理挡住隐匿怪即可（BV1pW3q6rEZL）。另一说（小呱 / 手册）：[5,6] 挡、顶部点杀。机械师用 S2 时放蓝门右侧 [4,6] 朝右，右路敌人到底排前落地，有技能就开；此处坐标从左上数列、行（两场实录 BV1pW3q6rEZL、BV1SV3t64En1）",
+            "ids": [
+              "C-BB-38",
+              "C-BB-39",
+              "C-BB-40",
+              "C-RN-59"
+            ]
+          },
+          "枯枝": {
+            "text": "积怨者活着时右侧 2 棵树会被直接打掉，其余约 68–75 s 自己孵化（BV1s1K861Eoy）→ 别指望「积怨者不死树就不孵化」；卡积怨者别用古米卡抬羊（金乌「古米卡羊太难」），有暗索用暗索 [1,1]。另一说（owo）：古米卡抬手最稳。暗索实录把居民留在外圈左上，其余人清完六棵枯枝和孵化怪后全撤，等居民离开，结算 1/1、生命 6/6。",
+            "ids": [
+              "C-BB-41",
+              "C-BB-42"
+            ]
+          },
+          "无主地": {
+            "text": "克莱门莎 / 洁 [6,3] 先、机械师 [5,3] 后，两人全清（P36–P38）。另一说（手册04§2.2 鹿开）：机械师 [5,3] 先",
+            "ids": [
+              "C-BB-48"
+            ]
+          },
+          "远北猎场": {
+            "text": "机械师 [5,1] 咽喉一人挡两路、天猫 [4,2]、深海色 [4,5]、结构性原理 [6,6]（P35）；或低费 [5,1] + 机械师 [4,1]、结构性原理 [5,3] 中央竖道（P42–P43）。另一说（手册04§2.4 / 稗田）：机械师 [4,1] + 主 C [4,4]/[3,4] + 结构性原理 [8,3]",
+            "ids": [
+              "C-BB-49"
+            ]
+          },
+          "咩的朋友": {
+            "ops_all": [
+              "机械师"
+            ],
+            "text": "机械师先下 [6,3]（20–55 s），方块后放（先封蓝门 [7,4]/[8,3]/[7,2] 三面），主 C 最后；精二机械师可以单人开 S3 工程学十字星（BV1S8Jd6ZEyq P63、BV1nRhT6qE5D P11）。另一说（手册04§2.9 / 道爷 P44）：先封方块再下人",
+            "ids": [
+              "C-BB-50",
+              "C-BB-52"
+            ]
+          },
+          "木本玉米": {
+            "text": "机械师 [4,4]/[6,4]≈ + 红发 [6,4]≈ 上玉米高台 0 漏（P53/P55，坐标 ≈）。另一说（手册04§2.6 / 愛理）：地面单位上高台大概率喊醒树盾、树墙旁不放人",
+            "ids": [
+              "C-BB-51"
+            ]
+          },
+          "生存习性": {
+            "text": "远程可以站 [10,1] / [9,1]（BV1qLhN6xECc P10；BV1L3hG6GEkA P13 望 [9,1] 0 漏）和 [5,5]（P79/P80）；进图长按确认可部署格。另一说（Run 9 / fighter）：全图 0 高台、开局 [9,1] 正下方有狗",
+            "ids": [
+              "Q-BB-07",
+              "Q-BB-09"
+            ]
+          },
+          "辟路行进": {
+            "ops_all": [
+              "机械师",
+              "予愿安洁莉娜"
+            ],
+            "text": "洁 [9,3] 单独接右门（18–21 s 先下），精二机械师 [5,2] 开 S3 工程学十字星 + 清流 [5,1] 守蓝门，左侧 [3,3] 高台放远程打绕圈裂兽（BV1qLhN6xECc P9，生命不掉）",
+            "ids": [
+              "C-BB-52"
+            ]
+          },
+          "预算否决": {
+            "ops_all": [
+              "机械师",
+              "予愿安洁莉娜"
+            ],
+            "text": "机械师 [7,4] 朝左（约 16–24 s）→ 洁 [7,5] → 结构性原理 [8,4]；精二机械师开 S3 工程学十字星（BV1qLhN6xECc P11 / jw3）",
+            "ids": [
+              "C-BB-52"
+            ]
+          },
+          "狭路相逢|搏杀": {
+            "ops_all": [
+              "机械师"
+            ],
+            "text": "只放一个精二机械师在蓝门右边紧挨的格子，开 S3 工程学十字星，结构性原理向右冲，约 40 s 收完（BV1qLhN6xECc P14）",
+            "ids": [
+              "C-BB-52"
+            ]
+          },
+          "一视同仁": {
+            "ops_all": [
+              "机械师"
+            ],
+            "text": "银发 [9,5] 先、精二机械师 [8,6] 朝左开 S3（jw2 更正）、粉发 [4,4]；象下来时几乎全员撤退存费，再重新部署，真熊在 [7,6] 被机械师挡住（BV1nRhT6qE5D P14，生命不掉）",
+            "ids": [
+              "C-BB-52",
+              "C-RN-56"
+            ]
+          },
+          "命运共享": {
+            "text": "黑流地脉紧急 0 漏：0 s 场内 [5,3][6,4][7,3] 3 只狗；晓歌先上，维什戴尔 ≈[8,5] + 高台搭档 ≈[9,5]，场上常驻 2–3 人，在 [6..8,4..6] 清掉（BV1L3hG6GEkA P24，后期厚血局）",
+            "ids": [
+              "C-RN-61"
+            ]
+          },
+          "急不可耐": {
+            "ops_all": [
+              "机械师"
+            ],
+            "text": "倾斜沙丘版：机械师 [4,3] 带 S1 聚类分析约 18 s 下，布丁 [2,4]，第三人 [5,4]；右边一列炮手靠结构性原理收（开局放一次杀最右，冷却好再放）（BV1S8Jd6ZEyq P7）",
+            "ids": [
+              "C-BB-02",
+              "C-BB-44"
+            ]
+          },
+          "暴力押运": {
+            "ops_all": [
+              "机械师"
+            ],
+            "text": "机械师带 S2 时，机械师和结构性原理守蓝门前 [9,3]、[9,5]，都朝左；技能就绪便开。中间留给回费和输出。坐标从左上数列、行（金乌 BV1pW3q6rEZL 0:09）。"
+          },
+          "纵怒": {
+            "ops_all": [
+              "机械师"
+            ],
+            "text": "左路爵士乐手来时，结构性原理在 [3,3] 朝左挡住；机械师在约 [5,6] 朝左，带 S2 时按就绪开。坐标从左上数列、行（金乌 BV1pW3q6rEZL 2:42）。"
+          },
+          "同域共存": {
+            "ops_all": [
+              "机械师"
+            ],
+            "emergency_only": true,
+            "text": "紧急版机械师在 [5,4] 朝右，带 S2 时就绪便开；结构性原理在左下吸引大狗技能，冷却好可再放。坐标从左上数列、行（金乌 BV1pW3q6rEZL 3:40）。"
+          }
+        },
+        "briefing_ops": {
+          "望": "天下劫下场后 25–50 s 就开（另两说：卡比 棋子剩 ≤×2 再开、一关两次；有精二 紧急关留到后段、扎堆时开）（C-BB-63）",
+          "砾": "屏障 160%、再部署 8→12→16 费（P55；有精二 e2d 记 180%、7→10，等级 / 潜能不同）（C-BB-67）"
+        },
+        "flipped": [
+          {
+            "id": "C-BB-02",
+            "jinwu": "急不可耐 沙丘 / 沙暴版（实托邦·倾斜沙丘）机械师带 S1 聚类分析（金乌 BV1S8Jd6ZEyq P7，04§0.3）",
+            "old": "不实施；简报行标「仅参考，技能按 H-12 不变」",
+            "new": "实托邦·倾斜沙丘的急不可耐：技能建议 = 机械师 S1，简报原文标「金乌胜」；倾斜沙丘未知时 H-12 S2 + 提示「倾斜沙丘版改 S1」。C-BB-02 里 owo 的部分（远北 / 无主地真花 / 陌生旅伴 机械师 S3、焦土之家 维什戴尔 S2）不变",
+            "where": "skill_prefs.jinwu_exceptions.机械师 JW-SK-01；battleflow.skill_for / h12_guard；policy_ops._jinwu_skill_text"
+          },
+          {
+            "id": "C-BB-44",
+            "jinwu": "同 C-BB-02（金乌 P7 沙丘版 S1）",
+            "old": "不采用；note_fixes 标 H-12",
+            "new": "同 C-BB-02",
+            "where": "JW-SK-01"
+          },
+          {
+            "id": "C-BB-52",
+            "jinwu": "精二机械师 S3「工程学十字星」当主输出：咩的朋友单 C（BV1S8Jd6ZEyq P63、BV1nRhT6qE5D P11）、辟路行进（BV1qLhN6xECc P9）、预算否决（P11）、狭路单挑（P14）、一视同仁（BV1nRhT6qE5D P14，jw2 更正为 S3）；核心结论「三层起机械师是主输出」",
+            "old": "不采用：站位照用、技能按 H-12 S2",
+            "new": "这些关精二机械师的技能建议 = S3 工程学十字星（精一仍 S2）；简报里金乌的 S3 行标「金乌胜」",
+            "where": "skill_prefs.jinwu_exceptions.机械师 JW-SK-02；battleflow.skill_for / skill_advice / h12_guard；policy_ops.suggest_lineup"
+          },
+          {
+            "id": "C-BB-05",
+            "jinwu": "畸症伤害线「火陈 + 初雪 + 异客 + 维什戴尔」（金乌 BV11pNo6HEfh，06§5.4 #3）",
+            "old": "不采用：never 黑键 / 异客，06 行标「用户规则不招，不照抄」",
+            "new": "结局Ⅲ 且队里已有火陈 / 初雪 / 维什戴尔之一 → 招募页可以招异客（score 55）；06 这一行改标「金乌畸症伤害线：异客可以招」。黑键仍不招；应急雇佣仍不雇异客（金乌的线是正式招募）",
+            "where": "user_rules.jinwu_wins.recruit_allow.异客 JW-RC-01；policy_ops.score_recruit；battleflow._banned_note"
+          },
+          {
+            "id": "C-SH-09",
+            "jinwu": "六层存 30 锭进前瞻性投资（金乌 BV1xhHu6bEy3 2:37–2:42，CIV-61）",
+            "old": "H-02 永不存取，也不问",
+            "new": "六层商店买完、离店前现金 ≥30 → 打开银行 → 存款 → 确认 30 锭（只存不取；存款框金额 / 确认按钮读不到就停下请你手动存）。提取仍永远禁止",
+            "where": "user_rules.jinwu_wins.investment JW-INV-01；jinwu.deposit_step_ok；safety.jinwu_deposit_ok（H-02 唯一例外）；policy_shop._jinwu_deposit_instead_of_leave / decide_investment / decide_investment_confirm；parse.parse_investment_confirm；types.ActKind.INVEST_DEPOSIT"
+          },
+          {
+            "id": "C-SH-50",
+            "jinwu": "应急雇佣的机械师在普通黑流地脉节点就用掉（金乌 BV1L3hG6GEkA P8 / P12）",
+            "old": "不改：只打一场 → 留到 boss（Q-SH-04）",
+            "new": "黑流地脉层（flags.utopia_黑流地脉）、没有正式机械师时：雇来的机械师这一战就上场（建议上场 / 技能里列出，不再写「留到 boss」）；雇人理由改成金乌版",
+            "where": "user_rules.jinwu_wins.hire_use JW-HI-01；policy_ops.choose_hire / suggest_lineup；battleflow.skill_advice"
+          },
+          {
+            "id": "Q-SH-04",
+            "jinwu": "同 C-SH-50",
+            "old": "默认留到 boss，问用户",
+            "new": "已答：按金乌用掉",
+            "where": "同 C-SH-50"
+          },
+          {
+            "id": "C-SH-08",
+            "jinwu": "鸡尾酒针：一层看情况买，只有悲伤的红 / 迷藏必买（金乌 BV1xhHu6bEy3 2:45–3:10）",
+            "old": "不改：默认 conditional must（'文明开化' in squad）",
+            "new": "文明开化一层：鸡尾酒针 = good（看情况买）而不是 must；其他层 / 其他分队照旧",
+            "where": "relic_tiers.conditional 追加 JW-SH-08 行（最后一条，覆盖前面的 must）"
+          },
+          {
+            "id": "C-OSR-19",
+            "jinwu": "文明开化开局 = 精一鹿开（金乌 BV1xhHu6bEy3 核心结论 1，CIV-C21）",
+            "old": "默认鹿开，但「问用户」",
+            "new": "默认鹿开，不再问；洁开 / 望开（凉笙、昀屿、清风常入梦）只作另一说",
+            "where": "user_rules.jinwu_wins.opening（显式）"
+          },
+          {
+            "id": "C-OSR-36",
+            "jinwu": "同 C-OSR-19",
+            "old": "不改默认",
+            "new": "同 C-OSR-19（显式，不问）",
+            "where": "user_rules.jinwu_wins.opening"
+          },
+          {
+            "id": "C-OSR-08",
+            "jinwu": "开局支援：襁褓天马 > 零件箱 +2 > 襁褓骏鹰 > 林间代步 > 8 锭（金乌 BV1xhHu6bEy3 核心结论 1；凉笙同）",
+            "old": "保持现表（骏鹰第 6，R-S-08「只有坏选项时」）",
+            "new": "基础 start.support_rank：骏鹰排到林间代步前面（天马 > 空间租赁 > 骏鹰 > 林间代步 > 调查预付款 …）；文明开化 profile 本来就是这个顺序",
+            "where": "start.support_rank"
+          },
+          {
+            "id": "C-OSR-20",
+            "jinwu": "望在黑流地脉二三层反狗、精一就够、单核 0 漏（金乌 BV1L3hG6GEkA #5）",
+            "old": "never「望(道中补抓)」仍在，例外入口没开",
+            "new": "黑流地脉层（flags.utopia_黑流地脉）的二、三层：望可以道中补抓（score 50）；「一局不同时出望和洁」不变",
+            "where": "user_rules.jinwu_wins.recruit_allow.望 JW-RC-02；policy_ops.score_recruit"
+          },
+          {
+            "id": "C-OSR-07",
+            "jinwu": "同 C-OSR-20（金乌那一票）",
+            "old": "先保持不抓",
+            "new": "黑流地脉二三层的部分按金乌放开（其他来源的例外——文明开化望开、0 盘低难兜底——不变）",
+            "where": "JW-RC-02"
+          },
+          {
+            "id": "Q-OSR-04",
+            "jinwu": "望 黑流地脉二三层（C-OSR-07 / C-OSR-20）",
+            "old": "问用户",
+            "new": "望这一项已答：按金乌放开；Mon3tr / 丰川祥子 不是金乌，仍待答",
+            "where": "JW-RC-02"
+          },
+          {
+            "id": "C-RN-53",
+            "jinwu": "一层灌水贤者：低星三人（精一阿米娅 + 精一休谟斯 + 深海色）紧急 17/17 0 漏（BV1Dc3d6uE9Q）；鹿开（机械师 [4,2] 草丛 + 布丁 + 褐果）紧急 0 漏（BV1S8Jd6ZEyq P2/P4、BV1qLhN6xECc P1）",
+            "old": "small_team_skip 默认仍跳，豁免由你定（Q-RN-26）",
+            "new": "队伍正好是这两套之一、且不是倾斜沙丘实托邦 → 不跳（≤3 人也打）",
+            "where": "thresholds.small_team_skip_exempt 追加 JW-RN-53a / JW-RN-53b（无 requires_flag）"
+          },
+          {
+            "id": "Q-RN-26",
+            "jinwu": "同 C-RN-53",
+            "old": "一律跳",
+            "new": "已答：按金乌不跳",
+            "where": "同 C-RN-53"
+          },
+          {
+            "id": "C-RN-54",
+            "jinwu": "黑流地脉下紧急暴力押运：精二机械师 + 精二维什戴尔 + 精二酒神 11/12 可过（金乌 BV1xc8y6LELm）",
+            "old": "手册05§1 黑流地脉跳；cond 交 60_battle（单源 verified:false）",
+            "new": "黑流地脉 + 三人都精二 → 打",
+            "where": "battle_fight_skip_or.4.暴力押运 JW-RN-54"
+          },
+          {
+            "id": "C-RN-55",
+            "jinwu": "咩的朋友（二层追猎）：有机械师两人 0 漏、「有机械师就打」（金乌 P59/P60）",
+            "old": "battle_fight_skip.2 forced_only",
+            "new": "battle_fight_skip.2.咩的朋友(追猎) = cond mech_in_team（追不追猎仍按 hunt_policy.2，金乌 N16 门槛本来就在里面）",
+            "where": "battle_fight_skip.2.咩的朋友(追猎)"
+          },
+          {
+            "id": "C-RN-56",
+            "jinwu": "一视同仁：精二机械师 + 一个主 C / 望 / 重装可打；易燃隐患：天猫 + ≥3 预备干员可打（金乌 N16 BV1S8Jd6ZEyq P61-80）",
+            "old": "forced_only（Q-RN-27）",
+            "new": "一视同仁(追猎) = mech_e2 and (has_e2_carry or has('望') or has_heavy_blocker)；易燃隐患(追猎) = 天猫 and 预备干员 ≥3",
+            "where": "battle_fight_skip.2.一视同仁(追猎) / 易燃隐患(追猎)"
+          },
+          {
+            "id": "Q-RN-27",
+            "jinwu": "同 C-RN-56",
+            "old": "问用户",
+            "new": "已答：按金乌阵容当作能打",
+            "where": "同 C-RN-56"
+          },
+          {
+            "id": "C-RN-59",
+            "jinwu": "无效验尸：精二机械师 + 结构性原理挡住隐匿怪即可打（金乌 BV1pW3q6rEZL「一个机械师删除所有反隐需求」；三层 望 + 精二机械师 + 奶）",
+            "old": "「有精二主C + 机械师」两种替代条件交 60_battle，未生效",
+            "new": "三、四层无效验尸：mech_e2 也算能打（额外 OR）",
+            "where": "battle_fight_skip_or.3.无效验尸 / 4.无效验尸 JW-RN-59"
+          },
+          {
+            "id": "alt_conds_unverified.6.同域共存_机械师代反隐",
+            "jinwu": "紧急同域共存：大狗都能被机械师完美挡住、召唤物骗技能（金乌 BV1pW3q6rEZL；BV1L3hG6GEkA P23 黑流地脉紧急 75 敌漏 1）",
+            "old": "默认跳（单源，等用户同意）",
+            "new": "六层同域共存：mech_e2 → 打",
+            "where": "battle_fight_skip.6.同域共存"
+          },
+          {
+            "id": "C-RN-61",
+            "jinwu": "命运共享（六层）黑流地脉紧急 0 漏：晓歌先上，维什戴尔 ≈[8,5] + 高台搭档（金乌 BV1L3hG6GEkA P24，后期局）",
+            "old": "battle_fight_skip.6.命运共享 = skip",
+            "new": "成型局（flags.strong_team）且精二维什戴尔 → 打；简报按 P24 站位",
+            "where": "battle_fight_skip.6.命运共享；briefing_first.命运共享"
+          },
+          {
+            "id": "C-BB-36",
+            "jinwu": "外显尖牙：精二机械师 + 伊桑草丛控神父「几乎无压力」（金乌 BV12LWw6VETr）；N15 精二鹿单 C（BV1nRhT6qE5D P12）",
+            "old": "battle_fight_skip.2 外显尖牙(追猎) skip",
+            "new": "mech_e2 and (has('伊桑') or has_e2_carry) → 打；简报金乌版在前",
+            "where": "battle_fight_skip.2.外显尖牙(追猎)；briefing_first.外显尖牙"
+          },
+          {
+            "id": "C-EV-05",
+            "jinwu": "结局Ⅲ只打无效验尸，不去不期 / 失与得上供倾囊资助 / 复原文明（金乌 BV1Aj3y68EV8 / BV11pNo6HEfh）",
+            "old": "#117 weakeners_priority [无效验尸, 复原文明, 倾囊资助]",
+            "new": "weakeners_priority = [无效验尸]（数据；现在没有代码读这个键）",
+            "where": "endings.III.weakeners_priority"
+          },
+          {
+            "id": "C-28",
+            "jinwu": "失与得：别用 8 锭垃圾藏复读找薄行囊，用无数值的 16 锭垃圾藏换数值藏（钓锈蚀的铁锤）；探测先锋一般懒得扔（金乌 BV1xhHu6bEy3 核心结论 6）",
+            "old": "手册顺序（探测先锋 > 薄行囊 8 锭档 > …，R-N-31）",
+            "new": "relic_swap_order = 16 锭无用藏 > 用过的失落之钥 > 探测先锋 > 其他过手藏；失与得交接第一条提示 = 金乌版",
+            "where": "special_nodes.loss_gain.relic_swap_order / swap_advice（整表重排）"
+          },
+          {
+            "id": "C-BB-22",
+            "jinwu": "永无安宁：只下新约能天使 [7,1] + 维什戴尔 [9,5]，A / C 不放人（金乌 N15 BV1qBNR6YEVx）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.永无安宁（两人都在队时）"
+          },
+          {
+            "id": "C-BB-35",
+            "jinwu": "陌生旅伴：机械师费够就第一个下、立刻开 S2（金乌 N15/N16 BV1vFaH6vErj + P11）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.陌生旅伴"
+          },
+          {
+            "id": "C-BB-37",
+            "jinwu": "外显尖牙：不放高台干员",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.外显尖牙"
+          },
+          {
+            "id": "C-BB-38",
+            "jinwu": "无效验尸：有精二望 →「与我无关」死在九宫格棋子里（BV1SV3t64En1）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.无效验尸"
+          },
+          {
+            "id": "C-BB-39",
+            "jinwu": "无效验尸 boss / 猎犬proto 挡位：结构性原理右出口 ≈[10,2]",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.无效验尸"
+          },
+          {
+            "id": "C-BB-41",
+            "jinwu": "枯枝：积怨者活着时右侧 2 棵树被直接打掉、其余约 68–75 s 自己孵化（BV1s1K861Eoy）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.枯枝"
+          },
+          {
+            "id": "C-BB-42",
+            "jinwu": "枯枝卡积怨者：「古米卡羊太难」→ 不用古米卡抬羊",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.枯枝"
+          },
+          {
+            "id": "C-BB-45",
+            "jinwu": "在劫难逃：主 C 约 15 s 就下 [3,4]（P19/P20）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.在劫难逃"
+          },
+          {
+            "id": "C-BB-46",
+            "jinwu": "一层追猎：远程主 C / 褐果先下 14–26 s，机械师 [1,4] 后下 22–45 s（P13–P31）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.在劫难逃 / 血夜回魂"
+          },
+          {
+            "id": "C-BB-47",
+            "jinwu": "血夜回魂轿车：车开到门前，[1,4] 机械师 + [2,4] 近战挡住（P26–P31 17/17）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.血夜回魂"
+          },
+          {
+            "id": "C-BB-48",
+            "jinwu": "无主地：克莱门莎 / 洁 [6,3] 先、机械师 [5,3] 后（P36–P38）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.无主地"
+          },
+          {
+            "id": "C-BB-49",
+            "jinwu": "远北猎场：机械师 [5,1] 咽喉一人挡两路、天猫 [4,2]、深海色 [4,5]、结构性原理 [6,6]（P35）/ 低费 [5,1] + 机械师 [4,1]、结构性原理 [5,3]（P42–P43）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.远北猎场"
+          },
+          {
+            "id": "C-BB-50",
+            "jinwu": "咩的朋友：机械师先下（20–55 s），方块后放，主 C 最后（P59–P63）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.咩的朋友"
+          },
+          {
+            "id": "C-BB-51",
+            "jinwu": "木本玉米：机械师 [4,4]/[6,4]≈ + 红发 [6,4]≈ 玉米高台 0 漏（P53/P55）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.木本玉米"
+          },
+          {
+            "id": "C-BB-63",
+            "jinwu": "天下劫：下场后 25–50 s 开（金乌）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_ops.望"
+          },
+          {
+            "id": "C-BB-67",
+            "jinwu": "砾：屏障 160%、再部署 8→12→16（金乌 P55）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_ops.砾"
+          },
+          {
+            "id": "Q-BB-04",
+            "jinwu": "陌生旅伴机械师 [7,4] 朝右就行（金乌 P11 弹幕）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.陌生旅伴"
+          },
+          {
+            "id": "Q-BB-07",
+            "jinwu": "生存习性：远程可站 [10,1]（BV1qLhN6xECc P10）/ [5,5]（P79/P80）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.生存习性（fighter 的 no_ranged 不归 pilot，未改）"
+          },
+          {
+            "id": "Q-BB-09",
+            "jinwu": "生存习性：望 [9,1] 0 漏（BV1L3hG6GEkA P13）",
+            "old": "两说并列 / 由用户选 / 判定不改",
+            "new": "交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+            "where": "briefing_first.生存习性"
+          }
+        ],
+        "already_jinwu": [
+          {
+            "id": "C-RN-16",
+            "why": "路线默认就不用加工品进普通作战（金乌）"
+          },
+          {
+            "id": "C-RN-20",
+            "why": "文明开化 profile 按金乌 CIV-13；基础规则的「瘦图」是手册 AU-33（金乌这条只说文明开化）"
+          },
+          {
+            "id": "C-RN-36",
+            "why": "C-14 伯爵 + 金乌一方已胜，多边变体不生效"
+          },
+          {
+            "id": "C-RN-37",
+            "why": "结局Ⅲ 应急助力按金乌 / 小歪多数（M-RN-38，U-EA-01 保留它）"
+          },
+          {
+            "id": "C-RN-38",
+            "why": "node_value 层序本来就是金乌 / 北城"
+          },
+          {
+            "id": "C-RN-43",
+            "why": "文明开化 profile 采纳金乌（左边做完再飞余径）"
+          },
+          {
+            "id": "C-RN-49",
+            "why": "保守规则 life>=8 来自金乌的录像"
+          },
+          {
+            "id": "C-RP-04 / C-BB-57",
+            "why": "紧急虫虫游戏厅已加 OR has_e2('望')（RP-03，金乌 P4）"
+          },
+          {
+            "id": "C-EV-07",
+            "why": "笼控器默认按金乌"
+          },
+          {
+            "id": "C-EV-04 / C-14",
+            "why": "文明开化 profile special_nodes.safe_corner.pick2_rank = 金乌序（零件箱+1 > +2行动力 > …）；variant_文明开化 标记为已生效。金乌这条只说文明开化，其他分队 R-N-11 不变"
+          },
+          {
+            "id": "C-27",
+            "why": "文明开化 profile CIV-75 = 金乌自然物序（板藤 > 恋心草 > 生逝 > 玉米 ≥ 霜晶树）；金乌这条只说文明开化"
+          },
+          {
+            "id": "C-18",
+            "why": "五层狭路 90（金乌 / 北城）就是默认；文明开化 profile 五层按金乌 DLC1「五层不去狭路」"
+          },
+          {
+            "id": "C-SH-23",
+            "why": "金乌评论 vs 金乌主视频 → 主视频（CIV-70）"
+          },
+          {
+            "id": "C-SH-31",
+            "why": "金乌的典训规则（refresh_changes_class / two_visits_guarantee_medic）照常生效，芝士卷的推进只是并存"
+          },
+          {
+            "id": "C-SH-42",
+            "why": "采用金乌 CIV-70"
+          },
+          {
+            "id": "C-OSR-36",
+            "why": "鹿开默认（同 C-OSR-19，显式写入）"
+          },
+          {
+            "id": "C-BB-17",
+            "why": "按手册（卡比 / 金乌 / owo）"
+          },
+          {
+            "id": "C-BB-30",
+            "why": "默认按手册04§2.9（金乌 / 血条呢）"
+          },
+          {
+            "id": "C-BB-40",
+            "why": "金乌桃金娘先下已写进 stage_tips"
+          },
+          {
+            "id": "C-BB-43",
+            "why": "按金乌「只扛一阶段」"
+          },
+          {
+            "id": "C-BB-53",
+            "why": "交接按金乌（先清右路）"
+          },
+          {
+            "id": "C-BB-54",
+            "why": "默认 [3,4]/[1,5] 就是金乌"
+          },
+          {
+            "id": "C-BB-55",
+            "why": "交接按金乌「三条路都要有人」"
+          },
+          {
+            "id": "C-BB-56",
+            "why": "队里有维时按金乌 P5（现在也进金乌版首行）"
+          },
+          {
+            "id": "C-BB-64",
+            "why": "金乌仍是第一说"
+          }
+        ],
+        "not_flipped": [
+          {
+            "id": "C-BB-58",
+            "why": "不是规则冲突：金乌用的就是「天下劫」（= 望 S3），笔记里的「二技能」是 360p 读帧的槽位误记；脚本 精二 S3 天下劫 与金乌一致"
+          },
+          {
+            "id": "C-BB-29",
+            "why": "这条是自在道爷（P42 血夜回魂 / P46 哀悼铁腕 / P59 开业剪彩）的机械师 S3，不是金乌 → 用户规则 H-12 S2 不变；金乌自己的 S3 关卡走 C-BB-52"
+          },
+          {
+            "id": "C-BB-02（owo 部分）",
+            "why": "远北猎场 / 无主地真花 / 陌生旅伴 机械师 S3、焦土之家 维什戴尔 S2 是 owo（04§0.1/§3.3/§8.2）→ 仍「仅参考」"
+          },
+          {
+            "id": "C-BB-04",
+            "why": "MR流星飞 / 06 方案二 / 维云斯，不是金乌"
+          },
+          {
+            "id": "金乌一层取钱 6–8 锭（BV1xhHu6bEy3 核心结论 3；decisions §3.2）",
+            "why": "不在 304 条冲突里；按交代保持「永不提取」（H-02 提取不开例外）。要不要也按金乌在要拿结局 / 要去黄店时取 6–8 锭，需要你明确说"
+          },
+          {
+            "id": "alt_conds_unverified.6.不解之缘 / 命运共享(克莱门莎/结城理) / 贫瘠行军",
+            "why": "不是金乌的条件（金乌 P25 只记了开场漏狗）"
+          },
+          {
+            "id": "Q-RN-24 / Q-RN-30 / Q-BB-03 / Q-BB-05 / Q-BB-06 / Q-BB-08",
+            "why": "事实待查问题（谁打死的、卡从哪来），不是规则冲突"
+          },
+          {
+            "id": "Q-RN-28",
+            "why": "默认不用攻速概念体进作战 = 金乌（C-RN-16），flag 仍由你开"
+          }
+        ],
+        "keeps": "H-02 提取永远禁止；H-04 战斗归用户；H-06 生命 ≤7 不进据点；98_user_emergency_aid U-EA-01、99_user_ap_rule、35/36 用户规则不变（那些不和金乌冲突）；skill_prefs.user_fixed / ending_exceptions 原样（protected），金乌技能走 jinwu_exceptions",
+        "implemented_by": "bfpilot/jinwu.py；battleflow.skill_for / skill_advice / h12_guard / _banned_note / handover_note；policy_ops.score_recruit / choose_hire / suggest_lineup；policy_shop.decide_shop / decide_investment(_confirm)；safety.jinwu_deposit_ok；policy_loot.final_check；parse.parse_investment_confirm；types.ActKind.INVEST_DEPOSIT",
+        "cite": "用户 2026-11-11 20:00「如果冲突了，以金乌的为准，不要按我的」"
+      }
+    },
+    "skill_prefs": {
+      "jinwu_exceptions": {
+        "doc": "user 2026-11-11 20:00 金乌胜：金乌在这些关用的技能优先于 skill_prefs.user_fixed（H-12）；user_fixed 本身不改（protected）",
+        "机械师": [
+          {
+            "id": "JW-SK-01",
+            "skill": "S1 聚类分析",
+            "stages": [
+              "急不可耐"
+            ],
+            "utopia_any": [
+              "倾斜沙丘"
+            ],
+            "min_elite": 1,
+            "why": "急不可耐 倾斜沙丘版带一技能清右列炮手",
+            "cite": "金乌 BV1S8Jd6ZEyq P7（补充_P1-40 #24/#96）；C-BB-02 / C-BB-44"
+          },
+          {
+            "id": "JW-SK-02",
+            "skill": "S3 工程学十字星",
+            "stages": [
+              "咩的朋友",
+              "辟路行进",
+              "预算否决",
+              "狭路相逢",
+              "搏杀",
+              "一视同仁"
+            ],
+            "min_elite": 2,
+            "why": "三层起精二机械师是主输出（单 C / 单挑）",
+            "cite": "金乌 BV1qLhN6xECc 核心结论 2（P9 / P11 / P14）；BV1S8Jd6ZEyq P63；BV1nRhT6qE5D P11 / P14（jw2）；C-BB-52"
+          }
+        ]
+      }
+    },
+    "battle_fight_skip": {
+      "2": {
+        "咩的朋友(追猎)": {
+          "cond": "mech_in_team",
+          "note": "金乌 P59/P60：有机械师两人 0 漏「有机械师就打」（C-RN-55 金乌胜（用户 11-11 20:00））；追不追猎仍按 hunt_policy.2"
+        },
+        "一视同仁(追猎)": {
+          "cond": "mech_e2 and (has_e2_carry or has('望') or has_heavy_blocker)",
+          "note": "金乌 N16 BV1S8Jd6ZEyq P61-80：精二机械师 + 一个主 C / 望 / 重装（C-RN-56 金乌胜（用户 11-11 20:00））"
+        },
+        "易燃隐患(追猎)": {
+          "cond": "has('凯尔希·思衡托') and (has('预备干员-先锋')+has('预备干员-医疗')+has('预备干员-后勤')+has('预备干员-术师')+has('预备干员-特种')+has('预备干员-狙击')+has('预备干员-辅助')+has('预备干员-近卫')+has('预备干员-近战')+has('预备干员-重装'))>=3",
+          "note": "金乌 N16：天猫 + ≥3 预备干员（C-RN-56 金乌胜（用户 11-11 20:00））"
+        },
+        "外显尖牙(追猎)": {
+          "cond": "mech_e2 and (has('伊桑') or has_e2_carry)",
+          "note": "金乌 BV12LWw6VETr 精二机械师 + 伊桑「几乎无压力」；BV1nRhT6qE5D P12 精二鹿单 C（C-BB-36 金乌胜（用户 11-11 20:00））"
+        }
+      },
+      "6": {
+        "同域共存": {
+          "cond": "mech_e2",
+          "note": "金乌 BV1pW3q6rEZL：紧急同域共存大狗都能被机械师挡住；BV1L3hG6GEkA P23 黑流地脉紧急漏 1（alt_conds 同域共存_机械师代反隐 金乌胜（用户 11-11 20:00））"
+        },
+        "命运共享": {
+          "cond": "has_e2('维什戴尔') and strong_team",
+          "note": "金乌 BV1L3hG6GEkA P24 黑流地脉紧急 0 漏（成型后期局；C-RN-61 金乌胜（用户 11-11 20:00））"
+        }
+      }
+    },
+    "start": {
+      "support_rank": [
+        "襁褓天马",
+        "空间租赁",
+        "襁褓骏鹰",
+        "林间代步",
+        "调查预付款",
+        "未编号物",
+        "襁褓金乌",
+        "襁褓白泽",
+        "襁褓巨龙"
+      ],
+      "support_rank_jinwu": "C-OSR-08 金乌胜（用户 11-11 20:00）：金乌 BV1xhHu6bEy3 天马 > 零件箱+2 > 骏鹰 > 林间代步 > 8 锭（骏鹰前两层全图透视、二层稳找黄店）"
+    },
+    "endings": {
+      "III": {
+        "weakeners_priority": [
+          "无效验尸"
+        ],
+        "weakeners_jinwu": "C-EV-05 金乌胜（用户 11-11 20:00）：金乌 BV1Aj3y68EV8 后来只打无效验尸，不去不期 / 失与得上供倾囊资助 / 复原文明（原表 [无效验尸, 复原文明, 倾囊资助]）"
+      }
+    },
+    "special_nodes": {
+      "loss_gain": {
+        "relic_swap_order": [
+          "16锭无用藏(非数值藏，钓锈蚀的铁锤)",
+          "用过的失落之钥",
+          "探测先锋",
+          "其他过手藏"
+        ],
+        "relic_swap_order_jinwu": "C-28 金乌胜（用户 11-11 20:00）：金乌 BV1xhHu6bEy3 核心结论 6；原表 [探测先锋, 薄行囊(交8锭N档藏), 用过的失落之钥, 16锭无用藏, 其他过手藏]（R-N-31）",
+        "swap_advice": [
+          {
+            "text": "金乌（默认）：别用 8 锭垃圾藏复读找薄行囊；用无数值的 16 锭垃圾藏换数值藏（有机会出锈蚀的铁锤）；探测先锋一般不扔（怕大狗时可以扔）",
+            "cite": "金乌 BV1xhHu6bEy3 核心结论 6；C-28 金乌胜（用户 11-11 20:00）"
+          },
+          {
+            "text": "想要黑夜呢喃 / 薄行囊：只能交 8 锭 N 档藏品换",
+            "cite": "06_结局与机制 L481 §10.3"
+          },
+          {
+            "if": "box_free<3",
+            "text": "零件箱空位 <3：别换 8 锭档（囊中骨 / 林中小手会一次塞 3 件爆包），改换 16 锭档赌锈蚀的铁锤",
+            "cite": "重生之冰 BV1Fqtd6YE21 核心结论 8"
+          },
+          {
+            "text": "用藏品换概念体基本是亏的 → 别换概念体",
+            "cite": "重生之冰 BV1Fqtd6YE21 新增 5"
+          },
+          {
+            "if": "holds('猎印')",
+            "text": "持猎印：探测先锋每层给我方 +10 法抗 → 之后还要打结局 boss / 追猎时先别换它（排到 16 锭无用藏之后）",
+            "cite": "雨季生源-SORS BV1W1Nd6mESG"
+          },
+          {
+            "if": "holds('紧急逃生座椅') and target_ending!='IV'",
+            "text": "持紧急逃生座椅：当腿很弱，可在失与得按同稀有度换板藤 / 回声玉米 / 一次性喷气背包 / 笼控器（Ⅳ线要它当保底出口时别换）",
+            "cite": "幻天冥 BV1D9Wb6wEiY 核心结论 4（16:00–19:05）"
+          },
+          {
+            "if": "holds('涂装阿戈尔') and floor==5",
+            "text": "五层失与得：把涂装阿戈尔换掉（换 R 级加工品 / 自然物；之后没有失与得了），后面还有得偿所愿就去黄店买涂装佩洛",
+            "cite": "Benren BV1MLtM6VE79 二层·概念体、五层"
+          }
+        ]
+      },
+      "safe_corner": {
+        "variant_文明开化": {
+          "data_only": false,
+          "status": "已生效：文明开化 profile 的 special_nodes.safe_corner.pick2_rank 就是金乌序（C-EV-04 / C-14 金乌胜（用户 11-11 20:00））"
+        }
+      }
+    }
+  },
+  "append": {
+    "relic_tiers.conditional": [
+      {
+        "relic": "鸡尾酒针",
+        "tier": "good",
+        "if": "'文明开化' in squad and floor==1",
+        "id": "JW-SH-08",
+        "note": "金乌：一层看情况买，只有悲伤的红 / 迷藏必买（C-SH-08 金乌胜（用户 11-11 20:00）；排在最后 → 覆盖上面的 must）"
+      }
+    ],
+    "thresholds.small_team_skip_exempt": [
+      {
+        "id": "JW-RN-53a",
+        "if": "has('阿米娅') and has('休谟斯') and has('深海色') and not utopia('倾斜沙丘')",
+        "cite": "金乌 BV1Dc3d6uE9Q 低星三人 N15 紧急 17/17 0 漏（C-RN-53 / Q-RN-26 金乌胜（用户 11-11 20:00））"
+      },
+      {
+        "id": "JW-RN-53b",
+        "if": "has('机械师') and has('布丁') and (has('褐果') or has('苏苏洛')) and not utopia('倾斜沙丘')",
+        "cite": "金乌 BV1S8Jd6ZEyq P2/P4、BV1qLhN6xECc P1 鹿开 机械师 [4,2] 草丛 + 布丁 + 褐果 紧急 0 漏（C-RN-53 金乌胜（用户 11-11 20:00））"
+      }
+    ],
+    "battle_fight_skip_or.4.暴力押运": [
+      {
+        "id": "JW-RN-54",
+        "or": "utopia('黑流地脉') and has_e2('机械师') and has_e2('维什戴尔') and has_e2('酒神')",
+        "cite": "金乌 BV1xc8y6LELm 黑流地脉紧急 精二机械师 + 精二维什戴尔 + 精二酒神 11/12（C-RN-54 金乌胜（用户 11-11 20:00））"
+      }
+    ],
+    "battle_fight_skip_or.3.无效验尸": [
+      {
+        "id": "JW-RN-59",
+        "or": "mech_e2",
+        "cite": "金乌 BV1pW3q6rEZL 机械师 + 结构性原理挡住隐匿怪即可打（C-RN-59 金乌胜（用户 11-11 20:00））"
+      }
+    ],
+    "battle_fight_skip_or.4.无效验尸": [
+      {
+        "id": "JW-RN-59",
+        "or": "mech_e2",
+        "cite": "金乌 BV1pW3q6rEZL 机械师 + 结构性原理挡住隐匿怪即可打（C-RN-59 金乌胜（用户 11-11 20:00））"
+      }
+    ],
+    "conflicts": [
+      "C-BB-02-JW 金乌胜（用户 11-11 20:00）：急不可耐 沙丘 / 沙暴版（实托邦·倾斜沙丘）机械师带 S1 聚类分析（金乌 BV1S8Jd6ZEyq P7，04§0.3） → 原裁定「不实施；简报行标「仅参考，技能按 H-12 不变」」改为「实托邦·倾斜沙丘的急不可耐：技能建议 = 机械师 S1，简报原文标「金乌胜」；倾斜沙丘未知时 H-12 S2 + 提示「倾斜沙丘版改 S1」。C-BB-02 里 owo 的部分（远北 / 无主地真花 / 陌生旅伴 机械师 S3、焦土之家 维什戴尔 S2）不变」（skill_prefs.jinwu_exceptions.机械师 JW-SK-01；battleflow.skill_for / h12_guard；policy_ops._jinwu_skill_text）",
+      "C-BB-44-JW 金乌胜（用户 11-11 20:00）：同 C-BB-02（金乌 P7 沙丘版 S1） → 原裁定「不采用；note_fixes 标 H-12」改为「同 C-BB-02」（JW-SK-01）",
+      "C-BB-52-JW 金乌胜（用户 11-11 20:00）：精二机械师 S3「工程学十字星」当主输出：咩的朋友单 C（BV1S8Jd6ZEyq P63、BV1nRhT6qE5D P11）、辟路行进（BV1qLhN6xECc P9）、预算否决（P11）、狭路单挑（P14）、一视同仁（BV1nRhT6qE5D P14，jw2 更正为 S3）；核心结论「三层起机械师是主输出」 → 原裁定「不采用：站位照用、技能按 H-12 S2」改为「这些关精二机械师的技能建议 = S3 工程学十字星（精一仍 S2）；简报里金乌的 S3 行标「金乌胜」」（skill_prefs.jinwu_exceptions.机械师 JW-SK-02；battleflow.skill_for / skill_advice / h12_guard；policy_ops.suggest_lineup）",
+      "C-BB-05-JW 金乌胜（用户 11-11 20:00）：畸症伤害线「火陈 + 初雪 + 异客 + 维什戴尔」（金乌 BV11pNo6HEfh，06§5.4 #3） → 原裁定「不采用：never 黑键 / 异客，06 行标「用户规则不招，不照抄」」改为「结局Ⅲ 且队里已有火陈 / 初雪 / 维什戴尔之一 → 招募页可以招异客（score 55）；06 这一行改标「金乌畸症伤害线：异客可以招」。黑键仍不招；应急雇佣仍不雇异客（金乌的线是正式招募）」（user_rules.jinwu_wins.recruit_allow.异客 JW-RC-01；policy_ops.score_recruit；battleflow._banned_note）",
+      "C-SH-09-JW 金乌胜（用户 11-11 20:00）：六层存 30 锭进前瞻性投资（金乌 BV1xhHu6bEy3 2:37–2:42，CIV-61） → 原裁定「H-02 永不存取，也不问」改为「六层商店买完、离店前现金 ≥30 → 打开银行 → 存款 → 确认 30 锭（只存不取；存款框金额 / 确认按钮读不到就停下请你手动存）。提取仍永远禁止」（user_rules.jinwu_wins.investment JW-INV-01；jinwu.deposit_step_ok；safety.jinwu_deposit_ok（H-02 唯一例外）；policy_shop._jinwu_deposit_instead_of_leave / decide_investment / decide_investment_confirm；parse.parse_investment_confirm；types.ActKind.INVEST_DEPOSIT）",
+      "C-SH-50-JW 金乌胜（用户 11-11 20:00）：应急雇佣的机械师在普通黑流地脉节点就用掉（金乌 BV1L3hG6GEkA P8 / P12） → 原裁定「不改：只打一场 → 留到 boss（Q-SH-04）」改为「黑流地脉层（flags.utopia_黑流地脉）、没有正式机械师时：雇来的机械师这一战就上场（建议上场 / 技能里列出，不再写「留到 boss」）；雇人理由改成金乌版」（user_rules.jinwu_wins.hire_use JW-HI-01；policy_ops.choose_hire / suggest_lineup；battleflow.skill_advice）",
+      "C-SH-08-JW 金乌胜（用户 11-11 20:00）：鸡尾酒针：一层看情况买，只有悲伤的红 / 迷藏必买（金乌 BV1xhHu6bEy3 2:45–3:10） → 原裁定「不改：默认 conditional must（'文明开化' in squad）」改为「文明开化一层：鸡尾酒针 = good（看情况买）而不是 must；其他层 / 其他分队照旧」（relic_tiers.conditional 追加 JW-SH-08 行（最后一条，覆盖前面的 must））",
+      "C-OSR-19-JW 金乌胜（用户 11-11 20:00）：文明开化开局 = 精一鹿开（金乌 BV1xhHu6bEy3 核心结论 1，CIV-C21） → 原裁定「默认鹿开，但「问用户」」改为「默认鹿开，不再问；洁开 / 望开（凉笙、昀屿、清风常入梦）只作另一说」（user_rules.jinwu_wins.opening（显式））",
+      "C-OSR-36-JW 金乌胜（用户 11-11 20:00）：同 C-OSR-19 → 原裁定「不改默认」改为「同 C-OSR-19（显式，不问）」（user_rules.jinwu_wins.opening）",
+      "C-OSR-08-JW 金乌胜（用户 11-11 20:00）：开局支援：襁褓天马 > 零件箱 +2 > 襁褓骏鹰 > 林间代步 > 8 锭（金乌 BV1xhHu6bEy3 核心结论 1；凉笙同） → 原裁定「保持现表（骏鹰第 6，R-S-08「只有坏选项时」）」改为「基础 start.support_rank：骏鹰排到林间代步前面（天马 > 空间租赁 > 骏鹰 > 林间代步 > 调查预付款 …）；文明开化 profile 本来就是这个顺序」（start.support_rank）",
+      "C-OSR-20-JW 金乌胜（用户 11-11 20:00）：望在黑流地脉二三层反狗、精一就够、单核 0 漏（金乌 BV1L3hG6GEkA #5） → 原裁定「never「望(道中补抓)」仍在，例外入口没开」改为「黑流地脉层（flags.utopia_黑流地脉）的二、三层：望可以道中补抓（score 50）；「一局不同时出望和洁」不变」（user_rules.jinwu_wins.recruit_allow.望 JW-RC-02；policy_ops.score_recruit）",
+      "C-OSR-07-JW 金乌胜（用户 11-11 20:00）：同 C-OSR-20（金乌那一票） → 原裁定「先保持不抓」改为「黑流地脉二三层的部分按金乌放开（其他来源的例外——文明开化望开、0 盘低难兜底——不变）」（JW-RC-02）",
+      "C-RN-53-JW 金乌胜（用户 11-11 20:00）：一层灌水贤者：低星三人（精一阿米娅 + 精一休谟斯 + 深海色）紧急 17/17 0 漏（BV1Dc3d6uE9Q）；鹿开（机械师 [4,2] 草丛 + 布丁 + 褐果）紧急 0 漏（BV1S8Jd6ZEyq P2/P4、BV1qLhN6xECc P1） → 原裁定「small_team_skip 默认仍跳，豁免由你定（Q-RN-26）」改为「队伍正好是这两套之一、且不是倾斜沙丘实托邦 → 不跳（≤3 人也打）」（thresholds.small_team_skip_exempt 追加 JW-RN-53a / JW-RN-53b（无 requires_flag））",
+      "C-RN-54-JW 金乌胜（用户 11-11 20:00）：黑流地脉下紧急暴力押运：精二机械师 + 精二维什戴尔 + 精二酒神 11/12 可过（金乌 BV1xc8y6LELm） → 原裁定「手册05§1 黑流地脉跳；cond 交 60_battle（单源 verified:false）」改为「黑流地脉 + 三人都精二 → 打」（battle_fight_skip_or.4.暴力押运 JW-RN-54）",
+      "C-RN-55-JW 金乌胜（用户 11-11 20:00）：咩的朋友（二层追猎）：有机械师两人 0 漏、「有机械师就打」（金乌 P59/P60） → 原裁定「battle_fight_skip.2 forced_only」改为「battle_fight_skip.2.咩的朋友(追猎) = cond mech_in_team（追不追猎仍按 hunt_policy.2，金乌 N16 门槛本来就在里面）」（battle_fight_skip.2.咩的朋友(追猎)）",
+      "C-RN-56-JW 金乌胜（用户 11-11 20:00）：一视同仁：精二机械师 + 一个主 C / 望 / 重装可打；易燃隐患：天猫 + ≥3 预备干员可打（金乌 N16 BV1S8Jd6ZEyq P61-80） → 原裁定「forced_only（Q-RN-27）」改为「一视同仁(追猎) = mech_e2 and (has_e2_carry or has('望') or has_heavy_blocker)；易燃隐患(追猎) = 天猫 and 预备干员 ≥3」（battle_fight_skip.2.一视同仁(追猎) / 易燃隐患(追猎)）",
+      "C-RN-59-JW 金乌胜（用户 11-11 20:00）：无效验尸：精二机械师 + 结构性原理挡住隐匿怪即可打（金乌 BV1pW3q6rEZL「一个机械师删除所有反隐需求」；三层 望 + 精二机械师 + 奶） → 原裁定「「有精二主C + 机械师」两种替代条件交 60_battle，未生效」改为「三、四层无效验尸：mech_e2 也算能打（额外 OR）」（battle_fight_skip_or.3.无效验尸 / 4.无效验尸 JW-RN-59）",
+      "C-RN-61-JW 金乌胜（用户 11-11 20:00）：命运共享（六层）黑流地脉紧急 0 漏：晓歌先上，维什戴尔 ≈[8,5] + 高台搭档（金乌 BV1L3hG6GEkA P24，后期局） → 原裁定「battle_fight_skip.6.命运共享 = skip」改为「成型局（flags.strong_team）且精二维什戴尔 → 打；简报按 P24 站位」（battle_fight_skip.6.命运共享；briefing_first.命运共享）",
+      "C-BB-36-JW 金乌胜（用户 11-11 20:00）：外显尖牙：精二机械师 + 伊桑草丛控神父「几乎无压力」（金乌 BV12LWw6VETr）；N15 精二鹿单 C（BV1nRhT6qE5D P12） → 原裁定「battle_fight_skip.2 外显尖牙(追猎) skip」改为「mech_e2 and (has('伊桑') or has_e2_carry) → 打；简报金乌版在前」（battle_fight_skip.2.外显尖牙(追猎)；briefing_first.外显尖牙）",
+      "C-EV-05-JW 金乌胜（用户 11-11 20:00）：结局Ⅲ只打无效验尸，不去不期 / 失与得上供倾囊资助 / 复原文明（金乌 BV1Aj3y68EV8 / BV11pNo6HEfh） → 原裁定「#117 weakeners_priority [无效验尸, 复原文明, 倾囊资助]」改为「weakeners_priority = [无效验尸]（数据；现在没有代码读这个键）」（endings.III.weakeners_priority）",
+      "C-28-JW 金乌胜（用户 11-11 20:00）：失与得：别用 8 锭垃圾藏复读找薄行囊，用无数值的 16 锭垃圾藏换数值藏（钓锈蚀的铁锤）；探测先锋一般懒得扔（金乌 BV1xhHu6bEy3 核心结论 6） → 原裁定「手册顺序（探测先锋 > 薄行囊 8 锭档 > …，R-N-31）」改为「relic_swap_order = 16 锭无用藏 > 用过的失落之钥 > 探测先锋 > 其他过手藏；失与得交接第一条提示 = 金乌版」（special_nodes.loss_gain.relic_swap_order / swap_advice（整表重排））",
+      "C-BB-22-JW 金乌胜（用户 11-11 20:00）：永无安宁：只下新约能天使 [7,1] + 维什戴尔 [9,5]，A / C 不放人（金乌 N15 BV1qBNR6YEVx） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.永无安宁（两人都在队时））",
+      "C-BB-35-JW 金乌胜（用户 11-11 20:00）：陌生旅伴：机械师费够就第一个下、立刻开 S2（金乌 N15/N16 BV1vFaH6vErj + P11） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.陌生旅伴）",
+      "C-BB-37-JW 金乌胜（用户 11-11 20:00）：外显尖牙：不放高台干员 → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.外显尖牙）",
+      "C-BB-38-JW 金乌胜（用户 11-11 20:00）：无效验尸：有精二望 →「与我无关」死在九宫格棋子里（BV1SV3t64En1） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.无效验尸）",
+      "C-BB-39-JW 金乌胜（用户 11-11 20:00）：无效验尸 boss / 猎犬proto 挡位：结构性原理右出口 ≈[10,2] → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.无效验尸）",
+      "C-BB-41-JW 金乌胜（用户 11-11 20:00）：枯枝：积怨者活着时右侧 2 棵树被直接打掉、其余约 68–75 s 自己孵化（BV1s1K861Eoy） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.枯枝）",
+      "C-BB-42-JW 金乌胜（用户 11-11 20:00）：枯枝卡积怨者：「古米卡羊太难」→ 不用古米卡抬羊 → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.枯枝）",
+      "C-BB-45-JW 金乌胜（用户 11-11 20:00）：在劫难逃：主 C 约 15 s 就下 [3,4]（P19/P20） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.在劫难逃）",
+      "C-BB-46-JW 金乌胜（用户 11-11 20:00）：一层追猎：远程主 C / 褐果先下 14–26 s，机械师 [1,4] 后下 22–45 s（P13–P31） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.在劫难逃 / 血夜回魂）",
+      "C-BB-47-JW 金乌胜（用户 11-11 20:00）：血夜回魂轿车：车开到门前，[1,4] 机械师 + [2,4] 近战挡住（P26–P31 17/17） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.血夜回魂）",
+      "C-BB-48-JW 金乌胜（用户 11-11 20:00）：无主地：克莱门莎 / 洁 [6,3] 先、机械师 [5,3] 后（P36–P38） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.无主地）",
+      "C-BB-49-JW 金乌胜（用户 11-11 20:00）：远北猎场：机械师 [5,1] 咽喉一人挡两路、天猫 [4,2]、深海色 [4,5]、结构性原理 [6,6]（P35）/ 低费 [5,1] + 机械师 [4,1]、结构性原理 [5,3]（P42–P43） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.远北猎场）",
+      "C-BB-50-JW 金乌胜（用户 11-11 20:00）：咩的朋友：机械师先下（20–55 s），方块后放，主 C 最后（P59–P63） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.咩的朋友）",
+      "C-BB-51-JW 金乌胜（用户 11-11 20:00）：木本玉米：机械师 [4,4]/[6,4]≈ + 红发 [6,4]≈ 玉米高台 0 漏（P53/P55） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_first.木本玉米）",
+      "C-BB-63-JW 金乌胜（用户 11-11 20:00）：天下劫：下场后 25–50 s 开（金乌） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_ops.望）",
+      "C-BB-67-JW 金乌胜（用户 11-11 20:00）：砾：屏障 160%、再部署 8→12→16（金乌 P55） → 原裁定「两说并列 / 由用户选 / 判定不改」改为「交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）」（briefing_ops.砾）"
+    ],
+    "open_questions": [
+      "Q-SH-04-JW 已答（金乌胜（用户 11-11 20:00））：已答：按金乌用掉",
+      "Q-OSR-04-JW 已答（金乌胜（用户 11-11 20:00））：望这一项已答：按金乌放开；Mon3tr / 丰川祥子 不是金乌，仍待答",
+      "Q-RN-26-JW 已答（金乌胜（用户 11-11 20:00））：已答：按金乌不跳",
+      "Q-RN-27-JW 已答（金乌胜（用户 11-11 20:00））：已答：按金乌阵容当作能打",
+      "Q-BB-04-JW 已答（金乌胜（用户 11-11 20:00））：交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+      "Q-BB-07-JW 已答（金乌胜（用户 11-11 20:00））：交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）",
+      "Q-BB-09-JW 已答（金乌胜（用户 11-11 20:00））：交接里金乌版排第一、标「金乌版（默认，金乌胜）」，另一说跟在后面（判定 / fighter 不变）"
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "stage": "猎犬病原",
+  "stage_id": "ro6_e_1_1",
+  "floor": 1,
+  "variant": "emergency",
+  "initial_dp": 15,
+  "elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "褐果": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "猎犬病原.20261227-0837.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1
+  },
+  "minimum_elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "褐果": 1
+  },
+  "levels": {
+    "机械师": 80,
+    "卡达": 60,
+    "褐果": 60
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "卡达": "同步索敌攻击",
+    "褐果": "积微成著"
+  },
+  "speed": "2X",
+  "timing": "初始15费，时点为费用钟估计。卡达开技能时42至43费，已支出60费。褐果前两次分别剩39和42费，已支出70费。",
+  "note": "酒神仅查看，未部署。卡达开过技能，阵亡不记作手动撤回。两次结构性原理均无手动撤回。机械师第二次开技能以前有一次查看未就绪。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 7.7
+      },
+      "direction": "right",
+      "min_dp": 20
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 28.2
+      }
+    },
+    {
+      "n": 3,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "time": 32.5
+      },
+      "direction": "right",
+      "min_dp": 10,
+      "owner": "机械师"
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        4,
+        3
+      ],
+      "trigger": {
+        "time": 45.5
+      },
+      "direction": "right",
+      "min_dp": 18
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        4,
+        1
+      ],
+      "trigger": {
+        "time": 57.6
+      },
+      "direction": "right",
+      "min_dp": 12
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        4,
+        3
+      ],
+      "trigger": {
+        "time": 87.5
+      }
+    },
+    {
+      "n": 7,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        2
+      ],
+      "trigger": {
+        "time": 92.0
+      },
+      "direction": "right",
+      "min_dp": 10,
+      "owner": "机械师"
+    },
+    {
+      "n": 8,
+      "type": "skill",
+      "operator": "褐果",
+      "tile": [
+        4,
+        1
+      ],
+      "trigger": {
+        "time": 94.4
+      }
+    },
+    {
+      "n": 9,
+      "type": "skill",
+      "operator": "褐果",
+      "tile": [
+        4,
+        1
+      ],
+      "trigger": {
+        "time": 97.6
+      }
+    },
+    {
+      "n": 10,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 99.7
+      }
+    },
+    {
+      "n": 11,
+      "type": "skill",
+      "operator": "褐果",
+      "tile": [
+        4,
+        1
+      ],
+      "trigger": {
+        "time": 121.0
+      }
+    }
+  ]
+}

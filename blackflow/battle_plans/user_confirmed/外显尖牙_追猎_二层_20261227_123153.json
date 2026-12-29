@@ -1,0 +1,512 @@
+{
+  "stage": "外显尖牙",
+  "stage_id": "ro6_c_3",
+  "floor": 2,
+  "variant": "normal",
+  "node_kind": "追猎",
+  "initial_dp": 15,
+  "elite": {
+    "褐果": 1,
+    "机械师": 2,
+    "维什戴尔": 2
+  },
+  "box_layout": "empty",
+  "checked_slots": [],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "外显尖牙.20261227-1231.json",
+  "result_outcome": "win",
+  "skills": {
+    "褐果": 1,
+    "机械师": 2,
+    "维什戴尔": 3
+  },
+  "minimum_elite": {
+    "褐果": 1,
+    "机械师": 2,
+    "维什戴尔": 2
+  },
+  "levels": {
+    "褐果": 60,
+    "机械师": 90,
+    "维什戴尔": 90
+  },
+  "skill_names": {
+    "褐果": "积微成著",
+    "机械师": "协防术式",
+    "维什戴尔": "爆裂黎明"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "沙盘β",
+      "散轶诗简",
+      "断杖-新典训",
+      "高卢银行支票",
+      "生命之水",
+      "悲伤的红",
+      "童趣玩偶",
+      "蓝色丝巾",
+      "鸭力板",
+      "种植者保单"
+    ],
+    "collectibles_hud_count": 10,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "散轶诗简": "【召唤物】的部署费用-5、生命值+30%、攻击力+30%，并且不再消耗部署位",
+      "断杖-新典训": "立即进阶一个【术师】干员（不消耗希望），并使其：攻击时降低目标5点法术抗性（最多降低25）",
+      "高卢银行支票": "所有干员的初始技力+12",
+      "生命之水": "初始技力+3，所有攻击和受击回复的技能每2.5秒回复1点技力",
+      "悲伤的红": "零件箱中每有1个零件，所有干员的生命和攻击力+8%",
+      "童趣玩偶": "敌人被晕眩、冻结、束缚时，每秒受到2000点法术伤害",
+      "蓝色丝巾": "希望+2，可携带干员+1",
+      "鸭力板": "源石锭+6，诡意行商和秘境行商节点直接揭露视野",
+      "种植者保单": "若我方干员在5秒内未受到伤害，则获得最大生命20%的屏障"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 2,
+    "shield": 0,
+    "utopia": null,
+    "area": "甜美的伤口",
+    "parts_before_move": [
+      "标准引擎",
+      "结构性原理",
+      "血橙",
+      "多生苔藓",
+      "霜晶树",
+      "涂装佩洛",
+      "报废轮子"
+    ],
+    "parts_after_activation": [
+      "标准引擎",
+      "结构性原理",
+      "血橙",
+      "多生苔藓",
+      "霜晶树",
+      "涂装佩洛",
+      "报废轮子"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 7,
+    "entry_part": null,
+    "travel": "行动力耗尽后追猎",
+    "activated_parts": [],
+    "part_effects": {
+      "标准引擎": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "结构性原理": "装载后能够移动至任意节点（可移动3次）",
+      "血橙": "进入非战斗节点时估价+2",
+      "多生苔藓": "获得时立刻获得3个<枯苔藓球>，获得零件时估价+1",
+      "霜晶树": "每次完美作战后估价+4，非完美作战后自身损坏",
+      "涂装佩洛": "装载加工品移动至得偿所愿节点时，获得1个随机收藏品",
+      "报废轮子": "装载后能够移动至直线2格内任意节点（可移动1次）"
+    },
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "buff_target": {
+      "断杖-新典训": "卡达"
+    },
+    "buff_note": "沙盘β部署费加3。散轶诗简使召唤物费用减5、攻血加30%且不占部署位。支票和生命之水合计加15初始技力。悲伤的红按7件零件加56%攻血，褐果攻击433到675，生命1346到2100。种植者保单在5秒不受伤后给20%生命屏障。童趣玩偶对晕眩、冻结、束缚敌人每秒造成2000法伤。卡达未上场。白模鸟上场已消耗，本场未触发。霜晶树完美作战后估价加4，35到39。"
+  },
+  "note": "二层追猎，仅学习。先褐果、机械师、结构性原理。开启协防术式，点一次褐果一技能。再部署维什戴尔开三技能，最后手动停机械师技能。无撤退。",
+  "timing": "费用钟按确认动作附近的费用加累计已花减15，另存自录像首帧起的手势时间。末次手动操作后才封顶。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        5,
+        6
+      ],
+      "trigger": {
+        "time": 24
+      },
+      "gestures": [
+        12,
+        13
+      ],
+      "frames": [
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "wall_offset_s": 25.109,
+      "direction": "down",
+      "min_dp": 15,
+      "observed_kills": 0,
+      "dp_before": 39,
+      "paid_before": 0,
+      "confirm_offset_s": 25.845
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 25
+      },
+      "gestures": [
+        15,
+        16
+      ],
+      "frames": [
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "wall_offset_s": 27.049,
+      "direction": "left",
+      "min_dp": 25,
+      "observed_kills": 0,
+      "dp_before": 25,
+      "paid_before": 15,
+      "confirm_offset_s": 28.149
+    },
+    {
+      "n": 3,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        1,
+        8
+      ],
+      "trigger": {
+        "time": 34
+      },
+      "gestures": [
+        17,
+        18
+      ],
+      "frames": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "wall_offset_s": 32.462,
+      "owner": "机械师",
+      "note": "卡面8费，费用9降至1。原摘要误读18费。暂停后一直留场。",
+      "direction": "right",
+      "min_dp": 8,
+      "observed_kills": 2,
+      "dp_before": 9,
+      "paid_before": 40,
+      "confirm_offset_s": 33.885
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 63
+      },
+      "gestures": [
+        22,
+        23
+      ],
+      "frames": [
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "wall_offset_s": 62.437,
+      "note": "开启协防术式。第89帧出现持续施放标记，结构性原理同时获得金色屏障。",
+      "observed_kills": 5,
+      "dp_before": 30,
+      "paid_before": 48,
+      "confirm_offset_s": 62.993
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "褐果",
+      "tile": [
+        5,
+        6
+      ],
+      "trigger": {
+        "time": 72
+      },
+      "gestures": [
+        24,
+        25
+      ],
+      "frames": [
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "wall_offset_s": 67.117,
+      "note": "第96帧积微成著显示2层和READY，按键坐标701,413落在图标内，随后面板关闭。只记录一次点击，不推算实际治疗量。",
+      "charges_before": 2,
+      "observed_kills": 7,
+      "dp_before": 39,
+      "paid_before": 48,
+      "confirm_offset_s": 67.609
+    },
+    {
+      "n": 6,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        1,
+        4
+      ],
+      "trigger": {
+        "time": 117
+      },
+      "gestures": [
+        26,
+        27
+      ],
+      "frames": [
+        123,
+        124,
+        125,
+        126,
+        127
+      ],
+      "wall_offset_s": 89.942,
+      "direction": "up",
+      "min_dp": 27,
+      "observed_kills": 19,
+      "dp_before": 84,
+      "paid_before": 48,
+      "confirm_offset_s": 90.917
+    },
+    {
+      "n": 7,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        1,
+        4
+      ],
+      "trigger": {
+        "time": 120
+      },
+      "gestures": [
+        28,
+        29
+      ],
+      "frames": [
+        127,
+        128,
+        129,
+        130,
+        131
+      ],
+      "wall_offset_s": 92.765,
+      "note": "爆裂黎明，展开双翼并生成两只魂灵之影。",
+      "observed_kills": 19,
+      "dp_before": 60,
+      "paid_before": 75,
+      "confirm_offset_s": 93.437
+    },
+    {
+      "n": 8,
+      "type": "stop_skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 147
+      },
+      "gestures": [
+        30,
+        31
+      ],
+      "frames": [
+        145,
+        146,
+        147,
+        148,
+        149,
+        150
+      ],
+      "wall_offset_s": 107.009,
+      "note": "再次点机械师和技能键，持续技能菱形标志消失，维什戴尔仍在开技。",
+      "observed_kills": 28,
+      "dp_before": 87,
+      "paid_before": 75,
+      "confirm_offset_s": 107.525
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        3
+      ],
+      "frames": [
+        126,
+        127,
+        129
+      ],
+      "note": "部署天赋"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        1,
+        2
+      ],
+      "frames": [
+        130,
+        131,
+        132
+      ],
+      "note": "爆裂黎明"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        5
+      ],
+      "frames": [
+        130,
+        131,
+        132
+      ],
+      "note": "爆裂黎明"
+    }
+  ],
+  "preparation": {
+    "gestures": [
+      1,
+      2,
+      3
+    ],
+    "frames": [
+      0,
+      1
+    ],
+    "note": "查看选人界面，返回五人编队后开战。卡达和诺威尔未部署。"
+  },
+  "speed_change": {
+    "gestures": [
+      5
+    ],
+    "frames": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        4
+      ],
+      "frames": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "reason": "点暂停区，未出现持续暂停画面。"
+    },
+    {
+      "gestures": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "frames": [
+        6,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        18,
+        19
+      ],
+      "reason": "点击部署栏查看诺威尔，没有部署。"
+    },
+    {
+      "gestures": [
+        10,
+        11
+      ],
+      "frames": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "reason": "暂停后继续，保留诺威尔预览。"
+    },
+    {
+      "gestures": [
+        14
+      ],
+      "frames": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "reason": "褐果落地过渡时点卡栏，没有新增部署。"
+    },
+    {
+      "gestures": [
+        19,
+        20,
+        21
+      ],
+      "frames": [
+        40,
+        41,
+        42,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "reason": "暂停，暂停中点战场，再继续。费用仍为12，没有开技或撤退。"
+    }
+  ]
+}

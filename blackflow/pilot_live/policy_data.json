@@ -1,0 +1,4387 @@
+{
+ "events_table_conds": {
+  "洞中宝": {
+   "一定是错觉": "strong_team and life>7 and user_ok_event_battle"
+  },
+  "安眠一隅": {},
+  "cite": "EV-03: machine conditions for events_all conditional rows (unknown = false)"
+ },
+ "version": "0.2",
+ "date": "2026-11-10",
+ "doc": "Machine-readable tables for POLICY.md (same rule IDs). Conditions are strings in a tiny expression language over state_vars; 'cite' points to the source (手册0X§n = 黑流树海_融合总手册.md chapter/section, 实战N = blackflow_decisions.md §5 run N, 用户 = memory notes). 'inferred': true marks thresholds/orderings derived by the policy author, not stated in sources.",
+ "state_vars": {
+  "floor": "int 1..6",
+  "difficulty": "int N (current 7)",
+  "life": "目标生命 current",
+  "life_max": "目标生命上限",
+  "shield": "护盾",
+  "cash": "源石锭",
+  "hope": "希望 current",
+  "ap": "行动力 remaining",
+  "dist_exit": "min AP to chosen exit (尽头/小径/boss) from current node",
+  "box_free": "零件箱 free slots (negative = overflow)",
+  "target_ending": "I|II|III|IV",
+  "squad": "分队 key",
+  "main_c": "name of the main carry (default 维什戴尔)",
+  "main_c_e2": "bool",
+  "mech_in_team": "bool 机械师 recruited",
+  "mech_e2": "bool",
+  "ever_held_cage": "bool ever held 笼控器",
+  "holds_cage": "bool",
+  "has_e2_carry": "bool any E2 main carry",
+  "command_level": "指挥等级",
+  "unused_6star_ticket": "bool",
+  "unknown_secrets_left": "count of unlit 未知的诡秘",
+  "valuation": "sum of natural-object 估价",
+  "relic_count": "藏品数",
+  "endings_cleared": "list",
+  "visited_secret_merchant_floor1": "bool flag — needs code (M-23)",
+  "steady_enough_to_clear": "bool user flag (M-24)",
+  "need_view_of_adjacent_unknown": "bool — needs route code or user flag (M-26)",
+  "remnant_with_explorer": "bool — current battle is a 余径 battle with the explorer alive; needs code / user flag (AU-90/91)",
+  "emergency": "bool — the battle is the emergency version; only battleflow knows it now, battle_verdict does not (AU-92)",
+  "heavy_count": "int count of 重装 in squad — needs code (AU-92)",
+  "can_control_eggs": "bool user flag (冻结/晕眩/浮空/沉默) (AU-91)",
+  "dps_check": "bool user flag (AU-91)",
+  "anti_stealth": "bool user flag (反隐) (AU-96)",
+  "six_star_count": "int count of 6★ in squad — needs code (AU-32)",
+  "stored_tickets": "int stored recruit tickets (exits.path_exit.avoid_if, AU-34)",
+  "relic_slots": "int relic slots on the floor-1 诡意行商 shelf — needs code (AU-40)",
+  "silver_relics": "bool any of relic_sets.silver_relics held — needs code (AU-76)",
+  "skill_or_element_relics": "bool any of relic_sets.skill_or_element_relics held — needs code (AU-76)",
+  "has_other_carry_or_e2_plan": "bool user flag (AU-103)",
+  "explorer_dead": "bool (ending IV) (AU-80)",
+  "next_node_settlement": "bool (AU-62)",
+  "hunts_planned": "int (AU-70)",
+  "cash_rich": "bool user flag (AU-71)",
+  "remaining_fights": "int (AU-71)",
+  "want_battle_rewards": "bool user flag (AU-84)",
+  "mechanic_unlock_run": "bool (AU-107)",
+  "sandbox": "int 生命游戏 沙盘 level (AU-104)"
+ },
+ "config_defaults": {
+  "formation_mode": "handover_only",
+  "formation_mode_allowed": [
+   "handover_only",
+   "pick_squad_and_skills"
+  ],
+  "formation_mode_note": "pick_squad_and_skills only after the user re-authorizes in chat (conflict C-01). Never press 开始行动 in any mode.",
+  "battle_mode": "fighter",
+  "battle_mode_allowed": [
+   "fighter",
+   "user"
+  ],
+  "battle_mode_note": "LIVE_RUN_GAPS #11 (user 11-10 23:20: Claude fights battles): fighter = hand the battle to blackflow/fighter (the pilot itself still never sends input on formation / squad pick / battle pages, H-04); user = old stop-at-formation behaviour (CLI --battle-mode user). Protected: a squad profile cannot change it.",
+  "withdraw_investment": false,
+  "press_exhaust_ap": false,
+  "spend_originite": false,
+  "use_material_vouchers": false,
+  "abandon_run_without_user": false,
+  "unknown_page_action": "stop_and_ask",
+  "battle_page_marker": "开始行动",
+  "move_panel_close_tap": [
+   40,
+   420
+  ],
+  "move_panel_forbidden_taps": [
+   [
+    900,
+    620
+   ],
+   [
+    1235,
+    162
+   ]
+  ],
+  "shop_confirm_tap": [
+   985,
+   492
+  ],
+  "shop_avoid_area_center": [
+   984,
+   491
+  ],
+  "event_option_scroll_swipe": [
+   [
+    1040,
+    500
+   ],
+   [
+    1040,
+    250
+   ]
+  ],
+  "event_third_option_hidden_y": 646,
+  "cite": "POLICY §0 H-01..H-14; 实战4, 实战5; 用户 roguelike-manual-play / arknights-play-preferences"
+ },
+ "thresholds": {
+  "settlement_min_life": 8,
+  "spend_ap_before_dead_end": true,
+  "spend_ap_before_dead_end_cite": "LIVE_RUN_GAPS #28 / #29⑦ (user 11-10 22:20, 手册01§3.3): the exit is a 险路尽头 → spend the AP on valuable nodes, the last step into the 尽头; 险路小径 / 三重身 may carry AP (R-F-11 stays there)",
+  "forced_battle_penalty": {
+   "battle": 15,
+   "skip_battle": 30,
+   "emergency": 35,
+   "ominous": 40,
+   "narrow": 45,
+   "cite": "LIVE_RUN_GAPS #18: every route passes a battle → fight the cheapest (known battle < unknown 凶戾); never a 据点 / a 凶戾 at life ≤7"
+  },
+  "peace_guard_defend_min_life": 8,
+  "floor3_boss_min_life": 8,
+  "floor3_boss_requires_e2_carry": true,
+  "dance_min_life_full7": 13,
+  "dance_min_life_round8": 19,
+  "dance_never_below": 9,
+  "dance_9_to_12_stop_after_round": {
+   "value": 5,
+   "inferred": false,
+   "basis": "AU-83 里雪数据：第 4/6 圈从不返还，1–7 圈期望净耗约 11 → 9–12 血跳到第 5 圈停"
+  },
+  "encounter_min_cash": 4,
+  "lever_three_hits_cash": 10,
+  "lake_fairy_cash": 3,
+  "wish_page2_cash": 4,
+  "legend_gang_emergency_cash": 51,
+  "floor4_encounter_gate": {
+   "cash": 4,
+   "life": 13,
+   "keep_seed_if": "ever_held_cage and not holds_cage"
+  },
+  "floor1_exit_cash": 20,
+  "floor1_exit_cash_multitrade": 5,
+  "first_secret_shop_min_cash": 20,
+  "silent_room_pay_life_if_life_after_ge": {
+   "value": 10,
+   "inferred": true
+  },
+  "heavy_contract_plus5": {
+   "min_floor": 4,
+   "min_life_after_half": 10,
+   "min_ap_shortfall": 3,
+   "inferred": true
+  },
+  "ap_low_only_to_exit": 2,
+  "floor5_reserve_ap_before_boss_I_III": 0,
+  "floor5_reserve_ap_ending_II": 3,
+  "box_free_end_of_floor": 2,
+  "box_free_send_operator": 3,
+  "box_free_send_mechanic": 4,
+  "box_free_leave_floor2_secret_shop": 1,
+  "wonderland_min_omni_moves_after_sacrifice": 3,
+  "raw_eat_min": "life + shield >= 31 + remaining_leaks",
+  "green_shop_clear_all_cash": 500,
+  "green_shop_8_12_only_cash": 340,
+  "valuation_sell_part_on_floor5": 300,
+  "valuation_max_into_floor6": 300,
+  "naturals_sell_to_green_on_floor3_if_total_gt": 60,
+  "n9_cash_float_keep": [
+   30,
+   40
+  ],
+  "short_natural_sell": {
+   "names": [
+    "雾滚草",
+    "血蕈",
+    "浪花"
+   ],
+   "at": 20,
+   "max_floor": 4,
+   "except_squads": [
+    "踏足遍历"
+   ],
+   "keep_on_floor3_with": "悲伤的红",
+   "rule": "R-SH-28",
+   "cite": "手册01§4.7 表（雾滚草 二三十锭时卖）、06§10.2（血蕈 / 雾滚草 前期买、二三十块卖）、01§4.7 核验补充（阿泽40K：浪花 / 雾滚草 10–20 锭就卖）；踏足遍历的雾滚草是核心自然物，不卖（02§2.4）"
+  },
+  "investment_withdraw": "never (H-02)",
+  "cite": "手册01§1.3, §4, §6, §7; 06§2; 实战4"
+ },
+ "start": {
+  "ending_default_order": [
+   "I",
+   "II",
+   "III",
+   "IV"
+  ],
+  "ending_default_difficulty": {
+   "I": 7,
+   "II": 8,
+   "III": 9,
+   "IV": 10
+  },
+  "ending_exclusive": [
+   [
+    "III",
+    "IV"
+   ]
+  ],
+  "squad_by_ending": {
+   "I": [
+    "远程战术"
+   ],
+   "II": [
+    "堡垒战术",
+    "远程战术",
+    "破坏战术",
+    "多边贸易"
+   ],
+   "III": [
+    "堡垒战术",
+    "远程战术",
+    "破坏战术",
+    "多边贸易"
+   ],
+   "IV": [
+    "多边贸易",
+    "开拓者",
+    "踏足遍历",
+    "文明开化"
+   ]
+  },
+  "squad_never": [
+   "特勤(未升级)",
+   "矛头",
+   "团结阵线"
+  ],
+  "squad_note": "职业队 IV 不用；文明开化需熟悉二三层追猎图与圆石技艺；多边需生命游戏点到「鳍」",
+  "support_rank": [
+   "襁褓天马",
+   "空间租赁",
+   "林间代步",
+   "调查预付款",
+   "未编号物",
+   "襁褓骏鹰",
+   "襁褓金乌",
+   "襁褓白泽",
+   "襁褓巨龙"
+  ],
+  "support_never": [
+   "退行补偿",
+   "巢寄生",
+   "襁褓九头蛇"
+  ],
+  "support_exceptions": [
+   {
+    "if": "squad in ['踏足遍历'] or (difficulty>=16 and squad=='多边贸易')",
+    "prefer": "林间代步"
+   },
+   {
+    "if": "squad=='踏足遍历'",
+    "never": "襁褓骏鹰"
+   },
+   {
+    "if": "plan_ending_IV_prayer_on_floor1 and poor_start",
+    "prefer": "调查预付款"
+   }
+  ],
+  "recruit_combo_by_squad": {
+   "远程战术": "稳扎稳打",
+   "default_non_class": "坚不可摧"
+  },
+  "opening_trio": {
+   "远程战术": [
+    {
+     "ticket": "狙击",
+     "pick": "维什戴尔",
+     "hope": 4,
+     "note": "首招直升精二 Lv90"
+    },
+    {
+     "ticket": "重装",
+     "pick": "机械师",
+     "hope": 2
+    },
+    {
+     "ticket": "术师|医疗",
+     "pick": [
+      "卡达",
+      "阿米娅"
+     ],
+     "hope": 0
+    }
+   ],
+   "精一鹿开": [
+    {
+     "pick": "机械师"
+    },
+    {
+     "pick": "布丁"
+    },
+    {
+     "pick": [
+      "褐果",
+      "苏苏洛"
+     ]
+    }
+   ],
+   "never_in_opening": [
+    "卡达 (鹿开 only: 灌水贤者会漏)"
+   ],
+   "洁开": [
+    {
+     "pick": "予愿安洁莉娜",
+     "note": "精一 S2"
+    },
+    {
+     "pick": "深海色"
+    },
+    {
+     "pick": "冬时"
+    }
+   ],
+   "望开": [
+    {
+     "pick": "望"
+    },
+    {
+     "pick": "深海色"
+    },
+    {
+     "pick": "桃金娘"
+    }
+   ],
+   "低星兜底": [
+    {
+     "pick": "阿米娅",
+     "note": "精一"
+    },
+    {
+     "pick": "深海色"
+    },
+    {
+     "pick": "休谟斯"
+    }
+   ]
+  },
+  "pick_order_on_recruit_page": "core first",
+  "temp_mechanic": [
+   {
+    "if": "opening in ['精一鹿开'] or not has_e2_carry",
+    "use": "floor1_first_battle"
+   },
+   {
+    "if": "has_e2_carry or opening in ['洁开','望开']",
+    "use": "floor2_hard_battle",
+    "deadline_floor": 2
+   },
+   {
+    "if": "mechanic_unlock_run",
+    "use": "floor5_boss",
+    "note": "机械师解锁局（N1，机械师未精二）可把一次性临时机械师留到五层 boss（AU-107）"
+   }
+  ],
+  "cite": "手册02§1-§5, 03§9; 实战3-5",
+  "opening_choice": {
+   "doc": "data_only（AU-104）：非职业队开法选择",
+   "rules": [
+    {
+     "if": "sandbox==0",
+     "opening": "望开"
+    },
+    {
+     "if": "sandbox==2",
+     "opening": "洁开"
+    },
+    {
+     "else": "精一鹿开"
+    }
+   ],
+   "fallback": "没抽到机械师 / 主 C → 低星兜底（精一阿米娅 + 深海色 + 休谟斯），临时机械师留到二层",
+   "support_borrow": "助战只有洁值得借来当开局（AU-105）",
+   "cite": "AU-104; 金乌 BV1V8af6zE57 / BV1CH3Z6YEn7; 手册02 L1367–L1369"
+  },
+  "support_rank_conflict": "C-23：贴吧「零件箱 +2 第一、8 锭第二」；重生之冰「职业队只出 8 锭时就拿」"
+ },
+ "node_types": {
+  "secret_merchant": "秘境行商(黄店)",
+  "strange_merchant": "诡意行商(绿店)",
+  "forward_step": "先行一步",
+  "settlement": "居民据点",
+  "wandering_resident": "流窜居民",
+  "emergency": "紧急作战",
+  "battle": "作战(普通)",
+  "encounter": "不期而遇",
+  "narrow": "狭路相逢",
+  "wonderland": "误入奇境(树洞)",
+  "safe_corner": "安全的角落",
+  "emergency_aid": "应急助力",
+  "loss_gain": "失与得",
+  "wish": "得偿所愿",
+  "lookout": "羽瞰点",
+  "passage": "曲折密道",
+  "clearing": "林间空地",
+  "dead_end": "险路尽头",
+  "path_exit": "险路小径",
+  "boss": "险路恶敌/boss",
+  "utopia_source": "实托邦理想源(带触手的紧急)",
+  "invalid_autopsy": "无效验尸(结局Ⅲ)",
+  "remnant": "熄日余径节点(结局Ⅳ)",
+  "unknown_ominous": "未知的凶戾",
+  "unknown_secret": "未知的诡秘"
+ },
+ "node_value": {
+  "doc": "0-100 ordinal scores per floor (inferred from 手册01§5.2 + 决策§3.10). null = node does not spawn on that floor. Apply modifiers after base. A battle node whose fight/skip verdict is skip gets 0 (may still be walked through only if it is not a battle). invalid_autopsy / remnant 是 data_only（代码没有对应节点类型；无效验尸若以作战节点出现，按 battle_fight_skip『无效验尸』判打/跳）。remnant 只在 target_ending=='IV' 时有意义。",
+  "1": {
+   "secret_merchant": 90,
+   "path_exit": 80,
+   "strange_merchant": 85,
+   "emergency": 70,
+   "battle": 60,
+   "encounter": 45,
+   "wish": 45,
+   "clearing": 5,
+   "dead_end": "exit"
+  },
+  "2": {
+   "secret_merchant": 100,
+   "forward_step": 90,
+   "settlement": 80,
+   "emergency": 70,
+   "wandering_resident": 65,
+   "safe_corner": 55,
+   "emergency_aid": 50,
+   "lookout": 50,
+   "strange_merchant": 50,
+   "loss_gain": 40,
+   "wish": 40,
+   "battle": 20,
+   "encounter": 10,
+   "clearing": 5,
+   "dead_end": "exit",
+   "path_exit": "exit"
+  },
+  "3": {
+   "narrow": 95,
+   "wonderland": 95,
+   "secret_merchant": 85,
+   "emergency": 65,
+   "safe_corner": 55,
+   "emergency_aid": 60,
+   "forward_step": 50,
+   "strange_merchant": 45,
+   "loss_gain": 40,
+   "wish": 40,
+   "lookout": 45,
+   "battle": 25,
+   "encounter": 15,
+   "passage": 5,
+   "settlement": null,
+   "boss": "exit",
+   "invalid_autopsy": 55,
+   "remnant": 65
+  },
+  "4": {
+   "wonderland": 95,
+   "narrow": 90,
+   "secret_merchant": 85,
+   "settlement": 75,
+   "encounter": 70,
+   "emergency": 65,
+   "wandering_resident": 60,
+   "safe_corner": 55,
+   "strange_merchant": 55,
+   "emergency_aid": 50,
+   "forward_step": 50,
+   "loss_gain": 50,
+   "wish": 45,
+   "lookout": 45,
+   "battle": 25,
+   "dead_end": "exit",
+   "path_exit": "exit",
+   "invalid_autopsy": 55,
+   "remnant": 70
+  },
+  "5": {
+   "narrow": 90,
+   "wonderland": 90,
+   "secret_merchant": 85,
+   "emergency_aid": 70,
+   "emergency": 65,
+   "settlement": 65,
+   "wandering_resident": 60,
+   "strange_merchant": 60,
+   "safe_corner": 55,
+   "encounter": 50,
+   "loss_gain": 50,
+   "wish": 45,
+   "lookout": 45,
+   "battle": 25,
+   "forward_step": null,
+   "boss": "exit",
+   "invalid_autopsy": 55,
+   "remnant": 70
+  },
+  "6": {
+   "strange_merchant": 95,
+   "secret_merchant": 90,
+   "encounter": 70,
+   "battle": 10,
+   "emergency": 10,
+   "boss": "exit"
+  },
+  "modifiers": [
+   {
+    "id": "M-01",
+    "if": "floor==1 and count_secrets>=3",
+    "node": [
+     "secret_merchant",
+     "path_exit",
+     "unknown_secret"
+    ],
+    "set_min": 75,
+    "cite": "手册01§2.4 #59"
+   },
+   {
+    "id": "M-02",
+    "if": "floor==1 and count_secrets<3",
+    "node": "emergency",
+    "set_min": 80,
+    "cite": "手册01§5.2"
+   },
+   {
+    "id": "M-03",
+    "if": "floor==1 and battles_done<3 and can_still_reach_exit",
+    "node": [
+     "battle",
+     "emergency"
+    ],
+    "add": 15,
+    "cite": "手册01§6 一层"
+   },
+   {
+    "id": "M-04",
+    "if": "floor>=2 and command_level<3 and unused_6star_ticket",
+    "node": "battle",
+    "set_min": 55,
+    "max_count": 1,
+    "cite": "手册01§5.3 #58"
+   },
+   {
+    "id": "M-05",
+    "if": "floor==2 and legs<2",
+    "node": "battle",
+    "set_min": 50,
+    "note": "赌掉腿",
+    "cite": "手册01§6 二层"
+   },
+   {
+    "id": "M-06",
+    "if": "floor==4 and cash>=4 and life>=13 and (not ever_held_cage or seeds>=1)",
+    "node": "encounter",
+    "set_min": 70,
+    "cite": "手册01§6 四层 #72"
+   },
+   {
+    "id": "M-07",
+    "if": "floor==4 and not (cash>=4 and life>=13)",
+    "node": "encounter",
+    "set": 30
+   },
+   {
+    "id": "M-08",
+    "if": "life<=7",
+    "node": [
+     "settlement"
+    ],
+    "note_user": "用户 2026-11-12 22:40「life ≤7 excludes 紧急…这个去掉，可以去紧急」「提高紧急的优先级」: 紧急不再受生命≤7 限制 (据点仍按 H-06)",
+    "set": 0,
+    "cite": "H-06, 手册01§1.3 #4"
+   },
+   {
+    "id": "M-09",
+    "if": "not forward_step_useful",
+    "node": "forward_step",
+    "set": 20,
+    "note": "nobody to send for E2 and not ending III → only +2 hope"
+   },
+   {
+    "id": "M-10",
+    "if": "target_ending=='III' and not has_beacon and floor in [3,4]",
+    "node": "forward_step",
+    "set_min": 90
+   },
+   {
+    "id": "M-11",
+    "if": "holds('涂装佩洛')",
+    "node": "wish",
+    "add": 25
+   },
+   {
+    "id": "M-12",
+    "if": "holds('涂装阿戈尔')",
+    "node": "loss_gain",
+    "add": 25
+   },
+   {
+    "id": "M-13",
+    "if": "holds('探测先锋')",
+    "node": "loss_gain",
+    "add": 15
+   },
+   {
+    "id": "M-14",
+    "if": "target_ending=='I' and relic_count_low",
+    "node": "emergency_aid",
+    "set_min": 75,
+    "cite": "手册01§5.3 #57"
+   },
+   {
+    "id": "M-15",
+    "if": "floor==5 and target_ending=='I' and relic_count_low",
+    "node": [
+     "battle",
+     "emergency",
+     "settlement",
+     "wandering_resident"
+    ],
+    "set": 0,
+    "note": "只走非战斗 + 应急助力",
+    "cite": "手册01§5.2"
+   },
+   {
+    "id": "M-16",
+    "if": "wonderland_fog in ['red','gold_with_cash'] or not wonderland_threshold_ok",
+    "node": "wonderland",
+    "set": 0,
+    "cite": "手册01§2.7"
+   },
+   {
+    "id": "M-17",
+    "if": "utopia_source_stage=='圆石技艺' and floor==3",
+    "node": "utopia_source",
+    "set": 0
+   },
+   {
+    "id": "M-18",
+    "if": "wandering_resident_stage in ['强买强卖','进退趋同']",
+    "node": "wandering_resident",
+    "set": 25,
+    "cite": "手册05§6.1 #153"
+   },
+   {
+    "id": "M-19",
+    "if": "ap<=1",
+    "node": [
+     "secret_merchant",
+     "strange_merchant"
+    ],
+    "set": 0,
+    "note": "最后一点行动力不进商店 (unless it is the only way to buy needed exit item)",
+    "cite": "手册01§4.4"
+   },
+   {
+    "id": "M-20",
+    "if": "cash<4",
+    "node": [
+     "encounter",
+     "wish"
+    ],
+    "add": -30
+   },
+   {
+    "id": "M-21",
+    "if": "lookout on route",
+    "node": "lookout",
+    "cost": 0,
+    "note": "净 0 行动力",
+    "cite": "手册01§2.8"
+   },
+   {
+    "id": "M-22",
+    "if": "storage_utopia_active",
+    "node": [
+     "secret_merchant",
+     "strange_merchant"
+    ],
+    "require_first": "utopia_source",
+    "cite": "手册01§2.5"
+   },
+   {
+    "id": "M-23",
+    "if": "floor==2 and visited_secret_merchant_floor1",
+    "node": "secret_merchant",
+    "add": -25,
+    "note": "二层首要任务找黄店，除非一层已经去过一个",
+    "cite": "AU-02; 柏喙 BV1PTGc6rEUS",
+    "verified": false,
+    "var_source": "flag visited_secret_merchant_floor1 (needs code: set when a 秘境行商 is entered on floor 1)"
+   },
+   {
+    "id": "M-24",
+    "if": "floor==4 and steady_enough_to_clear",
+    "node": "emergency",
+    "set_min": 75,
+    "note": "稳够通关时紧急 > 不期（不赌不期）",
+    "cite": "AU-06; 重生之冰 BV1n9uq6NEWu",
+    "var_source": "user flag steady_enough_to_clear"
+   },
+   {
+    "id": "M-25",
+    "if": "floor==6 and cash<50",
+    "node": "encounter",
+    "set": 40,
+    "note": "六层不期 71% 是货从口出（传奇团伙）；别为鸭本多走不期",
+    "cite": "AU-08; 里雪 BV1gdYu6aEKz"
+   },
+   {
+    "id": "M-26",
+    "if": "floor==2 and need_view_of_adjacent_unknown",
+    "node": "battle",
+    "set_min": 55,
+    "max_count": 1,
+    "note": "打 1 场为看清旁边的未知诡秘（黄店 / 先行一步候选）",
+    "cite": "AU-09; 白樱 BV1GdKk64Eo9",
+    "var_source": "needs code (route planner) or user flag"
+   },
+   {
+    "id": "M-27",
+    "if": "floor==2 and (holds('恋心草') or holds('可疑的集点卡') or '地质调查' in squad)",
+    "node": "battle",
+    "set_min": 50,
+    "note": "恋心草 / 集点卡 / 地质调查：二层可多打普通作战",
+    "cite": "AU-09; 野人 BV1Fgn866Edr"
+   },
+   {
+    "id": "M-28",
+    "if": "floor==2 and not (has_e2('维什戴尔') or has_e2('圣聆初雪') or has_e2('机械师') or has_e2('予愿安洁莉娜') or has_e2('凯尔希·思衡托') or has_e2('赤刃明霄陈') or has_e2('望') or has_e2('结城理'))",
+    "node": "battle",
+    "set_min": 55,
+    "max_count": 1,
+    "note": "没有精二主 C：二层先去打仗找券",
+    "cite": "AU-09; 野人 BV1Fgn866Edr"
+   },
+   {
+    "id": "M-29",
+    "if": "floor==4 and holds('白模狗')",
+    "node": [
+     "wish",
+     "loss_gain",
+     "safe_corner",
+     "emergency_aid",
+     "encounter"
+    ],
+    "add": 10,
+    "note": "持白模狗等非作战概念体：非作战节点加分、少打战斗",
+    "cite": "AU-10; 白樱 BV1GdKk64Eo9",
+    "verified": false
+   },
+   {
+    "id": "M-30",
+    "if": "holds('厄运火杆')",
+    "node": "wandering_resident",
+    "add": 20,
+    "note": "持厄运火杆（居民战敌人生命 −40%、胜后全体攻速永久 +10）→ 优先连打流窜居民（强买强卖 / 进退趋同 仍按 M-18 降分）",
+    "cite": "手册01§2.6 例外; C01-47"
+   },
+   {
+    "id": "M-31",
+    "if": "floor==5 and not heavy_contract_seen_run and cash>=4 and life>=13",
+    "node": "encounter",
+    "add": 10,
+    "note": "沉重的契约一局只出一次：二～四层都没遇到（没拿到 +5 行动力）→ 五层赌一下不期（五层出率 14.1%）。不改 C-18 / Q-14（五层不期整体 70 仍问用户）",
+    "cite": "手册01§6 五层 1、§7.1 出率; C01-155",
+    "var_source": "rule_vars.heavy_contract_seen_run = flags.seen_event_沉重的契约 已记录（任意层）"
+   },
+   {
+    "id": "M-32",
+    "if": "floor==4 and holds('可疑的集点卡') and life>=8",
+    "node": "settlement",
+    "set_min": 88,
+    "note": "持可疑的集点卡：先打据点赚战斗锭（每种非战斗节点作战锭 +10%）再进黄店；生命 ≤7 时 M-08 / H-06 仍封死据点（这里 life>=8 守住）",
+    "cite": "手册01§6 四层 3（明光子，单源）; C01-152",
+    "verified": false
+   },
+   {
+    "id": "M-33",
+    "if": "count('回声玉米')>=3",
+    "node": "emergency_aid",
+    "set_min": 70,
+    "note": "持 ≥3 玉米：应急助力每雇一人每根玉米 +3（临时招募也算）→ 值得进（裁定 #57「百藏局持 ≥3 玉米或有余钱才进」）",
+    "cite": "手册01§5.3 应急助力 #57、03§6.2; C01-140"
+   }
+  ]
+ },
+ "floor_initial_ap": {
+  "1": 5,
+  "2": 6,
+  "3": 7,
+  "4": 8,
+  "5": 8,
+  "6": "4-5",
+  "note": "+1 翅膀(一层), +1/层 襁褓天马, -1/层 探测先锋"
+ },
+ "node_steps": {
+  "doc": "最短步数范围（实际路径步数，不是曼哈顿距离；起点不算）。路标/里雪表 ∪ lubiao 区间（AU-01：推断类型时取并集，不用窄表排除合法位置）。'—' = 不出, '10+' = ≥10（10 步以上一律算保底节点）。手册01§2.2",
+  "wonderland": {
+   "3": "5-8",
+   "4": "5-8",
+   "5": "3-8"
+  },
+  "narrow": {
+   "3": "2-4",
+   "4": "2-10+",
+   "5": "2-4"
+  },
+  "forward_step": {
+   "2": "2-4",
+   "3": "2-4",
+   "4": "2-4"
+  },
+  "secret_merchant": {
+   "1": "2-4",
+   "2": "2-6",
+   "3": "3-7",
+   "4": "2-6",
+   "5": "2-10+"
+  },
+  "strange_merchant": {
+   "1": "2-4",
+   "2": "2-6",
+   "3": "3-8",
+   "4": "2-10+",
+   "5": "1-10+"
+  },
+  "emergency_aid": {
+   "2": "2-5",
+   "3": "4-10+",
+   "4": "2-3",
+   "5": "3-5"
+  },
+  "loss_gain": {
+   "2": "3-5",
+   "3": "3-6",
+   "4": "2-4",
+   "5": "2-10+"
+  },
+  "safe_corner": {
+   "2": "2-5",
+   "3": "2-6",
+   "4": "2-10+",
+   "5": "2-10+"
+  },
+  "settlement": {
+   "2": "4-7",
+   "4": "4-10+",
+   "5": "4-10+"
+  },
+  "lookout": {
+   "2": "3-6",
+   "3": "4-7",
+   "4": "3-8",
+   "5": "5-8"
+  },
+  "dead_end": {
+   "1": "5",
+   "2": "3-8",
+   "4": "4-10+"
+  },
+  "path_exit": {
+   "1": "2-4",
+   "2": "4-7",
+   "4": "5-10+"
+  },
+  "boss": {
+   "3": "5-8",
+   "5": "5-10+"
+  },
+  "emergency": {
+   "1": "2-4",
+   "2": "3-7",
+   "3": "3-10+",
+   "4": "2-10+",
+   "5": "3-10+"
+  },
+  "wish": {
+   "1": "2-5",
+   "2": "4-7",
+   "3": "4-10+",
+   "4": "4-10+",
+   "5": "1-10+"
+  },
+  "encounter": {
+   "1": "2-5",
+   "2": "2-7",
+   "3": "1-10+",
+   "4": "1-10+",
+   "5": "1-10+"
+  },
+  "rules": [
+   "floor3: no unknown secret at 5-8 steps → wonderland unlikely this floor (hard:false, AU-01 软化; 三层生成率也只有约 29%)",
+   "floor3: unknown_ominous is only battle/emergency (or boss)",
+   "emergency never within 2 steps of start — floors 1-3 only; floor4 emergency can be 2 steps (lubiao 2-13, AU-01)",
+   "floor1: no secrets beyond 5 steps; first two non-fixed secrets ≈ 1 encounter + 1 wish",
+   "N3+: some 险路尽头/险路小径 are hidden as 未知的诡秘; 曲折密道 is never hidden in 未知的诡秘 (BV14j3q6jELP 评论)",
+   "经验 [待验证]: 行动力 −1 后徒步能走到的最远诡秘一般是出口",
+   "表只划定可能位置, 不保证出现: 二~四层黄店/先行一步/树洞/据点都可能整层没有 → 翻完候选还没有就按 R-F-69 止损",
+   "start-adjacent types (AU-21): floor1/2 → battle only; floor3 → battle/encounter/passage; floor4 + clearing; floor5 + wish/both shops/loss_gain"
+  ],
+  "wandering_resident": {
+   "2": "2-7",
+   "3": "—",
+   "4": "1-10",
+   "5": "2-10"
+  },
+  "fate": {
+   "5": "3-10+"
+  },
+  "floor4_recollection": {
+   "wonderland": "5-10+",
+   "note": "追忆四层误入奇境 5–12 步 [lubiao]; data_only (代码不分追忆层)"
+  },
+  "ranges_note": "AU-134（黑蓑 BV1J5MQ6PEQF 5:40 原表，verified:true）：三层误入奇境按并集 5–8（原 5–6）；一层险路小径 2–4（原「4?」）；二、三层诡意行商 3–6 已落在现有 2–6 / 3–8 内。",
+  "counts": {
+   "doc": "每层个数上下限 [min,max]（AU-135，黑蓑 DLC1 前统计，verified:true）。代码（policy_nodes.unknown_prior）：本层已经看到 max 个某类节点 → 未知节点不再按这类估值；min 只作参考（无保底的 min=0）。",
+   "secret_merchant": {
+    "2": [
+     0,
+     1
+    ],
+    "3": [
+     0,
+     1
+    ],
+    "4": [
+     0,
+     2
+    ],
+    "5": [
+     0,
+     2
+    ]
+   },
+   "strange_merchant": {
+    "1": [
+     1,
+     2
+    ],
+    "4": [
+     0,
+     2
+    ]
+   },
+   "lookout": {
+    "4": [
+     1,
+     2
+    ],
+    "5": [
+     1,
+     1
+    ]
+   },
+   "passage": {
+    "3": [
+     0,
+     2
+    ],
+    "4": [
+     0,
+     2
+    ],
+    "5": [
+     0,
+     2
+    ],
+    "pairs": true
+   },
+   "wonderland": {
+    "3": [
+     0,
+     1
+    ],
+    "4": [
+     0,
+     1
+    ],
+    "5": [
+     0,
+     1
+    ]
+   },
+   "forward_step": {
+    "2": [
+     0,
+     1
+    ],
+    "3": [
+     0,
+     1
+    ],
+    "4": [
+     0,
+     1
+    ]
+   },
+   "narrow": {
+    "3": [
+     0,
+     1
+    ],
+    "4": [
+     0,
+     2
+    ],
+    "5": [
+     0,
+     2
+    ]
+   },
+   "battle": {
+    "3": [
+     0,
+     4
+    ],
+    "4": [
+     0,
+     4
+    ],
+    "5": [
+     0,
+     5
+    ]
+   },
+   "emergency": {
+    "1": [
+     0,
+     1
+    ],
+    "2": [
+     0,
+     1
+    ]
+   },
+   "uses": [
+    "曲折密道只会 0 或 2 个（成对）：看到 1 个 → 另一个必在",
+    "四层羽瞰点 1–2 个（必有）：一个都没看到 → 继续翻 3–8 步",
+    "黄店找到上限个数就停（R-F-69）",
+    "四层绿店 ≤2（统计）vs 评论「非追忆四层 3 个」→ C-40"
+   ],
+   "cite": "AU-135; 黑蓑 BV1J5MQ6PEQF; 手册01§2.2 视频补学"
+  }
+ },
+ "dead_end_counts": {
+  "1": "1-2",
+  "2": 2,
+  "4": 3,
+  "note": "三、五层出口是 boss；六层(三结局)只有一种构造，最右边必有商店"
+ },
+ "hunt_policy": {
+  "1": {
+   "allow": "'文明开化' in squad or difficulty>=16",
+   "guard": "三层 boss 前主 C 精二；下一层必须有紧急节点才追，否则不刷邦",
+   "note": "我方 N7 职业队 → 不追（R-F-30）",
+   "cite": "AU-30; 手册01§3.2, 02§2.4"
+  },
+  "2": {
+   "allow": "'文明开化' in squad or difficulty>=16",
+   "guard": "三层 boss 前主 C 精二；下一层必须有紧急节点才追，否则不刷邦",
+   "note": "我方 N7 职业队 → 不追（R-F-30）",
+   "cite": "AU-30; 手册01§3.2, 02§2.4"
+  },
+  "3": {
+   "allow": "boss in ['铁腕迷思'] and has_e2_carry",
+   "never_if": "boss=='光荣远征'",
+   "ask_user_if": "boss=='狂热敬虔' (追猎结果是冰冷流亡，手册04§5.3 4 源建议不打) — C-26",
+   "note": "赤金厄运 needs 酒神 or 凯尔希·思衡托",
+   "cite": "手册01§3.2 #71, 04§5.3; AU-31"
+  },
+  "4": {
+   "allow": false
+  },
+  "5": {
+   "allow": true,
+   "lineup_gate": "six_star_count>=4 and has_e2_carry",
+   "lineup_gate_else": "ask_user (data_only: hunt_allowed returns a bool; needs code to ask the user when the gate fails)",
+   "note": "痛苦将息 acceptable (counts as ending I)；阵容门槛：最低 4 六星（予愿安洁莉娜 + 赤刃明霄陈 + 维什戴尔 + 先锋，最好有典训乌啾）",
+   "var_source": "six_star_count needs code (count of 6★ in squad) or user flag",
+   "cite": "AU-32; 小昙 BV1vYnV6SE4w"
+  },
+  "6": {
+   "allow": true,
+   "note": "only loses attack-speed concept trigger"
+  },
+  "trigger_method": "let AP run out naturally; NEVER press 直接耗尽行动力",
+  "cite": "手册01§3.2 #71, 05§7.1; 实战4"
+ },
+ "exits": {
+  "dead_end_options_order": [
+   {
+    "option": "帮助倒下的探险家同伴",
+    "if": "target_ending=='IV' and option_present and ((floor==1 and cash-10>=20) or (floor>=2 and cash>=10))",
+    "gives": "谒日之祈 (10锭)",
+    "timing": "所有分队：一层瘦图（2 作战 + 1 不期 + 1 店）→ 一层拿；节点多 → 二层拿。一层一般不付 10 锭（除非缺笼控器且有小八界能飞尽头）。文明开化：拿完退出尽头、不进下一层、继续耗行动力进追猎。多边贸易开局 3 苔藓球最容易凑 10 锭。",
+    "cite": "AU-33; 手册02§2.4; 北城 BV1Dd4V6xEwV; 野人 BV1Fgn866Edr; 里雪 UFJq"
+   },
+   {
+    "option": "召集同伴",
+    "if": "stored_tickets and hope_enough_for_planned_pick",
+    "flow": "点存的券 → 去招募 → 招完「确认离开」→ 回事件"
+   },
+   {
+    "option": "说服同伴",
+    "if": "always",
+    "gives": "1 N加工品(N16无) + 剩余行动力→希望 + 进下一层"
+   }
+  ],
+  "dead_end_never": [
+   "离开黑池"
+  ],
+  "dead_end_note": "剩余行动力换希望不划算 → 先把步数走完再进尽头",
+  "path_exit": {
+   "gives": "1 R加工品 + 保留行动力",
+   "prefer_on_floors": [
+    4
+   ],
+   "prefer_if": "difficulty>=16",
+   "avoid_if": "stored_tickets>0",
+   "avoid_note": "有存券时出口偏尽头：存券只能在险路尽头（DLC1 加安全的角落）兑换，小径兑不了；计划走小径时不存券（AU-34, data_only: needs code in exit choice / R-R-02）"
+  },
+  "doppelganger": {
+   "option": "接受它的提议",
+   "if": "floor_tasks_done",
+   "else": "do_not_choose"
+  },
+  "boss": {
+   "enter_with_item": true,
+   "require": {
+    "floor3": "has_e2_carry and life>=8"
+   },
+   "else": "stop_and_ask"
+  },
+  "cite": "手册01§3.3, 03§7.1, 06§1; 实战4, 实战5",
+  "dead_end_from_bagua": "小八界落进险路尽头：可以先用存券「召集同伴」再退出，回来招募选项还在 —— 不要默认「说服同伴」离开（AU-35②）"
+ },
+ "items": {
+  "exit_only": [
+   "一次性喷气背包",
+   "紧急逃生座椅",
+   "结构性原理"
+  ],
+  "exit_only_cite": "LIVE_RUN_GAPS #32 / #29⑥: full-map / 0-AP items only on the planned last hop (boss / exit), unless there is no other route",
+  "报废轮子": {
+   "range": "直线2格",
+   "uses": 1,
+   "free_ap": false,
+   "keep": "keep 1 for floor 6",
+   "rank_for_hop": 1
+  },
+  "报废假肢": {
+   "range": "相邻8格",
+   "uses": 1,
+   "free_ap": false,
+   "rank_for_hop": 1
+  },
+  "标准引擎": {
+   "range": "相邻8格",
+   "uses": 3,
+   "free_ap": false,
+   "buy": "always when seen",
+   "rank_for_hop": 2,
+   "max_carry": 2,
+   "rank_note": "C-16：阿泽说同时持报废假肢 / 轮子和标准引擎时先用引擎；现排序（轮子/假肢 1 > 引擎 2）[排序推断] 暂不改"
+  },
+  "试作外骨骼": {
+   "range": "直线3格",
+   "uses": 2,
+   "free_ap": false,
+   "rank_for_hop": 3
+  },
+  "气垫底座": {
+   "range": "周围12格",
+   "uses": 2,
+   "free_ap": false,
+   "rank_for_hop": 3
+  },
+  "力反馈方向盘": {
+   "range": "同行/同列任意",
+   "uses": 2,
+   "free_ap": false,
+   "rank_for_hop": 4,
+   "keep": "ending IV 余径车票"
+  },
+  "重弹簧": {
+   "range": "周围12格",
+   "uses": 1,
+   "free_ap": true,
+   "carry_next_floor": false,
+   "use": "this floor, first"
+  },
+  "小八界": {
+   "range": "随机非作战节点(优先未点亮诡秘)",
+   "uses": 1,
+   "free_ap": true,
+   "carry_next_floor": false,
+   "use_if": "unknown_secrets_left==1 or floor_work_done",
+   "never_if": "floor==3 and boss_not_done or ap in [4,5] or neighbourhood_unlit or (target_ending=='IV' and not holds('谒日之祈') and floor<=2)",
+   "risk": "安眠一隅：一层 1.51%、五层 0%（平均 0.66%）",
+   "notes": [
+    "站在商店上用可能原地传送 = 重进同一家店、货架不刷新",
+    "落进险路尽头：可先用存券招人再退出（R-F-21 不默认说服同伴）",
+    "4 节点消耗螺旋里可当保底一步",
+    "可能落进二结局真命运所指（窥视箱中）：点上面的选项会直接开 boss 战 → 行动力没用完别点，停下来问",
+    "二层隐藏险路尽头推断（离已知尽头远、不在起点附近；剩 3 个未知时 2/3 安全）—— verified:false 选项"
+   ],
+   "cite": "AU-35; 白樱 BV1ZXKv6LEvq; 里雪 BV14j3q6jELP(+评论) / BV1UFJq6iELk; lubiao; 凉笙; 阿泽40K"
+  },
+  "一次性喷气背包": {
+   "range": "任意节点",
+   "uses": 1,
+   "free_ap": true,
+   "carry_next_floor": true,
+   "use": "before last step (cannot at 0 AP); may keep to floor5 boss",
+   "fullmap": true
+  },
+  "简易遥控器": {
+   "range": "相邻8格",
+   "uses": 1,
+   "free_ap": true,
+   "ap_gain": 3,
+   "carry_next_floor": true
+  },
+  "老妈妈的融雪": {
+   "range": "任意非作战节点",
+   "uses": 1,
+   "free_ap": false,
+   "hope_gain": 2,
+   "fullmap": "non-combat",
+   "note": "use before entering wonderland (sacrifice)"
+  },
+  "坎诺特的触须": {
+   "range": "任意行商",
+   "uses": 2,
+   "free_ap": false,
+   "cash_gain_per_use": 4,
+   "keep": "always 1"
+  },
+  "结构性原理": {
+   "range": "任意节点",
+   "uses": 3,
+   "free_ap": false,
+   "fullmap": true,
+   "keep": "≥1 use for floor3 boss / floor5 boss",
+   "never_discard": true
+  },
+  "坎诺特特快": {
+   "range": "任意不期 → 变诡意行商",
+   "uses": 1,
+   "free_ap": false,
+   "keep": "floor 6",
+   "never_discard": true
+  },
+  "紧急逃生座椅": {
+   "range": "任意尽头/小径/恶敌",
+   "uses": 1,
+   "free_ap": false,
+   "role": "anti-hunt emergency exit"
+  },
+  "鸣笛": {
+   "range": "周围12格内作战节点",
+   "uses": 1,
+   "free_ap": false,
+   "role": "junk"
+  },
+  "rules": [
+   "1-tile hop: walk; use an item only for ≥2-tile hops or to trigger a concept (白模/涂装)",
+   "free-AP items expire at floor end → use on this floor",
+   "six-step principle: total effective item steps ≤6 (free items excluded); never carry 3 标准引擎",
+   "floor1: avoid items unless cheap with ≥3 uses",
+   "before each item move: verify loaded item (H-09); after use switch back to walking"
+  ],
+  "cite": "手册01§3.1, §3.4, §3.5, 06§10.1",
+  "box_composition": {
+   "doc": "data_only 背包构成上限（AU-38）",
+   "shop_squad_mid_items_max": 6,
+   "floor5_keep_items_14slot": [
+    4,
+    5
+   ],
+   "floor5_keep_order": [
+    "小八界/大飞",
+    "标准引擎",
+    "试作外骨骼"
+   ],
+   "target_slots": [
+    11,
+    12
+   ],
+   "full_box_keep_basic_for_loss_gain": "满背包时留 1 个基础件给失与得触发涂装阿戈尔（省一个融雪）",
+   "cite": "AU-38; awsdf9 BV1nHYc6XEFF; 金乌 BV1xhHu6bEy3; 凉笙 BV1vJeW6jESY"
+  }
+ },
+ "ap_sources": [
+  {
+   "source": "羽瞰点",
+   "net": 0,
+   "note": "走上去返还 1（净 0）；只算第一次 —— 再经过仍返还可能是已修复的 bug [待验证 #21]",
+   "repeat_refund": "unverified",
+   "cite": "AU-20; 里雪 BV14j3q6jELP 评论 8赞"
+  },
+  {
+   "source": "重弹簧/小八界/喷气背包",
+   "net": "+1 each (this floor)"
+  },
+  {
+   "source": "简易遥控器",
+   "net": 3,
+   "carry": true
+  },
+  {
+   "source": "安全的角落",
+   "net": 2,
+   "option": true
+  },
+  {
+   "source": "沉重的契约",
+   "net": "2 free / 5 for half life"
+  },
+  {
+   "source": "愈创之心",
+   "net": "5 with 笼控器 (floor4 only)"
+  },
+  {
+   "source": "险路小径/三重身",
+   "net": "keep remaining AP"
+  },
+  {
+   "source": "跳舞 round 8+",
+   "net": "~53% +1"
+  },
+  {
+   "source": "襁褓天马",
+   "net": "+1 per floor"
+  }
+ ],
+ "wonderland_fog": {
+  "orange": {
+   "concept": "舍生忘死",
+   "type": "消耗螺旋(狭路洞)",
+   "enter": true,
+   "score": 100,
+   "note": "派工具人, 上场者之后不能再战"
+  },
+  "blue": {
+   "concept": "灵活调整",
+   "type": "全知者盲区(刷新洞)",
+   "enter": true,
+   "score": 80
+  },
+  "purple": {
+   "concept": "追溯本源",
+   "type": "换心联结(失与得洞, 仅三层)",
+   "enter": "holds('涂装阿戈尔')",
+   "score": 60
+  },
+  "green": {
+   "concept": "全民皆兵",
+   "type": "未亡者遗怨(居民洞)",
+   "enter": "optional",
+   "score": 40,
+   "note": "实战5 未进"
+  },
+  "gold": {
+   "concept": "熔炼历史",
+   "type": "源石之城",
+   "enter": "cash<20",
+   "score": 30,
+   "inferred_cash_limit": true
+  },
+  "red": {
+   "concept": "趋利避害",
+   "type": "战斗洞",
+   "enter": false,
+   "score": 0
+  },
+  "gate": "after sacrifice still ≥3 omni moves; sacrifice = one of 3 most expensive items → use/sell valued ones first; losing inside = run over",
+  "cite": "手册01§2.7; 实战5"
+ },
+ "utopia": {
+  "spawn_rule": "next floor must have an emergency node",
+  "threat_order": [
+   "去温栏",
+   "黑流地脉",
+   "储藏室",
+   "其他"
+  ],
+  "rules": [
+   {
+    "type": "储藏室",
+    "rule": "clear source before entering any shop"
+   },
+   {
+    "type": "圆石技艺(三层理想源)",
+    "rule": "avoid"
+   },
+   {
+    "type": "路过扣锭",
+    "rule": "minimise walking"
+   },
+   {
+    "type": "黑流地脉",
+    "rule": "maps with dogs on field at start: skip or block first"
+   },
+   {
+    "type": "any",
+    "rule": "floor3: don't item-fly straight into an emergency before reading its stage name"
+   },
+   {
+    "type": "display_bug",
+    "rule": "实托邦显示残缺 / 没有理想源 → 报告用户（战斗外重启游戏可修），不要据此路由",
+    "cite": "AU-19; BV14j3q6jELP 评论"
+   }
+  ],
+  "cite": "手册01§2.5, 04§0.3",
+  "spawn_rate": {
+   "doc": "data_only; 下一层出现实托邦的概率（二~六层）",
+   "N6-N11": [
+    0.1,
+    0.2,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "N12-N16": [
+    0.1,
+    0.2,
+    0.4,
+    0.4,
+    0.3
+   ],
+   "文明开化": "二层起下一层 100%",
+   "cite": "AU-19; lubiao"
+  }
+ },
+ "battle_fight_user_gates": {
+  "灵魂归宿": {
+   "min_relics": 50,
+   "user_rule": "2026-11-13 「以后50藏品一下不要走灵魂归宿」(50藏品以下: 普通 / 紧急 / 熄日余径都不进; 恰好50 = 可以走, 用户可改)",
+   "cite": "USER-SOUL-50"
+  }
+ },
+ "battle_fight_skip": {
+  "doc": "default verdict for entering a battle node; 'cond' = fight only if condition true. Source 手册04§0.4, 05§1.",
+  "1": {
+   "猎犬病原": "fight",
+   "遗忘时间": "fight",
+   "急不可耐": "fight",
+   "灌水贤者": "fight",
+   "陌生旅伴": "fight",
+   "血夜回魂|毛绒游戏|在劫难逃(追猎)": "no_hunt",
+   "死箱": "skip"
+  },
+  "2": {
+   "虫虫游戏厅": {
+    "cond": "has_arts_dps or mech_in_team"
+   },
+   "无主地": "fight",
+   "本性难移": "fight",
+   "远北猎场": "fight",
+   "枝头陷阱": "fight",
+   "木本玉米": {
+    "cond": "mech_in_team and stable_dps"
+   },
+   "安保措施": "fight",
+   "枯枝(据点)": {
+    "cond": "has_e2_carry or has_e2('维什戴尔') or has_e2('圣聆初雪') or has_e2('机械师') or has_e2('予愿安洁莉娜') or has_e2('凯尔希·思衡托') or has_e2('赤刃明霄陈') or has_e2('望') or has_e2('结城理')",
+    "note": "精一低输出阵容「总漏 2」→ 不打（AU-93）"
+   },
+   "败叶(据点)": {
+    "cond": "life>=8 and (has_heavy_blocker or holds('支援防暴桩'))",
+    "note": "支援防暴桩的两个掩体能零风险堵恶咒者（AU-137，单源）；但生命 ≤7 仍不进（H-06 硬规则，AU-137「覆盖生命 ≤7」不采用）"
+   },
+   "强买强卖": "skip_if_unsure",
+   "进退趋同": "skip_if_unsure",
+   "咩的朋友(追猎)": "forced_only",
+   "易燃隐患(追猎)": "forced_only",
+   "一视同仁(追猎)": "forced_only",
+   "外显尖牙(追猎)": "skip",
+   "死箱": "skip"
+  },
+  "3": {
+   "预算否决": {
+    "cond": "difficulty<=9 or (has_block3 and has_e2_carry)"
+   },
+   "生存习性": {
+    "cond": "mech_e2"
+   },
+   "辟路行进": "fight",
+   "趁火打劫": "fight",
+   "焦土之家": {
+    "cond": "not planning_dance_this_floor"
+   },
+   "黑色逆流": {
+    "cond": "has_strong_single_target and life_not_low"
+   },
+   "圆石技艺": "skip",
+   "狭路·搏杀": "fight",
+   "开业剪彩": {
+    "cond": "mech_in_team"
+   },
+   "boss": "must",
+   "无效验尸": {
+    "cond": "anti_stealth",
+    "note": "AU-11/AU-96：要反隐；顺路就打（55）"
+   }
+  },
+  "4": {
+   "未来见闻": {
+    "cond": "(has('凯尔希·思衡托') or (difficulty<=9 and has_e2('望'))) and not utopia('黑流地脉')",
+    "note": "AU-97"
+   },
+   "种植园惊魂": "fight",
+   "选边站": "fight",
+   "诞生礼": {
+    "cond": "vanguards>=2"
+   },
+   "暴力押运": {
+    "cond": "(not emergency or anti_stealth or heavy_count>=2 or has('机械师')) and not utopia('黑流地脉')",
+    "note": "普通版水图；紧急版有隐身卡车：反隐 或 ≥2 重装 或 机械师（AU-92，待验证）。路线规划时 emergency 变量还没有 → 按紧急版判。黑流地脉下开局场上 30 只狗 → 跳（手册05§1 总表，C05-01）"
+   },
+   "长刀寒夜": {
+    "cond": "target_ending!='IV' or not remnant_with_explorer",
+    "note": "余径带探险家时探险家在 [3,5] 必吃雪崩（AU-90）"
+   },
+   "侵占家园": "fight",
+   "取景胜地": {
+    "cond": "not (emergency and remnant_with_explorer)"
+   },
+   "安魂节起义": "fight",
+   "纵怒|灭身|闹乐|晶矿惊蝗(追猎)": "no_hunt",
+   "无效验尸": {
+    "cond": "anti_stealth",
+    "note": "AU-11/AU-96：要反隐；顺路就打（55）"
+   },
+   "枯枝(据点)": {
+    "cond": "has_e2_carry or has_e2('维什戴尔') or has_e2('圣聆初雪') or has_e2('机械师') or has_e2('予愿安洁莉娜') or has_e2('凯尔希·思衡托') or has_e2('赤刃明霄陈') or has_e2('望') or has_e2('结城理')",
+    "note": "手册04§0.4「2+ 层 居民据点 枯枝 打」、05§6.2：四、五层同二层（C05-02）"
+   },
+   "败叶(据点)": {
+    "cond": "life>=8 and (has_heavy_blocker or holds('支援防暴桩'))",
+    "note": "我方第 4 局死在四层败叶（手册05§6.3）：生命 ≤7 / 没有能扛的阻挡 → 不进（C05-02）"
+   },
+   "强买强卖": "skip_if_unsure",
+   "进退趋同": "skip_if_unsure"
+  },
+  "5": {
+   "一步之遥": {
+    "cond": "can_clear_both_ends"
+   },
+   "物欲遮天": "fight",
+   "恶意讨薪": "fight",
+   "送别仪式": {
+    "cond": "has('水月(特限)')"
+   },
+   "彼处水如酒": "fight",
+   "丛林法则": {
+    "cond": "attack_speed_relic or arts_true_dps_carry"
+   },
+   "过度繁殖": "fight",
+   "灵魂归宿": {
+    "cond": "high_pressure_lanes<2 and (target_ending!='IV' or not remnant_with_explorer)",
+    "note": "余径带探险家复活前后都危险（AU-91）"
+   },
+   "刺生灾害": {
+    "cond": "(strong_team or (can_control_eggs and dps_check)) and (target_ending!='IV' or not remnant_with_explorer)",
+    "note": "can_control_eggs = 冻结/晕眩/浮空/沉默；dps_check：结城理要 S2，S3 不够；余径复活后危险（AU-91）"
+   },
+   "痛苦将息(追猎)": "acceptable",
+   "无效验尸": {
+    "cond": "anti_stealth",
+    "note": "AU-11/AU-96：要反隐；顺路就打（55）"
+   },
+   "枯枝(据点)": {
+    "cond": "has_e2_carry or has_e2('维什戴尔') or has_e2('圣聆初雪') or has_e2('机械师') or has_e2('予愿安洁莉娜') or has_e2('凯尔希·思衡托') or has_e2('赤刃明霄陈') or has_e2('望') or has_e2('结城理')",
+    "note": "手册04§0.4「2+ 层」、05§6.2（C05-02）"
+   },
+   "败叶(据点)": {
+    "cond": "life>=8 and (has_heavy_blocker or holds('支援防暴桩'))",
+    "note": "手册05§6.3（C05-02）"
+   },
+   "强买强卖": "skip_if_unsure",
+   "进退趋同": "skip_if_unsure"
+  },
+  "6": {
+   "命运共享": "skip",
+   "同域共存": "skip",
+   "贫瘠行军": "skip_unless_full_team",
+   "不解之缘": {
+    "cond": "has_e2('凛御银灰')"
+   }
+  },
+  "alt_conds_unverified": {
+   "6": {
+    "命运共享": "e2_blockers>=2 and (has('克莱门莎') or has('结城理'))",
+    "不解之缘": "has_e2('凛御银灰') or has_e2('塔露拉')",
+    "同域共存": "anti_stealth and (has_e2('凛御银灰') or has_e2('伊内丝') or has('号角') or holds('碎片大厦的记忆'))"
+   },
+   "5": {
+    "灵魂归宿": "not emergency or has_ranged_high_dps_for_right_column"
+   },
+   "note": "data_only：AU-144 / AU-159 / AU-161，评论 / 低难单源（成型局口径），verified:false → 不改各层 cond（默认仍跳 / 条件不变），只作交接参考"
+  },
+  "global": [
+   "估不准就跳 (R-F-02)",
+   "黑流地脉（实托邦）下开局场上就有狗的图（暴力押运 30 只、未来见闻 25 s、命运共享、同域共存、不解之缘、安魂节起义、选边站、长刀寒夜）：先暂停摆阻挡再放行，或直接跳 → 未来见闻 / 暴力押运的 cond 已含 not utopia('黑流地脉')；其余在交接文本里提醒（formation_templates.utopia_dog_maps，手册05 速查#2、快速检查清单·每场战斗#1）",
+   "life<=7 → skip settlements/emergencies on floor4 (实战3/4)",
+   "只有 6 张图要反隐：无效验尸、四层追猎纵怒、紧急同域共存、鸭本（传奇团伙紧急）、紧急暴力押运、三层追猎 boss（AU-96）",
+   "道爷 BV1Uc3J6YESY 未逐条核对的关卡（P02–05、09–11、13–16、21–22、24、30、40–44、48、57–59、63）下次改表时对一遍（AU-99）"
+  ]
+ },
+ "events": {
+  "掠夺成性": {
+   "floors": [
+    4,
+    5
+   ],
+   "rules": [
+    {
+     "if": "life>=0",
+     "user_rule": "2026-11-13 狭路相逢默认打, 不撤退",
+     "option": "走近金块",
+     "leads_to_battle": "狭路相逢·共斗(双人180s)"
+    },
+    {
+     "else": "放弃金块"
+    }
+   ],
+   "cite": "events_all sala2 (EV-02)"
+  },
+  "原始娱乐": {
+   "floors": [
+    3,
+    4
+   ],
+   "rules": [
+    {
+     "if": "life>=0",
+     "user_rule": "2026-11-13 狭路相逢默认打, 不撤退",
+     "option": "直视对方",
+     "leads_to_battle": "狭路相逢·搏杀(单人120s)"
+    },
+    {
+     "else": "回避视线"
+    }
+   ],
+   "cite": "events_all sala1 (EV-02)"
+  },
+  "调谐仪式": {
+   "floors": [
+    6
+   ],
+   "rules": [
+    {
+     "if": "holds_any('击坠“神明”','焚毁“文明”','湮没“光明”','源私钥')",
+     "option": "我有一些头绪"
+    },
+    {
+     "if": "holds('击坠“神明”')",
+     "option": "建立信仰抵御黑风"
+    },
+    {
+     "if": "holds('焚毁“文明”')",
+     "option": "建立文化抵御黑焰"
+    },
+    {
+     "if": "holds('湮没“光明”')",
+     "option": "建立认同抵御黑流"
+    },
+    {
+     "if": "holds('源私钥')",
+     "option": "用源私钥作弊"
+    },
+    {
+     "else": "离开"
+    }
+   ],
+   "cite": "events_all end3 (EV-02)"
+  },
+  "沉寂之屋": {
+   "floors": [
+    1,
+    2,
+    3
+   ],
+   "default": "拿笼控器",
+   "pay": [
+    {
+     "if": "life-2>=10",
+     "option": "付2目标生命"
+    },
+    {
+     "if": "cash-8>=reserve",
+     "option": "付8锭"
+    },
+    {
+     "else": "离开"
+    }
+   ],
+   "inferred": true,
+   "cite": "手册01§7.2"
+  },
+  "呼吸的红苔": {
+   "floors": [
+    2,
+    3,
+    4
+   ],
+   "rules": [
+    {
+     "if": "holds_cage",
+     "option": "交笼控器: +30锭 + 下层沃土"
+    },
+    {
+     "if": "seeds>=1 and squad!='文明开化'",
+     "option": "种1颗种子 → 沃土"
+    },
+    {
+     "else": "离开"
+    }
+   ]
+  },
+  "思乡心切": {
+   "floors": [
+    1,
+    2
+   ],
+   "default": "安慰它",
+   "alt": [
+    {
+     "if": "strong_team and life>7 and user_ok_event_battle",
+     "cite": "events_all bat1 赶跑它: if 战力够 and life>=8, user_ok_event_battle (verify 2026-11-11; was want_battle_rewards, never set, and no life check)",
+     "option": "赶跑",
+     "note": "战力富余（望 + 1 人够、狗吃 2–3 个棋子就死）且想要战斗奖励时（AU-84）"
+    }
+   ]
+  },
+  "桑尼的邀请": {
+   "floors": [
+    1,
+    2
+   ],
+   "default": "10锭",
+   "alt": [
+    {
+     "if": "hope_short_for_core_e2",
+     "option": "3希望"
+    }
+   ]
+  },
+  "色味不同源": {
+   "floors": [
+    1,
+    2
+   ],
+   "default": "苹果(生命上限+3)",
+   "alt": [
+    {
+     "if": "squad=='矛头'",
+     "option": "鱼"
+    },
+    {
+     "if": "life<=7 and next_battle_damaging",
+     "option": "鱼"
+    }
+   ]
+  },
+  "敲动杠杆": {
+   "floors": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "rules": [
+    {
+     "if": "cash-10>=reserve",
+     "option": "敲三次"
+    },
+    {
+     "if": "cash-4>=reserve",
+     "option": "敲一次"
+    },
+    {
+     "else": "不敲"
+    }
+   ]
+  },
+  "划算买卖": {
+   "floors": [
+    2,
+    3
+   ],
+   "default": "装没听到",
+   "alt": [
+    {
+     "if": "user_ok_event_battle",
+     "option": "为客户群体发声！",
+     "leads_to_battle": "安保措施"
+    }
+   ]
+  },
+  "临时中介所": {
+   "floors": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "rules": [
+    {
+     "if": "want_promote_le5star",
+     "option": "2希望+直升"
+    },
+    {
+     "else": "随机6★临时招募"
+    }
+   ]
+  },
+  "沉重的契约": {
+   "floors": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "default": "+2行动力(免费)",
+   "alt": [
+    {
+     "if": "floor>=4 and life/2>=10 and ap_shortfall>=3",
+     "option": "一半目标生命 → +5",
+     "inferred": true
+    }
+   ]
+  },
+  "血衣之下": {
+   "floors": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "default": "割怪花→剑锤",
+   "alt": [
+    {
+     "if": "high_cost_env",
+     "option": "离开(生命上限+2)"
+    }
+   ],
+   "never": [
+    "他缚",
+    "一串钱伥"
+   ]
+  },
+  "独活": {
+   "floors": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "default": "同行者"
+  },
+  "线人": {
+   "floors": [
+    2,
+    3,
+    4
+   ],
+   "rules": [
+    {
+     "if": "target_ending=='II' and not has_sandbox",
+     "option": "我受雇于梅兰德"
+    },
+    {
+     "else": "独立探险家"
+    }
+   ],
+   "note": "二～四层没进会重复出现 → 结局Ⅱ线可以晚点拿；结局Ⅱ / Ⅲ 线的线人（沙盘α）和泪之聚落占不期名额，会挤掉后面的高价值事件（AU-82）"
+  },
+  "被歌颂的影子": {
+   "floors": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "alias": "跳舞",
+   "rules": [
+    {
+     "if": "life<9",
+     "option": "不跳/离开"
+    },
+    {
+     "if": "life>=19 and no_more_damage_maps and boss_safe",
+     "option": "跳到第8圈+"
+    },
+    {
+     "if": "life>=13",
+     "option": "跳满7圈"
+    },
+    {
+     "else": "跳到第5圈后视生命停",
+     "inferred": true
+    }
+   ],
+   "rounds_cost": [
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3
+   ],
+   "note": "护盾不抵扣；安静结束全额退还本圈；结局Ⅲ卡耗子别拿犬植浆",
+   "round_data": {
+    "refund_never": [
+     4,
+     6
+    ],
+    "refund_about_half": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "expected_net_cost_to_7": 11,
+    "reach7_prob": {
+     "9": 0.5,
+     "13": 0.9
+    },
+    "dog_plant_safe_life": 19,
+    "dissent": "suki BV1yUKr6GEwo「≥10 血入场」",
+    "cite": "AU-83; 里雪 BV1gdYu6aEKz"
+   }
+  },
+  "货从口出": {
+   "floors": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "rules": [
+    {
+     "if": "box_free>=1 and cash-4>=reserve",
+     "option": "4锭买"
+    },
+    {
+     "else": "离开"
+    }
+   ],
+   "note": "EV-14 + VOD-ZS-EV-01 rev2 (2026-11-14): F4+ with ≥2 move parts → 纪念品 (随机自然物) wired in code (policy_events.goods_keep_value); 保值 = 随机概念体, never picked on F3–F5; F6 exception (user 2026-11-17 「Yes, F6 only」, VOD-MJ2-EV-04: policy_events.goods_f6_concept, switch MJ2_EV04_ON → 「想要一个可以保值的」 with box free and cash-4>=reserve). Older note: since VOD-ZS-EV-01 (policy_events.goods_keep_value: floor>=4 and box_free>=1 and cash-4>=reserve → 「想要一个可以保值的」, before 4锭买; switch ZS_EV01_ON)",
+   "cite": "events_all res3"
+  },
+  "洞中宝": {
+   "floors": [
+    3,
+    4
+   ],
+   "rules": [
+    {
+     "if": "can_fight_next_floor_map and life>7 and user_ok_event_battle",
+     "option": "掏(5锭)"
+    },
+    {
+     "else": "离开"
+    }
+   ]
+  },
+  "鸭托邦": {
+   "floors": [
+    3,
+    4
+   ],
+   "rules": [
+    {
+     "if": "mech_in_team and life>7 and user_ok_event_battle",
+     "option": "呛一句",
+     "leads_to_battle": "开业剪彩(普通)"
+    },
+    {
+     "else": "无事选项"
+    }
+   ],
+   "never_without_user": [
+    "故意挑事 → 区区商人！"
+   ],
+   "hard_version_has_duck": true,
+   "note": "AU-142：鸭爵只在艰难 / 紧急版出（按版本出，不是概率刷；梦马君烧录字幕单源，verified:false）→ 艰难版价值 = 普通版 + 1 藏（鸭爵）；仍要用户同意（never_without_user）"
+  },
+  "湖中仙女": {
+   "floors": [
+    3,
+    4,
+    5
+   ],
+   "rules": [
+    {
+     "if": "cash>=3 and anti_stealth and life>7 and user_ok_event_battle",
+     "option": "拿出诚意 ×3",
+     "leads_to_battle": "湖中魇(紧急)"
+    },
+    {
+     "else": "离开"
+    }
+   ]
+  },
+  "擒与缚": {
+   "floors": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "rules": [
+    {
+     "if": "air_team",
+     "option": "帮蛇(翱翼)"
+    },
+    {
+     "else": "帮鹰(虬蜕)"
+    }
+   ]
+  },
+  "和平守卫者": {
+   "floors": [
+    4,
+    5
+   ],
+   "rules": [
+    {
+     "if": "life<=7",
+     "option": "离开队伍"
+    },
+    {
+     "if": "no_residents_or_settlement",
+     "option": "离开队伍"
+    },
+    {
+     "if": "settlement_beatable",
+     "option": "加入队伍 → 守卫和平！"
+    },
+    {
+     "else": "离开队伍"
+    }
+   ],
+   "never": [
+    "从长计议"
+   ],
+   "cite": "实战4"
+  },
+  "黑诞": {
+   "floors": [
+    4,
+    5
+   ],
+   "rules": [
+    {
+     "if": "holds_cage",
+     "option": "猎印"
+    },
+    {
+     "if": "life>7",
+     "option": "付3血逃"
+    },
+    {
+     "else": "ask_user"
+    }
+   ],
+   "never": [
+    "和猎狗战斗到底"
+   ]
+  },
+  "愈创之心": {
+   "floors": [
+    4
+   ],
+   "rules": [
+    {
+     "if": "holds_cage",
+     "option": "+5行动力"
+    },
+    {
+     "if": "want_recollection and holds('源私钥') and target_ending!='III'",
+     "option": "源私钥换追忆",
+     "cite": "events_all normal5 priority 2 (verify 2026-11-11)"
+    },
+    {
+     "if": "want_recollection and ap>=3 and has_precious_items",
+     "option": "3行动力换追忆"
+    },
+    {
+     "if": "want_recollection and only_cheap_items",
+     "option": "随机2件加工品换追忆"
+    },
+    {
+     "else": "离开"
+    }
+   ],
+   "never_if_ending_III": [
+    "源私钥"
+   ]
+  },
+  "传奇团伙": {
+   "floors": [
+    4,
+    5,
+    6
+   ],
+   "rules": [
+    {
+     "if": "cash>=51 and strong_team and anti_stealth and life>7 and user_ok_event_battle",
+     "option": "扎穿货车车胎"
+    },
+    {
+     "if": "life>7 and user_ok_event_battle",
+     "option": "原地坐下"
+    },
+    {
+     "else": "ask_user"
+    }
+   ],
+   "never": [
+    "果断求饶"
+   ],
+   "note": "紧急版（鸭本）要反隐（AU-96）；六层不期 71% 是货从口出 → 别为鸭本多走不期（M-25）",
+   "rules_cite": "EV-06: 凭什么？ leads to the forced 阻拦到底 / 就挑衅 battle (events_all bat4)"
+  },
+  "泪之聚落": {
+   "floors": [
+    3,
+    4,
+    5
+   ],
+   "rules": [
+    {
+     "if": "target_ending=='III' and need_weaken_god",
+     "option": "倾囊资助",
+     "when": "cash minimal"
+    },
+    {
+     "else": "不进/离开"
+    }
+   ],
+   "note": "占不期名额（AU-82）；倾囊资助前先把零钱存进苔藓（AU-53）"
+  },
+  "好奇心与死": {
+   "floors": [
+    5
+   ],
+   "rules": [
+    {
+     "if": "target_ending=='II' and ap_enough_to_search==False and cash-50>=reserve",
+     "option": "修正结果"
+    },
+    {
+     "else": "这是什么戏法？"
+    }
+   ],
+   "cite": "events_all end1 (EV-13)"
+  },
+  "窥视箱中": {
+   "floors": [
+    5
+   ],
+   "rules": [
+    {
+     "if": "holds('祭日之契') and target_ending=='II' and ap==0",
+     "option": "等等，这东西不太对劲"
+    },
+    {
+     "if": "target_ending=='II' and ap==0 and not holds('祭日之契')",
+     "option": "保护证据，查缴那些机器！"
+    },
+    {
+     "else": "ask_user"
+    }
+   ],
+   "note": "选项直接开 boss 战：只在结局Ⅱ线且行动力用完时选（R-F-16）；小八界误传进来、行动力没用完 → 停下来问（BV14j3q6jELP 评论 12赞）"
+  },
+  "大红按钮": {
+   "floors": [
+    3,
+    4,
+    5
+   ],
+   "rules": [
+    {
+     "if": "target_ending=='IV' and floor==5 and ap<=1 and life>7",
+     "option": "这个按钮是做什么用的?"
+    },
+    {
+     "if": "target_ending!='IV'",
+     "option": "离开"
+    },
+    {
+     "else": "ask_user"
+    }
+   ],
+   "note": "EV-10: the button takes 祭日之契 (items break after one move); its follow-up 这下有麻烦了 is a forced battle",
+   "cite": "events_all end4; R-F-16"
+  },
+  "制图桌": {
+   "floors": [
+    3,
+    4,
+    5
+   ],
+   "default": "拿珍贵藏品",
+   "never": [
+    "生命蓝图"
+   ]
+  },
+  "手术祭坛": {
+   "default": "不选",
+   "alt": [
+    {
+     "if": "target_ending=='IV' and explorer_dead and life >= life_max/2 + 5",
+     "option": "ask_user",
+     "note": "建议复活（扣最大生命一半），然后回当层命运所指重打；门槛 life ≥ max/2+5 为推断"
+    },
+    {
+     "if": "target_ending=='IV' and explorer_dead",
+     "option": "ask_user",
+     "note": "生命低时不赌"
+    }
+   ],
+   "cite": "AU-80; 轻雨凌霄 BV1qSJb6cE3K; 手册06 L233"
+  },
+  "安眠一隅": {
+   "default": "继续"
+  },
+  "三重身": {
+   "default": "接受它的提议",
+   "if": "floor_tasks_done",
+   "else": "不选"
+  },
+  "无人商店": {
+   "see": "special_nodes.wish"
+  },
+  "金色凝滞": {
+   "see": "special_nodes.safe_corner"
+  },
+  "未涉足之树": {
+   "see": "special_nodes.forward_step"
+  },
+  "_unknown": "stop_and_ask",
+  "_gate": "进不期需 cash>=4；二层不走不期；三层只走跳舞类已知高收益；四层满足 floor4_encounter_gate 后不期>紧急",
+  "_battle_options": "any option that leads to a battle requires user_ok_event_battle (open question Q-10); default false",
+  "cite": "手册01§7.2-§7.3, 05§6.1; 实战4, 实战5"
+ },
+ "shops": {
+  "secret_merchant": {
+   "visit_order": [
+    "多边: 卖苔藓/多余件凑同店3件+8锭",
+    "买多生苔藓(若计划)",
+    "种子全种(留1颗例外)",
+    "本层可用免费件(重弹簧/小八界/喷气, ap>=1)",
+    "常规腿(标准引擎必买, 外骨骼/气垫) + 1全图飞",
+    "按层排序买自然物",
+    "概念体按需",
+    "刷新"
+   ],
+   "refresh_max_by_floor": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 4,
+    "5": 4,
+    "6": 4
+   },
+   "refresh_prices": [
+    4,
+    8,
+    12,
+    16
+   ],
+   "refresh_rules": [
+    "二层刷到看过2个货架再定自然物",
+    "概念体店别硬刷",
+    "N16 没40锭不刷",
+    "打算回来的店别刷完"
+   ],
+   "floor2_targets": {
+    "naturals_min": 3,
+    "corn_min": 2,
+    "legs_min": 2,
+    "fullmap_min": 1,
+    "box_free_on_leave": 1,
+    "no_buy": [
+     "霜晶树"
+    ]
+   },
+   "sell": {
+    "always": [
+     "笼控器(二三层, 16锭)",
+     "恋家果(尽早)"
+    ],
+    "conditional": [
+     {
+      "item": "霜晶树",
+      "if": "life_low or unstable_battles"
+     },
+     {
+      "item": "多生苔藓",
+      "if": "no_板藤_synergy at shop exit"
+     },
+     {
+      "item": "恋心草",
+      "if": "before ending / leaky map"
+     },
+     {
+      "item": "霜晶树",
+      "if": "next_node_settlement",
+      "note": "持霜晶树进居民据点前卖掉或不进（AU-62）"
+     },
+     {
+      "item": "板藤",
+      "if": "cash_short_for_core_buy",
+      "note": "没钱时板藤必须卖掉当启动资金（凉笙，手册01§4.7 表；data_only：cash_short_for_core_buy 还没有变量）"
+     }
+    ],
+    "by_floor": {
+     "3": "不卖高价值自然物",
+     "4": "开始分批卖",
+     "5": "估价>300卖一部分(留玉米)",
+     "6": "全部卖完(玉米最后)"
+    }
+   },
+   "seed_keep_one_if": "ever_held_cage and not holds_cage and floor<=4",
+   "plank_reversal": "buy+sell a part if its cost < 4*板藤 + 苔藓 count",
+   "cite": "手册01§4.4, §4.6, §4.7",
+   "multitrade": [
+    "可卖的不足 3 件 → 买一个 2 锭轮子 / 假肢当场卖掉凑 +8",
+    "一层剩 1 行动力 → 再进一次诡意行商补齐「卖 3 +8」并拿免费苔藓"
+   ],
+   "multitrade_cite": "AU-43; 真人不露相 BV1K53G6rEV5; awsdf9; 凉笙 BV1vJeW6jESY (data_only)",
+   "by_shop_type": {
+    "加工品型": "想要玉米 / 霜晶树时刷新这家；攒着小八界要补定向加工品时也刷",
+    "自然物型": "买种子 + 苔藓（商店里拿板藤 / 结构性原理 / 遥控器只能靠种子）；不刷",
+    "概念体型": "买涂装阿戈尔 + 白模鸟；不硬刷",
+    "late_floor5_plus": "五层起黄店只买行动力和移动件，现金留给绿店",
+    "cite": "AU-45; 里雪 BV1fL8d6eEx8 (+fL8d 新增); 重生之冰 BV1n9uq6NEWu",
+    "data_only": true
+   },
+   "floor5": {
+    "rules": [
+     "只留玉米进树洞商店，其他自然物卖掉",
+     "先数本层黄 / 绿店和失与得 / 得偿再分配行动力和背包",
+     "黄店至少进 2 次、分批买"
+    ],
+    "cite": "AU-49; awsdf9 BV1nHYc6XEFF",
+    "data_only": true
+   },
+   "white_kannote": {
+    "price": 4,
+    "buy_if": "valuation_of_one_natural>=50 or '多边贸易' in squad",
+    "effect": "持有时在黄店卖一个估价 ≥50 的自然物 → 2 件珍贵藏",
+    "order": "先用完刷新次数，再卖 >50 的自然物，让所有白模坎诺特一起触发",
+    "cite": "AU-60; 伯爵 BV1iVxw6aEgX; 白樱 BV12gnV6vEbt; 里雪 BV1UFJq6iELk",
+    "data_only": true
+   },
+   "cash_notes": [
+    "持生逝时每移动 −1 锭 → 一、二层要留 10 锭（谒日之祈）/ 3 锭（湖中仙女）时不买或尽快卖（AU-52）",
+    "持 1 苔藓时出店前买卖一个轮子 / 假肢把零钱转成估价（泪之聚落倾囊资助前、N9+ 过层税）（AU-53）",
+    "前期零件少、没基础移动件时一层买一个坎诺特的触须防二层找不到黄店（AU-54，单源）"
+   ]
+  },
+  "strange_merchant": {
+   "floor1_priority": [
+    "迷藏",
+    "悲伤的红",
+    "回声玉米(零件格)",
+    "招募券/新典训(为精二主C)",
+    "移动件",
+    "沙盘β(ending II, 第一页)",
+    "鸭力板",
+    "薄行囊",
+    "失落之钥",
+    "高卢银行支票",
+    "基础物联终端"
+   ],
+   "floor1_never": [
+    "至宝指环",
+    "竞技场贵宾券(例外: 远程/打仗多且有余钱)"
+   ],
+   "floor1_refresh_max": 1,
+   "floor1_keep_tutorial_moss": true,
+   "floor2plus_priority": [
+    "战力藏(缺战力时)",
+    "新典训/招募券(缺精二主C时最高)",
+    "12锭生钱/数值藏: 悲伤的红, 猎犬咖啡, 失落之钥",
+    "8锭档",
+    "16锭档(钱很多)"
+   ],
+   "always_buy": [
+    "基础物联终端(4锭)",
+    "铁卫-新典训(机械师未精二)"
+   ],
+   "clear_thresholds": {
+    "clear_all_cash": 500,
+    "only_8_12_cash": 340
+   },
+   "clear_timing": [
+    "四层先进一次买数值藏",
+    "估价>300 → 五层清一次, 其余六层",
+    "估价>=500 → 四层开始清",
+    "带进六层估价<=300"
+   ],
+   "corn_bug": "买完券后再买任意一件藏品然后刷新，券才计入玉米",
+   "dianxun_targeting": "8种已买6种时第7种不要就别买，刷新后下页必是第8种",
+   "investment": "NEVER withdraw (H-02); do not open investment page",
+   "prices": {
+    "N藏": 8,
+    "R藏": 12,
+    "SR藏": 16,
+    "招募券": 4,
+    "沙盘β": 1,
+    "新典训": 8,
+    "基础物联终端": 4
+   },
+   "cite": "手册01§4.5 #64 #84, 03§7.2; 用户",
+   "floor1_low_difficulty": {
+    "if": "relic_slots==0",
+    "buy": [
+     "招募券",
+     "迷藏",
+     "种子"
+    ],
+    "cash": "现金目标改为留到二层",
+    "note": "N7 一层诡意行商可能只有很少或 0 格藏品，不要按 N15 货架做预算",
+    "data_only": true,
+    "cite": "AU-40; 里雪 BV1fL8d6eEx8"
+   },
+   "floor1_refresh_note": "C-13：柏喙 0 次、金乌 0 次（只花 4–8 锭、留 ≥20 锭）；野人「没腿且打算二进店 → 刷一面找券找腿」。暂保留 1 次",
+   "corn_bug_cash_rule": "cash >= ticket_cost + relic_price（先买券再卖玉米时多留一件藏品的钱，否则被迫取钱违反 H-02）（AU-44, data_only）",
+   "ticket_refill": {
+    "if": "not has_e2_carry and floor<=3",
+    "do": "进绿店补券（不必等快死）",
+    "poor_fallback": "三层前没精二主 C 且希望 / 券少 → 路线抬高狭路（固定 2 券）和绿店券位，术师券也拿精二圣聆初雪，跳过可选难关",
+    "data_only": true,
+    "cite": "AU-46; 里雪 BV1CrYB6eEt5; 金乌 BV1V8af6zE57"
+   },
+   "floor4_valuation_branches": [
+    {
+     "if": "valuation<400",
+     "do": "绿店刷到最后一页，钱只叠玉米（再买 8 锭藏）"
+    },
+    {
+     "if": "valuation>600 and count_板藤>=2",
+     "do": "卖一个板藤当五层本钱"
+    },
+    {
+     "if": "relic_count<=15",
+     "do": "卖板藤刷战力藏"
+    }
+   ],
+   "floor4_valuation_cite": "AU-48; awsdf9 BV1nHYc6XEFF; 阿泽40K BV1cd4A62EGv (data_only)",
+   "floor1_never_note": "C-24：贵宾券例外（远程 / 文明开化一层有余钱可买）与北城「前期不买（回不了本）」冲突",
+   "user_score_table_pending": "AU-42 用户打分表（2锭种子 100、腿 100 > 红 90、≥90 过滤）—— 并入前问用户（Q-11），未改 floor1_priority",
+   "dianxun_slot": {
+    "refresh_changes_class": true,
+    "two_visits_guarantee_medic": true,
+    "from_floor": 3,
+    "verified": false,
+    "use": "塔露拉体系（塔露拉 + 诺威尔 + 医者-新典训）三层后两次进店找医者-新典训",
+    "cite": "AU-147; 金乌 BV1Q7xp6JEj1 评论 5赞（单源）; 手册03§7.2 视频补学"
+   },
+   "early_cash_to_power_conflict": "C-39：游游水豚「DLC1 前两层把除四结局门票（10 锭）外的钱都换成战斗力」vs 裁定 #75「一层出店 ≥20 锭」→ 不改（thresholds.floor1_exit_cash 仍 20）"
+  },
+  "ticket_gap_scores": {
+   "medic": 84,
+   "blocker": 82,
+   "discount_bonus": 3,
+   "cite": "LIVE_RUN_GAPS #34 (user, run 7 review): squad gaps first; the matching class ticket ranks above relics (good 60) and 典训 (80), below must relics (90)"
+  },
+  "emergency_aid": {
+   "currency": "源石锭",
+   "price": {
+    "6★": 4,
+    "5★": 0
+   },
+   "max_hires": 3,
+   "enter_if": "target_ending=='I' or relic_count_low or holds_corn>=3",
+   "hire_rule": "T0/T1 6★ not planned for formal recruit, then 0-cost 5★; hired ops fight ONE battle → keep for boss",
+   "deny": [
+    "黑键",
+    "异客"
+   ],
+   "allow_6star": [
+    "能天使"
+   ],
+   "deny_cite": "LIVE_RUN_GAPS #33 (user 11-10 22:35: 黑键/异客 很弱不要招, 能天使可以招); #33b (22:37): 0 锭的可以直接雇",
+   "cash_rule": "cash-4 >= floor reserve",
+   "inferred_cash_rule": true,
+   "cite": "手册01§5.3 #57, 03§6.2; 实战4, 实战5"
+  },
+  "shop_robbery": {
+   "死箱": "skip",
+   "活木": "only floor6 with cash surplus and user ok",
+   "ending_IV_floor5": "结局Ⅳ线：五层提前抢商店保五层 boss（维云斯，手册06 L279）；只在用户同意时",
+   "conflict": "C-19：阿泽「六层 4 行动力 = 1 紧急 + 抢 1 家店 + boss，先买到最后一页、带临时干员、让坎诺特先捡保险箱」vs R-SH-31"
+  }
+ },
+ "natural_rank_by_floor": {
+  "2": [
+   "板藤",
+   "回声玉米",
+   "多生苔藓",
+   "雾滚草",
+   "浪花",
+   "血橙",
+   "生逝",
+   "旅行绒"
+  ],
+  "3": [
+   "板藤",
+   "回声玉米",
+   "多生苔藓",
+   "雾滚草",
+   "浪花",
+   "霜晶树",
+   "旅行绒"
+  ],
+  "4": [
+   "板藤",
+   "回声玉米",
+   "恋心草",
+   "霜晶树",
+   "多生苔藓"
+  ],
+  "5": [
+   "板藤",
+   "回声玉米",
+   "恋心草",
+   "霜晶树",
+   "多生苔藓"
+  ],
+  "6": [
+   "回声玉米"
+  ],
+  "never_buy_normally": [
+   "恋家果",
+   "薄葬草",
+   "浪花(除非没别的)"
+  ],
+  "cite": "手册01§4.7",
+  "never_buy_exceptions": [
+   {
+    "item": "薄葬草",
+    "if": "difficulty>=16 and legs<2 and plan_loss_gain",
+    "buy": 1,
+    "note": "#175 当失与得材料"
+   }
+  ],
+  "dlc1_notes": {
+   "无缘果": "买：下一次进行商 +10；在诡意行商卖 = 免费刷新（在黄店卖不刷新）",
+   "血橙": "一、二层启动，> 血蕈",
+   "生逝": "强启动但每步 −1 锭（AU-52）",
+   "旅行绒": "长期持有，文明开化最好；伯爵不喜欢 → 低于恋心草",
+   "种荚": "区 档：见效晚、树洞里不触发、占格 → discard_order 靠前",
+   "恋心草": "max_count = 2 if unstable_battles else 4；不和霜晶树同持",
+   "cite": "AU-61, AU-62; 白樱 BV12gnV6vEbt; 里雪 BV1UFJq6iELk; MR流星飞 BV1eSK66XEJB"
+  }
+ },
+ "sell_order_when_tight": [
+  "种荚",
+  "多生苔藓",
+  "枯苔藓球",
+  "浪花",
+  "雾滚草",
+  "霜晶树",
+  "板藤",
+  "回声玉米"
+ ],
+ "part_value": {
+  "immediate_items": [
+   "重弹簧",
+   "一次性喷气背包",
+   "结构性原理",
+   "简易遥控器",
+   "老妈妈的融雪",
+   "坎诺特的触须"
+  ],
+  "immediate_naturals": [
+   "种子(一二层)",
+   "雾滚草",
+   "板藤",
+   "回声玉米",
+   "光彩松露",
+   "霜晶树",
+   "恋家果",
+   "笼控器"
+  ],
+  "immediate_concepts": [
+   "白模狗",
+   "白模鸟"
+  ],
+  "use_immediate_if": "floor has unexplored nodes (items only)",
+  "longterm_items": [
+   "结构性原理",
+   "简易遥控器",
+   "坎诺特特快(六层)",
+   "力反馈方向盘",
+   "一次性喷气背包",
+   "标准引擎",
+   "坎诺特的触须",
+   "老妈妈的融雪",
+   "重弹簧",
+   "气垫底座",
+   "试作外骨骼",
+   "报废假肢",
+   "报废轮子",
+   "小八界",
+   "紧急逃生座椅",
+   "鸣笛"
+  ],
+  "longterm_naturals": "natural_rank_by_floor",
+  "concepts_by_ending": {
+   "I": [
+    "白模鸟",
+    "涂装黎博利",
+    "白模狗"
+   ],
+   "III": [
+    "白模鸟",
+    "涂装黎博利",
+    "白模狗"
+   ],
+   "II": [
+    "白模狗",
+    "涂装佩洛",
+    "涂装阿戈尔"
+   ],
+   "IV": [
+    "白模鱼",
+    "白模狗"
+   ]
+  },
+  "early_seed_vs_white": "floors 1-2: seed",
+  "corn_before_ticket": true,
+  "cite": "手册01§4.6, §4.7, §4.8; 实战4",
+  "inferred_longterm_item_order": true,
+  "lovegrass_max_count": {
+   "value": "2 if unstable_battles else 4",
+   "not_with": "霜晶树",
+   "data_only": true,
+   "cite": "AU-62"
+  },
+  "floor1_loot": [
+   "多边贸易：一层战利品「苔藓 vs 轮子」→ 苔藓（AU-66）",
+   "一层缺腿时战斗掉落优先加工品（AU-67）",
+   "开局后事件奖励：零件箱容量优先（AU-39）"
+  ],
+  "concept_notes": {
+   "白模坎诺特": "见 shops.secret_merchant.white_kannote；评价冲突 C-22",
+   "涂装坎诺特": "一~三层留一个，多余可丢（C-21）",
+   "白模鱼": "常规不买；零件箱有空但钱不够时可当便宜填充（白樱，单源）"
+  },
+  "lorenz_eye": {
+   "use": "在起点 / 羽瞰点用（加工品移到羽瞰点时揭露全图，含熄日余径），路线规划前看全图、避开难紧急",
+   "ending_IV": "用来看余径鬼图 / 制图桌",
+   "cite": "AU-64; 白樱 BV12gnV6vEbt; 里雪 BV1UFJq6iELk",
+   "data_only": true
+  }
+ },
+ "discard_order": [
+  "枯苔藓球",
+  "鸣笛",
+  "种荚",
+  "紧急逃生座椅",
+  "薄葬草",
+  "浪花",
+  "血蕈",
+  "雾滚草",
+  "恋家果",
+  "报废轮子(多余, 保留1)",
+  "报废假肢",
+  "霜晶树",
+  "白模鱼(非结局Ⅳ线)",
+  "多生苔藓",
+  "光彩松露",
+  "白模坎诺特(战力够时)",
+  "标准引擎(多余, 保留1)",
+  "试作外骨骼(两次件合计保留1)",
+  "气垫底座(两次件合计保留1)",
+  "小八界(只在本层已无用时)",
+  "重弹簧(只在本层已无用时)",
+  "涂装坎诺特(多余, 保留1)"
+ ],
+ "discard_exceptions": [
+  {
+   "item": "紧急逃生座椅",
+   "keep_if": "target_ending=='IV' and need_backup_exit"
+  },
+  {
+   "item": "雾滚草",
+   "move_later_if": "valuation_of_item>=20"
+  },
+  {
+   "item": "白模鱼",
+   "keep_if": "target_ending=='IV'"
+  },
+  {
+   "item": "试作外骨骼|气垫底座",
+   "keep_if": "count(试作外骨骼)+count(气垫底座)<=1",
+   "note": "只来自尽头和黄店，作战 / 事件掉不出 → 至少保留 1 个两次件（AU-37）。代码现在按『保留1』逐件保留，合计判断 needs code"
+  },
+  {
+   "item": "涂装坎诺特",
+   "keep_if": "floor<=3",
+   "note": "C-21：白樱「大杯 / 区之间」、伯爵「一~三层留一个」→ 从 never_discard 移出（AU-63）。policy_loot.never_discard 仍把所有『涂装』前缀当永不丢 → needs code"
+  }
+ ],
+ "never_discard": [
+  "结构性原理",
+  "简易遥控器",
+  "坎诺特特快",
+  "力反馈方向盘",
+  "板藤",
+  "回声玉米",
+  "种子",
+  "白模鸟",
+  "白模狗",
+  "涂装黎博利",
+  "涂装佩洛",
+  "涂装阿戈尔",
+  "笼控器",
+  "一次性喷气背包",
+  "老妈妈的融雪",
+  "坎诺特的触须"
+ ],
+ "discard_procedure": "sell in shop if possible; otherwise re-read box each time, select by name, confirm name before discard (H-11); if only never_discard items left → stop_and_ask",
+ "discard_inferred": true,
+ "relic_tiers": {
+  "must": [
+   "迷藏",
+   "悲伤的红",
+   "果腹",
+   "复得之轮",
+   "薄行囊",
+   "鸭力板",
+   "锈蚀的铁锤",
+   "红日冠冕",
+   "黑夜披肩",
+   "犬植浆",
+   "追忆",
+   "源私钥",
+   "剑锤"
+  ],
+  "must_if": [
+   {
+    "relic": "开拓之手",
+    "if": "has('凛御银灰')"
+   }
+  ],
+  "good": [
+   "猎犬咖啡",
+   "湖中神盾",
+   "急救药箱",
+   "未知仪器",
+   "《大静谧》",
+   "迷迭香之拥",
+   "古堡的子嗣",
+   "高卢银行支票",
+   "黄金平原",
+   "第一法则",
+   "老近卫军之锋",
+   "损坏的左轮弹巢",
+   "诛戮之手",
+   "剿袭之手",
+   "失落之钥",
+   "四叶草化石",
+   "囊中骨",
+   "可疑的集点卡",
+   "树海贵宾套餐",
+   "羽蛇翁",
+   "基础物联终端",
+   "金酒之杯",
+   "同行者",
+   "散轶诗简",
+   "鸡尾酒针",
+   "皇家利口酒",
+   "三尺万象",
+   "支援防暴桩"
+  ],
+  "skip": [
+   "设计师量尺",
+   "「法术杀手」",
+   "舞者手链",
+   "悬丝傀儡",
+   "维多利亚“废铁”勋章",
+   "装饰性佯谬",
+   "至宝指环",
+   "竞技场贵宾券",
+   "空床",
+   "一串钱伥",
+   "他缚",
+   "指中狼",
+   "发泡胶"
+  ],
+  "unknown_relic": "pick first 'good' in list; if none known → stop_and_ask",
+  "cite": "手册06§9.1",
+  "conditional": [
+   {
+    "relic": "鸡尾酒针",
+    "tier": "must",
+    "if": "'文明开化' in squad or hunts_planned>=2",
+    "note": "每次追猎触发 +20 攻速"
+   },
+   {
+    "relic": "三尺万象",
+    "tier": "good",
+    "if": "main_c in ['维什戴尔','机械师']",
+    "note": "弹药技能 +100 攻速 15 s（维什戴尔 S3 / 机械师 S2）"
+   },
+   {
+    "relic": "皇家利口酒",
+    "tier": "must",
+    "if": "has('酒神') or has('凛御银灰')"
+   },
+   {
+    "relic": "至宝指环",
+    "tier": "good",
+    "if": "floor>=4 and cash_rich and remaining_fights>=3",
+    "note": "五层买、后面还有很多仗时紧急基础奖励约 10 锭"
+   },
+   {
+    "relic": "竞技场贵宾券",
+    "tier": "good",
+    "if": "floor>=4 and cash_rich and remaining_fights>=3"
+   }
+  ],
+  "conditional_doc": "data_only（AU-70/71）。注意 relic_tiers.must_if 的代码只看「持有凛御银灰」、不读 'if' → 条件评级没有放进 must_if；needs code 读 conditional",
+  "low_weight_note": "「敌人受到 X 伤害提升」类单独乘区 → 主 C 自带大额全局加攻（维什戴尔 S3）时优先选易伤 / 加白值类；削减敌方生命类在高难 / 紧急更值（AU-75, verified:false）",
+  "skip_conflicts": [
+   "维多利亚“废铁”勋章：用户打分表给 100 / 80 vs 本表 skip → 问用户（AU-72, Q-12）"
+  ],
+  "notes_2026_11_10": [
+   "支援防暴桩（rogue_6_active_tool_5，支援道具，商店出率约 0.9%）：每场多 2 个 5 费 0 攻掩体（阻挡 4、3000 血）→ 败叶零风险解；评论「一层商店看到桩子基本必买」→ good（AU-138，评价 verified:false）",
+   "塔露拉主 C（S3 火雨按固定间隔生成，不吃攻速）：攻速类藏品 / 白模鸟 / 涂装黎博利对火雨价值 ×0，R-F-15「五层 boss 前留 1 行动力买攻速概念体」不执行（AU-139，游戏数据 verified:true）。needs code：relic_values 的条件评级只有 must / good，没有 skip → 现在只写进交接 / 复盘文本",
+   "璀璨悲泣（法伤承受 +40%）与塔露拉火雨叠加，见到就拿 [阿泽40K，单源，待验证]（手册06§9.1）——未入 good 表"
+  ]
+ },
+ "relic_by_ending": {
+  "I": {
+   "want": [
+    "白模鸟",
+    "涂装黎博利",
+    "医疗相关典训",
+    "文明的存续"
+   ]
+  },
+  "II": {
+   "want": [
+    "沙盘β",
+    "黑夜披肩",
+    "黄金平原",
+    "第一法则",
+    "医者-新典训",
+    "锈刃-突破"
+   ],
+   "avoid": [
+    "第二个沙盘",
+    "攻速概念体"
+   ]
+  },
+  "III": {
+   "want": [
+    "悲伤的红",
+    "湖中神盾",
+    "猎犬咖啡",
+    "补充子弹类",
+    "白模鸟",
+    "涂装黎博利",
+    "源私钥",
+    "碎片大厦的回忆",
+    "文明的存续"
+   ],
+   "avoid": [
+    "犬植浆(卡耗子线)"
+   ]
+  },
+  "IV": {
+   "want": [
+    "白模鱼",
+    "热水壶",
+    "血魔的寝床",
+    "长生者之证",
+    "湖中神盾",
+    "力反馈方向盘",
+    "重力蔑视机关",
+    "诛戮之手"
+   ],
+   "avoid": [
+    "恋心草(进熄日前卖)"
+   ]
+  },
+  "cite": "手册06§9.2"
+ },
+ "operator_tiers": {
+  "doc": "per recruit-ticket class; 'first' = 一抓. account notes from 黑流树海_抓位总表 (11-09 roster). Pick the first entry whose condition holds and hope allows; if none → save ticket (R-R-02) or take 0-hope low-star.",
+  "重装": [
+   {
+    "op": "机械师",
+    "tier": "first"
+   },
+   {
+    "op": "斩业星熊",
+    "tier": "second",
+    "if": "floor>=3"
+   },
+   {
+    "op": "黍",
+    "tier": "cond",
+    "if": "target_ending=='IV' and hope_surplus"
+   },
+   {
+    "op": "余",
+    "tier": "cond",
+    "if": "target_ending in ['III','IV']"
+   },
+   {
+    "op": "珊比",
+    "tier": "cond",
+    "if": "system_build",
+    "note": "只走体系时；另一用途「对策鬼图」（银总 DLC1 版评 T1，评论多数反对 → C-34，AU-149）；要精二才能用"
+   },
+   {
+    "op": "古米",
+    "tier": "low"
+   },
+   {
+    "op": "暴雨",
+    "tier": "cond",
+    "if": "target_ending=='III'",
+    "note": "结局Ⅲ对策"
+   }
+  ],
+  "特种": [
+   {
+    "op": "予愿安洁莉娜",
+    "tier": "first",
+    "note": "精一就够; 与望互斥; 先行一步可以送（用户 #27/#29⑤ 覆盖旧注「不送先行一步」）",
+    "cite": "LIVE_RUN_GAPS #27 / #29⑤"
+   },
+   {
+    "op": "结城理",
+    "tier": "second",
+    "note": "target_ending=='IV' → 余径 / 灰坑保探险家承伤位；四结局需要的地面干员 + 弱点伤害（银总 DLC1，AU-149）"
+   },
+   {
+    "op": "新约能天使",
+    "tier": "second"
+   },
+   {
+    "op": "阿斯卡纶",
+    "tier": "cond",
+    "if": "target_ending=='IV'"
+   },
+   {
+    "op": "水月",
+    "tier": "cond",
+    "if": "target_ending=='II'"
+   },
+   {
+    "op": "阿消",
+    "tier": "low",
+    "if": "target_ending!='IV'",
+    "note": "结局Ⅱ控洛伦茨（方案二核心）；不走Ⅳ时推金条"
+   },
+   {
+    "op": "暗索",
+    "tier": "low",
+    "if": "holds('谒日之祈')"
+   },
+   {
+    "op": "砾",
+    "tier": "low"
+   },
+   {
+    "op": "云迹",
+    "tier": "low"
+   }
+  ],
+  "近卫": [
+   {
+    "op": "克莱门莎",
+    "tier": "first"
+   },
+   {
+    "op": "赤刃明霄陈",
+    "tier": "second",
+    "note": "结局 S3 斩杀必备"
+   },
+   {
+    "op": "塔露拉",
+    "tier": "second",
+    "if": "fire_rain_system"
+   },
+   {
+    "op": "司霆惊蛰",
+    "tier": "cond",
+    "if": "target_ending=='III'"
+   },
+   {
+    "op": "休谟斯",
+    "tier": "low"
+   },
+   {
+    "op": "罗小黑",
+    "tier": "low"
+   },
+   {
+    "op": "仇白",
+    "tier": "cond",
+    "if": "target_ending=='III'",
+    "note": "结局Ⅲ对策"
+   },
+   {
+    "op": "艾丽妮",
+    "tier": "cond",
+    "if": "'远程战术' in squad",
+    "note": "DLC0 注（AU-100）"
+   }
+  ],
+  "狙击": [
+   {
+    "op": "维什戴尔",
+    "tier": "first",
+    "note": "必须精二才算: 存券/残弩典训/先行一步/远程直升"
+   },
+   {
+    "op": "提丰",
+    "tier": "cond",
+    "note": "最后出的放大器, 精一别先出"
+   },
+   {
+    "op": "蕾缪安",
+    "tier": "cond"
+   },
+   {
+    "op": "空弦",
+    "tier": "cond"
+   },
+   {
+    "op": "梅",
+    "tier": "low"
+   },
+   {
+    "op": "铅踝",
+    "tier": "low"
+   },
+   {
+    "op": "菲亚梅塔",
+    "tier": "cond",
+    "if": "(floor>=4 and has_medic and can_e2) or holds_any(['零食盒','发泡胶','狙击典训'])"
+   }
+  ],
+  "医疗": [
+   {
+    "op": "凯尔希·思衡托",
+    "tier": "first",
+    "note": "核对头像(同名地面凯尔希)"
+   },
+   {
+    "op": "乌啾",
+    "tier": "first",
+    "rarity": 5,
+    "rank_as_6star": true,
+    "note": "用户 #34：乌啾优先级不低，按六星主力对待；3希望先抓等医者典训",
+    "cite": "LIVE_RUN_GAPS #34 (user 11-10 22:45)"
+   },
+   {
+    "op": "诺威尔",
+    "tier": "cond",
+    "if": "fire_rain_system"
+   },
+   {
+    "op": "苏苏洛",
+    "tier": "low"
+   },
+   {
+    "op": "褐果",
+    "tier": "low"
+   },
+   {
+    "op": "阿米娅(医疗)",
+    "tier": "low"
+   },
+   {
+    "op": "夜莺",
+    "tier": "cond",
+    "if": "target_ending=='II' and relic_count<=10",
+    "note": "结局Ⅱ低藏生存位；与 DLC1 榜外冲突（C-25）"
+   }
+  ],
+  "辅助": [
+   {
+    "op": "灵知",
+    "tier": "first",
+    "if": "has('凛御银灰') and no_element_relic and can_e2"
+   },
+   {
+    "op": "冻河",
+    "tier": "first",
+    "if": "manual_skill_carry or fire_rain_system"
+   },
+   {
+    "op": "酒神",
+    "tier": "first",
+    "if": "has_e2_carry or has('维什戴尔') or has('予愿安洁莉娜') or has('克莱门莎') or has('机械师') or has_other_carry_or_e2_plan",
+    "note": "精一就强, 停在精一等典训；酒神不是大 C —— 一抓时必须另有主 C（AU-103, 03§1 规则 11）"
+   },
+   {
+    "op": "遥",
+    "tier": "cond",
+    "if": "target_ending in ['II','III']"
+   },
+   {
+    "op": "魔王",
+    "tier": "cond",
+    "if": "target_ending in ['II','III']"
+   },
+   {
+    "op": "三角初华",
+    "tier": "cond",
+    "if": "shop_team_with_支柱典训"
+   },
+   {
+    "op": "深海色",
+    "tier": "low"
+   },
+   {
+    "op": "稀音",
+    "tier": "low"
+   }
+  ],
+  "先锋": [
+   {
+    "op": "桃金娘",
+    "tier": "first",
+    "if": "floor<=3"
+   },
+   {
+    "op": "冬时",
+    "tier": "first",
+    "if": "floor<=3",
+    "note": "前期：引羊下悬崖、晶矿惊蝗杀飞蛾、吃藏回费；0 希望也给玉米 +3 [推断]"
+   },
+   {
+    "op": "凛御银灰",
+    "tier": "cond",
+    "if": "floor>=4 and (has('灵知') or silver_relics)"
+   },
+   {
+    "op": "可露希尔",
+    "tier": "cond",
+    "if": "floor>=4 and target_ending=='II'"
+   },
+   {
+    "op": "伊内丝",
+    "tier": "cond",
+    "if": "need_anti_stealth and can_e2"
+   }
+  ],
+  "术师": [
+   {
+    "op": "圣聆初雪",
+    "tier": "cond",
+    "if": "can_e2_now",
+    "note": "存券到能精二再出"
+   },
+   {
+    "op": "真言",
+    "tier": "cond",
+    "if": "floor>=4 or holds_any(['黄金平原','第一法则','断杖']) or has('酒神') or holds('皇家利口酒')",
+    "note": "前期刷到黄金平原 / 第一法则 / 断杖同调可早出；有酒神 / 元素藏 / 利口酒时副 C（AU-100）"
+   },
+   {
+    "op": "妮芙",
+    "tier": "cond",
+    "if": "skill_or_element_relics"
+   },
+   {
+    "op": "卡达",
+    "tier": "low",
+    "note": "0希望过渡"
+   },
+   {
+    "op": "布丁",
+    "tier": "low"
+   }
+  ],
+  "never": [
+   "望(道中补抓)",
+   "焰狐龙梓兰",
+   "谬因",
+   "Mon3tr(无医疗典训)",
+   "玛恩纳",
+   "丰川祥子",
+   "六星先锋(一到三层)",
+   "精一圣聆初雪",
+   "黑键",
+   "异客"
+  ],
+  "never_cite": "黑键/异客: LIVE_RUN_GAPS #33 (user 11-10 22:35 「这两个很弱，不要招」)",
+  "rules": [
+   "一局不同时出望和洁",
+   "一局不抓三个六星特种",
+   "临时干员在队时同名干员招不到",
+   "带队券一抓只给能当主 C 的六星（机械师除外）；其余职业一抓拿低星（苏苏洛 / 冬时 / 卡达）（AU-103）",
+   "R-R-04 层≥4 按藏品补人：河谷祭祈 → 酒神/真言；三尺万象 + 对应「手」→ 蕾缪安；剿袭之手 + 发泡胶 + 红日冠冕 → 莱伊；零食盒/发泡胶 → 菲亚梅塔；典训 → Mon3tr/古米/砾（AU-101）",
+   "精一鹿开后第一张券：近卫 / 特种 / 狙击直接拿；医疗 / 辅助权衡；术师拿卡达（AU-102）",
+   "有凛御银灰时低星只抓指定几个（小车 / 机器人、苏苏洛、罗比菈塔、阿消）：乱抓的低星会抢走 S2 的减费目标（手册03§2.7 / §3.2，data_only）",
+   "低星功能卡（AU-149，单源 verified:false，进表前先确认账号练度）：持钝爪-先机 → 冬时 / 迷途；持剿袭之手 → 安比尔当廉价脆弱位；有起飞藏 → 天空盒 / 云迹；四五星练到精一满级、技能 7 级就够",
+   "阿米娅（医疗 / 近卫）券：只会出局外当前设定的形态 vs 可中途换（弹幕互相矛盾，verified:false）→ 用医疗 / 近卫券找阿米娅前先看局外形态（AU-149）"
+  ],
+  "cite": "手册03§2, §1",
+  "ending_III_counters": {
+   "ops": [
+    "暴雨",
+    "渡桥",
+    "仇白",
+    "娜斯提"
+   ],
+   "note": "娜斯提 = 赤刃明霄陈结局Ⅲ「厕所」；渡桥 / 娜斯提职业未核对 → 未进分职业表（data_only）",
+   "cite": "AU-100; 真人不露相 BV1K53G6rEV5; 伯爵 BV1oSGP6BEGH"
+  }
+ },
+ "cross_class_order": [
+  "机械师(精二)",
+  "予愿安洁莉娜",
+  "克莱门莎",
+  "维什戴尔(精二)",
+  "凯尔希·思衡托",
+  "乌啾",
+  "酒神",
+  "凛御银灰",
+  "灵知",
+  "赤刃明霄陈"
+ ],
+ "six_star_tiers_dlc1": {
+  "T0": [
+   "机械师",
+   "予愿安洁莉娜",
+   "克莱门莎"
+  ],
+  "T1": [
+   "赤刃明霄陈",
+   "凯尔希·思衡托",
+   "维什戴尔",
+   "凛御银灰",
+   "灵知",
+   "酒神",
+   "可露希尔",
+   "塔露拉",
+   "望",
+   "艾丽妮"
+  ],
+  "T2": [
+   "真言",
+   "斩业星熊",
+   "贝洛内",
+   "黍",
+   "新约能天使",
+   "水月",
+   "结城理",
+   "伊内丝",
+   "提丰",
+   "圣聆初雪"
+  ],
+  "T3": [
+   "空弦",
+   "冻河",
+   "菲亚梅塔",
+   "阿斯卡纶",
+   "余",
+   "妮芙",
+   "珊比",
+   "司霆惊蛰",
+   "琳琅诗怀雅",
+   "遥"
+  ],
+  "T4": [
+   "澄闪",
+   "荒芜拉普兰德",
+   "丰川祥子",
+   "霍尔海雅",
+   "Mon3tr",
+   "乌尔比安",
+   "莱伊",
+   "缇缇",
+   "号角",
+   "仇白"
+  ],
+  "cite": "手册03§1 (虎杖11月榜)"
+ },
+ "hope": {
+  "prices_n7": {
+   "6★_recruit": 6,
+   "6★_promote": 3,
+   "5★_recruit": 2,
+   "5★_promote": 1,
+   "4★_recruit": 0,
+   "机械师_recruit": 2,
+   "机械师_promote": [
+    1,
+    2
+   ]
+  },
+  "difficulty_surcharge": {
+   "13": "非初始5★ +1",
+   "15": "非初始6★ +1"
+  },
+  "class_squad_discount": {
+   "recruit": -2,
+   "promote": -1,
+   "first_recruit_promoted": true,
+   "note": "以招募页实际显示为准 (C-06)"
+  },
+  "spend_order": [
+   "开局核心",
+   "三层boss前精二主C",
+   "机械师精二(主C已精二时)",
+   "第二个T0/天猫或洁",
+   "四层后结局对策卡/银灰/灵知/火陈精二"
+  ],
+  "dont_spend_on": [
+   "随手五星",
+   "精一就强的人的进阶(酒神/新约能天使/Mon3tr/结城理)"
+  ],
+  "store_ticket_for": [
+   "维什戴尔",
+   "圣聆初雪",
+   "可露希尔",
+   "早出的重装券"
+  ],
+  "recruit_order": "LIVE_RUN_GAPS #21 (user 11-10 22:05): ① recommended 6★ (hope allowing) → ② recommended 4★ → ③ 5★ only when the manual/guides name them (useful_5star / operator_tiers) → ④ keep the ticket, or a 0-hope 4★; a 4★ that costs hope is never recruited; any other 5★ never. Nothing → give the ticket up (giveup_ticket_when_nothing).",
+  "useful_5star": [
+   "乌啾",
+   "诺威尔",
+   "三角初华",
+   "稀音",
+   "阿米娅",
+   "暴雨"
+  ],
+  "useful_5star_cite": "LIVE_RUN_GAPS #17b/#21: the 5★ named in 黑流树海_抓位总表 (operator_tiers) and the manual's low-star table (手册03§2); their operator_tiers 'if' still applies",
+  "rarity_overrides": {},
+  "giveup_ticket_when_nothing": true,
+  "giveup_cite": "LIVE_RUN_GAPS #17 (user 11-10 21:50 「都没有就干脆不招」) / #21",
+  "e2_source_order": [
+   "开局直升",
+   "二层先行一步",
+   "新典训",
+   "高级配给券(安全的角落)",
+   "存券到尽头招+精二",
+   "希望进阶"
+  ],
+  "cite": "手册03§4, §5, §7"
+ },
+ "dianxun_targets": {
+  "铁卫-新典训": [
+   "机械师",
+   "古米"
+  ],
+  "残弩-新典训": [
+   "维什戴尔"
+  ],
+  "医者-新典训": {
+   "商店队": [
+    "凯尔希·思衡托"
+   ],
+   "其他": [
+    "乌啾",
+    "诺威尔"
+   ]
+  },
+  "锈刃-新典训": [
+   "结城理",
+   "予愿安洁莉娜"
+  ],
+  "折戟-新典训": [
+   "赤刃明霄陈"
+  ],
+  "支柱-新典训": [
+   "酒神",
+   "三角初华"
+  ],
+  "断杖-新典训": [
+   "卡达"
+  ],
+  "钝爪-新典训": [
+   "桃金娘",
+   "凛御银灰"
+  ],
+  "rule": "buy only if a target is in team; X-突破 / X-侵掠 are NOT promotions",
+  "cite": "手册03§7.2; 实战4",
+  "pending_C31": {
+   "proposal": "医者-新典训：有诺威尔且不打结局Ⅲ → 诺威尔；否则有乌啾 → 乌啾；否则诺威尔；否则嘉维尔（第三对象，单源）。plan_hunt_floor5 或 target_ending=='I' → 乌啾优先（小昙：典训乌啾追猎一基本没问题）",
+   "no_promote_until_dianxun": [
+    "诺威尔"
+   ],
+   "status": "ask user（C-31 / Q-16）：现表「其他 → 乌啾、诺威尔」不改",
+   "cite": "AU-140 / AU-155; 绝命笋干切片 BV1fL4c6NE5p; BV19Rn26CEbk 评论; 暮雨 BV1MmK36aEFw（嘉维尔）; 小昙 BV1vYnV6SE4w"
+  }
+ },
+ "skill_prefs": {
+  "user_fixed": {
+   "维什戴尔": "S3 爆裂黎明",
+   "酒神": "S2 群体性谵妄",
+   "圣聆初雪": "S2 霜涛覆岭",
+   "机械师": "S2 协防术式"
+  },
+  "user_fixed_e2": {
+   "机械师": "S3 工程学十字星",
+   "予愿安洁莉娜": "S3 酸橙的心事",
+   "维什戴尔": "S3 爆裂黎明",
+   "_why": "user 2026-11-13 13:05: 机械师精二之后默认三技能 (E1 仍 S2 协防术式); 18:00: 「余元(予愿安洁莉娜)，和微时代二(维什戴尔)默认精二之后带三技能」 (予愿 E1 仍 S2 重力自定义)"
+  },
+  "default_others": {
+   "凯尔希·思衡托": "S2 (结局 S3)",
+   "予愿安洁莉娜": "S2 重力自定义",
+   "克莱门莎": "S2 风暴潮",
+   "赤刃明霄陈": "S2 (结局 S3)",
+   "斩业星熊": "S2 (结局Ⅳ S3)",
+   "凛御银灰": "前期 S3 / 有灵知或后期 S2",
+   "结城理": "S2",
+   "望": "精一 S2 / 精二 S3",
+   "塔露拉": "S3",
+   "冻河": "S2",
+   "乌啾": "S2",
+   "黍": "S3",
+   "余": "S2",
+   "阿斯卡纶": "S2",
+   "遥": "S3",
+   "水月": "S2"
+  },
+  "ending_exceptions": {
+   "酒神": {
+    "skill": "S1 束缚",
+    "endings": [
+     "III"
+    ],
+    "stages": [
+     "畸症"
+    ],
+    "why": "结局Ⅲ 畸症 永控（号角鸽 / 妹抖鸦 / 冰八八冰 / 手册 #123）",
+    "approved": "用户 2026-11-11「酒神S1」",
+    "elsewhere": "user_fixed（S2）"
+   }
+  },
+  "never_change_without_user": true,
+  "notes": [
+   "维什戴尔 S3 魂灵之影占格",
+   "开 S2 的机械师不贴刺箱/恶笼草/反伤虫(卡死bug)",
+   "持黄金平原 / 第一法则且有维什戴尔：主播 + 评论建议 S1（永续群体眩晕）；用户规则 S3 → 交接只提示「是否改请用户决定」，never_change_without_user 不动（AU-141 / C-30 / Q-17）"
+  ],
+  "cite": "用户 run-review-each-run; 手册03§8"
+ },
+ "special_nodes": {
+  "forward_step": {
+   "decision": [
+    {
+     "if": "mech_in_team and not mech_e2",
+     "option": "尝试探索树的内部",
+     "send": "机械师",
+     "box_free_needed": 4
+    },
+    {
+     "if": "not main_c_e2",
+     "option": "尝试探索树的内部",
+     "send": "main_c",
+     "box_free_needed": 3
+    },
+    {
+     "if": "has('予愿安洁莉娜') and not has_e2('予愿安洁莉娜')",
+     "option": "尝试探索树的内部",
+     "send": "予愿安洁莉娜",
+     "box_free_needed": 3,
+     "cite": "LIVE_RUN_GAPS #29⑤ (洁优先) / #27"
+    },
+    {
+     "if": "target_ending=='III' and not has_beacon and (floor>=3 or (floor==2 and main_c_e2 and mech_e2))",
+     "option": "尝试探索树的源头",
+     "send": "低星或临时外援"
+    },
+    {
+     "if": "has_e1_6star",
+     "option": "尝试探索树的内部",
+     "send": "精一六星(如赤刃明霄陈)",
+     "box_free_needed": 3
+    },
+    {
+     "if": "not has_e1_6star and has_e1_useful_5star",
+     "option": "尝试探索树的内部",
+     "send": "精一有用五星",
+     "box_free_needed": 3,
+     "cite": "LIVE_RUN_GAPS #27 (user 11-10 22:15: 没有精一六星时才考虑其他干员) / #29⑤"
+    },
+    {
+     "else": "休息",
+     "gives": "+2希望"
+    }
+   ],
+   "notes": [
+    "按文字点选项，不按位置",
+    "派人页是头像网格无名字 → 识别不了就 stop_and_ask",
+    "同层有树洞时先走先行一步"
+   ],
+   "cite": "手册01§5.3, 03§5; 实战4, 实战5",
+   "pre_checks": [
+    "派人前检查 remaining_planned_battles_this_floor 不需要该干员（派出的人到下一层开头才回来）",
+    "二层黄店给了免费行动力（重弹簧 / 小八界）时，把先行一步候选位置（2–4 步）踩一遍"
+   ],
+   "pre_checks_cite": "AU-15; 低配挂机研讨会 BV1zUKA6ZEAw; 重生之冰 BV1n9uq6NEWu (data_only)",
+   "ending_III_deadline_conflict": "C-20：凉笙「最晚三层」vs 现「最晚四层」"
+  },
+  "safe_corner": {
+   "visit": "顺路就进，不专门飞",
+   "pick2_rank": [
+    {
+     "option": "高级配给券",
+     "if": "not main_c_e2 or (mech_in_team and not mech_e2)"
+    },
+    {
+     "option": "+2行动力",
+     "if": "ap - dist_exit <= 2"
+    },
+    {
+     "option": "零件箱+1",
+     "if": "box_free < 2"
+    },
+    {
+     "option": "目标生命上限+3",
+     "if": "life <= 7 or target_ending=='IV'"
+    },
+    {
+     "option": "+2行动力"
+    },
+    {
+     "option": "+3希望"
+    },
+    {
+     "option": "可携带+1"
+    },
+    {
+     "option": "目标生命上限+3"
+    },
+    {
+     "option": "零件箱+1"
+    }
+   ],
+   "never": [
+    "尝试发出求援信号(存券)"
+   ],
+   "note": "rank only options actually shown (C-04)",
+   "cite": "手册01§5.3 #73; 实战4, 实战5",
+   "conflict": "C-14：伯爵 + 金乌「+2 行动力与 +1 携带 / 零件箱同出时选 +1」；awsdf9 中档默认跳过安全的角落 / 得偿 / 应急助力",
+   "variant_文明开化": {
+    "visit": "一～三层见到就进",
+    "rank": [
+     "零件箱+1",
+     "+2行动力",
+     "高级配给券",
+     "目标生命上限+3",
+     "+3希望"
+    ],
+    "rank_note": "第三项原写「带 Z 档进阶」是 AI 误听，烧录字幕是「再次一档的进阶干员」= 高级配给券（AU-151）",
+    "data_only": true,
+    "cite": "AU-110"
+   }
+  },
+  "wish": {
+   "rules": [
+    {
+     "if": "page1 has '悲伤的红'",
+     "pick": "悲伤的红"
+    },
+    {
+     "if": "page1 has relic in must or good",
+     "pick": "best by relic_tiers"
+    },
+    {
+     "if": "cash-4 >= reserve",
+     "option": "先撬开木桶(4锭看第二页)"
+    },
+    {
+     "else": "pick least-bad non-skip"
+    }
+   ],
+   "never": [
+    "血孩子"
+   ],
+   "enter_with_item_if": "holds('涂装佩洛')",
+   "cite": "手册01§4.10; 实战4, 实战5"
+  },
+  "loss_gain": {
+   "relic_swap_order": [
+    "探测先锋",
+    "薄行囊(交8锭N档藏)",
+    "用过的失落之钥",
+    "16锭无用藏",
+    "其他过手藏"
+   ],
+   "part_swap": [
+    "结构性原理(只剩1次)",
+    "笼控器(四层仍持有)",
+    "光彩松露",
+    "多余白模鸟→玉米"
+   ],
+   "third_option_restore_civilization": {
+    "if": "target_ending=='III' and need_burn_civilization",
+    "prep": "先卖值钱自然物只留2个苔藓球",
+    "else": "离开"
+   },
+   "enter_with_item_if": "holds('涂装阿戈尔')",
+   "cite": "手册01§4.9, 06§5.1; 实战5",
+   "give_first_returning": [
+    "林中小手",
+    "薄行囊",
+    "囊中骨"
+   ],
+   "give_first_note": "AU-73：要交藏品时先交会回池的（林中小手、薄行囊、囊中骨）。失与得出薄行囊约 1/25、铁锤约 1/30。五层「一定两个失与得」→ 文明开化带两个涂装阿戈尔。C-28：金乌「别用 8 锭垃圾换行囊，用 16 锭非属性藏钓铁锤」",
+   "filter_mode": {
+    "default": false,
+    "if": "goal=='百藏' and choice_from_pool in ['湖中仙女','无效验尸','失与得']",
+    "do": "拿没用的藏品稀释池子，提高果腹 / 复得之轮 / 铁锤 / 薄行囊的出率",
+    "cite": "AU-74; awsdf9"
+   }
+  }
+ },
+ "formation_templates": {
+  "doc": "SUGGESTION TEXT ONLY in handover_only mode. Coordinates MAA [x,y], y=0 top. Never press 开始行动.",
+  "floor1_2_skeleton": "机械师 S2 贴蓝门第一格 → 1-2 远程离门 1-2 格高台 → 必要时 1 奶；第一手是能扛的阻挡",
+  "ranged_vish_openers": {
+   "遗忘时间": "机械师 [1,3]↑ → 维什戴尔 [2,2]→ S3 → 卡达 [2,5]↑",
+   "猎犬病原": "机械师 [1,3]→, 阿米娅 [2,2], 维什戴尔 [3,2]→ S3",
+   "急不可耐(紧急)": "机械师 [4,3]→, 维什戴尔 [5,4]←, 三角初华 [2,2]↑, 阿米娅 [3,4]",
+   "灌水贤者(紧急)": "机械师草丛 [7,2]← S2 → 维什戴尔 [3,3]→ S3 → 乌啾 [8,2]← → 卡达 [8,1]←；开局别先放人出去"
+  },
+  "hunt_floor3_哀悼铁腕": "桃金娘 [9,1]↓ → 机械师 [9,3]← → 装置 [9,2]↓ → 初雪 [8,2]↓ → 仇白 [9,4]↓ → 维什戴尔 [8,4]← S3 → 乌啾 [8,6]↑ → 予愿 [9,5]← (实战4 完美)",
+  "boss_floor3": {
+   "铁腕迷思": "开局第一手卡中路(猎犬5s出)；汉科闪现和照明弹能被沉默；烟雾隐匿时别开技能，照明弹显形后再开",
+   "光荣远征": "先拆盐坨子炮, 远程别罩赤金条",
+   "狂热敬虔": "用加工品进关, 主C或机械师守蓝门正下 [10,4]；埃尔伯特死后法杖让全场敌人攻速/移速 +50% → 先清小怪、趁出怪间隙再杀"
+  },
+  "settlement_败叶": "第一手重装 [8,4](精英出生 [8,3], 蓝门 [9,4])；生命≤7 不进；持支援防暴桩时：暂停 → 掩体 [8,4] → 10 s 后掩体 [8,3] → 不攻击羊、攒费 → 清底行 / 左列枯树 → 最后集火羊（AU-137，坐标目测 verified:false）",
+  "emergency_hires": "临时应急干员只打一场 → 非 boss 战建议里列为『不要上』",
+  "endings": {
+   "I": "化身固定打 B [6,5]；A [3,2]/C [10,2] 2格内放人；诱饵重装最后下 [6,4]；3输出+1奶；卡德霍普攻锁阻挡数最多的单位 → 让挡 3 重装吃普攻；输出别站瞬移连线上（攻速 −70）；二阶段时限到时每个活着的化身各扣 10 生命；[6,2] 最强输出位；备选「先杀最右边化身」",
+   "II": "天猫 S3 + 火陈 [6,5]↑ S3 + 斩业星熊 [7,5]；方案二（无火陈）：阿消 S2 [9,1] 或特限水月拉墙 + 近战阻挡控洛伦茨、凯尔希 S3、2 奶、守线斩业星熊 / 机械师 [7,7]；水月必须配一个近战阻挡",
+   "III": "酒神 → 遥 → 迷彩 → 机械师 → 斩业星熊；3奶；物理基本无效；灾厄之口锁最大生命单位（机械师 = 指定激光坦克），被锁的人绝不撤；核心只放方形平台；90 s 锁部署区期间不撤人；机械师 S2 的战栗对 boss 无效",
+   "IV": "洁 + 克莱门莎 + 机械师；星熊 S3 [6,2]；银灰 S2 [9,5] 先下；高台 [4,5] 给维什戴尔或天猫；熄日：先用相反伤害类型推形态，一阶段至少转一次；阿斯卡纶 S2 减速位。灰坑：箱子 [7,4]/[8,5]、洁 S2 打左上鸟、探险家旁不放人、机械师守左、右上只放一人在 [12,1]"
+  },
+  "cite": "手册02§5.4, 03§10, 04§4, 05§6, 06§3-6; 实战4, 实战5",
+  "hunt_notes": {
+   "痛苦将息": "早点打掉伪装炮台；旋转半径 1.5，半径内没人 = 全体眩晕；第一次痛吼约在 boss 出场 +15 s → 诱饵 / 工具人在出场 +14 s 前进半径；化身各自 CD 25 s、初动 10 s；二阶段顺序 [2,6] → [10,6](推断) → [6,2] 最后（杀 [6,2] 刷三路狗）；第一波留一只隐身「大兵」阻挡住不杀 → boss 持续转移不湮灭，期间回费补人；脆皮别站 boss 行进路线（形于荒原）；湮灭：一阶段 −30、化身各 −10；火陈：富局守一路，否则厕所 [11,5]（AU-154，小昙单源）",
+   "灭身": "机械师 S2 + 小鹿控熊；先清机械师附近源石虫；逃课备选：左下高台放望 / 酒神猫 / 机械师勾熊清反伤虫（AU-143）",
+   "纵怒": "反隐 + 保 5000 血终端；别破火圈舞者的隐匿（AU-143）",
+   "晶矿惊蝗": "硬规则（两派一致）：场上还有晶玲兽（飞蛾）时绝不先杀晶珑兽（蝎子）—— 先杀蝎子后 13 只飞蛾的次数盾打不动；默认按 #146 先删飞蛾，另一派「让蝎子吃光飞蛾再单防」见 C-35（AU-157）",
+   "remnant": "余径节点交接时带上探险家格子（复活前 / 后，手册05§8.6）",
+   "cite": "AU-120..126、AU-143、AU-154、AU-157；policy_ops.suggest_lineup 按关卡名读（C06-30）"
+  },
+  "stage_tips": {
+   "合伙人会议": "开局 0 费；先清后方投石车（会砸死高台）；这里的汉科是三层追猎「大总统」版；所有大招留到 242 s 汉科出场（AU-143、手册05§8.2）",
+   "血夜回魂": "轿车被阻挡时打死会召 3 名家族士兵，拖时间才出灭迹人（与旧文本「召灭迹人」冲突 → C-37）",
+   "在劫难逃": "一门迫击炮开局就在场 → 高台主 C 晚点下（AU-143）",
+   "毛绒游戏": "左上 3 个风行者碰到干员就爆出两只羊 → 可以先放一个干员引爆（AU-143）",
+   "安魂节起义": "紧急版蓝门挡格全禁；没反隐时上路影卫必须在红门门口那格拦（否则一格进家），下路拦不住、全靠高台群伤；有凛御银灰 / 其他反隐就简单（AU-158，梦马单源）",
+   "灵魂归宿": "进点前看五路组合，两路以上高压（大象 + 飞行冲家）→ 跳；紧急版左四路门下高台全禁、第 5 路无地面阻挡 → 右列要远程高输出（AU-159，梦马单源）",
+   "刺生灾害": "先杀左上红门精锐圣堂射手（N0 一发 1800）和奇趣蛋；对蛋用冻结 / 晕眩 / 浮空 / 沉默或拉开距离；反伤按「累计最深掉血」触发，保育员回血不会让它多反伤（AU-159）",
+   "木本玉米": "高台只有蓝门右侧 3 个、每个右边一只树盾大哥（≥3.5 万血），地面单位上高台大概率喊醒 → 高台核心开局慎放；紧急 [5,2] 禁用（AU-160）",
+   "易燃隐患": "开局上方自爆虫被地火烧死会炸周围高台 → 高台干员等那一炸之后再下；庞贝开局在最右、血 150%（AU-160）",
+   "同域共存": "默认跳；要打的门槛（UP 原话）：精二凛御银灰 / 伊内丝 / 号角 或 碎片大厦的记忆，且要反隐；伊内斯 ≈[3,2]、斩业星熊 ≈[7,4] 红门口 S3、最强输出 x=3 坑左朝右、治疗 + 初雪守左上蓝门；开局先清罚站隐身猎犬；凛御银灰 S2 不要 S3（AU-161，低难单源）",
+   "贫瘠行军": "开局三条路摆满城防路障 → 先高台、等路障被打开再下地面，第一波靠高台火力扛；漏一只锈锤战士 −30（AU-162）",
+   "圆石技艺": "默认绕开；紧急版开局 +4 传令兵组长 +3 血魔刀具厨师 +2 假厨师，中期再 +6 传令兵 +5 厨师；飞鼠（大披风）漏怪扣 0 → 火力不够时放飞鼠、集中地面和传令兵组长（AU-136 / AU-152）",
+   "cite": "AU-136 / AU-143 / AU-152 / AU-158~AU-162；手册04 / 05 视频补学；全部是交接建议文字（H-04），verified:false 的单源坐标 ±1 格"
+  },
+  "utopia_dog_maps": {
+   "maps": [
+    "暴力押运",
+    "未来见闻",
+    "命运共享",
+    "同域共存",
+    "不解之缘",
+    "安魂节起义",
+    "选边站",
+    "长刀寒夜"
+   ],
+   "text": "本层是实托邦「黑流地脉」：这张图开局场上就有猎犬 → 先暂停摆好阻挡再放行（或者你决定跳过）",
+   "cite": "手册05 速查#2、快速检查清单·每场战斗#1（QC3-02）"
+  },
+  "endings_extra": {
+   "I": "低配 N1 变体（小昙 / 低配挂机，verified:false）：望 [7,2]↓（alt [8,2]，别放 [6,2] 会被左侧猎犬打）、速狙 [6,3] 打袋鼠进 x=5 坑后换奶朝右、机械师 ≈[9,2]↓、boss 瞬移到望下面时开望 S3 + 结构性原理放 boss 身前朝左；痛吼周期 永无安宁按 20 s（C-41）",
+   "IV": "左侧厕所格 [5,7]（读帧 verified:true）；祭台由 [4,5] 酒神 + ≈[4,6] 工具人骗陨石生成在 [4,7]；酒神版用 S2 猫（boss 到中间格时把猫放蓝门上方往下拉、炸完撤酒神）；余版要酒神 S1 → 需用户同意（H-12）；重力蔑视机关时克莱门莎别朝下；肆零 85 藏变体：桃金娘 ≈[8,7] 第一个 → 凛御银灰 ≈[9,6] → 予愿安洁莉娜 S2 → 中路 [6,6] → 天猫 → 机械师 ≈[2,2]↑ → 阿斯卡纶 → boss 到 [6,1]–[6,2] 时斩业星熊 S3 推日照（AU-145 / AU-163）",
+   "boss_floor3_mechanist_solo": "精二机械师 + 结构性原理能单核三个三层 boss（低难推断 N1–N3，格子 ±1，AU-153）：铁腕迷思 机械师 [5,6]↑ 第一个、0:33 前 → 结构性原理 ≈[2,3] 挡 58 s 从 [0,3] 出的汉科；狂热敬虔 机械师 [6,5]← 落地开技能 → 狙 [2,1]↓/[6,1]↓ → 远程 [7,4]/[8,3] → 重装 [7,6]← → 结构性原理 [3,2]↓ 挡埃尔伯特；光荣远征 机械师 ≈[3,3] → 结构性原理 ≈[5,2]↓ → 术师 [4,5]/[4,6]← → 近战 + 重装 [7,3]/[8,3] → 后勤 [8,5] → 术师 [6,5]（正式局仍推金条；技能按 H-12 机械师 S2）",
+   "cite": "AU-145 / AU-153 / AU-156 / AU-163；policy_ops.suggest_lineup 读（C06-30）"
+  }
+ },
+ "endings": {
+  "I": {
+   "prereq_meta": [],
+   "in_run": [],
+   "entry": "五层 boss 永无安宁, 或五层AP耗尽追猎『痛苦将息』",
+   "raw_eat": false,
+   "attack_speed_concepts": true
+  },
+  "II": {
+   "prereq_meta": [
+    "cleared I"
+   ],
+   "in_run": [
+    "沙盘β(一到三层绿店1锭, 第一页见到就买) or 沙盘α(线人『我受雇于梅兰德』) — 只要一个"
+   ],
+   "floor5": {
+    "reserve_ap": 3,
+    "keep_fullmap_item": true,
+    "enter_true_fate_when": "AP used up",
+    "option": "保护证据，查缴那些机器！"
+   },
+   "fake_fate": "好奇心与死 → 这是什么戏法？(步数够) / 修正结果(50锭)",
+   "attack_speed_concepts": false
+  },
+  "III": {
+   "prereq_meta": [
+    "生命游戏 眼睛"
+   ],
+   "in_run": [
+    "先行一步『尝试探索树的源头』(最晚四层, 派低星)"
+   ],
+   "weakeners_priority": [
+    "无效验尸",
+    "复原文明",
+    "倾囊资助"
+   ],
+   "weakeners_if": "no full permanent-control lineup and not raw_eat(>=60)",
+   "source_key_substitutes_one": true,
+   "never": [
+    "源私钥交给愈创之心",
+    "犬植浆(卡耗子)"
+   ],
+   "attack_speed_concepts": true,
+   "floor6_skip_weaken": "六层用移动件跳过入口的命运所指，不交削弱藏（AU-130）",
+   "restore_civ_timing": "复原文明（焚毁文明）在四层失与得交：三层交时没东西长、还费三层步数；交前卖掉值钱自然物，用枯苔藓球稀释（凉笙 BV1VA8a6xE93，单源；与 R-N-33 同向）"
+  },
+  "IV": {
+   "prereq_meta": [
+    "cleared any ending"
+   ],
+   "in_run": [
+    "一/二层险路尽头『帮助倒下的探险家同伴』10锭 → 谒日之祈 (拿完仍>=20锭进二层才一层拿)",
+    "三到五层余径(只能飞进去)",
+    "灰坑 = 五层最后一步",
+    "祭日之契(之后加工品用一次即损毁)"
+   ],
+   "squad": "非职业队",
+   "raw_eat": "easiest",
+   "sell_before": [
+    "恋心草"
+   ],
+   "ash_pit_prep": [
+    "进灰坑前保留一个三层后的不期可走 + ≥2 个能飞进九宫格的件",
+    "祭日之契后装置类 buff（悲伤的红等）掉光 → 直接打险路恶敌"
+   ],
+   "remnant_ap_reserve": 3,
+   "remnant_battles": {
+    "safe": [
+     "暴力押运",
+     "彼处水如酒",
+     "恶意讨薪(堵[10,1])"
+    ],
+    "conflict": [
+     "送别仪式（里雪 Lng6：探险家站大象路上）"
+    ],
+    "avoid": [
+     "长刀寒夜",
+     "取景胜地(紧急)",
+     "灵魂归宿",
+     "刺生灾害(复活后)"
+    ],
+    "note": "三层余径用四层图，四、五层余径用五层图；紧急同域共存会出现在五层余径；探险家只能复活一次",
+    "cite": "手册05§2.6/§8.6; 里雪 BV13Lng6vEwa; 阿泽40K"
+   },
+   "prayer_timing": "见 exits.dead_end_options_order[0].timing（AU-33）",
+   "white_bird": "白模鸟留到六层 boss（熄日 = 险路恶敌，用加工品进场时攻速概念体生效），不打紧急（手册06§9.2 Ⅳ 行）；data_only：floor5_tail 只管五层Ⅰ / Ⅲ，六层用加工品进熄日 needs code",
+   "sun_pact_item_order": {
+    "if": "holds('祭日之契') and holds('复得之轮')",
+    "prefer": "durability==1 的加工品先用",
+    "why": "若「只剩最后 1 次耐久的加工品用掉时复得之轮照常触发」成立（弹幕 3 条，verified:false）",
+    "status": "data_only",
+    "cite": "AU-148; 游游水豚 BV1R5nc65Eck; 手册06§6.1 视频补学"
+   }
+  },
+  "weak_run_fallback": {
+   "if": "target_ending in ['II','III'] and floor>=4 and (not has_e2_carry or life<=7)",
+   "action": "ask_user",
+   "text": "道中比结局重要：打得吃力的局拿结局Ⅰ保底，别硬上Ⅱ / Ⅲ —— 停下来问用户要不要改目标结局（Q-18）",
+   "status": "data_only（needs user judgement）",
+   "cite": "手册06§1.1 核验补充（贴吧百万字解析 评论 39 楼）"
+  },
+  "exclusive": [
+   "III",
+   "IV"
+  ],
+  "raw_eat_rule": "life + shield >= 31 + remaining_small_leaks; sell 恋心草 first; ending I basically impossible",
+  "floor5_rule": "finish shops/concepts/items and spend AP before entering boss / true fate (one chance)",
+  "cite": "手册06§1-§6"
+ },
+ "floor_checklists": {
+  "1": [
+   "打了2-3战",
+   "指挥经验 / 券够下一张六星",
+   "现金>=20(多边>=5, 苔藓球留到二层)",
+   ">=1移动件",
+   "零件箱空>=2"
+  ],
+  "2": [
+   "种子种完(例外R-SH-12)",
+   "玉米>=2",
+   "常规腿>=2 + 1全图飞",
+   "主C或机械师已/将精二",
+   "指挥3级",
+   "零件箱留空",
+   "出口定好",
+   "没黄店 → 先提战力(精二主C/歼灭牌)保三层boss, 再到三层找黄店"
+  ],
+  "3": [
+   "精二主C",
+   "生命>=8",
+   "到boss的步数/大飞"
+  ],
+  "4": [
+   "不期门槛",
+   "给五层留腿和大飞",
+   "结局Ⅲ未拿信标→本层找先行一步",
+   "白模鸟留着"
+  ],
+  "5": [
+   "结局需要的行动力/大飞",
+   "会漏怪的结局前卖恋心草",
+   "坎诺特特快和轮子留给六层"
+  ],
+  "cite": "手册01§6"
+ },
+ "stop_loss_report_only": [
+  "一层鬼图: 6行动力只能走2个有效节点",
+  "二层无黄店无邦无居民",
+  "四五层找不到商店"
+ ],
+ "conflicts": [
+  "LRG-27/29⑤: user rule (先行一步送精一六星, 洁也算) overrides the operator_tiers 特种 note 「予愿安洁莉娜 不送先行一步」 (policy_ops NOT_TO_FORWARD = ())",
+  "LRG-21 vs REC-5/#21-spec: user text 「四星要花希望就不招」 applied to every 4★ (recommended 4★ only at 0 hope); 4★ normally cost 0 (hope.prices_n7)",
+  "LRG-28: R-F-11 (实战1, AP≤2 → only the exit) vs user rule 11-10 22:20 (用光行动力再进下一层): the user rule wins when the exit is a 险路尽头 (thresholds.spend_ap_before_dead_end)",
+  "LRG-11 vs #30-fighter spec: fighter mode does not start battlerec (fighter/DESIGN.md §11 --no-recorder), and fighter exit 10 STOPs instead of falling back to a read-only wait for the user",
+  "C-01 formation input",
+  "C-02 investment withdrawal",
+  "C-03 floor1 shop",
+  "C-04 safe corner fixed +3 life",
+  "C-05 emergency aid currency",
+  "C-06 class squad promote discount",
+  "C-07 floor3 priority",
+  "C-08 keep last seed",
+  "C-09 immediate vs long-term part value",
+  "C-10 Clementine vs Kal'tsit / Dionysus as carry",
+  "C-11 silent room pay threshold",
+  "C-12 forward step returns an item?",
+  "C-13 floor1 green-shop refresh count (0 / 1 / conditional)",
+  "C-14 safe corner +1 box vs +2 AP (伯爵/金乌) and awsdf9 default skip → 金乌胜（用户 11-11 20:00）：文明开化 profile 的 pick2_rank 就是金乌序（零件箱+1 > +2行动力），其他分队 R-N-11 不变（金乌只说文明开化）",
+  "C-15 user score table vs current order (legs / seed / scrap medal / floor1 no shop)",
+  "C-16 standard engine vs prosthesis first",
+  "C-17 hunting by difficulty (阿泽 N12) and awsdf9 floor1 hunt after yellow shop",
+  "C-18 floor5 encounter (里雪) / floor5 narrow (金乌/北城) → 金乌胜（用户 11-11 20:00）：五层狭路 90 就是金乌 / 北城版（Q-14 问的是里雪的五层不期，不是金乌，照旧）；文明开化 profile 按金乌 DLC1「五层不去狭路」",
+  "C-19 floor6 shop robbery default (阿泽) vs R-SH-31",
+  "C-20 forward step ending III deadline floor3 (凉笙) vs floor4",
+  "C-21 painted Kannote never_discard vs 白樱",
+  "C-22 white Kannote rating",
+  "C-23 opening 8-ingot support rank",
+  "C-24 VIP ticket early (北城)",
+  "C-25 Nightingale / Zilan / DLC0 pick dissent",
+  "C-26 cold-exile hunt (hunt_policy.3 vs 手册04§5.3)",
+  "C-27 natural object order (伯爵/金乌 vs corn 5 votes) → 金乌胜（用户 11-11 20:00）：文明开化 profile CIV-75 = 金乌序（板藤 > 恋心草 > 生逝 > 玉米 ≥ 霜晶树），其他分队仍 R-L-02（金乌只说文明开化）",
+  "C-28 loss-gain 8-ingot for bag (金乌) → 金乌胜（用户 11-11 20:00）：不用 8 锭垃圾找薄行囊，16 锭无数值藏换数值藏钓铁锤；relic_swap_order / swap_advice 改为金乌序（97_user_jinwu_wins）",
+  "C-29 narrow duel / co-op distribution (里雪 CrYB vs floor4 half-half)",
+  "C-30 维什戴尔 S1 + 黄金平原 / 第一法则（血狼 + 评论）vs 用户规则 S3 → H-12 不变，交接文本只提示（AU-141）",
+  "C-31 医者-新典训 诺威尔 vs 乌啾（数据 + 笋干 + 评论偏诺威尔；小昙「追猎一 / 结局Ⅰ 乌啾」）vs 现表乌啾优先 → 用户定前不改（AU-140 / AU-155）",
+  "C-32 五层追猎「痛苦将息」可接受 vs 梦马君热评 264赞「五层追猎别碰」→ 保持（有 4 六星 lineup_gate）",
+  "C-33 踏足遍历：支援「除巢寄生都行」/ 双六星鹿开（机械师 + 卡达 + 天猫）/ 三层清绿店 / 三层走不期（白甘886）vs 现规则 → 不改（非 T0 走通用策略）",
+  "C-34 银总 DLC1 版：初雪 T0、珊比 T1 > 星熊、祥子 T2 vs 现抓位（评论多数反对）→ 不改，珊比条件加「对策鬼图」",
+  "C-35 晶矿惊蝗「让蝎子吃光飞蛾再单防」（构史学泰斗评论 + 梦马 UP 标准解法，2 源）vs #146 先删飞蛾 → 默认 #146，共同硬规则：有飞蛾时绝不先杀蝎子（AU-157）",
+  "C-36 熄日同时满信仰：优先鸟（评论长评）vs 优先豹（PRTS / 杞人）→ 只记录（战斗）",
+  "C-37 血夜回魂轿车召唤物：3 家族士兵（梦马君）vs 灭迹人（旧文本）→ 交接文本两说并列（AU-143）",
+  "C-38 进退趋同最难版本：反伤虫版（评论）vs 海嗣花癫疯版（梦马君）→ 只记录（打 / 跳仍 skip_if_unsure）",
+  "C-39 「前两层把除四结局门票（10 锭）外的钱换成战斗力」（游游水豚）vs 一层出店 ≥20 锭（#75）→ 不改",
+  "C-40 四层绿店上限 2（黑蓑统计，node_steps.counts）vs 评论「非追忆四层 3 个」→ 统计表为准，遇到 3 个就记录",
+  "C-41 痛吼周期：永无安宁每 20 s（PRTS + 小鬼卡比 + 小黑）vs 痛苦将息 25 s CD + 10 s 初动（小昙）→ 执行取更早：永无安宁按 20 s、痛苦将息按出场 +14 s 放人（AU-156）",
+  "C-42 五层探命运所指预留：柏喙 2 行动力 + 真命运所指选第 2 项退出再回来 vs 本策略 3 行动力、别指望退出（R-F-16 / R-END-03）→ 不改",
+  "撤销（AU-162 / AU-163）：「贫瘠行军 / 不解之缘生存压力方向相反」是缩略图误读；「肆零用洁推法术形态与 #125 相反」是用词问题 → 两条都不算冲突"
+ ],
+ "open_questions": [
+  "Q-01 run5 ending I result",
+  "Q-02 formation mode",
+  "Q-03 investment exceptions",
+  "Q-04 stop-loss abandon",
+  "Q-05 temp mechanic with formal mechanic",
+  "Q-06 next target ending/squad",
+  "Q-07 inferred thresholds",
+  "Q-08 roster for 克莱门莎/司霆惊蛰/云迹",
+  "Q-09 emergency aid cash floor",
+  "Q-10 event options that start battles",
+  "Q-11 user floor-1 green-shop score table (AU-42): merge? (2锭种子 100, 腿 100 > 红 90, ≥90 filter)",
+  "Q-12 维多利亚“废铁”勋章: skip (manual) vs 100/80 (user table)",
+  "Q-13 evaluate Bibeak-Releases tool (github ze01phyr/Bibeak-Releases)? not downloaded (AU-133)",
+  "Q-14 floor-5 encounter = 70 when cash>=4, life>=13 (里雪, C-18)?",
+  "Q-15 hunt on floor 3 when boss is 狂热敬虔 (→ 冰冷流亡): now ask_user (C-26)",
+  "Q-16 医者-新典训给诺威尔还是乌啾（C-31）；有诺威尔且典训未买时是否先不花希望 / 券精二他（AU-140）",
+  "Q-17 拿到黄金平原 / 第一法则时维什戴尔是否改 S1（C-30，H-12 现在不改）",
+  "Q-18 道中打得吃力时（三层后仍无精二主 C / 生命低）结局Ⅱ / Ⅲ 线是否改拿结局Ⅰ保底（手册06§1.1 核验补充；endings.weak_run_fallback）"
+ ],
+ "merged_audit": {
+  "doc": "AU 规则并入记录（POLICY.md §12 有逐条表）。'data_only' = 现在代码不读，只给人看 / 等代码接上；'live' = 现有代码已经按这个值决策。",
+  "source": "POLICY_UPDATES_audit.md + knowledge/integrated 01–06 新增条（[里雪 RYKp/fL8d/gdYu/UFJq/Lng6]、BV1tUnm 评论、BV1ZXKv6LEvq、BV14j3q6jELP 评论）"
+ },
+ "route_hints": {
+  "doc": "data_only：路线判断的补充规则（POLICY R-F-62/63/64/67、§12）。代码还没读这张表；路线规划仍按 node_value + modifiers。",
+  "yellow_shop_search": {
+   "floor2": "三步内定位；除非一层已去过黄店（M-23）",
+   "floor_ge4": "floor>=4 and not found(secret_merchant) and omni_moves<2 → 先探全部诡秘；居民久卡不动且身后是固定险路尽头 → 它旁边的诡秘 = 狭路或黄店；还找不到 → 黄店在绿店旁边",
+   "emergency_aid_seen": "floor>=2 and seen(emergency_aid) and not seen(secret_merchant) → p_no_yellow_shop += 0.3（应急助力按商店类生成、占名额）→ 喂给 R-F-63 / R-F-69",
+   "p_no_yellow_shop_bump": 0.3,
+   "floor1": "田字 / 口字图里商店在中央作战节点对面；角落诡秘多半是尽头；开图时飞连接最多的节点（十字路口）",
+   "cite": "AU-03, AU-04; 黑蓑 BV1J5MQ6PEQF; 凉笙 BV1vJeW6jESY; 真人不露相 BV1K53G6rEV5"
+  },
+  "floor1_templates": {
+   "A": "有多次斜向件 → 去左下拿资源，否则直走",
+   "B": "走节点多的下路",
+   "C": "诡秘多的那条路多半有秘境行商 + 小径",
+   "cite": "AU-05; 柏喙 BV1PTGc6rEUS"
+  },
+  "invalid_autopsy": {
+   "value_floors_3_5": 55,
+   "needs": "anti_stealth",
+   "beacon": "holds('怦然信标') and floor==4 → 本层最后一个没揭开的「未知的凶戾」= 无效验尸；定位前不盲进作战",
+   "note": "47 作战经验、boss 级池、不掉零件；打过不拿【湮没\"光明\"】下一层会再刷",
+   "cite": "AU-11; 重生之冰 BV1n9uq6NEWu; 黑蓑 BV1J5MQ6PEQF"
+  },
+  "remnant": {
+   "if": "target_ending=='IV'",
+   "value": "余径作战 / 探险家护送 ≥ 大地图精英(70)",
+   "ap_reserve_per_floor_3_5": 3,
+   "civilization": "文明开化：三层剩 2–4 行动力 → 余径两场作战 + 一个安全的角落，再追猎",
+   "cite": "AU-12; 阿泽40K BV1cd4A62EGv; 金乌 BV1xhHu6bEy3; awsdf9 BV1nHYc6XEFF"
+  },
+  "fruit_ground": {
+   "rule": "有藏果地角标的节点顺路拿；五层可走奇数步让居民落到藏果地后飞过去（居民进不了险路恶敌 / 命运所指 / 秘境行商）",
+   "note": "居民占藏果地照样掉稀有自然物；误入奇境里打追猎 boss 吃不到精品大果",
+   "cite": "AU-13; 重生之冰; lubiao"
+  },
+  "residents": [
+   "据点 = 离 3 个居民都 ≤5 步的凶戾 —— 只对进层第一眼的居民位置有效；走过之后居民会游走",
+   "可能只有 0–2 个居民；没看到居民不能排除据点",
+   "居民没动可能是被另一个居民挡住",
+   "居民停在羽瞰点上 → 打它不耗行动力（该羽瞰点不再揭示）",
+   "居民占失与得 / 得偿时用加工品移过去打，仍触发涂装阿戈尔 / 佩洛",
+   "居民停在理想源 → 打死它清掉实托邦",
+   "持板藤或行动力富余时连打流窜居民拿零件（每场 3–5 锭、约 30% 掉藏）",
+   "居民占节点会顶掉该节点的事件，但不顶掉节点自身效果；居民不进带二结局标识的不期"
+  ],
+  "residents_cite": "AU-14; 里雪 BV14j3q6jELP(+评论); 凉笙 BV1VA8a6xE93; 金乌 BV1xhHu6bEy3; 北城 BV1Dd4V6xEwV",
+  "skip_path_by_elimination": {
+   "floor": 4,
+   "rule": "其他诡秘类型都已揭开（2 得偿 + 2 不期，先行一步 / 失与得 / 安全的角落已见、应急助力 2–3 步内）→ 最后一个远处未知诡秘按险路小径处理、直接跳",
+   "cite": "AU-16; 重生之冰 BV1n9uq6NEWu",
+   "verified": false
+  },
+  "wonderland_spawn": {
+   "rates": {
+    "3": 0.29,
+    "4": 0.67,
+    "5": 0.93,
+    "5_with_sandbox": 0.84
+   },
+   "rules": [
+    "三层别把 5–6 步的诡秘当普通节点盲踩（可能是树洞）",
+    "进树洞前先进黄店补件；进四、五层前预留祭品和 ≥3 次全向移动",
+    "洞前那次店只买祭品和把洞走满的行动力，先买属性藏（悲伤的红 / 猎犬咖啡）",
+    "等本层件用掉一些次数再进；三层：自然物多、值钱的少 → 先进洞，否则先上供"
+   ],
+   "cite": "AU-17; 凉笙 BV1vJeW6jESY; 黑蓑 BV1J5MQ6PEQF; 重生之冰 BV1n9uq6NEWu"
+  },
+  "start_adjacent": {
+   "1": [
+    "battle"
+   ],
+   "2": [
+    "battle"
+   ],
+   "3": [
+    "battle",
+    "encounter",
+    "passage"
+   ],
+   "4": [
+    "battle",
+    "encounter",
+    "passage",
+    "clearing"
+   ],
+   "5": [
+    "battle",
+    "encounter",
+    "passage",
+    "clearing",
+    "wish",
+    "secret_merchant",
+    "strange_merchant",
+    "loss_gain"
+   ],
+   "cite": "AU-21; 里雪 BV14j3q6jELP"
+  },
+  "no_repeat_map": {
+   "rule": "刚打完的地图不会是下一场新生成作战的图（刷新出的除外）；别用于理想源",
+   "verified": false,
+   "cite": "AU-22; 里雪 BV11XixBzEN6（跨主题）"
+  },
+  "forward_step_precheck": "见 special_nodes.forward_step.pre_checks (AU-15)",
+  "visit_order": {
+   "doc": "R-F-80 访问顺序类规则：data_only（needs code —— 路线器按价值 / 行动力排路线，除储藏室邦 M-22 / storage_block 外没有「先 X 后 Y」约束）",
+   "rules": [
+    {
+     "first": "wandering_resident",
+     "then": "settlement",
+     "why": "打据点会驱逐全部居民",
+     "cite": "手册01§2.6、05§6.1"
+    },
+    {
+     "first": "forward_step",
+     "then": "wonderland",
+     "why": "派出的人在洞里也能归来；先行一步不在洞后补",
+     "cite": "手册01§2.7（R-N-03）"
+    },
+    {
+     "if": "legs<2 and utopia_present",
+     "first": "secret_merchant",
+     "then": "utopia_source",
+     "why": "先打邦会把紧急变成小居民收益 → 断腿时先空走到黄店再回头打紧急",
+     "cite": "手册01§2.5、§6 二层7"
+    },
+    {
+     "if": "holds('坎诺特的触须') and loss_gain_unvisited",
+     "first": "loss_gain",
+     "then": "secret_merchant(again)",
+     "why": "先出店上供，再触须回店补货",
+     "cite": "手册01§4.4"
+    },
+    {
+     "if": "floor==4",
+     "first": "secret_merchant",
+     "then": "secret_merchant(again before exit)",
+     "why": "开局先进黄店补腿，离开前回来补一轮给五层",
+     "cite": "手册01§4.4、§6 四层1"
+    },
+    {
+     "if": "floor==4",
+     "first": "high_value_nodes",
+     "then": "encounter",
+     "why": "压本 / 黑诞可能打不过、追忆会吃 2 件加工品",
+     "cite": "手册01§6 四层2（Benren）"
+    },
+    {
+     "if": "floor==5",
+     "first": "secret_merchant",
+     "then": [
+      "wonderland",
+      "strange_merchant"
+     ],
+     "why": "先顺路找黄店，树洞和绿店最后",
+     "cite": "手册01§6 五层1"
+    }
+   ],
+   "cite": "COVERAGE C01-34 / C01-42 / C01-54 / C01-90 / C01-148 / C01-151 / C01-154"
+  }
+ },
+ "relic_sets": {
+  "doc": "AU-76：operator_tiers 用到的谓词。data_only 定义；代码要据此派生 silver_relics / skill_or_element_relics 变量（needs code）",
+  "silver_relics": [
+   "开拓之手",
+   "零食盒",
+   "皇家利口酒",
+   "黄金平原",
+   "第一法则"
+  ],
+  "skill_or_element_relics": [
+   "皇家利口酒",
+   "黄金平原",
+   "第一法则",
+   "元素藏"
+  ],
+  "cite": "AU-76; 驴之主 BV1MDbG6ZEPg"
+ },
+ "battle_emergency_variant": {
+  "doc": "data_only：紧急版额外条件。battle_verdict 现在拿不到 emergency 变量（路线规划时），needs code 后并进 battle_fight_skip cond。",
+  "1": {
+   "猎犬病原": "block_enough and medic_at_start",
+   "_note": "紧急版需足够阻挡数 + 开局就有奶，否则会被突破（可能把机械师交代在这）AU-94"
+  },
+  "2": {
+   "虫虫游戏厅": "has_arts_dps and mech_in_team",
+   "_note": "紧急版拳击机 2 → 4（AU-95）"
+  },
+  "3": {
+   "圆石技艺": "'文明开化' in squad and ap==1",
+   "_note": "文明开化用最后 1 行动力打（分队行动力先扣后加，漏 4 狗也 +2、不触发追猎）verified:false（AU-98）"
+  },
+  "cite": "梦马 BV17Mgx6FE7h; 北城 BV1Dd4V6xEwV"
+ },
+ "lifegame": {
+  "doc": "局后生命游戏点节点的顺序（postrun.lifegame_priority 读这里；没有这个键时用代码里的 DEFAULT_LIFEGAME_PRIORITY = 手册02§7.1）。2026-11-11 用户批准「可以买鳍」→ 鳍（多边贸易成型点，结局Ⅳ 用多边的前提）提到最前；它的前置 鳃（已点）放在它前面，眼睛（已点，在 skip 名单）保持第一；其余顺序照旧。代码是严格按顺序：鳍点不起（5 算子）时存着，不会先花在后面的节点上。",
+  "priority": [
+   {
+    "name": "眼睛",
+    "cost": 1
+   },
+   {
+    "name": "鳃",
+    "cost": 2
+   },
+   {
+    "name": "鳍",
+    "cost": 5
+   },
+   {
+    "name": "育儿袋",
+    "cost": 1
+   },
+   {
+    "name": "脊髓",
+    "cost": 2
+   },
+   {
+    "name": "额叶",
+    "cost": 2
+   },
+   {
+    "name": "声带",
+    "cost": 1
+   },
+   {
+    "name": "信息素",
+    "cost": 5
+   },
+   {
+    "name": "翅膀",
+    "cost": 4
+   },
+   {
+    "name": "颊囊",
+    "cost": 3,
+    "repeat": 2
+   },
+   {
+    "name": "羽毛",
+    "cost": 2
+   },
+   {
+    "name": "顶冠",
+    "cost": 5
+   },
+   {
+    "name": "鸣管",
+    "cost": 3
+   },
+   {
+    "name": "喙",
+    "cost": 3
+   },
+   {
+    "name": "牙齿",
+    "cost": 4
+   },
+   {
+    "name": "瘤胃",
+    "cost": 3,
+    "repeat": 5
+   },
+   {
+    "name": "鳔",
+    "cost": 3
+   },
+   {
+    "name": "手掌",
+    "cost": 3
+   },
+   {
+    "name": "舌",
+    "cost": 3
+   },
+   {
+    "name": "血管",
+    "cost": 3
+   },
+   {
+    "name": "心脏",
+    "cost": 1,
+    "repeat": 5
+   },
+   {
+    "name": "前肢",
+    "cost": 3
+   },
+   {
+    "name": "血液",
+    "cost": 3
+   },
+   {
+    "name": "爪",
+    "cost": 3
+   },
+   {
+    "name": "利爪",
+    "cost": null
+   },
+   {
+    "name": "皮",
+    "cost": 3
+   },
+   {
+    "name": "毛皮",
+    "cost": null
+   },
+   {
+    "name": "骨架",
+    "cost": null,
+    "repeat": 2
+   },
+   {
+    "name": "脑",
+    "cost": null
+   },
+   {
+    "name": "甲壳",
+    "cost": 3
+   },
+   {
+    "name": "壳",
+    "cost": null
+   },
+   {
+    "name": "食道",
+    "cost": null
+   }
+  ],
+  "promote_if": [
+   {
+    "if_endings": [
+     "II",
+     "III"
+    ],
+    "names": [
+     "心脏"
+    ],
+    "after": "声带"
+   }
+  ],
+  "cite": "手册02§7.1 L379（鳃 2 → 鳍 5 → 鳔 3）、L393；用户 2026-11-11「可以买鳍」；pilot_specs_pending/endings_squads.md Q-07"
+ },
+ "misc_notes": [
+  "二层双沙盘别拿太早（三层压力）（AU-131）",
+  "有限池不放回（待验证）：若某池拿走即移出，早拿同级其他藏品可提高目标出率（AU-132）",
+  "二层可能只有 1–2 个作战节点（BV14j3q6jELP 评论，单源）",
+  "狭路中档以 R/SR 为主但仍夹带 N；别为光彩松露选中档 [待验证]（里雪 RYKp）；四节点狭路洞可用加工品多打一个狭路",
+  "作战掉的零件也可能是种子；普通作战也能掉遥控器 / 结构性原理（里雪 RYKp / fL8d）",
+  "AU-151 更正：①金乌「四层末 50–70」是藏品数不是现金（floor_checklists.4 没有现金 50–70 项，不用改）；②安全的角落第三项是「再次一档的进阶干员」（「带 Z 档」是 AI 误听）；③伯爵 BV1oSGP6BEGH：闪现砍人的是鼠鼠不是熊、环境 N15 二三连打无削弱；④血狼「吃酒」= 黄金平原 / 第一法则",
+  "AU-150：C-27 金乌一方名称已核 —— 板藤 > 恋心草 > 生逝 > 玉米 ≥ 霜晶树（「葡萄」= 生逝）；笼控器 = 「冷空气」（前两层直接卖）；玉米 5 票裁定不变",
+  "四层安全的角落的容量选项可能不如 +2 行动力（四层图大节点多，金乌单源）→ R-N-11 已是 +2 行动力在零件箱 +1 之前",
+  "实托邦「减商品栏位」对应急助力同样生效（黑蓑单源）；余径节点受相邻实托邦和羽瞰点影响但余径里从不生成理想源（里雪 UFJq 单源）",
+  "生命游戏顺序：01§8 把瘤胃放在脊髓前，02§7.1「我方建议顺序」放在喙 / 牙齿之后 → postrun.DEFAULT_LIFEGAME_PRIORITY 按 02§7.1（打Ⅱ/Ⅲ 前把心脏提前，promote_if）"
+ ],
+ "data_only_keys": {
+  "doc": "新加的 data_only 键（现在代码不读）。改代码接上之前，它们只给人看 / 给交接文本参考。",
+  "keys": [
+   "merged_audit",
+   "route_hints",
+   "relic_sets",
+   "battle_emergency_variant",
+   "misc_notes",
+   "node_steps.wandering_resident",
+   "node_steps.fate",
+   "node_steps.floor4_recollection",
+   "node_value.<3|4|5>.invalid_autopsy",
+   "node_value.<3|4|5>.remnant",
+   "utopia.spawn_rate",
+   "items.box_composition",
+   "items.小八界.notes",
+   "exits.path_exit.avoid_if",
+   "exits.dead_end_from_bagua",
+   "shops.strange_merchant.floor1_low_difficulty",
+   "shops.strange_merchant.ticket_refill",
+   "shops.strange_merchant.floor4_valuation_branches",
+   "shops.strange_merchant.corn_bug_cash_rule",
+   "shops.secret_merchant.multitrade",
+   "shops.secret_merchant.by_shop_type",
+   "shops.secret_merchant.floor5",
+   "shops.secret_merchant.white_kannote",
+   "shops.secret_merchant.cash_notes",
+   "shops.shop_robbery.ending_IV_floor5",
+   "natural_rank_by_floor.never_buy_exceptions",
+   "natural_rank_by_floor.dlc1_notes",
+   "part_value.lovegrass_max_count",
+   "part_value.floor1_loot",
+   "part_value.concept_notes",
+   "part_value.lorenz_eye",
+   "special_nodes.loss_gain.give_first_returning",
+   "special_nodes.loss_gain.filter_mode",
+   "special_nodes.forward_step.pre_checks",
+   "special_nodes.safe_corner.variant_文明开化",
+   "events.被歌颂的影子.round_data",
+   "endings.IV.ash_pit_prep",
+   "endings.IV.remnant_battles",
+   "endings.IV.remnant_ap_reserve",
+   "endings.III.floor6_skip_weaken",
+   "operator_tiers.ending_III_counters",
+   "start.opening_choice",
+   "hunt_policy.<n>.guard / else（ask_user_if、lineup_gate 现在由 policy_nodes.hunt_pref 读）",
+   "discard_exceptions (code hardcodes its own exceptions)",
+   "battle_fight_skip.alt_conds_unverified (AU-144 / AU-159 / AU-161)",
+   "node_steps.ranges_note / node_steps.counts.uses",
+   "relic_tiers.notes_2026_11_10 (AU-138 评价 / AU-139 塔露拉 ×0 needs code / 璀璨悲泣)",
+   "events.鸭托邦.hard_version_has_duck (AU-142)",
+   "shops.strange_merchant.dianxun_slot (AU-147)",
+   "shops.strange_merchant.early_cash_to_power_conflict (C-39)",
+   "dianxun_targets.pending_C31 (AU-140 / AU-155, ask user)",
+   "endings.III.restore_civ_timing",
+   "endings.IV.sun_pact_item_order (AU-148)",
+   "endings.weak_run_fallback (Q-18, ask user)",
+   "special_nodes.safe_corner.variant_文明开化.rank_note (AU-151)",
+   "route_hints.visit_order (R-F-80, needs code)"
+  ],
+  "live_changes": [
+   "node_steps ranges (unknown_prior)",
+   "node_value.2.wandering_resident 65",
+   "node_value.modifiers M-23..M-29 (fire only when their vars are known)",
+   "hunt_policy 1/2/3/5 allow",
+   "battle_fight_skip (长刀寒夜/灵魂归宿/刺生灾害/暴力押运/枯枝/未来见闻/无效验尸)",
+   "events 窥视箱中/传奇团伙/被歌颂的影子/手术祭坛/思乡心切",
+   "discard_order (种荚, 白模坎诺特, 两次件保留1)",
+   "never_discard (- 涂装坎诺特; code still protects 涂装 prefix)",
+   "natural_rank_by_floor 2/3 appended",
+   "sell_order_when_tight (+种荚)",
+   "relic_tiers.good (+鸡尾酒针/皇家利口酒/三尺万象)",
+   "operator_tiers (+夜莺/暴雨/仇白/艾丽妮/菲亚梅塔; 真言/酒神 conds)",
+   "start.opening_trio (+洁开/望开/低星兜底)",
+   "formation_templates boss_floor3 text",
+   "floor_checklists.2 (+1 display item)",
+   "COV 2026-11-10: battle_fight_skip.4/5 +枯枝(据点)/败叶(据点)/强买强卖/进退趋同；败叶 cond +holds('支援防暴桩')（life>=8 不变）；4.暴力押运 + not utopia('黑流地脉')",
+   "COV 2026-11-10: node_value.5.wandering_resident 60；M-15 +wandering_resident；M-30..M-33（M-31 读 rule_vars.heavy_contract_seen_run）",
+   "COV 2026-11-10: node_steps.wonderland.3 5-8、path_exit.1 2-4（AU-134）；node_steps.counts → policy_nodes.unknown_prior / seen_kind_counts（AU-135）",
+   "COV 2026-11-10: relic_tiers.good +支援防暴桩（AU-138）；thresholds.short_natural_sell → policy_shop._short_natural_sell（R-SH-28）",
+   "COV 2026-11-10: formation_templates.hunt_notes / stage_tips / endings / endings_extra / utopia_dog_maps → policy_ops.template_extras（交接文本，H-04）；settlement_败叶 text +防暴桩模板",
+   "COV 2026-11-10: floor_checklists.1 +指挥经验 / 苔藓球（显示）",
+   "已接上（移出 data_only）: relic_tiers.conditional（policy_loot.conditional_relic_tiers）、formation_templates.hunt_notes（policy_ops.template_extras）、hunt_policy.<n>.ask_user_if / lineup_gate（policy_nodes.hunt_pref）"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+# OFFLINE image (dry run)
+# scene=stage_loading texts=7
+# info: 关卡加载中: 关卡=枯枝 代号=ISW-NO | 用 wait/gone 等它结束, 不要点击
+明久bilibili@1168,40
+OPERATION@639,298
+ISW-NO@637,376
+枯枝@639,478
+玻利瓦尔—一位于泰拉大陆西北部，与哥伦比亚接壤。这片土地的名字@638,646
+曾经代表繁荣与发展，之后却沦为混乱与战争的代名词。@638,682  Loading.@1187,683
+# total 282ms

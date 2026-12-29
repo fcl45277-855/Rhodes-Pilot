@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "area": "user_rule",
+    "added": "2026-11-11 16:45",
+    "source": "本地策略规则",
+    "why": "本地策略规则"
+  },
+  "merge": {
+    "user_rules": {
+      "emergency_aid": {
+        "rule": "应急助力默认少走（封顶 5 分 ≈ 顺路 / 别无选择才走）；只有攻略明确标注要走的情况才按原分数走",
+        "explicit_guide_cases": [
+          "五层 + 结局Ⅰ + 低藏：只走非战斗 + 应急助力（手册01§5.2，5 票，M-15）",
+          "结局Ⅲ 四、五层且六星 <4：各走一次应急助力雇强力六星（有精二就能杀 BV1vt3M6jEqE / 金乌 / 小歪，M-RN-38）",
+          "持 ≥3 回声玉米：每雇一人每根 +3 锭（裁定 #57，M-33）"
+        ],
+        "not_explicit": "结局Ⅲ三层进 boss 前不足 6 人时「可以用应急助力雇推荐六星」（endings_squads.md）只是可选 → 交接里提醒，不加分",
+        "implemented_by": "node_value.modifiers U-EA-01（最后一条，set_max 5）",
+        "cite": "用户 2026-11-11 16:45"
+      }
+    }
+  },
+  "append": {
+    "node_value.modifiers": [
+      {
+        "id": "U-EA-01",
+        "if": "not ((floor==5 and target_ending=='I' and relic_count_low) or (target_ending=='III' and floor in [4,5] and six_star_count<4) or count('回声玉米')>=3)",
+        "node": "emergency_aid",
+        "set_max": 5,
+        "note": "用户规则：应急助力没什么用，尽量少走；只有攻略明确标注的三种情况保留原分数",
+        "cite": "用户 2026-11-11 16:45（覆盖 M-14 手册01§5.3 #57）"
+      }
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+ "_doc": "Per-stage rulebook data (knowledge/黑流树海_融合总手册.md + battle lessons). MAA [x,y] (y=0 top) with H; converted to (r,c) row-0-bottom on load: r = H-1-y, c = x. Layout entries: [operator, [x,y], facing|null]. avoid_rule.off_grass_until_kills: no deploy outside grass_maa until kills reach N. block_first: draft plans deploy the blocker before the carry. holds: skill windows (game seconds or kills). skip_hint: warning only (go/no-go is the pilot's).",
+ "_block_first": [
+  "铁腕迷思",
+  "败叶",
+  "血夜回魂",
+  "生存习性",
+  "未来见闻",
+  "取景胜地"
+ ],
+ "灌水贤者": {
+  "H": 6,
+  "variants": [
+   "normal",
+   "emergency"
+  ],
+  "grass_maa": [
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    7,
+    2
+   ]
+  ],
+  "avoid_rule": {
+   "off_grass_until_kills": 5,
+   "why": "5 cannons on grass, range 7 (run 6 loss: 维什戴尔 misdropped off the grass)"
+  },
+  "layouts": {
+   "emergency": [
+    [
+     "机械师",
+     [
+      7,
+      2
+     ],
+     "left"
+    ],
+    [
+     "维什戴尔",
+     [
+      3,
+      3
+     ],
+     "right"
+    ],
+    [
+     "乌啾",
+     [
+      8,
+      2
+     ],
+     "left"
+    ],
+    [
+     "结构性原理",
+     [
+      6,
+      1
+     ],
+     null
+    ],
+    [
+     "卡达",
+     [
+      8,
+      1
+     ],
+     "left"
+    ]
+   ]
+  },
+  "hazards": [
+   {
+    "kind": "刺箱",
+    "maa_any": [
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      3,
+      4
+     ]
+    ]
+   }
+  ]
+ },
+ "木本玉米": {
+  "H": 7,
+  "variants": [
+   "normal",
+   "emergency"
+  ],
+  "layouts": {
+   "emergency": [
+    [
+     "机械师",
+     [
+      5,
+      4
+     ],
+     "left"
+    ]
+   ]
+  },
+  "notes": [
+   "紧急: 机械师 on MAA [5,4]; nothing next to the tree wall"
+  ],
+  "hazards": [
+   {
+    "kind": "树墙",
+    "maa_any": []
+   }
+  ]
+ },
+ "永无安宁": {
+  "H": 9,
+  "variants": [
+   "boss"
+  ],
+  "holds": [
+   {
+    "op": "圣聆初雪",
+    "until": "boss_near",
+    "why": "hold 初雪 S2 for the boss at drop point B"
+   }
+  ],
+  "roar_rule": "someone within 2 tiles of each drop point A/B/C before ~14 s after an avatar appears",
+  "decoy_last": true,
+  "notes": [
+   "deploy the decoy heavy last (on the drop tile)",
+   "凛御银灰 skill: spam when ready (user pattern)"
+  ]
+ },
+ "取景胜地": {
+  "H": 7,
+  "variants": [
+   "emergency",
+   "normal"
+  ],
+  "block_first": true,
+  "notes": [
+   "dummies: block first",
+   "拉普兰德 redeploy tile comes from the plan (redeploy action)"
+  ]
+ },
+ "合伙人会议": {
+  "holds": [
+   {
+    "op": "*",
+    "until_game_s": 242,
+    "why": "save skills for the peak"
+   }
+  ]
+ },
+ "光荣远征": {
+  "holds": [
+   {
+    "op": "*",
+    "until_game_s": 101,
+    "why": "save skills for the peak"
+   }
+  ]
+ },
+ "铁腕迷思": {
+  "block_first": true,
+  "smoke": true,
+  "notes": [
+   "汉科 smoke: no casts while 烟/stealth is noted"
+  ]
+ }
+}

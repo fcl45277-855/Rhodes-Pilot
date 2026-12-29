@@ -1,0 +1,198 @@
+{
+ "_meta": {
+  "area": "utopia v10 (2026-11-13): kinds / stages / 方针 / range / per-kind route + battle rules",
+  "sources": [
+   "knowledge/blackflow.md §4.4 实托邦处理 (理念表 / 方针表 / 决策)",
+   "knowledge/黑流树海_融合总手册.md §2.5 L550-570, §6.1 L1591-1605",
+   "HANDOFF_2026-11-13 §4 实托邦 audit table, §4b ark utopia",
+   "ark arkinfo.py L2737-2745 (range), L2867-2879 (HUD / 画面提示), arkflow.py rogue_utopia"
+  ],
+  "specs": [
+   "UT-03",
+   "UT-06",
+   "UT-08",
+   "UT-09",
+   "UT-10",
+   "UT-14",
+   "UT-18",
+   "UT-19",
+   "UT-20",
+   "UT-21"
+  ]
+ },
+ "merge": {
+  "utopia": {
+   "kinds": [
+    "黑流地脉",
+    "去温栏",
+    "倾斜沙丘",
+    "易碎同盟",
+    "停止点",
+    "微型胶囊",
+    "储藏室",
+    "弥散虚雾",
+    "美丽新大地",
+    "希望的沃土"
+   ],
+   "stage_by_difficulty": {
+    "2": "初期",
+    "6": "中期",
+    "12": "晚期"
+   },
+   "policy_from_difficulty": 6,
+   "range_reach": {
+    "lt12": 2,
+    "ge12": 3,
+    "cite": "融合总手册 §2.5 L556; ark arkinfo L2737-2745 (lattice Manhattan, not steps)"
+   },
+   "policy_walk_cost": {
+    "改良": {
+     "unit": "源石锭",
+     "amount": 2,
+     "penalty_by_floor": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1
+     },
+     "old_penalty_by_floor": {
+      "1": 6,
+      "2": 6,
+      "3": 6,
+      "4": 3,
+      "5": 3,
+      "6": 3
+     },
+     "why": "2 锭 × macro_plan.ingot_value 1.5 × 2 on F1–3 (233: 改良「会把发育拖崩」); half when cash < 2"
+    },
+    "修正": {
+     "unit": "护盾",
+     "amount": 1,
+     "penalty": 3,
+     "penalty_low_life": 8,
+     "old_penalty": 15,
+     "old_penalty_low_life": 25,
+     "low_life": 7,
+     "why": "≥ EMPTY_WALK_PENALTY 15 (LIVE_RUN_GAPS #87, HANDOFF §3.1)"
+    },
+    "激进": {
+     "unit": "生命",
+     "amount": 1,
+     "penalty": 5,
+     "penalty_low_life": 15,
+     "old_penalty": 20,
+     "old_penalty_low_life": 40,
+     "low_life": 7
+    },
+    "增益": {
+     "unit": "估价",
+     "bonus_per_goods": 3,
+     "why": "自然物估价 +2 per affected node → value on in-range valued cells"
+    },
+    "cite": "blackflow.md §4.4 方针表 (N6+, 经过受影响节点时触发); run 24 F3 23→21 锭"
+   },
+   "danger": {},
+   "old_danger": {
+    "去温栏": [
+     "初期",
+     "中期",
+     "晚期"
+    ],
+    "黑流地脉": [
+     "初期",
+     "中期",
+     "晚期"
+    ],
+    "微型胶囊": [
+     "中期",
+     "晚期"
+    ],
+    "cite": "blackflow.md §4.4 决策; HANDOFF §4"
+   },
+   "in_range_battle_factor": 0.9,
+   "old_in_range_battle_factor": 0.5,
+   "user_2026_11_13": "「是托邦可以去啊，它有负面影响，但是非常小」「严重缩减它的负面影响」→ penalties ~1/5, 储藏室 shop gate + sell block off, danger list emptied",
+   "storage_gate": false,
+   "storage_sell_block": false,
+   "source_bonus": {
+    "danger": 10,
+    "storage_per_shop": 5,
+    "policy_per_cell": {
+     "改良": 3,
+     "修正": 3,
+     "激进": 5
+    },
+    "cite": "UT-21: 融合总手册 L749 / L1268 / L1327; HANDOFF §3.1 理想源价值按分队"
+   },
+   "battle_hints": {
+    "易碎同盟": "我方单位部署后损失30/50/70%生命(初/中/晚期, 每个单位退场前一次) → 先放奶/高血量, 别连续重部署",
+    "倾斜沙丘": "随机方向沙暴: 朝向和沙暴不同的干员攻击 −20/35/50%, 敌人移速 −15% → 面朝沙暴部署, 或让其他干员替他挡沙暴",
+    "停止点": "费用自然回复 −20/25/40% → 开局压力大, 先放低费",
+    "去温栏": "部署时冻结 5/10/15 秒, 每 60/45/30 秒全体寒冷 15 秒 → 早放人, 别在寒冷前补关键位",
+    "微型胶囊": "受到的物理伤害 +25/40/70% → 物伤高的关别硬扛",
+    "黑流地脉": "额外猎犬proto, 敌人攻击和生命 +10/20/30% → 猎犬 15 秒首咬先放工具人吃一口",
+    "美丽新大地": "战场上我方形象不可见: 靠技能/血条位置判断, 摆位按计划坐标",
+    "希望的沃土": "我方攻击 +10/15/20%、生命 +10/20/30%, 战后给零件(正面效果)",
+    "by_stage": {
+     "易碎同盟": {
+      "初期": "部署后损失30%生命",
+      "中期": "部署后损失50%生命",
+      "晚期": "部署后损失70%生命"
+     },
+     "停止点": {
+      "初期": "回费 −20%",
+      "中期": "回费 −25%",
+      "晚期": "回费 −40%"
+     },
+     "去温栏": {
+      "初期": "部署冻结5秒、每60秒寒冷15秒",
+      "中期": "部署冻结10秒、每45秒寒冷15秒",
+      "晚期": "部署冻结15秒、每30秒寒冷15秒"
+     },
+     "微型胶囊": {
+      "初期": "物伤 +25%",
+      "中期": "物伤 +40%",
+      "晚期": "物伤 +70%"
+     },
+     "倾斜沙丘": {
+      "初期": "朝向≠沙暴 攻击 −20%",
+      "中期": "朝向≠沙暴 攻击 −35%",
+      "晚期": "朝向≠沙暴 攻击 −50%"
+     },
+     "黑流地脉": {
+      "初期": "敌攻/血 +10%",
+      "中期": "敌攻/血 +20%",
+      "晚期": "敌攻/血 +30%"
+     }
+    },
+    "cite": "ark data rogue_weather.json main; blackflow.md §4.4; HANDOFF §4",
+    "verified": true
+   }
+  }
+ },
+ "append": {
+  "node_value.modifiers": [
+   {
+    "id": "M-UT-SOIL-01",
+    "if": "utopia_theme=='希望的沃土' and squad_profile!='文明开化'",
+    "node": "utopia_source",
+    "set": 0,
+    "note": "希望的沃土是正面效果: 非文明开化不清理想源 (blackflow.md §4.4; 金乌 收益不如四层 2 行动力)",
+    "cite": "UT-18 / U8"
+   },
+   {
+    "id": "M-UT-SOIL-02",
+    "if": "utopia_theme=='希望的沃土' and in_utopia_range and not utopia_cleared and not utopia_node",
+    "node": [
+     "battle",
+     "emergency"
+    ],
+    "add": 10,
+    "note": "希望的沃土范围内作战: 我方增益 + 战后零件",
+    "cite": "UT-18 / U7"
+   }
+  ]
+ }
+}

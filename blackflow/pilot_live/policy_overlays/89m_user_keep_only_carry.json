@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "area": "user_rules",
+    "added": "2026-11-14 08:30",
+    "rule": "USER-FS-KEEP-CARRY",
+    "covers": [
+      "VOD-PD-FS-01",
+      "VOD-HX-FS-01",
+      "VOD-TN-DS-01",
+      "Q-TN-01"
+    ],
+    "source": "本地策略规则",
+    "evidence": "特南辛罗 BV1f7WD6KEWG 18:37 二层未涉足之树：机械师(精二)是唯一六星，派五星承曦格雷伊、机械师留着；24:17 承曦格雷伊归队带回 2 希望 + 老妈妈的融雪。皮丶蛋丶丶：有另一个主力时派机械师，归队精二。",
+    "why": "本地策略规则"
+  },
+  "merge": {
+    "special_nodes": {
+      "forward_step": {
+        "keep_only_carry": {
+          "id": "USER-FS-KEEP-CARRY",
+          "enabled": true,
+          "text": "先行一步不派队里唯一的正式精二主力（主C / 唯一精二六星）；临时 / 应急 / 助战 / 雇佣都不算正式；有第二个正式精二六星时机械师优先照旧",
+          "cite": "USER-FS-KEEP-CARRY 用户 2026-11-14「Yes, keep the carry」（VOD-TN-DS-01 / Q-TN-01；特南辛罗 BV1f7WD6KEWG 18:37 / 24:17）"
+        }
+      }
+    }
+  }
+}

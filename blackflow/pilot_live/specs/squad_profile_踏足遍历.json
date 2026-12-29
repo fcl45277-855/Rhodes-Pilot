@@ -1,0 +1,130 @@
+{
+ "squad": "踏足遍历分队",
+ "squad_key": "踏足遍历",
+ "version": "2026-11-14",
+ "date": "2026-11-14",
+ "tier": "非 T0（用户 11-10：非 T0 分队用通用策略）；DLC1 幻术杯两位踏足选手：天离（机械师开，BV1k3W86SEo8）、飘渺（望开 结局Ⅳ 151 藏，BV1f7WD6KEwu）",
+ "authority": "用户规则（policy_overlays 35/36/94/95/96/97/98/99、H-xx、USER_SQUAD_RULE）> 金乌（97）> 本文件；本文件只加踏足专属的最小数据，其余全部走 squad_profile_通用",
+ "doc": "踏足遍历分队最小 sub-profile（VOD-PM-SP-01 / squad_profile_gaps，2026-11-14）。加载方式同堡垒战术：分队名含「踏足遍历」→ profiles.profile_for 仍给「通用」（所有通用代码路径不变），profiles.sub_profile_for 再给「踏足遍历」叠在通用上（profiles.TAZU_SUB_ON 是模块开关）。现在只改开局支援；其余踏足缺口写在 gaps（data_only，没接代码）。",
+ "completeness": "低：只有开局支援是 live；溯源 / 奇境门票、追忆预留、《去踏足》路线打分都还是缺口（gaps）",
+ "overlay": {
+  "activate_if": "'踏足遍历' in squad",
+  "parent": "通用",
+  "when": "选择分队确认后（state.squad_name 含「踏足遍历」）、选择支援之前生效；新一局开始时撤销。叠在 squad_profile_通用 之上（通用先合并，本文件后合并，同键本文件胜）",
+  "merge_rules": [
+   "dict → 递归合并",
+   "list / 标量 → 整体替换",
+   "键名以 '+' 结尾 → 追加到同名列表末尾（去掉 '+'）",
+   "值为 null → 删除原键"
+  ],
+  "targets": {
+   "opening.support_exceptions": "start.support_exceptions (整体替换)"
+  }
+ },
+ "effect": {
+  "text": "用加工品移动后随机揭露 3 处节点；《去踏足》：本区域节点全部揭露时给锭（一到五层 15 / 20 / 30 / 40 / 50，六层约 15，一局约 +170）",
+  "cite": "squad_profile_通用 squad_effects.踏足遍历；手册02 L1359–L1361；飘渺 BV1f7WD6KEwu 四层溯源页 19 → 59（+40 实测）"
+ },
+ "opening": {
+  "support_exceptions": [
+   {
+    "if": "'踏足遍历' in squad",
+    "prefer": "空间租赁",
+    "id": "VOD-PM-SP-01",
+    "note": "踏足要囤加工品当门票（溯源 4 次、追忆 2 件、点亮），零件箱整局超载 → 空间租赁（零件箱 +2）优先于林间代步（1 件加工品）",
+    "cite": "飘渺 BV1f7WD6KEwu 00:45（空间租赁 / 退行补偿 / 林间代步 → 空间租赁）；天离 BV1k3W86SEo8 开局零件箱 +2；2/2 幻术杯踏足选手（取代 R-S-09 / 89d 幻天冥解说的林间代步）"
+   },
+   {
+    "if": "'踏足遍历' in squad",
+    "never": "襁褓骏鹰",
+    "note": "骏鹰前两层全揭露不给《去踏足》的钱（89d 原有）"
+   },
+   {
+    "if": "plan_ending_IV_prayer_on_floor1 and poor_start",
+    "prefer": "调查预付款",
+    "note": "原表第 4 行（踏足行在它前面，踏足时它从来轮不到；照抄保持顺序）"
+   }
+  ],
+  "support_notes": [
+   "空间租赁 > 林间代步：两位幻术杯踏足选手都拿零件箱 +2（VOD-PM-SP-01）；页面没有空间租赁时按默认 start.support_rank（天马 > 空间租赁 > 骏鹰(踏足不选) > 林间代步 …）",
+   "不选：襁褓骏鹰（89d）"
+  ]
+ },
+ "vars": {
+  "tz_portal_keep_plain_items": 2,
+  "tz_recollection_keep_items": 2
+ },
+ "vars_doc": {
+  "tz_portal_keep_plain_items": "data_only：每层保留可交给溯源的普通加工品件数（VOD-PM-TR-01；还没有代码读它）",
+  "tz_recollection_keep_items": "data_only：四层愈创之心「让这里有一个秋千」要的普通加工品件数（VOD-PM-EV-01 的 min_plain 在 overlay 89p）"
+ },
+ "gaps": [
+  {
+   "id": "TZ-G1",
+   "what": "macroplan 不认识《去踏足》：路线打分没有「加工品移动揭露 3 格」和「全揭露 +15/20/30/40/50 锭」",
+   "status": "not_done"
+  },
+  {
+   "id": "TZ-G2",
+   "what": "普通加工品在踏足是门票（溯源 4 次、追忆 2 件、点亮）；ITEM_USE_COST / 超载丢件 / 卖件仍按通用价值",
+   "status": "not_done"
+  },
+  {
+   "id": "TZ-G3",
+   "what": "每层规划溯源 → 误入奇境当必去 + 整层保持 ≥2 件可交的普通加工品（VOD-PM-TR-01）；误入奇境三~五层默认分已 95/95/90，生命门槛（≤7 不进）不变",
+   "status": "not_done（只记 tz_portal_keep_plain_items）"
+  },
+  {
+   "id": "TZ-G4",
+   "what": "追忆：macroplan 不会为愈创之心提前留 2 件加工品 / 3 行动力，追忆后不重新扫图规划",
+   "status": "部分：VOD-PM-EV-01 事件页上 AP<3 交 2 件普通加工品（overlay 89p）；规划预留没做"
+  },
+  {
+   "id": "TZ-G5",
+   "what": "开局支援",
+   "status": "done：空间租赁优先（VOD-PM-SP-01，本文件 opening.support_exceptions）"
+  },
+  {
+   "id": "TZ-G6",
+   "what": "六层店后收入（抢店 / 尾战）",
+   "status": "done（所有分队）：VOD-PM-EC-01 overlay 89p，最后一家店花光"
+  },
+  {
+   "id": "TZ-G7",
+   "what": "熄日 克莱门莎 + 重力蔑视机关",
+   "status": "not_done（战斗是用户打）"
+  },
+  {
+   "id": "TZ-G8",
+   "what": "雾滚草必拿 / 4 锭券叠玉米",
+   "status": "已有：policy_shop GN-14（踏足雾滚草 70 分）/ VOD-XL2-SH-01"
+  }
+ ],
+ "rules": [
+  {
+   "id": "TZ-01",
+   "phase": "开局",
+   "when": "选择支援",
+   "condition": "'踏足遍历' in squad",
+   "action": "空间租赁 > 林间代步；不选襁褓骏鹰",
+   "priority": 1,
+   "cite": "VOD-PM-SP-01",
+   "status": "live"
+  }
+ ],
+ "sources": [
+  {
+   "id": "piaomiao",
+   "title": "第十届幻术杯 飘渺 踏足遍历 望开 结局Ⅳ",
+   "bv": "BV1f7WD6KEwu",
+   "role": "primary",
+   "notes": "pilot_specs_pending/vod_learning/BV1f7WD6KEwu.json；knowledge/sources/BV1f7WD6KEwu_幻术杯_飘渺_踏足遍历望_vod决策.md"
+  },
+  {
+   "id": "tianli",
+   "title": "幻术杯 天离 踏足遍历 机械师开",
+   "bv": "BV1k3W86SEo8",
+   "role": "secondary"
+  }
+ ]
+}

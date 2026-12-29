@@ -1,0 +1,125 @@
+{
+  "stage": "遗忘时间",
+  "variant": "emergency",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 2
+  },
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        5,
+        1
+      ],
+      "trigger": {
+        "time": 10.6
+      },
+      "source_event": 3,
+      "direction": "right"
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        2,
+        7
+      ],
+      "trigger": {
+        "time": 31.1
+      },
+      "source_event": 4,
+      "owner": "机械师",
+      "direction": "left"
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        5,
+        1
+      ],
+      "trigger": {
+        "time": 34.6
+      },
+      "source_event": 6
+    },
+    {
+      "type": "retreat",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        2,
+        7
+      ],
+      "trigger": {
+        "time": 42
+      },
+      "when": "09:57:20.757 已选中结构性原理，22剩余费用 + 已花30 - 开局10；随后点击撤退键(618,238)，09:57:21.383触摸记录为干员→撤退键。",
+      "n": 4
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        3,
+        2
+      ],
+      "trigger": {
+        "time": 45.3
+      },
+      "source_event": 8,
+      "direction": "right"
+    },
+    {
+      "n": 6,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        1,
+        2
+      ],
+      "trigger": {
+        "time": 62.5
+      },
+      "source_event": 9,
+      "direction": "up"
+    },
+    {
+      "n": 7,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        3,
+        2
+      ],
+      "trigger": {
+        "time": 84.3
+      },
+      "source_event": 10
+    },
+    {
+      "n": 8,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 102.7
+      },
+      "source_event": 11,
+      "owner": "机械师",
+      "direction": "right"
+    }
+  ],
+  "speed": "2X"
+}

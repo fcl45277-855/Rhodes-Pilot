@@ -1,0 +1,63 @@
+{
+ "_meta": {
+  "area": "vod_learning 幻术杯 pharmarcist BV1npW16tEHp (突击战术分队 赤刃明霄陈开 N16；四层黑潭『未萌生的摇篮（孤立石林）』紧急 灵魂归宿 败北)",
+  "sources": [
+   "pilot_specs_pending/vod_learning/BV1npW16tEHp.json",
+   "knowledge/sources/BV1npW16tEHp_幻术杯_pharmarcist_突击战术陈_vod决策.md"
+  ],
+  "date": "2026-11-14",
+  "tests": "tests/test_v12_vod_ph.py",
+  "covers": {
+   "VOD-PH-BOX-01": "vod_ph.box_room → policy_loot.ph_part_block / ph_box_sell_n / chain_fight_ahead (pick_value), policy_shop.wants (buy gate) / ph_box_sells (sell_list)；switch policy_loot.PH_BOX_ON",
+   "GAP-PH-03": "parse.recover_overload_box (classify: 零件超载丢弃页被 ark 认成事件 → 零件箱；switch parse.OVERLOAD_RECOVER_ON) + policy_loot.discard_choice_explained(value_pick) in _decide_parts_box (switch policy_loot.PH_DISCARD_VALUE_ON)；vod_ph.discard.never",
+   "GAP-PH-02": "wonderland_variations.孤立石林 + formation_templates.mechanic_tips.孤立石林（data only：pilot 还没记下进洞时触发了哪个黑潭效果，路线不读它）",
+   "VOD-PH-EM-01 / Q-PH-01": "policy_nodes.ph_em01_veto / ph_em01_zero（user 2026-11-14 「Yes, skip at ≤3 leaks」）；switch policy_nodes.PH_EM01_ON",
+   "VOD-PH-RT-01 / Q-PH-02": "policy_ops.ph_rt01_keep（user 2026-11-14 「Store, reroll later」）；switch policy_ops.PH_RT01_ON",
+   "GAP-PH-01": "specs/squad_profile_突击战术.json（sub-profile 叠在通用上，profiles.TUJI_SUB_ON）"
+  }
+ },
+ "merge": {
+  "vod_ph": {
+   "box_room": {
+    "enabled": true,
+    "box_cap": 12,
+    "natural_max": 6,
+    "free_before_chain": 2,
+    "natural_buy_free_min": 2,
+    "pick_cap": 20,
+    "not_for": "多边贸易：只用两条空位规则（连战前留 2 格、买自然物后至少留 2 格），自然物上限不管（89i / 89j 自然物农场是用户的钱源）",
+    "chain": "熄日余径 / 黑潭 / 洞：本层 flags.plan_ahead 里还有误入奇境或余径格，或者已经在洞里（ark 第7层 未萌生的摇篮）；flags.chain_fight_ahead 可以直接指定",
+    "note": "手册 items.box_composition.ratio_by_slots.12.natural_max = 5；VOD 解说「5~6」，规则在超过 6 时才动手",
+    "cite": "VOD-PH-BOX-01；pharmarcist BV1npW16tEHp 47:04–47:44（19/12 超载丢 7 件）；解说(幻术杯) 47:27「12包里最好是自然物在5~6个左右」、57:14「包里留一到两个空缺的位置」"
+   },
+   "discard": {
+    "never": [
+     "源私钥",
+     "谒日之祈",
+     "沙盘α",
+     "沙盘β"
+    ],
+    "doc": "GAP-PH-03：强制丢弃页按 part_value 选最低的（同一批可丢件里），这些名字（结局道具 / 源私钥）和本层规划还要用的移动件永远不丢"
+   }
+  },
+  "wonderland_variations": {
+   "孤立石林": {
+    "id": "variation_4",
+    "type": "BAT",
+    "effect": "我方攻击范围内存在我方干员时攻速+30，否则攻速-50",
+    "desc": "同类即地狱。",
+    "source": "blackflow.db rc_variation variation_4（游戏数据）",
+    "battle_hint": "干员成对 / 成团站，让每个人的攻击范围里都有队友；单放的远程、单挑的近卫攻速 −50",
+    "route_effect": "未知：只有 1 局（pharmarcist 四层洞里 侵占家园 完美、紧急 灵魂归宿 败北；死因是 26 藏进灵魂归宿 + 命 2），不改误入奇境 / 溯源的打分；雾岛 47_macro_plan 把它和已知浩劫 / 巨人摇篮一起列为『洞太低』",
+    "wired": "data only：pilot 没有记下『进入黑潭，触发了“X”』（ark 过场页 004101000 只有这一行，没有 flags），所以路线和简报都不会自动读到；战前面板 / 关卡文字里出现『孤立石林』时 mechanic_tips 会输出一行",
+    "cite": "GAP-PH-02；pharmarcist BV1npW16tEHp 1:08:21（进入黑潭，触发了“孤立石林”）；解说(幻术杯) 1:09:39 / 1:13:44；1:26:27「偏偏是个孤立石林」"
+   },
+   "doc": "黑潭（未萌生的摇篮）战斗类效果（rc_variation type BAT）。已知浩劫在 formation_templates.mechanic_tips；其余 BAT（巨人摇篮 variation_1 / 迪斯科狂热 variation_2）暂未写"
+  },
+  "formation_templates": {
+   "mechanic_tips": {
+    "孤立石林": "孤立石林（黑潭效果，游戏数据 variation_4）：攻击范围内有队友攻速 +30，没有就 −50 → 成对 / 成团部署，别单放；本局洞里单挑的输出很吃亏（pharmarcist BV1npW16tEHp 解说 1:09:39 / 1:13:44，单源）"
+   }
+  }
+ }
+}

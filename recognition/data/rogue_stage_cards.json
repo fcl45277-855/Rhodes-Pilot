@@ -1,0 +1,132 @@
+{
+"levels": {
+"level_rogue6_3-5_dlc1": [
+{
+"key": "trap_001_crate",
+"name": "障碍物",
+"count": 5,
+"cost": 5,
+"respawn": 5,
+"pos": "MELEE",
+"block": 3,
+"desc": ""
+}
+],
+"level_rogue6_5-4_dlc1": [
+{
+"key": "trap_016_peon",
+"name": "罗德岛临时雇员",
+"count": 1,
+"cost": 5,
+"respawn": 5,
+"pos": null,
+"block": 0,
+"desc": "清理巨蕈，制造可部署远程干员的木桩"
+}
+],
+"level_rogue6_2-2": [
+{
+"key": "trap_016_peon",
+"name": "罗德岛临时雇员",
+"count": 5,
+"cost": 5,
+"respawn": 5,
+"pos": null,
+"block": 0,
+"desc": "清理巨蕈，制造可部署远程干员的木桩"
+}
+],
+"level_rogue6_3-5": [
+{
+"key": "trap_001_crate",
+"name": "障碍物",
+"count": 5,
+"cost": 5,
+"respawn": 5,
+"pos": "MELEE",
+"block": 3,
+"desc": ""
+}
+],
+"level_rogue6_5-4": [
+{
+"key": "trap_016_peon",
+"name": "罗德岛临时雇员",
+"count": 1,
+"cost": 5,
+"respawn": 5,
+"pos": null,
+"block": 0,
+"desc": "清理巨蕈，制造可部署远程干员的木桩"
+}
+],
+"level_rogue6_c-2": [
+{
+"key": "trap_001_crate",
+"name": "障碍物",
+"count": 8,
+"cost": 5,
+"respawn": 5,
+"pos": "MELEE",
+"block": 3,
+"desc": ""
+}
+],
+"level_rogue6_c-5": [
+{
+"key": "trap_123_stmbot",
+"name": "水汽汽水瓶",
+"count": 2,
+"cost": 5,
+"respawn": 15,
+"pos": null,
+"block": 0,
+"desc": ""
+}
+],
+"level_rogue6_s-1": [
+{
+"key": "trap_001_crate",
+"name": "障碍物",
+"count": 2,
+"cost": 5,
+"respawn": 5,
+"pos": "MELEE",
+"block": 3,
+"desc": ""
+}
+]
+},
+"by_name": {
+"障碍物": {
+"key": "trap_001_crate",
+"name": "障碍物",
+"count": 5,
+"cost": 5,
+"respawn": 5,
+"pos": "MELEE",
+"block": 3,
+"desc": ""
+},
+"罗德岛临时雇员": {
+"key": "trap_016_peon",
+"name": "罗德岛临时雇员",
+"count": 1,
+"cost": 5,
+"respawn": 5,
+"pos": null,
+"block": 0,
+"desc": "清理巨蕈，制造可部署远程干员的木桩"
+},
+"水汽汽水瓶": {
+"key": "trap_123_stmbot",
+"name": "水汽汽水瓶",
+"count": 2,
+"cost": 5,
+"respawn": 15,
+"pos": null,
+"block": 0,
+"desc": ""
+}
+}
+}

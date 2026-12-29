@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<title>黑流树海 · Rhodes Pilot</title>
+</head><body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="mark.svg" alt="" width="36" height="36">Rhodes Pilot</div>
+  <nav aria-label="工作台"><button class="on" data-tab="ask" data-icon="book">查攻略</button><button data-tab="videos" data-icon="film">视频目录</button><button data-tab="route" data-icon="route">路线推演</button><button data-tab="saved" data-icon="bookmark">我的收藏</button></nav>
+  <div class="online" role="status" id="info">正在整理资料</div>
+</div></header>
+<main class="wrap">
+<section id="ask">
+  <div class="hero">
+    <svg id="terrain" aria-hidden="true" viewBox="0 0 500 270" preserveAspectRatio="xMaxYMid slice"></svg>
+    <div class="heroContent">
+      <div class="eyebrow">INTEGRATED STRATEGIES <span>/</span> 06</div>
+      <h1>黑流树海攻略室</h1>
+      <form id="askForm">
+        <div class="search"><span data-icon="search"></span><input id="q" aria-label="想查什么" required maxlength="260" placeholder="输入干员、零件或这局遇到的问题" value="一层有 22 锭，12 锭的藏品能买吗？"><button class="go" id="go">查攻略<span data-icon="arrow"></span></button></div>
+        <div class="filters">
+          <label>分队<select class="squads" id="squad" aria-label="问答分队"><option>文明开化分队</option></select></label>
+          <label>楼层<select id="floor" aria-label="问答楼层"><option value="">按问题判断</option></select></label>
+          <label>目标<select id="ending" class="endings" aria-label="问答结局"></select></label>
+          <button type="button" id="more" aria-expanded="false" aria-controls="context" data-icon="tune">补充局面</button>
+        </div>
+        <div id="context" hidden>
+          <label>持有源石锭<input id="cash" type="number" min="0" max="9999" placeholder="按问题判断"></label>
+          <label>商品价格<input id="price" type="number" min="0" max="9999" placeholder="按问题判断"></label>
+          <label>移动次数<input id="moves" type="number" min="0" max="99" placeholder="计算生逝收益"></label>
+          <label>已招干员<input id="operators" placeholder="如 机械师、褐果"></label>
+          <label>持有零件<input id="parts" placeholder="如 生逝、报废假肢"></label>
+          <label>已有藏品<input id="relics" placeholder="名称用顿号分隔"></label>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="examples" id="examples"><span>试试这些</span></div>
+  <div class="answerGrid">
+    <article class="paper">
+      <div class="flex"><div class="tag" id="tag">正在查资料</div><button id="star" data-icon="bookmark" disabled>收藏</button></div>
+      <section id="answer" aria-live="polite"><h2>正在查找相关段落…</h2><p>第一次使用需要建立本地索引。</p></section>
+      <div class="paperFoot" hidden>
+        <div class="actions"><button class="primary" id="copyPrompt" data-icon="copy">复制给 Agent</button><button id="showPrompt" class="outline">查看提示词</button></div>
+        <small>复制内容包括问题、局面和出处。粘贴到常用的 Agent 里就能接着问。</small>
+      </div>
+    </article>
+    <aside class="paper" id="evidence"><div class="flex"><h3>参考资料</h3><span id="count"></span></div><div id="refs"></div></aside>
+  </div>
+  <div class="history" hidden><div class="flex"><h3>最近查过</h3><button id="clear">清空记录</button></div><div class="items" id="recent"></div></div>
+</section>
+
+<section id="videos" hidden>
+  <div class="pageTitle">
+    <h1>视频目录</h1>
+    <p id="videoStats">按视频号整理本地笔记和出处。有些笔记只记了几个片段。</p>
+  </div>
+  <form id="videoForm" role="search">
+    <div class="search"><span data-icon="search"></span><input type="search" id="videoQuery" maxlength="180" aria-label="查找视频" placeholder="搜作者、标题、BV 号或原文关键词"><button class="go" id="findVideos">查视频<span data-icon="arrow"></span></button></div>
+    <div class="examples" id="videoExamples"><span>组合搜索用空格分开</span></div>
+  </form>
+  <div class="paper videoList">
+    <div class="flex"><h3 id="videoHeading">视频与笔记</h3><small role="status" id="videoCount"></small></div>
+    <div id="videoResults"></div>
+  </div>
+</section>
+<section id="route" hidden>
+  <div class="pageTitle"><h1>路线推演</h1><p>在这里试走不会操作模拟器。游戏隐藏的信息和没看清的格子会分别标注。</p></div>
+  <div class="routeGrid">
+    <form id="planForm" class="paper"><h3>地图和阵容</h3>
+      <label>地图<select id="map"><option value="map1">实录 · 四层 · 受害者腐殖</option><option value="map6">实录 · 三层 · 血色空脉</option><option value="paste">粘贴自己的地图</option></select></label>
+      <label hidden id="pasteLabel">地图观测文本<textarea id="observation" maxlength="48000" rows="4" placeholder="粘贴 rhodes.py see 的地图页完整输出"></textarea></label>
+      <label>分队<select class="squads" id="planSquad"></select></label>
+      <label>目标<select id="planEnding" class="endings"></select></label>
+      <label>可出战干员<input id="planOps" value="塔露拉:2" placeholder="如 机械师:2、褐果"></label>
+      <label>持有零件<input id="planParts" placeholder="标准引擎:2、生逝@13"></label>
+      <label>已有藏品<input id="planRelics" placeholder="名称用顿号分隔"></label>
+      <small>名称用顿号分隔。塔露拉:2 表示精二，标准引擎:2 表示剩 2 次，生逝@13 表示估价 13。</small>
+      <button class="primary" id="calc" data-icon="route">重新规划</button>
+    </form>
+    <article class="paper" id="diagram" aria-live="polite"></article>
+  </div>
+</section>
+<section id="saved" hidden>
+  <div class="pageTitle"><h1>我的收藏</h1><p>收藏保存在这个浏览器里。重新打开问题时会按最新资料查一次。</p></div>
+  <div class="paper items" id="bookmarks"></div>
+</section>
+<footer><span>Rhodes Pilot</span><span id="foot">仅查本机资料</span></footer>
+</main>
+<dialog id="detail"><div class="flex"><h3 id="dialogTitle"></h3><button id="close" aria-label="关闭" data-icon="close"></button></div><div id="dialogBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body></html>

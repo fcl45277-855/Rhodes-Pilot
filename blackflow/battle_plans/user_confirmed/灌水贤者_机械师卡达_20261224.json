@@ -1,0 +1,162 @@
+{
+  "stage": "灌水贤者",
+  "stage_id": "ro6_n_1_4",
+  "variant": "normal",
+  "dated_plan": "灌水贤者.20261224-2141.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2
+  },
+  "speed": "2X",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 4.0
+      },
+      "direction": "left",
+      "min_dp": 20
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 12.7
+      },
+      "direction": "up",
+      "min_dp": 18
+    },
+    {
+      "n": 3,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 19.2
+      },
+      "direction": "left",
+      "min_dp": 10,
+      "owner": "机械师"
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 26.8
+      }
+    },
+    {
+      "n": 5,
+      "type": "retreat",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 32.1
+      },
+      "owner": "机械师"
+    },
+    {
+      "n": 6,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "time": 79.9
+      },
+      "direction": "left",
+      "min_dp": 10,
+      "owner": "机械师"
+    },
+    {
+      "n": 7,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 86.2
+      }
+    },
+    {
+      "n": 8,
+      "type": "retreat",
+      "operator": "结构性原理",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "time": 91.4
+      },
+      "owner": "机械师"
+    },
+    {
+      "n": 9,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "time": 134.0
+      },
+      "direction": "left",
+      "min_dp": 10,
+      "owner": "机械师"
+    },
+    {
+      "n": 10,
+      "type": "retreat",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "time": 141.1
+      },
+      "owner": "机械师"
+    },
+    {
+      "n": 11,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 160.7
+      }
+    }
+  ]
+}

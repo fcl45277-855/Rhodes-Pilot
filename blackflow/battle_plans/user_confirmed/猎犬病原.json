@@ -1,0 +1,85 @@
+{
+  "stage": "猎犬病原",
+  "variant": "normal",
+  "result_outcome": "win",
+  "skills": {
+    "予愿安洁莉娜": 2
+  },
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        2
+      ],
+      "maa": [
+        2,
+        3
+      ],
+      "direction": "right",
+      "trigger": {
+        "time": 8.0
+      },
+      "when": "费用钟 0:08（看到箭头朝右）"
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        2
+      ],
+      "trigger": {
+        "ready": true
+      },
+      "when": "第1次: 触摸记录 gt_touch 0:17.7（好了就开）"
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "深海色",
+      "tile": [
+        4,
+        1
+      ],
+      "maa": [
+        1,
+        2
+      ],
+      "direction": "right",
+      "trigger": {
+        "time": 27.0
+      },
+      "when": "费用钟 0:27（看到箭头朝右）"
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        2
+      ],
+      "trigger": {
+        "ready": true
+      },
+      "when": "第2次: gt_touch 1:17.3（好了就开，和第1次隔 59.6 秒）"
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        2
+      ],
+      "trigger": {
+        "ready": true
+      },
+      "when": "第3次: gt_touch 2:12.8（好了就开，隔 55.5 秒）"
+    }
+  ]
+}

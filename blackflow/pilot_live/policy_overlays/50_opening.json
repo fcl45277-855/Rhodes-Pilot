@@ -1,0 +1,743 @@
+{
+ "_meta": {
+  "area": "opening_squad_recruit",
+  "chunk": "1/3 + 2/3 + 3/3 (2026-11-11) + 复核",
+  "why": "知识整合：开局 / 分队 / 招募 / 希望的学习记录缺口。operator_tiers 的职业列表整体替换（加载器对列表是整体替换）；每条改动带 cite。冲突与用户规则矛盾的条目只进 conflicts / open_questions，不改行为。",
+  "sources": [
+   "knowledge/integrated/03_抓位与养成.md",
+   "knowledge/黑流树海_抓位总表.md",
+   "knowledge/blackflow_playbook.md",
+   "knowledge/blackflow_decisions.md",
+   "02 速查 / §5.1",
+   "USER 2026-11-11 「用阿米娅」",
+   "blackflow.db v_owned_ops（账号练度，只读）",
+   "chunk 2/3: knowledge/sources/*（BV 号见各条 cite）",
+   "blackflow.db v_owned_ops 2026-11-11 复核（渡桥 / 仇白 / 珊比 / 松桐 / 深巡 / 末药 精零；稀音 / 妮芙 / 贝洛内 / 烛煌 / 焰狐龙梓兰 无记录）",
+   "chunk 3/3: knowledge/sources/round2_抓位.md §一-B/§三-14、round2_机制数值.md §G-9/§G-10、round2_分队.md 2-2、glossary_黑话.md、squads_summary.md、stages/40-41、fighter_live/LESSONS.md L18、BV1tZnJ6oExW / BV12LWw6VETr / BV1s1K861Eoy"
+  ],
+  "report": "pilot_specs_pending/integration/opening_squad_recruit.md"
+ },
+ "merge": {
+  "start": {
+   "opening_trio": {
+    "远程战术": [
+     {
+      "ticket": "狙击",
+      "pick": "维什戴尔",
+      "hope": 4,
+      "note": "首招直升精二 Lv90"
+     },
+     {
+      "ticket": "重装",
+      "pick": [
+       "机械师",
+       "古米"
+      ],
+      "hope": 2,
+      "note": "没有招募精通（页面没有机械师）→ 古米替机械师（0 希望）",
+      "cite": "抓位总表 L155-156"
+     },
+     {
+      "ticket": "术师|医疗",
+      "pick": [
+       "阿米娅",
+       "卡达"
+      ],
+      "hope": 0,
+      "note": "用户 2026-11-11「用阿米娅」：阿米娅优先，页面没有阿米娅才招卡达",
+      "cite": "USER 2026-11-11；03_抓位与养成 §2.5 / §2.8"
+     }
+    ]
+   },
+   "first_clear_unlock": {
+    "data_only": true,
+    "reader": "跨区需求 X18（policy_ops.rank_recruit_cards 同档 tie-break）",
+    "rule": "首通某结局的那一局：同档且都是 0 希望时，优先招还没解锁的职业队那一对职业（例：破坏战术 = 术师 + 特种，凑 5 名通关）；不越过用户招募顺序（推荐六星 → 推荐四星 → 点名五星）",
+    "pairs": {
+     "破坏战术": [
+      "术师",
+      "特种"
+     ]
+    },
+    "if": "first_clear_run and not unlocked_破坏战术",
+    "verified": false,
+    "note": "破坏战术的解锁条件在 squad_profile_通用 标「待验证」→ 等确认后再接代码",
+    "cite": "round2_分队.md 2-2（大日升仙 BV1HLKn6LE7p、谷雨 BV11bNo67EN4）；POLICY R-S-07；squad_selection L439/L457"
+   }
+  },
+  "operator_tiers": {
+   "特种": [
+    {
+     "op": "予愿安洁莉娜",
+     "tier": "first",
+     "note": "精一就够; 与望互斥; 先行一步可以送（用户 #27/#29⑤ 覆盖旧注「不送先行一步」）",
+     "cite": "LIVE_RUN_GAPS #27 / #29⑤",
+     "if": "(has('予愿安洁莉娜') + has('新约能天使') + has('望') + has('水月') + has('结城理') + has('缄默德克萨斯') + has('麒麟R夜刀') + has('歌蕾蒂娅') + has('艾拉') + has('阿斯卡纶') + has('老鲤') + has('傀影') + has('温蒂')) < 2",
+     "cap_cite": "R-R-10 一局不抓三个六星特种：手册02 §5.1 #5 L256（昀屿）；抓位总表 L38 条件规则4"
+    },
+    {
+     "op": "结城理",
+     "tier": "second",
+     "note": "target_ending=='IV' → 余径 / 灰坑保探险家承伤位；四结局需要的地面干员 + 弱点伤害（银总 DLC1，AU-149）",
+     "if": "(has('予愿安洁莉娜') + has('新约能天使') + has('望') + has('水月') + has('结城理') + has('缄默德克萨斯') + has('麒麟R夜刀') + has('歌蕾蒂娅') + has('艾拉') + has('阿斯卡纶') + has('老鲤') + has('傀影') + has('温蒂')) < 2",
+     "cap_cite": "R-R-10 一局不抓三个六星特种：手册02 §5.1 #5 L256（昀屿）；抓位总表 L38 条件规则4"
+    },
+    {
+     "op": "新约能天使",
+     "tier": "second",
+     "if": "(has('予愿安洁莉娜') + has('新约能天使') + has('望') + has('水月') + has('结城理') + has('缄默德克萨斯') + has('麒麟R夜刀') + has('歌蕾蒂娅') + has('艾拉') + has('阿斯卡纶') + has('老鲤') + has('傀影') + has('温蒂')) < 2",
+     "cap_cite": "R-R-10 一局不抓三个六星特种：手册02 §5.1 #5 L256（昀屿）；抓位总表 L38 条件规则4",
+     "note_II": "结局Ⅱ：新约能天使优先于望（望的棋子 7 费）；道中本来就不补抓望，所以不改分（03 L422 §10 结局Ⅱ）"
+    },
+    {
+     "op": "麒麟R夜刀",
+     "tier": "cond",
+     "if": "(has('凛御银灰') or difficulty>=15) and (has('予愿安洁莉娜') + has('新约能天使') + has('望') + has('水月') + has('结城理') + has('缄默德克萨斯') + has('麒麟R夜刀') + has('歌蕾蒂娅') + has('艾拉') + has('阿斯卡纶') + has('老鲤') + has('傀影') + has('温蒂')) < 2",
+     "note": "N15 特种一抓；落地触发凛御银灰 S2 减费；清刺箱 / 活木反伤宝箱。按接收者实际练度",
+     "cite": "blackflow_decisions §3.12 L522（suki夏目 BV1yUKr6GEwo）；手册 减费体系 / stages/63_特殊挑战-活木",
+     "cap_cite": "R-R-10 一局不抓三个六星特种：手册02 §5.1 #5 L256（昀屿）；抓位总表 L38 条件规则4",
+     "skill_note": "S3 主技能（1-2 格内 6 段清刺箱 / 装置，唯一对空，把目标放 1/3/4 格中心；没有落地触发，别指望吃部署藏）；S2 霸体 + 嘲讽骗眩晕 / 冻结 / 睡眠。技能只是交接建议（skill_prefs 属 battle_briefing，跨区 X8）",
+     "skill_cite": "里雪りあ BV1TitRzsEWF 核心结论 #4-8"
+    },
+    {
+     "op": "阿斯卡纶",
+     "tier": "cond",
+     "if": "(target_ending=='IV') and (has('予愿安洁莉娜') + has('新约能天使') + has('望') + has('水月') + has('结城理') + has('缄默德克萨斯') + has('麒麟R夜刀') + has('歌蕾蒂娅') + has('艾拉') + has('阿斯卡纶') + has('老鲤') + has('傀影') + has('温蒂')) < 2",
+     "cap_cite": "R-R-10 一局不抓三个六星特种：手册02 §5.1 #5 L256（昀屿）；抓位总表 L38 条件规则4"
+    },
+    {
+     "op": "水月",
+     "tier": "cond",
+     "if": "(target_ending=='II') and (has('予愿安洁莉娜') + has('新约能天使') + has('望') + has('水月') + has('结城理') + has('缄默德克萨斯') + has('麒麟R夜刀') + has('歌蕾蒂娅') + has('艾拉') + has('阿斯卡纶') + has('老鲤') + has('傀影') + has('温蒂')) < 2",
+     "cap_cite": "R-R-10 一局不抓三个六星特种：手册02 §5.1 #5 L256（昀屿）；抓位总表 L38 条件规则4"
+    },
+    {
+     "op": "阿消",
+     "tier": "second",
+     "if": "target_ending!='IV'",
+     "note": "结局Ⅱ控洛伦茨（方案二核心）；不走Ⅳ时推金条",
+     "tier_cite": "三层前第一张特种券出推拉（阿消 S2）给光荣远征推金条：blackflow_decisions L177 §3.3（阿泽40K BV1SfpF6GEzC）、L340 §3.8（重生之冰 BV1n9uq6NEWu）、blackflow_stages L203 P24。仍是 0 希望四星：六星推荐卡（洁）照样在前"
+    },
+    {
+     "op": "暗索",
+     "tier": "low",
+     "if": "holds('谒日之祈') or target_ending=='II' or (has('予愿安洁莉娜') and not has('阿消') and floor<=2)",
+     "note": "谒日版光荣远征推金条；结局Ⅱ S2 打断缪因（黑蓑影卫）；DLC1 洁开后第二张特种券、三层可能光荣远征 → 先备推拉（重生之冰）。0 希望四星（花希望的四星本来就不招）；按接收者实际练度",
+     "cite": "黑蓑影卫攻略组 BV1r8356uErv 防杀·控缪因；重生之冰 BV1n9uq6NEWu 核心结论3 / 新增（knowledge/sources/BV1r8356uErv_*、BV1n9uq6NEWu_重生之冰_实战拆解运营大师.md）",
+     "note_dlc1": "暗索还能删 2 / 4 / 5 层枯枝据点（卡完二层据点、三层拉金块）→ 0 希望时价值上升；只记录，不改 tier / 招募顺序（单源）",
+     "note_dlc1_cite": "BV1s1K861Eoy 简介「暗索卡完二层据点…还能拉三层金块」（单源，verified:false）"
+    },
+    {
+     "op": "伊桑",
+     "tier": "low",
+     "note": "0 希望四星：守线 + 束缚",
+     "cite": "阿巴阿ba阿baa BV1pLKe6QEXS 最强低星抓位 核心结论 8",
+     "note_wxjy": "外显尖牙：伊桑当草丛控神父（金乌删外显尖牙）→ 情境用 0 希望四星，不是优先招募；花希望时照用户规则不招",
+     "note_wxjy_cite": "金乌 BV12LWw6VETr 阵容 / 打法要点 1（knowledge/sources/BV12LWw6VETr_金乌_鹿哥删除外显尖牙.md）"
+    },
+    {
+     "op": "砾",
+     "tier": "low"
+    },
+    {
+     "op": "云迹",
+     "tier": "low"
+    }
+   ],
+   "近卫": [
+    {
+     "op": "克莱门莎",
+     "tier": "first"
+    },
+    {
+     "op": "赤刃明霄陈",
+     "tier": "second",
+     "note": "结局 S3 斩杀必备"
+    },
+    {
+     "op": "塔露拉",
+     "tier": "second",
+     "if": "fire_rain_system or has('诺威尔')",
+     "note": "塔露拉打火雨，怕刺箱。配诺威尔和医者-新典训，冻河能帮她自动开技能。指定塔露拉开局时照常选她，其他体系前两层先不招，三层已有可出战的精二主力时可考虑，否则先补核心或存券，四层起优先招，无需先有诺威尔。",
+     "cite": "round2_抓位.md §一-B 辅助/近卫行、§三-14（火与魂、夏以南极；BV14z4G6EEx3 置顶 319 赞 / BV1iP4V6wEMS / BV12zx46DEgS）；round2_机制数值.md §G-10（六个月 / 猫猫头 / 煲汤 / 夏以南极，4 票）",
+     "var_note": "这里的条件记录攻略中的搭配。实际招募顺序按用户的分层偏好执行。"
+    },
+    {
+     "op": "司霆惊蛰",
+     "tier": "cond",
+     "if": "target_ending=='III'"
+    },
+    {
+     "op": "休谟斯",
+     "tier": "low"
+    },
+    {
+     "op": "罗小黑",
+     "tier": "low"
+    },
+    {
+     "op": "乌尔比安",
+     "tier": "cond",
+     "if": "target_ending=='III'",
+     "note": "结局Ⅲ扛激光",
+     "cite": "03_抓位与养成 L424 §10 结局Ⅲ（冰八八冰 BV17S3R6mEH4）；抓位总表 B 档 L76-78"
+    },
+    {
+     "op": "仇白",
+     "tier": "cond",
+     "if": "target_ending in ['II','III']",
+     "note": "结局Ⅲ对策；结局Ⅱ S1 束缚放右上空位控缪因（黑蓑影卫）",
+     "cite": "黑蓑影卫攻略组 BV1r8356uErv 防杀·控缪因四类方法"
+    },
+    {
+     "op": "艾丽妮",
+     "tier": "cond",
+     "if": "'远程战术' in squad",
+     "note": "DLC0 注（AU-100）"
+    }
+   ],
+   "狙击": [
+    {
+     "op": "维什戴尔",
+     "tier": "first",
+     "note": "必须精二才算: 存券/残弩典训/先行一步/远程直升"
+    },
+    {
+     "op": "提丰",
+     "tier": "cond",
+     "note": "最后出的放大器, 精一别先出；持指中狼（下一名招募 / 进阶的干员没技能、攻击 +100%）/ 发泡胶时下一张狙击券给提丰，绝不让维什戴尔吃（S3 是用户固定技能）",
+     "if": "holds_any(['指中狼','发泡胶'])",
+     "cite": "轻雨凌霄 BV1PBKA6iEz6 核心结论 11（指中狼 → 维什戴尔只能普攻）；Benren_9961 BV1MLtM6VE79 一档补强·提丰（指中狼 / 发泡胶 / 典训给提丰）"
+    },
+    {
+     "op": "蕾缪安",
+     "tier": "cond"
+    },
+    {
+     "op": "空弦",
+     "tier": "cond"
+    },
+    {
+     "op": "梅",
+     "tier": "low"
+    },
+    {
+     "op": "铅踝",
+     "tier": "low",
+     "note": "天赋「目光如炬」只能「攻击」隐匿敌人、不让隐匿失效（blackflow.db op_chars 核对）→ 不算 thresholds.anti_stealth_ops 的破隐；没银灰时可以自己打隐匿单位",
+     "note_cite": "白樱iridescent BV1C4KK66EYf 核心结论 3（2:26）；黑流树海_融合总手册 L1854 / L1907"
+    },
+    {
+     "op": "菲亚梅塔",
+     "tier": "cond",
+     "if": "(floor>=4 and has_medic and can_e2) or holds_any(['零食盒','发泡胶','狙击典训'])"
+    }
+   ],
+   "医疗": [
+    {
+     "op": "凯尔希·思衡托",
+     "tier": "first",
+     "note": "核对头像(同名地面凯尔希)"
+    },
+    {
+     "op": "乌啾",
+     "tier": "first",
+     "rarity": 5,
+     "rank_as_6star": true,
+     "note": "用户 #34：乌啾优先级不低，按六星主力对待；3希望先抓等医者典训",
+     "cite": "LIVE_RUN_GAPS #34 (user 11-10 22:45)"
+    },
+    {
+     "op": "诺威尔",
+     "tier": "cond",
+     "if": "(fire_rain_system or has('塔露拉')) and can_e2",
+     "note": "诺威尔是用户点名的五星医疗。任何体系都可招，前期备选，三层起优先。她在正式队伍、未外出且仍可精二时，医者-新典训优先给她。",
+     "cite": "round2_抓位.md §一-B 辅助/近卫行、§三-14（火与魂、夏以南极；BV14z4G6EEx3 置顶 319 赞 / BV1iP4V6wEMS / BV12zx46DEgS）；round2_机制数值.md §G-10（六个月 / 猫猫头 / 煲汤 / 夏以南极，4 票）",
+     "var_note": "塔露拉是攻略推荐的搭档。玩家不必先选火雨体系或先招到她。",
+     "can_e2_note": "花希望前核对练度。确认账号精零时不为她花希望，缺少账号记录时以实际卡面为准。"
+    },
+    {
+     "op": "苏苏洛",
+     "tier": "low"
+    },
+    {
+     "op": "清流",
+     "tier": "low",
+     "note": "0 希望四星：奶量高于褐果",
+     "cite": "阿巴阿ba阿baa BV1pLKe6QEXS 最强低星抓位 核心结论 6"
+    },
+    {
+     "op": "褐果",
+     "tier": "low"
+    },
+    {
+     "op": "阿米娅(医疗)",
+     "tier": "low"
+    },
+    {
+     "op": "夜莺",
+     "tier": "cond",
+     "if": "target_ending in ['II','III'] and relic_count<=10",
+     "note": "结局Ⅱ低藏生存位；与 DLC1 榜外冲突（C-25）",
+     "cite": "结局Ⅱ低藏生存位（C-25）；结局Ⅲ也可用：抓位总表 L123 / L137-138"
+    }
+   ],
+   "辅助": [
+    {
+     "op": "灵知",
+     "tier": "first",
+     "if": "(has('凛御银灰') and no_element_relic and can_e2) and target_ending!='III'",
+     "cross_class_order_note": "overlay 把 cross_class_order 里灵知移到酒神前（+3 / +2）：有银灰且灵知条件成立时灵知先于酒神",
+     "cite": "有凛御银灰 → 灵知；打结局Ⅲ（或没银灰）→ 酒神：抓位总表 L35 条件规则1 / L178（柠檬味の小小猪 DLC1）；blackflow_playbook L777 §7-9 + R2 #103（老爹、阿巴）"
+    },
+    {
+     "op": "冻河",
+     "tier": "first",
+     "if": "manual_skill_carry or fire_rain_system or has('塔露拉') or main_c=='塔露拉' or has('诺威尔')",
+     "pair_cite": "BV1iZknzGEVJ 约 4:40–4:55，冻河配诺威尔。",
+     "note": "冻河能帮塔露拉等使用手动技能的主力自动开技能，有折戟更好。一、二层可以先补其他主力，三层起优先招冻河，不用等塔露拉或诺威尔到队。",
+     "cite": "round2_抓位.md §一-B 辅助/近卫行、§三-14（火与魂、夏以南极；BV14z4G6EEx3 置顶 319 赞 / BV1iP4V6wEMS / BV12zx46DEgS）；round2_机制数值.md §G-10（六个月 / 猫猫头 / 煲汤 / 夏以南极，4 票）",
+     "var_note": "这里列出攻略中冻河能帮上忙的队伍。三层起任何体系都可以优先招她。"
+    },
+    {
+     "op": "酒神",
+     "tier": "first",
+     "if": "has_e2_carry or has('维什戴尔') or has('予愿安洁莉娜') or has('克莱门莎') or has('机械师') or has_other_carry_or_e2_plan",
+     "note": "精一就强, 停在精一等典训；酒神不是大 C —— 一抓时必须另有主 C（AU-103, 03§1 规则 11）",
+     "dissent": "suki夏目：树海后期酒神拉胯、远低于灵知（本源分队除外）；单源，用户分队文件用酒神 S2 → 不改分（blackflow_decisions §3.12 L524-525，BV1yUKr6GEwo）"
+    },
+    {
+     "op": "遥",
+     "tier": "cond",
+     "if": "target_ending in ['I','II','III']",
+     "cite": "结局Ⅰ [7,2] 护盾奶；结局Ⅲ三阶段十字火要遥或强群奶：抓位总表 L122 / L166"
+    },
+    {
+     "op": "魔王",
+     "tier": "cond",
+     "if": "target_ending in ['II','III']"
+    },
+    {
+     "op": "三角初华",
+     "tier": "cond",
+     "if": "shop_team_with_支柱典训"
+    },
+    {
+     "op": "深海色",
+     "tier": "low"
+    },
+    {
+     "op": "稀音",
+     "tier": "low",
+     "if": "not has('凛御银灰') and not has('银灰') and not has('伊内丝')",
+     "note": "条件卡：队里没有银灰 / 伊内丝（无破隐）时用摄影车破隐补（凯尔希·思衡托不破隐，C-EV-17）",
+     "cite": "阿巴阿ba阿baa BV1pLKe6QEXS 最强低星抓位 核心结论 4/7"
+    }
+   ],
+   "先锋": [
+    {
+     "op": "桃金娘",
+     "tier": "first",
+     "if": "floor<=3"
+    },
+    {
+     "op": "冬时",
+     "tier": "first",
+     "if": "floor<=3",
+     "note": "前期：引羊下悬崖、晶矿惊蝗杀飞蛾、吃藏回费；0 希望也给玉米 +3 [推断]"
+    },
+    {
+     "op": "豆苗",
+     "tier": "second",
+     "if": "floor<=2 and ('多边贸易' in squad or has('新约能天使'))",
+     "note": "商店队 / 新约能天使开：S2 多阻挡，一二层处理枝头陷阱闪烁怪。我方豆苗只有精一 60、桃金娘精二 70 → 排在桃金娘后",
+     "cite": "抓位总表 L66 / L153（真人）"
+    },
+    {
+     "op": "寻澜",
+     "tier": "low",
+     "note": "五星回费；紧急圆石技艺用",
+     "cite": "抓位总表 L67 / L140"
+    },
+    {
+     "op": "晓歌",
+     "tier": "low",
+     "note": "五星回费",
+     "cite": "抓位总表 L67 / L140"
+    },
+    {
+     "op": "凛御银灰",
+     "tier": "cond",
+     "if": "floor>=4 and (has('灵知') or silver_relics or holds_any(['开拓之手','零食盒','皇家利口酒','黄金平原','第一法则']))",
+     "note": "silver_relics 没有代码推出（AU-76）→ 条件里直接列 relic_sets.silver_relics。持零食盒时下一个招募 / 进阶给凛御银灰（无限 S2：零食盒 + 开拓之手 + 黄金平原 + 第一法则）；floor>=4（R-R-10）不变",
+     "cite": "round2_机制数值.md §G-9（泥萌银灰 / 猫猫X，2 票）；policy_data relic_sets.silver_relics（AU-76）"
+    },
+    {
+     "op": "可露希尔",
+     "tier": "cond",
+     "if": "floor>=4 and target_ending=='II'"
+    },
+    {
+     "op": "伊内丝",
+     "tier": "cond",
+     "if": "(need_anti_stealth and can_e2) or ('本源研修' in squad and six_star_count>=2 and can_e2_now)",
+     "cite": "本源研修：已有 2-3 个强六星后留希望出伊内丝（03_抓位与养成 §3.5）"
+    }
+   ],
+   "术师": [
+    {
+     "op": "圣聆初雪",
+     "tier": "cond",
+     "if": "can_e2_now",
+     "note": "存券到能精二再出"
+    },
+    {
+     "op": "逻各斯",
+     "tier": "cond",
+     "if": "skill_or_element_relics or holds_any(['皇家利口酒','黄金平原','第一法则']) or holds('河谷祭祈')",
+     "note": "S1 殁亡；本源（河谷祭祈）/ 技力 / 元素藏时",
+     "cite": "blackflow_playbook L136 §2 术师；抓位总表 L97",
+     "var_note": "复核：skill_or_element_relics 没有代码推出（AU-76，缺变量按不成立）→ 条件里直接列 relic_sets.skill_or_element_relics 的三个具名藏品（「元素藏」不是具体藏品名，仍靠用户 flag）；用户 flag 仍可强制"
+    },
+    {
+     "op": "真言",
+     "tier": "cond",
+     "if": "floor>=4 or holds_any(['黄金平原','第一法则','断杖']) or has('酒神') or holds('皇家利口酒')",
+     "note": "前期刷到黄金平原 / 第一法则 / 断杖同调可早出；有酒神 / 元素藏 / 利口酒时副 C（AU-100）"
+    },
+    {
+     "op": "妮芙",
+     "tier": "cond",
+     "if": "skill_or_element_relics or holds_any(['皇家利口酒','黄金平原','第一法则'])",
+     "var_note": "复核：skill_or_element_relics 没有代码推出（AU-76，缺变量按不成立）→ 条件里直接列 relic_sets.skill_or_element_relics 的三个具名藏品（「元素藏」不是具体藏品名，仍靠用户 flag）；用户 flag 仍可强制"
+    },
+    {
+     "op": "莫斯提马",
+     "tier": "cond",
+     "if": "target_ending=='IV'",
+     "note": "结局Ⅳ减速（不被熄日适应）；账号精零 → R-R-12 降分，练到精一后自动生效",
+     "cite": "03_抓位与养成 §2.8 术师表；抓位总表 L109 / L111"
+    },
+    {
+     "op": "卡达",
+     "tier": "low",
+     "note": "0希望过渡"
+    },
+    {
+     "op": "布丁",
+     "tier": "low",
+     "note": "前期面板可破猎犬伪装（空值体）",
+     "note_cite": "阿巴阿ba阿baa BV1pLKe6QEXS 核心结论 7"
+    }
+   ],
+   "重装": [
+    {
+     "op": "机械师",
+     "tier": "first"
+    },
+    {
+     "op": "斩业星熊",
+     "tier": "second",
+     "if": "floor>=3"
+    },
+    {
+     "op": "黍",
+     "tier": "cond",
+     "if": "target_ending=='IV' and (hope_surplus or hope>=12)",
+     "note": "希望富余（≥ 下一个核心招募 6 + 余量 6 = 12 [推断]）时的奶盾 / 传送位",
+     "cite": "policy_data operator_tiers.重装 黍；hope_surplus 阈值：auditor src057 提议「hope >= next_core_cost + 6」，六星招募 6 希望 → 12 [推断]",
+     "var_note": "chunk 3：fire_rain_system / manual_skill_carry / hope_surplus 没有代码推出（policy_ops.build_vars 没有，缺变量按不成立）→ 条件里直接写出推导式；用户 flag 仍可强制（flag 为 True 时条件成立）"
+    },
+    {
+     "op": "余",
+     "tier": "cond",
+     "if": "target_ending in ['III','IV'] or (holds('河谷祭祈') and '本源研修' in squad)",
+     "note": "本源研修 + 河谷祭祈：灼燃加成最大（×3.8、法抗 −40）→ 余（阻挡目标每秒灼燃）当灼燃位；同一目标尽量只让一种损伤主导（别抢条）；侵蚀减防永久叠加、转阶段不清",
+     "cite": "某中二的鸽子 BV1DPKs6MECV 河谷祭祈具体数值 核心结论 2-6（knowledge/sources/BV1DPKs6MECV_某中二的鸽子_河谷祭祈具体数值.md）"
+    },
+    {
+     "op": "珊比",
+     "tier": "cond",
+     "if": "system_build or target_ending in ['II','III']",
+     "note": "只走体系时；另一用途「对策鬼图」（银总 DLC1 版评 T1，评论多数反对 → C-34，AU-149）；要精二才能用；结局Ⅱ可永久控洛伦茨、结局Ⅲ一二阶段减 boss 防（岁冬折 N15 远程空弦开，单源 verified:false）",
+     "verified": false,
+     "cite": "岁冬折Meafu BV1izuV6xEGA 核心结论 6-7（knowledge/sources/BV1izuV6xEGA_岁冬折Meafu_N15远程空弦开各关打法.md）"
+    },
+    {
+     "op": "古米",
+     "tier": "low"
+    },
+    {
+     "op": "暴雨",
+     "tier": "cond",
+     "if": "target_ending=='III'",
+     "note": "结局Ⅲ对策"
+    }
+   ],
+   "port_tiebreak": {
+    "data_only": true,
+    "reader": "跨区需求 X16（policy_ops.rank_recruit_cards：同分时偏向也在目标结局对策名单里的卡）",
+    "rule": "端口化思维：把本局目标（层 boss / 选定结局 boss / 可能的鬼图）拆成需求（控制 / 爆发 / 生存 / 打断），同档候选按覆盖的未满足需求数排序；补不上的需求不规划（那张图跳过）",
+    "tiebreak_lists": {
+     "III": "operator_tiers.ending_III_counters.ops",
+     "II": "formation_templates.squad_rows.混沌源阶理论|失恒常量"
+    },
+    "bonus": 2,
+    "cite": "里雪りあ BV1sy411q7wk 端口化思维 points 11-17"
+   }
+  },
+  "cross_class_order": [
+   "机械师(精二)",
+   "予愿安洁莉娜",
+   "克莱门莎",
+   "维什戴尔(精二)",
+   "凯尔希·思衡托",
+   "乌啾",
+   "灵知",
+   "酒神",
+   "凛御银灰",
+   "赤刃明霄陈"
+  ],
+  "hope": {
+   "corn_rule": {
+    "data_only": true,
+    "reader": "跨区需求 X1（policy_ops.score_recruit / score_promotion）",
+    "if": "holds('回声玉米')",
+    "recruit_bonus": 8,
+    "noncore_promote_penalty": -20,
+    "core_exempt": [
+     "main_c",
+     "机械师"
+    ],
+    "note": "R-R-03：持回声玉米 → 多招少进阶（每次招募含应急助力 / 临时招募 +3 玉米），核心精二仍最先",
+    "cite": "03_抓位与养成 §1 规则 9、§6.2 / §6.3",
+    "keep_vs_zero_4star": {
+     "if": "corn_count>=2",
+     "var_doc": "corn_count = 持有回声玉米根数（X1b 由 relics 计数推出；现在没有代码设这个变量）",
+     "do": "④ 存券 vs 0 希望四星：持 ≥2 根回声玉米时先招 0 希望四星（每招一人每根玉米 +3 估价），尤其出口是险路小径、存券兑不了时",
+     "keeps_user_order": "只改 ④ 内部的取舍；① 推荐六星 → ② 推荐四星 → ③ 点名五星 不变",
+     "reader": "跨区需求 X1b（policy_ops.choose_recruit ④）",
+     "cite": "昀屿 BV1VpMB6nEp2 洁开地质队百藏 核心结论5、五层「本层的券不用就浪费（出人叠玉米）」"
+    }
+   },
+   "next_op_relics": {
+    "data_only": true,
+    "reader": "跨区需求 X2（拾取时置 flags.pending_next_op_relic；policy_ops 招募时读 by_relic）",
+    "relics": [
+     "零食盒",
+     "发泡胶",
+     "指中狼",
+     "疗养礼品卡",
+     "老妈的鼓励",
+     "静谧扩香石"
+    ],
+    "rule": "R-R-04：拿到「下一个招募 / 进阶的干员」类藏品后，下一次招募 / 进阶按 by_relic 给人（默认主 C / 核心六星），中间不插低星",
+    "by_relic": {
+     "指中狼": {
+      "effect": "下一名招募 / 进阶的干员没有技能、攻击 +100%",
+      "give_to": [
+       "提丰",
+       "0 希望低星"
+      ],
+      "never_to": [
+       "维什戴尔",
+       "机械师",
+       "main_c",
+       "予愿安洁莉娜",
+       "凯尔希·思衡托"
+      ],
+      "forward_step_warning": "有人在先行一步里时：下层归队精二也算「进阶」，会吃掉指中狼 → 交接提醒用户（或接受代价）",
+      "cite": "轻雨凌霄 BV1PBKA6iEz6 核心结论 11；Benren_9961 BV1MLtM6VE79；克林霉喵 BV1FbKP6aEdn 核心结论 10（评论 325 赞）"
+     },
+     "发泡胶": {
+      "give_to": [
+       "提丰",
+       "菲亚梅塔"
+      ],
+      "never_to": [
+       "维什戴尔"
+      ],
+      "note": "攻速 −50 一类代价（单源）→ 给放大器 / 狙击副 C",
+      "cite": "Benren_9961 BV1MLtM6VE79；operator_tiers.狙击 菲亚梅塔 if"
+     },
+     "default": {
+      "give_to": [
+       "main_c",
+       "核心六星(T0/T1)"
+      ],
+      "cite": "03_抓位与养成 §7.2 最后一条"
+     },
+     "零食盒": {
+      "effect": "下一名招募 / 进阶的干员技能自动释放 + 技力 −20%",
+      "give_to": [
+       "凛御银灰",
+       "main_c"
+      ],
+      "if_silver_line": "has('凛御银灰') or holds_any(['开拓之手','黄金平原','第一法则'])",
+      "rule": "走凛御银灰无限 S2 线（已有凛御银灰或持开拓之手 / 黄金平原 / 第一法则）→ 下一个招募 / 进阶给凛御银灰；否则按 default 给主 C；不要浪费在低星上",
+      "wired": "operator_tiers.先锋.凛御银灰.if 持零食盒（floor>=4）即成立；flag 挡低星仍是跨区 X2",
+      "cite": "round2_机制数值.md §G-9（泥萌银灰 / 猫猫X）"
+     }
+    },
+    "wrong_before": "chunk 1 把指中狼和零食盒放在同一条「下一次给主 C」里；指中狼会让维什戴尔 S3（用户固定）用不了 → chunk 2 拆开",
+    "cite": "03_抓位与养成 §7.2；轻雨凌霄 BV1PBKA6iEz6"
+   },
+   "spend_order_by_opening": {
+    "data_only": true,
+    "reader": "跨区需求 X15（policy_ops.rank_recruit_cards R-R-01② 预留：鹿开时先留机械师精二的希望）",
+    "精一鹿开": [
+     "开局核心",
+     "机械师精二",
+     "三层boss前精二主C",
+     "第二个T0/天猫或洁",
+     "四层后结局对策卡/银灰/灵知/火陈精二"
+    ],
+    "note": "「精二鹿保送四层」：前三层希望 / 钱先保证机械师精二，其他六星发什么券抓什么",
+    "cite": "金乌 BV1qLhN6xECc 精一鹿开特色队前期合集 核心结论 2-3"
+   }
+  },
+  "dianxun_targets": {
+   "pending_C31": {
+    "votes": [
+     "昀屿 BV1VpMB6nEp2 核心结论6（三层 16:21）：医者-新典训只给乌啾（或提丰类放大器），给天猫很亏 → 反对「商店队 → 凯尔希·思衡托」；乌啾 3 希望先抓等典训（operator_tiers 已有）",
+     "血狼 BV13Zty6JEUV（泥嚎我雪豹）核心结论2：商店队里乌啾优先级「无限低」（钱多，不需要技力充电宝）→ 支持商店队给天猫；与用户 #34（乌啾 ≈ 天猫档）冲突，不改招募（C-OSR-13）",
+     "现表不改，交给用户（C-31 / Q-16）"
+    ]
+   }
+  },
+  "formation_templates": {
+   "squad_rows": {
+    "混沌源阶理论|失恒常量": [
+     {
+      "ops": [
+       "阿消"
+      ],
+      "text": "阿消带 S2 控缪因。脚下地板亮蓝光时开高压水炮打断掀地板，每轮装置结束、缪因恢复行动时立即再开。低难实录用精一、技能 7 级（小鬼卡比 BV16VKt6fExD）。"
+     },
+     {
+      "ops": [
+       "仇白"
+      ],
+      "text": "控缪因：仇白 S1 束缚，放右上空位（缪因基本不转火）（黑蓑影卫 BV1r8356uErv）"
+     },
+     {
+      "ops": [
+       "妮芙"
+      ],
+      "text": "控缪因：妮芙 S2 恐惧，放右上空位（黑蓑影卫）"
+     },
+     {
+      "ops": [
+       "暗索"
+      ],
+      "text": "控缪因：暗索 S2 打断（黑蓑影卫）"
+     },
+     {
+      "ops": [
+       "琳琅诗怀雅"
+      ],
+      "text": "琳琅诗怀雅 S3 绝不在左上把缪因往前推（黑蓑影卫）"
+     }
+    ],
+    "预算否决|选边站": [
+     {
+      "ops": [
+       "梅"
+      ],
+      "text": "近地悬浮敌人 → 梅 S2（Benren_9961 BV1MLtM6VE79，DLC0 单源）"
+     }
+    ]
+   },
+   "squad_rows_cite_osr": "opening_squad_recruit chunk 2：混沌源阶理论|失恒常量 = 黑蓑影卫攻略组 BV1r8356uErv（酒神 S3 笼子一条不进：用户固定酒神 S2 → C-OSR-27）；预算否决|选边站 = Benren_9961 BV1MLtM6VE79"
+  }
+ },
+ "append": {
+  "hope.useful_5star": [
+   "寻澜",
+   "晓歌"
+  ],
+  "operator_tiers.ending_III_counters.ops": [
+   "乌尔比安",
+   "古米",
+   "珊比",
+   "云迹",
+   "妮芙"
+  ],
+  "start.temp_mechanic": [
+   {
+    "if": "target_ending=='I' and low_relic_speedrun",
+    "use": "ending_boss",
+    "data_only": true,
+    "note": "一结局低藏速通才把临时机械师留到结局 boss（猫柳）；low_relic_speedrun 由用户置 flag；start.temp_mechanic 目前没有代码读取（跨区需求 X6）",
+    "cite": "03_抓位与养成 §6.1"
+   }
+  ],
+  "operator_tiers.rules": [
+   "攻略里的「罗盘」= 沙盘β（部署费 +2/+3）。一到三层持沙盘时别早出高费：六星先锋已被「六星先锋(一到三层)」挡住，凛御银灰条件 floor>=4，焰狐龙梓兰在不抓名单（核验_用户视频应用情况 L56/L128；阿巴 BV1tUnm6qE7K、阿泽 SfpF 1:20）",
+   "一局不抓三个六星特种：已由特种表各六星条目的 if（队里六星特种 < 2）执行（R-R-10，昀屿 / 抓位总表 L38）",
+   "古米 = 结局Ⅲ卡检查点；石英（0 希望高血诱饵）我方没有 → 不进表；珊比 S3 减防但账号精零（03 L424，冰八八冰 BV17S3R6mEH4）",
+   "渡桥（五星先锋·战术家）：结局Ⅲ 樱桃三号残骸诱饵骗十字火、精一就够（妹抖鸦 BV1CYtv6yEs3）——按接收者实际练度 → 暂不进先锋表（进表就会在 ③ 被当点名五星招精零），练到精一后加 {op:渡桥, tier:cond, if:\"target_ending=='III'\"}（Q-OSR-03）",
+   "以当前玩家实际练度为准",
+   "持指中狼时：下一张招募 / 进阶不给靠技能的主 C（维什戴尔 S3 等），给提丰或 0 希望低星；先行一步里的人下层归队精二也会吃掉它（轻雨凌霄 BV1PBKA6iEz6；Benren BV1MLtM6VE79；克林霉喵 BV1FbKP6aEdn #10）。提丰的 if 已执行「给提丰」；挡维什戴尔 / 归队提醒要 flags.pending_next_op_relic（跨区 X2）",
+   "六星先锋替代（Benren_9961 BV1MLtM6VE79，DLC0 单源）：桃金娘 + 零食盒 + 精二 + 初始费用藏；冬时 + 第一法则；松桐 + 开拓之手（松桐账号精零 → 不进表）；三层 boss 光荣远征时补推拉（阿消 / 暗索）推金条",
+   "AU-149b 低星功能卡（爱画画的暮雨 BV1MmK36aEFw，DLC0 单源）：大象 / 挡 4 怪 → 角峰开模组挡 4（我方角峰没有模组 → 不用）；物理 / 法伤环境蛇屠箱 / 角峰二选一；深巡反隐模组；开局六星输出够时休谟斯优于骋风（表里休谟斯 low 20 > 表外骋风 12，已成立）；末药处理落地类负面",
+   "以当前玩家实际练度为准",
+   "火雨体系常用塔露拉、诺威尔和医者-新典训，冻河能替主力自动开技能，折戟提供额外加成（round2_抓位 §三-14、round2_机制数值 §G-10）。按玩家要求，三人一、二层备选，三层起优先，各体系都能招。",
+   "零食盒 → 凛御银灰（chunk 3）：持零食盒时凛御银灰的条件成立（floor>=4 不变），下一个招募 / 进阶给他；没有银灰线就给主 C，别浪费在低星（round2_机制数值 §G-9）",
+   "首通解锁职业队（chunk 3，data_only）：start.first_clear_unlock；等破坏战术解锁条件确认 + 跨区 X18 代码",
+   "以当前玩家实际练度为准"
+  ],
+  "conflicts": [
+   "C-OSR-01 远程战术第三人：记录 / 手册的「卡达」 vs 用户 2026-11-11「用阿米娅」→ 用户规则：阿米娅优先、没有再卡达（start.opening_trio.远程战术 已改；03 §2.5/§2.8，playbook L1024）",
+   "C-OSR-02 Ⅰ–Ⅲ 分队：03 L405「远程战术维鹿开是Ⅰ–Ⅲ首选」 vs endings_squads.md 决定（Ⅱ/Ⅲ 堡垒）→ 用户规则（endings_squads.md）赢，不改",
+   "C-OSR-03 结局Ⅳ分队候选「地质调查」（阿泽40K，playbook L743） vs squad_selection never_default.only_if_user_names + endings_squads.md → 不加进 fallback",
+   "C-OSR-04 早出的重装券存到能招机械师（03 §7.1） vs 用户招募顺序（推荐四星在存券之前）→ 页面有推荐四星时照用户顺序；没有时本来就会存券",
+   "C-OSR-05 存券（自在道爷 decisions L404：存的券在险路尽头才取回、不吃职业队折扣 → 除非没希望别存） vs R-R-02 主 C 存券到能精二 → 保留 R-R-02（用户招募顺序里有存券）；折扣差待验证",
+   "C-OSR-06 丰川祥子：抓位总表 L74 结局Ⅳ A 档（配可露希尔 S3 斩杀，按接收者实际练度） vs 手册03 never / 虎杖 T4 → 保留不抓；可露希尔账号精零，组合现在用不了（待用户决定）",
+   "C-OSR-07 望道中补抓：playbook L137/L163、03 §2.2（黑流地脉二三层反狗、文明开化望开、0 盘低难兜底）、抓位总表 L39（N10 / +2 背包） vs operator_tiers.never「望(道中补抓)」→ 代码在 never 检查处没有例外入口（跨区需求 X4），先保持不抓",
+   "C-OSR-08 开局支援：凉笙 / 金乌（playbook L74-75）骏鹰 ≥ 林间代步 vs start.support_rank（骏鹰第 6，R-S-08「骏鹰只有坏选项时」）→ 保持现表",
+   "C-OSR-09 凛御银灰：抓位总表 L36/L61/L177（L：我方精二 90 专三 → 有券就拿） vs 手册 R-R-10 / A2（四层后、一到三层不在六星先锋上花希望）→ 保持 floor>=4，问用户（Q-OSR-01）",
+   "C-OSR-10 老爹 DLC1 抓位（BV11Xni6NEko：可露希尔先锋一抓、黍二抓、阿斯卡纶二抓、乌啾一抓、三层前不用先锋券） vs operator_tiers → 不改表（评论区多数：黍主要用于传送、可露希尔吃理解；可露希尔账号精零）",
+   "C-OSR-11 酒神后期强度：suki夏目（decisions §3.12 L524-525）「后期拉胯、远低于灵知」 vs 用户分队文件酒神 S2 / 六星 T1 → 不改，只在 operator_tiers.辅助 酒神 dissent 记一笔",
+   "C-OSR-12 豆苗 vs 桃金娘（抓位总表 L66/L153：前两层豆苗更强） vs 我方练度（豆苗精一 60、桃金娘精二 70）→ 豆苗进表为 second（多边贸易 / 有新约能天使、一二层），桃金娘仍在前",
+   "C-OSR-13 血狼（泥嚎我雪豹 BV13Zty6JEUV）：商店队里乌啾优先级「无限低」 vs 用户 #34（乌啾 ≈ 凯尔希·思衡托档，rank_as_6star）→ 用户规则胜，不改",
+   "C-OSR-14 小鬼卡比 BV16HKn6gEN1（N0-9 低难）：没有自己的望 → 借助战望（E2 90 S3 M3 X 模组 3），特种券留给望 vs AU-105「助战只有洁值得借」→ 开局按 endings_squads.md，不改",
+   "C-OSR-15 芝士卷 BV17aK166Euy（热评 174 赞）/ 猫柳 BV1GQK66HEaA：堡垒 取长补短 首招直升留给灵知 / 机械师、酒神精一就强 vs 通用 profile 取长补短「酒神第一个本家 → 直升精二」→ 不改（GN-C12）；直升能不能保留未验证（通用 profile unknowns）：招募页出现「保留直升」类选择时 pilot 不认识 → 停下问（H-07）",
+   "C-OSR-16 临时机械师时机：克林霉喵 BV1FbKP6aEdn #7「留到难关」、猫柳 BV1GQK66HEaA #2「堡垒酒神开卸下留到结局」 vs 现表「一、二层用掉（多边 / 洁开留到二层，别留过二层）」→ 不改；反方证据：机械师在支援位时重装券招不到正式机械师 → 支持早用",
+   "C-OSR-17 猫柳 BV1GQK66HEaA #6/#8：应急助力「遇到无脑吃」、星熊 / 夜莺 / 余 / 年存到结局 vs 用户规则「应急助力只要推荐的强力六星」→ 用户规则胜；「应急干员存到结局」已由 R-B-04 / formation_templates.emergency_hires 覆盖",
+   "以当前玩家实际练度为准",
+   "C-OSR-19 文明开化开局：凉笙づ BV1KgJ862EUj（DLC1，鹿开二层打不过实托邦紧急 / 庞贝 + 自爆虫追猎）、昀屿 BV1koJq6tEKC（N16 247 藏全追猎）主张洁开 vs 金乌鹿开（文明开化 profile CIV-C21 默认）→ 不改默认，问用户；凉笙券表：先锋 → 可露希尔、狙击 → 维什戴尔、术师无目标（data_only）",
+   "C-OSR-20 望 黑流地脉：金乌 BV1L3hG6GEkA #5（二三层反狗、精一够、单核 0 漏）补进 C-OSR-07 的票；never「望(道中补抓)」仍在，例外入口是跨区 X4",
+   "以当前玩家实际练度为准",
+   "C-OSR-22 虎杖-悠悠 BV1RhYy6vEaX 评论（念少义点，「纯分奴」口径）职业队开局模板：重辅 精一酒神开 → 精二星熊 / 灵知 → 遥、珊比；狙医 空弦开 → 天猫、菲亚梅塔 → 艾丽妮 → 维什戴尔 / 提丰 vs endings_squads.md → 用户决定胜，不改",
+   "C-OSR-23 昀屿 BV1VpMB6nEp2 抓位表：狙击前期不出六星先出梅、中期券多才出维什戴尔、提丰最后、前期不用六星近卫、斩业星熊一般、不用灵知 vs 用户招募顺序（推荐六星优先）→ 用户规则胜",
+   "C-OSR-24 阿泽40K BV1cd4A62EGv（开拓队一层）「第一张券来什么抓什么」 vs 用户招募顺序 → 用户规则胜",
+   "C-OSR-25 丰川祥子：白哲pure BV1e8xg6XEqz（N16 文明开化终端带祥子混伤）、岁冬折Meafu BV1izuV6xEGA（精二祥子 = 三四层主 C、结局Ⅲ三阶段收尾，空弦体系）补进 C-OSR-06 的票 vs never / 虎杖 T4 → 保持不抓（空弦账号精零，体系也用不了）",
+   "C-OSR-26 Mon3tr 结局Ⅰ低藏：阿巴 BV1ffNZ61Ey1 白模鸟 / 涂装黎博利攻速喂真伤（天猫 / Mon3tr）vs never「Mon3tr(无医疗典训)」→ never 例外入口是跨区 X4，待用户（Q-OSR-04）",
+   "C-OSR-27 结局Ⅱ控缪因：黑蓑影卫 BV1r8356uErv「酒神 S3 笼子放不可部署格 / 红门 / 传送门」 vs 用户固定酒神 S2（H-12）→ 不进交接文本；其余（仇白 S1 / 妮芙 S2 / 暗索 S2 / 琳琅别前推）已进 formation_templates.squad_rows",
+   "C-OSR-28 抱小老虎的伯爵 BV1oSGP6BEGH（DLC0）：酒神精二优先级高、凛御银灰基本全程 S2 vs hope.dont_spend_on（酒神精一就强）/ skill_prefs 银灰前期 S3 → 不改",
+   "C-OSR-29 大纯哥哥 BV1o1nG6QEdo 刷种（一层没迷藏 / 迷藏出作战 / 没板藤 / 储藏室实托邦就退出重开） vs 用户规则「永不放弃本局」→ 不实现，只作背景",
+   "C-OSR-30 kilokilo丶（BV1rZHK6VERC 评论 17 赞）：鹿开前三层辅助券酒神输出太低、宁可憋输出券；有典训 / 银灰才抓灵知 vs operator_tiers.辅助 酒神 first（有机械师）→ 单源，不改",
+   "C-OSR-31 十字路口试制型 BV1cogp6fEC4 评论：文明开化只免疫走上去的小方针效果，不免疫实托邦主效果（大狗 / 沙暴 / 易伤），打实托邦也没有战力加成 → 文明开化 profile utopia.rules+ 已加说明；路线打分要把圆石技艺 / 大狗年代仍按难图（跨区 X17）",
+   "C-OSR-32 烧水（打两层退出刷开局支援）/ 吸钱（取前瞻性投资）：glossary_黑话「烧水」「吸 / 吸钱」、不下雪呦 cv53539910 多边贸易 DLC1 运营思路 核心结论1 vs 用户规则「永不放弃本局」「绝不取 / 存前瞻性投资」（H-02，shops.strange_merchant.investment=NEVER withdraw）→ 不实现",
+   "C-OSR-33 squads_summary §0/§1/§16：首通结局Ⅰ推荐指挥分队（容错最好，适合 MAA 自动战斗），按 MAA 自动战斗适配度评分 vs 用户亲手打每一场战斗（不用 MAA 自动战斗）、endings_squads.md 决定（Ⅰ = 远程战术，指挥 = 弱 / never_default）→ 自动化适配这条标准作废，squad_selection 不改",
+   "C-OSR-34 临时机械师：自在道爷（stages/41 追猎-1层-毛绒游戏「第一层特意把应急机械师留到这里用」、stages/40 在劫难逃「挡三车必须有机械师」）留到一层追猎 vs POLICY R-S-16（鹿开 / 主 C 没成型 → 第一战用掉；否则留到二层应急，别留过二层）→ 不改行为（hunt_policy.1 + 用户 AP 规则本来就避开一层追猎）；交接提醒（一层 AP 快用完还拿着临时机械师时提一句）是跨区 X6",
+   "C-OSR-35 fighter_live/LESSONS.md L18（第 8 局 STRATEGY：跳过了免费的应急助力 →「boss 前更积极地拿应急助力 / 招募」）、LIVE_RUN_GAPS #33/#33b vs 用户规则「应急助力只要推荐的强力六星」→ 用户规则胜；0 锭免费的推荐强六星本来就会拿（policy_ops 应急助力分支），超出部分不实现",
+   "C-OSR-36 文明开化开局：清风常入梦 BV1tZnJ6oExW（N16 全追猎二四连打，6:28）「不抓望会很难受」→ 望开（灵活部署，特种券 6 希望拿望 + 桃金娘）；评论派认为予愿开更适合全追猎 vs 金乌鹿开（CIV-C21 默认）→ 不改默认，记入 CIV-C21.others 与 opening_choice.data_only_variants；望开的 0 盘票同 C-OSR-07"
+  ],
+  "open_questions": [
+   "Q-OSR-01 凛御银灰（我方精二 90 专三）要不要按「有券就拿」放开一到三层（R-R-10 六星先锋一到三层不花希望）？（C-OSR-09）",
+   "Q-OSR-02 丰川祥子 / 望道中补抓的例外要不要开（C-OSR-06 / C-OSR-07）？",
+   "Q-OSR-03 渡桥（结局Ⅲ 十字火诱饵，精一就够）按接收者实际练度：要不要练到精一后让 pilot 在结局Ⅲ线把它当点名五星招？",
+   "Q-OSR-04 never 例外要不要开：Mon3tr 结局Ⅰ低藏（C-OSR-26）、望 黑流地脉二三层（C-OSR-07 / C-OSR-20）、丰川祥子（C-OSR-25）？"
+  ],
+  "thresholds.anti_stealth_ops": [
+   {
+    "name": "稀音",
+    "e2": false,
+    "note": "以当前玩家实际练度为准",
+    "cite": "白樱iridescent BV1C4KK66EYf；阿巴阿ba阿baa BV1pLKe6QEXS 核心结论 4"
+   }
+  ]
+ }
+}

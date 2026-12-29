@@ -1,0 +1,200 @@
+{
+ "_meta": {
+  "area": "pending_wiring",
+  "added": "2026-11-11 20:xx",
+  "source": "用户 2026-11-11 ~19:50「你目前学到的所有规则都写进脚本里」：把记录了但没接线的规则接上（CC-FT-03/04/05、endings.III.weakeners_priority / prereq_meta、第 13 局教训 ②③、LIVE_RUN_GAPS #37–#39、data_only 键），并按「冲突时以金乌为准」把金乌畸症伤害线定为结局Ⅲ主打法",
+  "record": "blackflow/pilot_specs_pending/integration2/PENDING_WIRING.md",
+  "tests": "tests/test_v08_pending_wiring.py",
+  "code_tag": "注释 2026-11-11 wiring"
+ },
+ "merge": {
+  "user_rules": {
+   "pending_wiring_20261111": {
+    "words": "你目前学到的所有规则都写进脚本里",
+    "implemented_by": "policy_loot.sub_profile_relic_tiers (CC-FT-03)；policy_shop._protocol_ticket_score (CC-FT-04 / GN-F-06) / _low_diff_ticket_floor (AU-40)；policy_ops.forward_step_option beacon_floor2_gate (CC-FT-05)；policy_events._gate_weakeners (endings.III.weakeners_priority)；profiles.ending_prereq_note (endings.III.prereq_meta)；policy_nodes.low_life_leak_skip (第 13 局 ②) / weak_run_ask (Q-18) / hunt_pref lineup_gate_else (AU-32)；policy_ops.temp_mechanic_line + suggest_lineup life_tight (第 13 局 ③) / pre_rules (low_relic_speedrun)；state._forward_step_return (LRG #39) / _item_used (用完的零件) / build_vars relic_count_hud (LRG #38)；policy_loot.never_discard 涂装坎诺特 floor<=3 (AU-63)",
+    "keeps": "用户规则 35/36/94/95/96/97/98/99 不变；技能固定（H-12，酒神 S1 只限畸症仍在）；黑键 / 异客永不招（金乌 JW-RC-01 除外）；不花源石 / 合成玉；前瞻性投资只有金乌六层存 30；永不放弃招募；战斗由用户打",
+    "cite": "用户 2026-11-11 ~19:50"
+   },
+   "jinwu_wins": {
+    "briefing_first": {
+     "畸症": {
+      "text": "主打法 = 金乌伤害线（BV11pNo6HEfh；用户「冲突时以金乌为准」）：火陈 S3 + 圣聆初雪 S2 + 维什戴尔 S3（+异客，JW-RC-01）输出、4 奶（天猫 / 纯烬 / 末药 / 凯尔希）硬吃；主战场左上 [3,1]~[5,2]，boss 拖在左侧 [2,3]~[3,4]；桃金娘开局 [8,5] 回费后撤；带湮没光明 + 击坠神明两件削弱（坐标推断）。备选：酒神 S1 永控 + 卡耗子（用户批准 S1，只限畸症，仍可用）；兜底：生吃 ≥31 + 剩余漏怪数",
+      "ids": [
+       "C-BB-05",
+       "FT-C10",
+       "PW-III-01"
+      ]
+     }
+    },
+    "ending_III_main": {
+     "id": "PW-III-01",
+     "main": "金乌伤害线（火陈 S3 / 初雪 S2 / 维什戴尔 S3 / 异客 + 4 奶，两件削弱）",
+     "alternative": "酒神 S1 永控 + 卡耗子（skill_prefs.ending_exceptions.酒神 不动：用户批准 S1，只限畸症）",
+     "fallback": "生吃（目标生命 + 护盾 ≥31 + 剩余漏怪数；零部署 ≥60）",
+     "old": "squad_profile_堡垒战术 / squad_selection ending_plans.III：主 = 酒神 S1 永控，金乌线只在交接里排第一（FT-C10「由用户临场选」）",
+     "cite": "用户 2026-11-11 20:00「如果冲突了，以金乌的为准，不要按我的」；金乌 BV11pNo6HEfh"
+    }
+   }
+  },
+  "formation_templates": {
+   "endings": {
+    "III": "主打法 = 金乌伤害线：火陈 S3 / 初雪 S2 / 维什戴尔 S3（+异客）+ 4 奶，带湮没光明 + 击坠神明；备选永控（酒神 S1 = 用户批准、只限畸症）部署顺序 酒神 → 遥 → 迷彩 → 机械师 → 斩业星熊；3–4 奶；物理基本无效；灾厄之口锁最大生命单位（机械师 = 指定激光坦克），被锁的人绝不撤；核心只放方形平台；90 s 锁部署区期间不撤人；机械师 S2 的战栗对 boss 无效"
+   },
+   "temp_mechanic_brief": {
+    "life_tight": {
+     "life_max": 6,
+     "note": "第 13 局（N10，初始生命 4–6）：只打一场的应急 / 临时机械师留着没用，二层 虫虫游戏厅 生命 3→0。生命 ≤6 时第一场硬仗就用（临时机械师行改「本战用掉」；应急雇佣的机械师在没有正式机械师时也这一战用掉，同金乌 C-SH-50）",
+     "cite": "knowledge/blackflow_decisions.md §5 第 13 局复盘 ③"
+    },
+    "pre_rules": [
+     {
+      "if": "target_ending=='I' and low_relic_speedrun",
+      "use": "ending_boss",
+      "note": "一结局低藏速通（用户置 flags.low_relic_speedrun）才把临时机械师留到结局 boss（猫柳；原 start.temp_mechanic data_only 行）",
+      "cite": "03_抓位与养成 §6.1；猫柳 BV1GQK66HEaA"
+     }
+    ],
+    "uses": {
+     "ending_boss": "一结局低藏速通（flags.low_relic_speedrun）：留到结局 boss 永无安宁（猫柳）"
+    }
+   }
+  },
+  "thresholds": {
+   "low_life_leak_skip": {
+    "enabled": true,
+    "life_max": 3,
+    "doc": "第 13 局复盘 ②：生命 ≤3 时绕开会漏怪的图（虫虫游戏厅「没法伤可能漏 5」）；生命 ≤ 攻略写的可能漏怪数、又没有对应的解法时也绕开。用最后读到的生命（过期也用）。policy_nodes.low_life_leak_skip（battle_verdict 第一道）",
+    "stages": {
+     "虫虫游戏厅": {
+      "leak": 5,
+      "safe_if": "has_arts_dps",
+      "low_life_avoid": true,
+      "low_life_safe_if": "has_arts_dps and mech_e2",
+      "why": "拳击机冲门：没法伤可能漏 5，每台没拆的拳击机约漏 1（要两个法伤位 [1,2]/[1,5]）",
+      "cite": "60_battle stage_tips.虫虫游戏厅（道爷 P10 / 卡比 P18）；第 13 局 77/77 漏 2 生命 3→1→0"
+     },
+     "血夜回魂": {
+      "leak": 1,
+      "safe_if": "anti_stealth_ok",
+      "why": "隐匿追猎者没有反隐 / 爆发必漏 1",
+      "cite": "60_battle stage_tips.血夜回魂（C-BB-34，道爷 P42）"
+     },
+     "无效验尸": {
+      "leak": 1,
+      "safe_if": "anti_stealth_ok or mech_e2",
+      "why": "末段隐匿单位，没有反隐准备漏 1（精二机械师 + 结构性原理可挡，金乌 JW-RN-59）",
+      "cite": "60_battle stage_tips.无效验尸；97 C-RN-59"
+     },
+     "一视同仁": {
+      "leak": 2,
+      "safe_if": "mech_e2 and (has_e2_carry or has('望') or has_heavy_blocker)",
+      "why": "不撤不重下会漏 2（道爷）；金乌阵容 0 漏",
+      "cite": "60_battle stage_tips.一视同仁（金乌 BV1nRhT6qE5D P14 / 道爷）"
+     }
+    }
+   }
+  },
+  "shops": {
+   "protocol_tickets": {
+    "enabled": true,
+    "floors": [
+     1
+    ],
+    "hope_min": 4,
+    "score": 72,
+    "tickets": {
+     "堡垒协议招募券": [
+      "重装",
+      "辅助"
+     ],
+     "远程协议招募券": [
+      "狙击",
+      "医疗"
+     ],
+     "破坏协议招募券": [
+      "术师",
+      "特种"
+     ],
+     "突击协议招募券": [
+      "先锋",
+      "近卫"
+     ]
+    },
+    "note": "职业队一层诡意行商第二券位是协议（双职业）券：当本家券看，希望 ≥4（本家六星 6 − 职业队招募 −2）时买；价格约 5 锭（单帧，待验证）。分 72 < 主 C 券 85，> 一般藏品阈值 50",
+    "cite": "squad_profile_通用 GN-F-06 / GN-12；squad_profile_堡垒战术 CC-FT-04；squad_effects.*.shop_slot_change"
+   },
+   "strange_merchant": {
+    "floor1_low_difficulty": {
+     "enabled": true,
+     "ticket_min_score": 52,
+     "status": "live 2026-11-11 wiring：保密等级已知 ≤9、一层绿店货架（≥2 件）0 格藏品 → 招募券至少 52 分，不再被一层优先级抬高（policy_shop._low_diff_ticket_floor）",
+     "max_difficulty": 9
+    }
+   }
+  },
+  "special_nodes": {
+   "forward_step": {
+    "beacon_floor2_gate": {
+     "if": "target_ending=='III' and not has_beacon and mech_e2 and e2_count>=2 and not power_short",
+     "send_pref": [
+      "卡达"
+     ],
+     "note": "结局Ⅲ二层拿信标（树的源头）要战力富余：机械师 + 第二个主力都精二（e2_count≥2）且不缺战力 —— 二层由这道门槛代替原规则的「main_c_e2 and mech_e2」（堡垒的第二主力是火陈 / 初雪，不是维什戴尔）；派卡达（堡垒开局第三人，send_pref；三层起的源头规则也优先派他），没有卡达按原规则派低星 / 临时外援；不成立 → 二层送人精二（树的内部），信标留到三层（M-10，最晚四层）",
+     "cite": "squad_profile_堡垒战术 FT-12 / FT-R4 / CC-FT-05；endings_squads.III floor_rules 二层；手册 #61"
+    }
+   }
+  },
+  "endings": {
+   "weak_run_fallback": {
+    "status": "live 2026-11-11 wiring：四层起进层时问一次（flags.weak_run_asked），不回答按原目标继续（policy_nodes.weak_run_ask）"
+   },
+   "III": {
+    "weakeners_note": "2026-11-11 wiring：policy_events._gate_weakeners 读 weakeners_priority —— 不在表里的削弱来源（倾囊资助 / 复原文明）不追（need_weaken_god / need_burn_civilization 当 false）；flags.allow_all_weakeners=true 恢复旧三件表",
+    "prereq_meta_reader": "profiles.ending_prereq_note（选分队报告；确定没满足时写「前置未满足」，不改分队）"
+   }
+  },
+  "hunt_policy": {
+   "5": {
+    "lineup_gate_else": "ask_user（live 2026-11-11 wiring：hunt_pref 门槛不成立时问一次 flags.hunt_ack_f5；true 仍追，false / 不答不追）"
+   }
+  }
+ },
+ "append": {
+  "node_value.modifiers": [
+   {
+    "id": "M-PW-01",
+    "if": "target_ending=='III' and floor in [3,4,5] and not holds('湮没“光明”')",
+    "node": "invalid_autopsy",
+    "set_min": 75,
+    "inferred": true,
+    "note": "金乌 C-EV-05：结局Ⅲ削弱只打无效验尸（weakeners_priority=[无效验尸]）→ 还没有湮没“光明”时无效验尸节点抬到 75（打 / 跳仍按 battle_fight_skip；跳 = 0）",
+    "cite": "endings.III.weakeners_priority；97 C-EV-05；金乌 BV1Aj3y68EV8 / BV11pNo6HEfh"
+   },
+   {
+    "id": "M-PW-02",
+    "if": "floor in [2,3] and has_e2_carry==False",
+    "node": "strange_merchant",
+    "set_min": 60,
+    "inferred": true,
+    "note": "AU-46 ticket_refill：三层前没有精二主 C → 进绿店补券（不必等快死）",
+    "cite": "shops.strange_merchant.ticket_refill；里雪 BV1CrYB6eEt5；金乌 BV1V8af6zE57"
+   },
+   {
+    "id": "M-PW-03",
+    "if": "'地质调查' in squad and floor>=3",
+    "node": [
+     "battle",
+     "emergency",
+     "settlement"
+    ],
+    "add": 10,
+    "inferred": true,
+    "note": "GN-F-08：地质调查三层起作战 / 紧急 / 据点 +10（推断；M-27 只管二层）",
+    "cite": "squad_profile_通用 GN-F-08（翎樱）"
+   }
+  ],
+  "data_only_keys.live_changes": [
+   "2026-11-11 wiring（overlay 46）：endings.III.weakeners_priority / prereq_meta、endings.weak_run_fallback、hunt_policy.5.lineup_gate_else、shops.strange_merchant.floor1_low_difficulty / ticket_refill(M-PW-02)、start.temp_mechanic 低藏速通行（temp_mechanic_brief.pre_rules）、discard_exceptions 涂装坎诺特、squad_profile_堡垒战术 items_relics（CC-FT-03）、协议券（CC-FT-04）、二层信标门槛（CC-FT-05）、GN-F-08 地质（M-PW-03）"
+  ]
+ }
+}

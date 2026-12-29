@@ -1,0 +1,287 @@
+{
+  "stage": "枝头陷阱",
+  "stage_id": "ro6_n_2_5",
+  "floor": 2,
+  "variant": "normal",
+  "initial_dp": 20,
+  "elite": {
+    "机械师": 2,
+    "卡达": 1,
+    "赤刃明霄陈": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      7
+    ]
+  ],
+  "replay_status": "learning_only",
+  "dated_plan": "枝头陷阱.20261226-2118.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 3,
+    "卡达": 2,
+    "赤刃明霄陈": 2
+  },
+  "minimum_elite": {
+    "机械师": 2,
+    "卡达": 1,
+    "赤刃明霄陈": 1
+  },
+  "skills_by_name": {
+    "卡达": "同步索敌攻击",
+    "机械师": "工程学十字星",
+    "赤刃明霄陈": "赤霄·绝影-驰"
+  },
+  "levels": {
+    "机械师": 90,
+    "卡达": 60,
+    "赤刃明霄陈": 80
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "timing": "开局1倍速，第5条触控切为2倍速。按20初费、每秒1费、实付119费、陈首次撤回返12费，结合触控前后读数估算费用钟。最后一次部署前读到98费。",
+  "conditions": {
+    "squad": "地质调查分队",
+    "difficulty": 13,
+    "target_ending": "II",
+    "life": 6,
+    "shield": 2,
+    "collectibles": [
+      "黑流树海笔记",
+      "林中小手",
+      "沙盘β",
+      "铁卫-新典训",
+      "基础物联终端",
+      "《光耀卡西米尔》"
+    ],
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "collectibles_hud_count": 6,
+    "collectibles_complete": true,
+    "collectibles_source": "reconstructed",
+    "collectibles_at": "battle_start"
+  },
+  "note": "仅学习。卡达带二技能，未手动开技。首次陈开技后在[5,1]撤退。结构性原理朝上放在[4,3]，紧接机械师开三技能，撤回时位于[5,3]。桃金娘、褐果未部署。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 15.0
+      },
+      "observed_kills": 0,
+      "observed_dp": 35,
+      "gestures": [
+        3,
+        4
+      ],
+      "direction": "left",
+      "min_dp": 25
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 21.6
+      },
+      "observed_kills": 0,
+      "observed_dp": 16,
+      "gestures": [
+        6,
+        7
+      ]
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        2,
+        1
+      ],
+      "trigger": {
+        "time": 39.9
+      },
+      "observed_kills": 2,
+      "observed_dp": 34,
+      "gestures": [
+        9,
+        10
+      ],
+      "direction": "left",
+      "min_dp": 21
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        4,
+        2
+      ],
+      "trigger": {
+        "time": 53.2
+      },
+      "observed_kills": 4,
+      "observed_dp": 27,
+      "gestures": [
+        13,
+        14
+      ],
+      "direction": "left",
+      "min_dp": 24
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        4,
+        2
+      ],
+      "trigger": {
+        "time": 64.4
+      },
+      "observed_kills": 6,
+      "observed_dp": 14,
+      "gestures": [
+        15,
+        16
+      ]
+    },
+    {
+      "n": 6,
+      "type": "retreat",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        5,
+        1
+      ],
+      "trigger": {
+        "time": 76.3
+      },
+      "observed_kills": 8,
+      "observed_dp": 26,
+      "gestures": [
+        17,
+        18
+      ]
+    },
+    {
+      "n": 7,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        4,
+        3
+      ],
+      "trigger": {
+        "time": 99.8
+      },
+      "observed_kills": 12,
+      "observed_dp": 61,
+      "gestures": [
+        19,
+        20
+      ],
+      "direction": "up",
+      "min_dp": 13,
+      "owner": "机械师"
+    },
+    {
+      "n": 8,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 101.0
+      },
+      "observed_kills": 12,
+      "observed_dp": 50,
+      "gestures": [
+        21,
+        22
+      ]
+    },
+    {
+      "n": 9,
+      "type": "retreat",
+      "operator": "结构性原理",
+      "tile": [
+        5,
+        3
+      ],
+      "trigger": {
+        "time": 142.2
+      },
+      "observed_kills": 24,
+      "observed_dp": 91,
+      "gestures": [
+        23,
+        24
+      ],
+      "owner": "机械师"
+    },
+    {
+      "n": 10,
+      "type": "deploy",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "time": 149.9
+      },
+      "observed_kills": 24,
+      "observed_dp": 98,
+      "gestures": [
+        25,
+        26
+      ],
+      "direction": "left",
+      "min_dp": 36
+    },
+    {
+      "n": 11,
+      "type": "skill",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "time": 160.8
+      },
+      "observed_kills": 24,
+      "observed_dp": 73,
+      "gestures": [
+        27,
+        28
+      ]
+    }
+  ]
+}

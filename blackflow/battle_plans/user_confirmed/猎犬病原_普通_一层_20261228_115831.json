@@ -1,0 +1,323 @@
+{
+  "stage": "猎犬病原",
+  "stage_id": "ro6_n_1_1",
+  "variant": "normal",
+  "floor": 1,
+  "box_layout": "猎犬病原_5,1",
+  "checked_slots": [
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "occupied_slots": [
+    [
+      5,
+      1
+    ]
+  ],
+  "replay_status": "learning_only",
+  "elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "诺威尔": 1,
+    "赤刃明霄陈": 1
+  },
+  "skills": {
+    "机械师": 2,
+    "卡达": 1,
+    "诺威尔": 2,
+    "赤刃明霄陈": 2
+  },
+  "levels": {
+    "机械师": 80,
+    "卡达": 60,
+    "诺威尔": 70,
+    "赤刃明霄陈": 80
+  },
+  "minimum_elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "诺威尔": 1,
+    "赤刃明霄陈": 1
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "卡达": "攻击力强化·β型",
+    "诺威尔": "生命不息",
+    "赤刃明霄陈": "赤霄·绝影-驰"
+  },
+  "conditions": {
+    "difficulty": 14,
+    "squad_type": "文明开化分队",
+    "life": 4,
+    "life_max": 4,
+    "shield": 2,
+    "target_ending": "II",
+    "collectibles": [],
+    "collectibles_hud_count": 0,
+    "collectibles_source": "4547_map.txt",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "parts_before_move": [
+      "报废假肢",
+      "种子",
+      "种子"
+    ],
+    "parts": [
+      "种子",
+      "种子"
+    ],
+    "travel": "加工品",
+    "entry_part": "报废假肢",
+    "activated_parts": [
+      "报废假肢"
+    ],
+    "buff_note": "报废假肢只提供一次移动，战斗无额外费用增益。"
+  },
+  "initial_dp": 15,
+  "deploy_limit": 6,
+  "steps": [
+    {
+      "n": 1,
+      "operator": "机械师",
+      "type": "deploy",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        5,
+        6
+      ],
+      "frames": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "observed_dp": 22,
+      "dp_clock": 7,
+      "wall_offset_s": 4.222,
+      "confirm_offset_s": 5.846,
+      "min_dp": 20,
+      "direction": "right"
+    },
+    {
+      "n": 2,
+      "operator": "卡达",
+      "type": "deploy",
+      "tile": [
+        4,
+        1
+      ],
+      "trigger": {
+        "kills": 1
+      },
+      "gestures": [
+        7,
+        8
+      ],
+      "frames": [
+        18,
+        19,
+        20,
+        21
+      ],
+      "observed_dp": 18,
+      "dp_clock": 23,
+      "wall_offset_s": 13.77,
+      "confirm_offset_s": 14.938,
+      "min_dp": 18,
+      "direction": "right"
+    },
+    {
+      "n": 3,
+      "operator": "机械师",
+      "type": "skill",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "kills": 1
+      },
+      "gestures": [
+        9,
+        10
+      ],
+      "frames": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "observed_dp": 7,
+      "dp_clock": 30,
+      "wall_offset_s": 18.126,
+      "confirm_offset_s": 18.89
+    },
+    {
+      "n": 4,
+      "operator": "赤刃明霄陈",
+      "type": "deploy",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        11,
+        12
+      ],
+      "frames": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "observed_dp": 23,
+      "dp_clock": 46,
+      "wall_offset_s": 27.002,
+      "confirm_offset_s": 28.77,
+      "min_dp": 21,
+      "direction": "right"
+    },
+    {
+      "n": 5,
+      "operator": "赤刃明霄陈",
+      "type": "skill",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "kills": 3
+      },
+      "gestures": [
+        13,
+        14
+      ],
+      "frames": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "observed_dp": 16,
+      "dp_clock": 60,
+      "wall_offset_s": 35.398,
+      "confirm_offset_s": 36.226
+    },
+    {
+      "n": 6,
+      "operator": "诺威尔",
+      "type": "deploy",
+      "tile": [
+        4,
+        2
+      ],
+      "trigger": {
+        "kills": 6
+      },
+      "gestures": [
+        15,
+        16
+      ],
+      "frames": [
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "observed_dp": 22,
+      "dp_clock": 66,
+      "wall_offset_s": 38.782,
+      "confirm_offset_s": 40.05,
+      "min_dp": 20,
+      "direction": "right"
+    },
+    {
+      "n": 7,
+      "operator": "赤刃明霄陈",
+      "type": "skill",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "kills": 10
+      },
+      "gestures": [
+        17,
+        18
+      ],
+      "frames": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144
+      ],
+      "observed_dp": 61,
+      "dp_clock": 125,
+      "wall_offset_s": 69.518,
+      "confirm_offset_s": 70.294
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      4
+    ],
+    "frames": [
+      2,
+      3,
+      4
+    ],
+    "speed": "2X"
+  },
+  "preparation": {
+    "gestures": [
+      1,
+      2,
+      3
+    ],
+    "frames": [
+      0,
+      1,
+      2
+    ],
+    "snapshots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      21
+    ],
+    "note": "快照0至4显示点编队空位，选人页暂无干员，返回后保持四人，开始行动。录像帧0至2记录开场结果。"
+  },
+  "observed_events": [],
+  "speed": "2X",
+  "dated_plan": "猎犬病原.20261228-1158.json",
+  "result_outcome": "win",
+  "note": "普通左上单箱，仅学习。机械师开启协防术式，赤刃明霄陈两次赤霄·绝影-驰。卡达、诺威尔未开技，无召唤或撤退。"
+}

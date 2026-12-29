@@ -1,0 +1,1532 @@
+{
+  "stage": "焦土之家",
+  "stage_id": "ro6_e_3_5",
+  "floor": 3,
+  "variant": "emergency",
+  "initial_dp": 30,
+  "elite": {
+    "维什戴尔": 2,
+    "机械师": 2,
+    "诺威尔": 2,
+    "凛御银灰": 1,
+    "砾": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      1,
+      4
+    ],
+    [
+      5,
+      7
+    ]
+  ],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "焦土之家.20261227-1250.json",
+  "result_outcome": "win",
+  "skills": {
+    "维什戴尔": 3,
+    "机械师": 3,
+    "诺威尔": 2,
+    "凛御银灰": 2,
+    "砾": 1
+  },
+  "minimum_elite": {
+    "维什戴尔": 2,
+    "机械师": 2,
+    "诺威尔": 2,
+    "凛御银灰": 1,
+    "砾": 1
+  },
+  "levels": {
+    "维什戴尔": 90,
+    "机械师": 90,
+    "诺威尔": 80,
+    "凛御银灰": 80,
+    "砾": 60
+  },
+  "skill_names": {
+    "维什戴尔": "爆裂黎明",
+    "机械师": "工程学十字星",
+    "诺威尔": "生命不息",
+    "凛御银灰": "御敌的锋锐",
+    "砾": "影袭"
+  },
+  "deploy_limit": 7,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "沙盘β",
+      "散轶诗简",
+      "断杖-新典训",
+      "高卢银行支票",
+      "生命之水",
+      "悲伤的红",
+      "童趣玩偶",
+      "蓝色丝巾",
+      "鸭力板",
+      "种植者保单",
+      "微缩舞台模型",
+      "特级馥郁咖啡豆",
+      "香草沙士汽水"
+    ],
+    "collectibles_hud_count": 13,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "散轶诗简": "【召唤物】的部署费用-5、生命值+30%、攻击力+30%，并且不再消耗部署位",
+      "断杖-新典训": "立即进阶一个【术师】干员（不消耗希望），并使其：攻击时降低目标5点法术抗性（最多降低25）",
+      "高卢银行支票": "所有干员的初始技力+12",
+      "生命之水": "初始技力+3，所有攻击和受击回复的技能每2.5秒回复1点技力",
+      "悲伤的红": "零件箱中每有1个零件，所有干员的生命和攻击力+8%",
+      "童趣玩偶": "敌人被晕眩、冻结、束缚时，每秒受到2000点法术伤害",
+      "蓝色丝巾": "希望+2，可携带干员+1",
+      "鸭力板": "源石锭+6，诡意行商和秘境行商节点直接揭露视野",
+      "种植者保单": "若我方干员在5秒内未受到伤害，则获得最大生命20%的屏障",
+      "微缩舞台模型": "初始部署费用+20",
+      "特级馥郁咖啡豆": "可携带干员+1，可同时部署人数+1，护盾值+1",
+      "香草沙士汽水": "所有自然回复技能的技力恢复+0.2/秒"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 1,
+    "shield": 1,
+    "before_move": {
+      "life": 2,
+      "shield": 1
+    },
+    "utopia": {
+      "name": "易碎同盟",
+      "phase": "晚期",
+      "effect": "我方单位部署后损失70%生命值（每个单位退场前只会生效一次）",
+      "policy": "激进",
+      "policy_effect": "途经受实托邦影响的节点时生命-1",
+      "cleared": false
+    },
+    "area": "血色空脉",
+    "node": "理想源",
+    "parts_before_move": [
+      "结构性原理",
+      "多生苔藓",
+      "回声玉米",
+      "浪花",
+      "枯苔藓球",
+      "枯苔藓球",
+      "血橙",
+      "多生苔藓",
+      "霜晶树",
+      "涂装佩洛"
+    ],
+    "parts_after_activation": [
+      "结构性原理",
+      "多生苔藓",
+      "回声玉米",
+      "浪花",
+      "枯苔藓球",
+      "枯苔藓球",
+      "血橙",
+      "多生苔藓",
+      "霜晶树",
+      "涂装佩洛"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 10,
+    "travel": "步行",
+    "activated_parts": [],
+    "part_effects": {
+      "结构性原理": "装载后能够移动至任意节点（可移动3次）",
+      "多生苔藓": "获得时立刻获得3个<枯苔藓球>，获得零件时估价+1",
+      "回声玉米": "每次招募干员时估价+3",
+      "浪花": "每次移动后，估价会随机变化",
+      "枯苔藓球": "估价较低的自然物",
+      "血橙": "进入非战斗节点时估价+2",
+      "霜晶树": "每次完美作战后估价+4，非完美作战后自身损坏",
+      "涂装佩洛": "装载加工品移动至得偿所愿节点时，获得1个随机收藏品"
+    },
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "buff_target": {
+      "断杖-新典训": "卡达"
+    },
+    "buff_note": "激进在进节点时扣1生命。易碎同盟晚期落地损失70%生命，47帧魂灵之影余1628/5425。悲伤的红按10件零件加80%攻血，银灰攻击650到1170。沙盘β部署费加3，散轶诗简使召唤物费用减5，攻血加30%，不占部署位。高卢银行支票和生命之水共加15初始技力。微缩舞台模型加20初始费用，特级馥郁咖啡豆增加携带和部署上限及护盾，香草沙士汽水增加自然技力回复。卡达进阶，未上场。"
+  },
+  "note": "三层紧急，仅学习。两次放障碍物。维什戴尔先后在同格召影两次，第一次撤掉后再开技补影，第二次撤掉后部署诺威尔。砾两次免费再部署。",
+  "timing": "按击杀数及相对录像首帧的手势起止秒数记录。附近帧读数保留帧号。撤退返费、银灰减费和99封顶使费用不能作为连续时钟。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        1,
+        2
+      ],
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "wall_offset_s": 4.295,
+      "observed_dp": 33,
+      "confirm_offset_s": 11.47,
+      "note": "",
+      "direction": "left",
+      "min_dp": 27
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        3
+      ],
+      "frames": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "wall_offset_s": 15.174,
+      "observed_dp": 7,
+      "confirm_offset_s": 15.278,
+      "note": "落地后单次点技能，展翼并补两影。"
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "砾",
+      "tile": [
+        5,
+        5
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        4,
+        5
+      ],
+      "frames": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "wall_offset_s": 22.27,
+      "observed_dp": 15,
+      "confirm_offset_s": 24.354,
+      "note": "影袭随部署生效。",
+      "direction": "down",
+      "min_dp": 8
+    },
+    {
+      "n": 4,
+      "type": "stage_device",
+      "operator": "障碍物",
+      "tile": [
+        5,
+        6
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        7
+      ],
+      "frames": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "wall_offset_s": 27.894,
+      "observed_dp": 13,
+      "confirm_offset_s": 32.454,
+      "note": "",
+      "placement": "single_drag",
+      "charges_before": 5,
+      "charges_after": 4,
+      "direction": "none",
+      "min_dp": 5
+    },
+    {
+      "n": 5,
+      "type": "retreat",
+      "operator": "砾",
+      "tile": [
+        5,
+        5
+      ],
+      "trigger": {
+        "kills": 1
+      },
+      "gestures": [
+        8,
+        9
+      ],
+      "frames": [
+        35,
+        36,
+        37
+      ],
+      "wall_offset_s": 37.426,
+      "observed_dp": 18,
+      "confirm_offset_s": 38.042,
+      "note": "选中至撤退由1杀到2杀。"
+    },
+    {
+      "n": 6,
+      "type": "retreat",
+      "operator": "魂灵之影",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        11,
+        12
+      ],
+      "frames": [
+        38,
+        39,
+        40,
+        41
+      ],
+      "wall_offset_s": 40.046,
+      "observed_dp": 24,
+      "confirm_offset_s": 40.962,
+      "note": "撤影让机械师上场，40帧已空。",
+      "owner": "维什戴尔",
+      "origin": "automatic_summon"
+    },
+    {
+      "n": 7,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        13,
+        14
+      ],
+      "frames": [
+        40,
+        41,
+        42
+      ],
+      "wall_offset_s": 41.726,
+      "observed_dp": 28,
+      "confirm_offset_s": 42.718,
+      "note": "",
+      "direction": "down",
+      "min_dp": 25
+    },
+    {
+      "n": 8,
+      "type": "retreat",
+      "operator": "魂灵之影",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        17,
+        18
+      ],
+      "frames": [
+        46,
+        47,
+        48
+      ],
+      "wall_offset_s": 50.59,
+      "observed_dp": 18,
+      "confirm_offset_s": 51.146,
+      "note": "第一次撤走此格的影子。",
+      "owner": "维什戴尔",
+      "origin": "automatic_summon"
+    },
+    {
+      "n": 9,
+      "type": "stage_device",
+      "operator": "障碍物",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        19
+      ],
+      "frames": [
+        47,
+        48,
+        49,
+        50
+      ],
+      "wall_offset_s": 51.638,
+      "observed_dp": 18,
+      "confirm_offset_s": 52.406,
+      "note": "",
+      "placement": "single_drag",
+      "charges_before": 4,
+      "charges_after": 3,
+      "direction": "none",
+      "min_dp": 5
+    },
+    {
+      "n": 10,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        20,
+        21
+      ],
+      "frames": [
+        48,
+        49,
+        50,
+        51
+      ],
+      "wall_offset_s": 52.91,
+      "observed_dp": 15,
+      "confirm_offset_s": 53.49,
+      "note": "首次工程学十字星。"
+    },
+    {
+      "n": 11,
+      "type": "deploy",
+      "operator": "砾",
+      "tile": [
+        1,
+        5
+      ],
+      "trigger": {
+        "kills": 3
+      },
+      "gestures": [
+        23,
+        24
+      ],
+      "frames": [
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "wall_offset_s": 59.458,
+      "observed_dp": 22,
+      "confirm_offset_s": 60.562,
+      "note": "",
+      "direction": "right",
+      "min_dp": 12
+    },
+    {
+      "n": 12,
+      "type": "deploy",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 3
+      },
+      "gestures": [
+        27,
+        28
+      ],
+      "frames": [
+        62,
+        63,
+        64
+      ],
+      "wall_offset_s": 65.95,
+      "observed_dp": 16,
+      "confirm_offset_s": 68.322,
+      "note": "",
+      "direction": "down",
+      "min_dp": 15
+    },
+    {
+      "n": 13,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 3
+      },
+      "gestures": [
+        29,
+        30
+      ],
+      "frames": [
+        64,
+        65,
+        66
+      ],
+      "wall_offset_s": 69.686,
+      "observed_dp": 4,
+      "confirm_offset_s": 70.314,
+      "note": "蓝色斩击，卡达21费变10费。"
+    },
+    {
+      "n": 14,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "kills": 3
+      },
+      "gestures": [
+        33,
+        34
+      ],
+      "frames": [
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "wall_offset_s": 73.818,
+      "observed_dp": 9,
+      "confirm_offset_s": 74.434,
+      "note": "再次开技，在诺威尔即将上场的格子重新召影。"
+    },
+    {
+      "n": 15,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 4
+      },
+      "gestures": [
+        35,
+        36
+      ],
+      "frames": [
+        70,
+        71,
+        72,
+        73
+      ],
+      "wall_offset_s": 76.458,
+      "observed_dp": 12,
+      "confirm_offset_s": 77.022,
+      "note": "褐果15费变4费。"
+    },
+    {
+      "n": 16,
+      "type": "retreat",
+      "operator": "魂灵之影",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "kills": 5
+      },
+      "gestures": [
+        37,
+        38
+      ],
+      "frames": [
+        74,
+        75,
+        76
+      ],
+      "wall_offset_s": 80.806,
+      "observed_dp": 22,
+      "confirm_offset_s": 81.466,
+      "note": "第二次撤影，75帧有影，76帧已空。",
+      "owner": "维什戴尔",
+      "origin": "automatic_summon"
+    },
+    {
+      "n": 17,
+      "type": "deploy",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "kills": 5
+      },
+      "gestures": [
+        39,
+        40
+      ],
+      "frames": [
+        75,
+        76,
+        77
+      ],
+      "wall_offset_s": 81.954,
+      "observed_dp": 24,
+      "confirm_offset_s": 82.982,
+      "note": "",
+      "direction": "down",
+      "min_dp": 23
+    },
+    {
+      "n": 18,
+      "type": "skill",
+      "operator": "诺威尔",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "kills": 5
+      },
+      "gestures": [
+        41,
+        42
+      ],
+      "frames": [
+        77,
+        78,
+        79
+      ],
+      "wall_offset_s": 84.182,
+      "observed_dp": 2,
+      "confirm_offset_s": 84.746,
+      "note": "生命不息，78至89帧可见蓝光、多目标持续治疗和抵抗，单跳363。"
+    },
+    {
+      "n": 19,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 7
+      },
+      "gestures": [
+        43,
+        44
+      ],
+      "frames": [
+        82,
+        83,
+        84,
+        85
+      ],
+      "wall_offset_s": 90.274,
+      "observed_dp": 15,
+      "confirm_offset_s": 91.006,
+      "note": "有一层储能，另一层15/17。砾16费变5费。"
+    },
+    {
+      "n": 20,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 8
+      },
+      "gestures": [
+        45,
+        46
+      ],
+      "frames": [
+        94,
+        95,
+        96
+      ],
+      "wall_offset_s": 101.122,
+      "observed_dp": 35,
+      "confirm_offset_s": 101.662,
+      "note": "连续施放第一击，期间到9杀。"
+    },
+    {
+      "n": 21,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 9
+      },
+      "gestures": [
+        47,
+        48
+      ],
+      "frames": [
+        95,
+        96,
+        97
+      ],
+      "wall_offset_s": 102.694,
+      "observed_dp": 38,
+      "confirm_offset_s": 103.214,
+      "note": "第二击。两次施放后砾和卡达各降至0费。"
+    },
+    {
+      "n": 22,
+      "type": "deploy",
+      "operator": "砾",
+      "tile": [
+        1,
+        5
+      ],
+      "trigger": {
+        "kills": 9
+      },
+      "gestures": [
+        51,
+        52
+      ],
+      "frames": [
+        103,
+        104,
+        105,
+        106
+      ],
+      "wall_offset_s": 110.99,
+      "observed_dp": 50,
+      "confirm_offset_s": 111.706,
+      "note": "",
+      "vacated_by": "砾",
+      "direction": "right",
+      "min_dp": 0
+    },
+    {
+      "n": 23,
+      "type": "retreat",
+      "operator": "砾",
+      "tile": [
+        1,
+        5
+      ],
+      "trigger": {
+        "kills": 9
+      },
+      "gestures": [
+        53,
+        54
+      ],
+      "frames": [
+        107,
+        108,
+        109
+      ],
+      "wall_offset_s": 113.626,
+      "observed_dp": 55,
+      "confirm_offset_s": 114.374,
+      "note": ""
+    },
+    {
+      "n": 24,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 10
+      },
+      "gestures": [
+        56,
+        57
+      ],
+      "frames": [
+        110,
+        111,
+        112
+      ],
+      "wall_offset_s": 116.386,
+      "observed_dp": 59,
+      "confirm_offset_s": 117.03,
+      "note": "剩一层，另一层1/17。112帧斩击。"
+    },
+    {
+      "n": 25,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        2,
+        5
+      ],
+      "trigger": {
+        "kills": 10
+      },
+      "gestures": [
+        59,
+        60
+      ],
+      "frames": [
+        112,
+        113,
+        114
+      ],
+      "wall_offset_s": 119.106,
+      "observed_dp": 62,
+      "confirm_offset_s": 119.966,
+      "note": "",
+      "owner": "机械师",
+      "direction": "down",
+      "min_dp": 8
+    },
+    {
+      "n": 26,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "kills": 10
+      },
+      "gestures": [
+        61,
+        62
+      ],
+      "frames": [
+        114,
+        115,
+        116,
+        117
+      ],
+      "wall_offset_s": 120.734,
+      "observed_dp": 54,
+      "confirm_offset_s": 121.294,
+      "note": "机械师开技，结构性原理移至下方。"
+    },
+    {
+      "n": 27,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "kills": 13
+      },
+      "gestures": [
+        63,
+        64
+      ],
+      "frames": [
+        118,
+        119,
+        120,
+        121,
+        122
+      ],
+      "wall_offset_s": 125.89,
+      "observed_dp": 64,
+      "confirm_offset_s": 126.466,
+      "note": "开技时13到14杀。"
+    },
+    {
+      "n": 28,
+      "type": "retreat",
+      "operator": "结构性原理",
+      "tile": [
+        1,
+        5
+      ],
+      "trigger": {
+        "kills": 17
+      },
+      "gestures": [
+        65,
+        66
+      ],
+      "frames": [
+        123,
+        124,
+        125,
+        126
+      ],
+      "wall_offset_s": 130.382,
+      "observed_dp": 73,
+      "confirm_offset_s": 130.998,
+      "note": "从移动后的位置撤回，进入40秒再部署。",
+      "owner": "机械师"
+    },
+    {
+      "n": 29,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 21
+      },
+      "gestures": [
+        67,
+        68
+      ],
+      "frames": [
+        135,
+        136,
+        137
+      ],
+      "wall_offset_s": 141.49,
+      "observed_dp": 94,
+      "confirm_offset_s": 142.214,
+      "note": "有两层，第一击后砾5费变0费，期间到23杀。"
+    },
+    {
+      "n": 30,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 23
+      },
+      "gestures": [
+        69,
+        70
+      ],
+      "frames": [
+        137,
+        138,
+        139,
+        140
+      ],
+      "wall_offset_s": 143.134,
+      "observed_dp": 96,
+      "confirm_offset_s": 143.686,
+      "note": "第二击，褐果4费变0费。"
+    },
+    {
+      "n": 31,
+      "type": "deploy",
+      "operator": "砾",
+      "tile": [
+        1,
+        5
+      ],
+      "trigger": {
+        "kills": 23
+      },
+      "gestures": [
+        71,
+        72
+      ],
+      "frames": [
+        142,
+        143,
+        144,
+        145
+      ],
+      "wall_offset_s": 146.798,
+      "observed_dp": 99,
+      "confirm_offset_s": 147.554,
+      "note": "",
+      "direction": "right",
+      "min_dp": 0
+    },
+    {
+      "n": 32,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        1,
+        5
+      ],
+      "trigger": {
+        "kills": 24
+      },
+      "gestures": [
+        74,
+        75
+      ],
+      "frames": [
+        148,
+        149,
+        150,
+        151
+      ],
+      "wall_offset_s": 153.486,
+      "observed_dp": 99,
+      "confirm_offset_s": 154.246,
+      "note": "第二次落地，费用99到91。",
+      "owner": "机械师",
+      "vacated_by": "砾",
+      "direction": "right",
+      "min_dp": 8
+    },
+    {
+      "n": 33,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 24
+      },
+      "gestures": [
+        76,
+        77
+      ],
+      "frames": [
+        149,
+        150,
+        151,
+        152
+      ],
+      "wall_offset_s": 154.73,
+      "observed_dp": 91,
+      "confirm_offset_s": 155.342,
+      "note": "出现蓝色斩击。"
+    },
+    {
+      "n": 34,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "kills": 28
+      },
+      "gestures": [
+        82,
+        83
+      ],
+      "frames": [
+        159,
+        160,
+        161,
+        162
+      ],
+      "wall_offset_s": 163.826,
+      "observed_dp": 99,
+      "confirm_offset_s": 164.406,
+      "note": "160至161帧技能提示变化，召唤物已退场。"
+    },
+    {
+      "n": 35,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 29
+      },
+      "gestures": [
+        85,
+        86
+      ],
+      "frames": [
+        166,
+        167,
+        168
+      ],
+      "wall_offset_s": 171.386,
+      "observed_dp": 99,
+      "confirm_offset_s": 171.958,
+      "note": "御敌的锋锐。"
+    },
+    {
+      "n": 36,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "kills": 31
+      },
+      "gestures": [
+        87,
+        88
+      ],
+      "frames": [
+        169,
+        170,
+        171,
+        172
+      ],
+      "wall_offset_s": 173.902,
+      "observed_dp": 99,
+      "confirm_offset_s": 174.402,
+      "note": "第四次爆裂黎明。"
+    },
+    {
+      "n": 37,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        5
+      ],
+      "trigger": {
+        "kills": 33
+      },
+      "gestures": [
+        89,
+        90
+      ],
+      "frames": [
+        182,
+        183,
+        184,
+        185
+      ],
+      "wall_offset_s": 187.886,
+      "observed_dp": 99,
+      "confirm_offset_s": 188.494,
+      "note": "33杀后最后一次斩击，技能提示消失。"
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        6
+      ],
+      "frames": [
+        14,
+        15
+      ],
+      "note": "部署天赋"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        3,
+        5
+      ],
+      "frames": [
+        16,
+        17
+      ],
+      "note": "第一次爆裂黎明"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        4,
+        6
+      ],
+      "frames": [
+        16,
+        17
+      ],
+      "note": "第一次爆裂黎明"
+    },
+    {
+      "kind": "automatic_exit",
+      "operator": "砾",
+      "tile": [
+        1,
+        5
+      ],
+      "frames": [
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        4,
+        6
+      ],
+      "frames": [
+        71,
+        72
+      ],
+      "note": "第二次爆裂黎明重新召影"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        6
+      ],
+      "frames": [
+        71,
+        72
+      ],
+      "note": "第二次开技后此格有影"
+    },
+    {
+      "kind": "movement",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "from_tile": [
+        2,
+        5
+      ],
+      "tile": [
+        1,
+        5
+      ],
+      "frames": [
+        114,
+        115,
+        116
+      ]
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        4
+      ],
+      "frames": [
+        122,
+        124
+      ],
+      "note": "第三次爆裂黎明"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        5
+      ],
+      "frames": [
+        122,
+        124
+      ],
+      "note": "第三次爆裂黎明"
+    },
+    {
+      "kind": "automatic_exit",
+      "operator": "砾",
+      "tile": [
+        1,
+        5
+      ],
+      "frames": [
+        147,
+        148,
+        149
+      ]
+    },
+    {
+      "kind": "automatic_exit",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        5
+      ],
+      "frames": [
+        149,
+        150,
+        151
+      ]
+    },
+    {
+      "kind": "automatic_exit",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        1,
+        5
+      ],
+      "frames": [
+        150,
+        151
+      ]
+    },
+    {
+      "kind": "automatic_exit",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        6
+      ],
+      "frames": [
+        161,
+        162
+      ]
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        5
+      ],
+      "frames": [
+        172,
+        175
+      ],
+      "note": "第四次爆裂黎明"
+    },
+    {
+      "kind": "automatic_summon",
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "tile": [
+        2,
+        6
+      ],
+      "frames": [
+        172,
+        175
+      ],
+      "note": "第四次爆裂黎明"
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      6
+    ],
+    "frames": [
+      23,
+      24,
+      25
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        10
+      ],
+      "frames": [
+        37,
+        38,
+        39
+      ],
+      "reason": "预览凛御银灰。"
+    },
+    {
+      "gestures": [
+        15,
+        16
+      ],
+      "frames": [
+        40,
+        41,
+        42
+      ],
+      "reason": "机械师部署期间的卡栏点击，未新增部署。"
+    },
+    {
+      "gestures": [
+        22
+      ],
+      "frames": [
+        53,
+        54,
+        55
+      ],
+      "reason": "结构性原理拖回。"
+    },
+    {
+      "gestures": [
+        25
+      ],
+      "frames": [
+        57,
+        58,
+        59
+      ],
+      "reason": "障碍物拖回，仍有三件。"
+    },
+    {
+      "gestures": [
+        26
+      ],
+      "frames": [
+        61,
+        62,
+        63
+      ],
+      "reason": "预览凛御银灰。"
+    },
+    {
+      "gestures": [
+        31,
+        32
+      ],
+      "frames": [
+        64,
+        65,
+        66,
+        67
+      ],
+      "reason": "查看风雪之眼，未部署。"
+    },
+    {
+      "gestures": [
+        49,
+        50
+      ],
+      "frames": [
+        101,
+        102,
+        103
+      ],
+      "reason": "取消砾的部署，红叉可见。"
+    },
+    {
+      "gestures": [
+        55
+      ],
+      "frames": [
+        109,
+        110,
+        111
+      ],
+      "reason": "点击空地，未开技。"
+    },
+    {
+      "gestures": [
+        58
+      ],
+      "frames": [
+        111,
+        112,
+        113
+      ],
+      "reason": "卡栏点击，未部署。"
+    },
+    {
+      "gestures": [
+        73
+      ],
+      "frames": [
+        148,
+        149
+      ],
+      "reason": "查看褐果。"
+    },
+    {
+      "gestures": [
+        78,
+        79
+      ],
+      "frames": [
+        150,
+        151,
+        152,
+        153
+      ],
+      "reason": "点诺威尔再点空地，未开技。"
+    },
+    {
+      "gestures": [
+        80,
+        81
+      ],
+      "frames": [
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159
+      ],
+      "reason": "查看褐果，未部署。"
+    },
+    {
+      "gestures": [
+        84
+      ],
+      "frames": [
+        163,
+        164,
+        165
+      ],
+      "reason": "预览砾后拖回。"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "steps": [
+    {"action": "see", "before": "(?m)^# scene=(?!unknown)\\w+", "expect": "(?m)^# scene=(?!unknown)\\w+", "timeout": 5}
+  ]
+}

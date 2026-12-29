@@ -1,0 +1,103 @@
+{
+  "stage": "枝头陷阱",
+  "stage_id": "ro6_n_2_5",
+  "variant": "normal",
+  "dated_plan": "枝头陷阱.20261204-1415.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 3,
+    "卡达": 2,
+    "莫菲丝": 2
+  },
+  "speed": "2X",
+  "timing": "费用钟按实际拖动朝向或点击技能时刻插值（秒）。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 9.6
+      },
+      "direction": "left"
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        2,
+        1
+      ],
+      "trigger": {
+        "time": 21.3
+      },
+      "direction": "left"
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "莫菲丝",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 42.7
+      },
+      "direction": "left"
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "莫菲丝",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 58.0
+      }
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 59.2
+      }
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "莫菲丝",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "time": 136.2
+      }
+    },
+    {
+      "n": 7,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        4,
+        6
+      ],
+      "trigger": {
+        "time": 151.5
+      }
+    }
+  ]
+}

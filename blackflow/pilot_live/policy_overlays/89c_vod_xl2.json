@@ -1,0 +1,229 @@
+{
+ "_meta": {
+  "area": "vod_learning",
+  "added": "2026-11-13 20:10",
+  "covers": {
+   "VOD-XL2-NR-01": "掠夺成性 走近金块 → overlay 36 events.掠夺成性 (BUG-XL2-01) + policy_events 狭路默认打",
+   "VOD-XL2-HUNT-01": "文明开化 一~四层追猎 = specs/squad_profile_文明开化.json floors.1–4 hunt=prefer (四层 ≥2 精二)",
+   "VOD-XL2-SC-01": "金色凝滞 箱满 → 整理行囊 = pick2_rank box_free < 2 (89g / 89o)",
+   "VOD-XL2-SHOP-03": "implemented in 89o vod_handover.relics_first",
+   "_note": "VOD 学习总交接 2026-11-14 §5 (89o _meta.covers)"
+  },
+  "rules": [
+   "BUG-XL2-02",
+   "BUG-XL2-03",
+   "BUG-XL2-04",
+   "VOD-XL2-BOSS-01",
+   "VOD-XL2-UT-01",
+   "VOD-XL2-RS-02",
+   "VOD-XL2-FS-01",
+   "VOD-XL2-IV-01",
+   "VOD-XL2-LG-01",
+   "VOD-XL2-SHOP-02",
+   "VOD-XL2-PV-01",
+   "VOD-XL2-SH-01"
+  ],
+  "source": "血狼破军 BV1y2xh6aEHY（塔露拉开荒 文明开化 N16 结局Ⅳ）; spec pilot_specs_pending/vod_learning/BV1y2xh6aEHY.json; knowledge/sources/BV1y2xh6aEHY_血狼破军_塔露拉开荒_vod决策.md",
+  "approved": "用户 2026-11-13「这些都学习，记录下来，融入脚本里面」; VOD-XL2-SH-01 用户 2026-11-13「这个不冲突吧 … 他只是买票，买票照样可以follow我的规则，我的规则该怎么招还是怎么招」",
+  "code": "policy_nodes._wish / _wish_strip_condition / _wish_wheel_barrel (BUG-XL2-02); policy_events.temp_mechanic_entry + cond has/has_e2, policy_common._has/_has_e2, policy_nodes._e2_named / mech_in_team (BUG-XL2-03); policy_loot.concept_value (BUG-XL2-04); policy_nodes.utopia_anchor_plan (UT-01); policy_events.rule_vars settlement_done_this_floor (RS-02); policy_nodes.map_vars forward_step_useful (FS-01); policy_events.recollection_iv (IV-01); policy_nodes.hammer_goal / shops_unvisited / _loss_gain_main (LG-01); policy_shop._no_midgame_refresh (SHOP-02); policy_shop.sell_last_keys (PV-01); policy_shop._corn_ticket_score (SH-01)",
+  "not_done": "VOD-XL2-F1-01（一层 17 锭 / 2 次移动就拿谒日之祈）: 金乌 VOD-JW-XH-005 门槛（锭≥30、移动≥3）胜，不改；前瞻性投资取钱、喷气背包飞商店: 用户规则禁止",
+  "keeps": "不花源石 / 至纯源石 / 合成玉；不取前瞻性投资；生命 ≤7 不进居民据点（M-08）；狭路相逢都打；不放弃；<50 藏不走灵魂归宿；临时 / 应急机械师不算拥有"
+ },
+ "merge": {
+  "special_nodes": {
+   "wish": {
+    "clover_wheel": {
+     "id": "VOD-XL2-EV-01",
+     "enabled": true,
+     "option": "推装着轮子的巨大木桶",
+     "condition_text": [
+      "需持有四叶草化石",
+      "需持四叶草化石",
+      "持有四叶草化石"
+     ],
+     "rule": "无人商店：「推装着轮子的巨大木桶」只在持有四叶草化石时出现 = 免费拿 1 件收藏品 → 悲伤的红 / 必拿档之后就选它，不花 4 锭撬桶；选项说明里的「持有四叶草化石」是条件，不是货架上的藏品（BUG-XL2-02）",
+     "cite": "VOD-XL2-EV-01 / BUG-XL2-02 血狼破军 BV1y2xh6aEHY 3:10:33（→液体化肥）、3:40:00（→古旧的蒸汽甲胄）"
+    }
+   },
+   "loss_gain": {
+    "hammer_goal": {
+     "id": "VOD-XL2-LG-01",
+     "enabled": true,
+     "floors": [
+      5
+     ],
+     "cash_min": 100,
+     "cash_source": "cash_on_hand（绝不取前瞻性投资）",
+     "shops_min": 2,
+     "relic": "锈蚀的铁锤",
+     "rule": "五层失与得：现金 ≥100、本层还有 ≥2 个商店没进、还没有锈蚀的铁锤 → 去失与得赌铁锤（商店 -50%）。用户规则：只交一件藏品（手册§4.9 / overlay 48 give_priority 顺序），不交零件（除非用户要求），换完选「有点可疑」；拿到铁锤后本层商店都进（M-XL2-LG-02）",
+     "cite": "VOD-XL2-LG-01 血狼破军 BV1y2xh6aEHY 2:59:40「嗯该换铁锤啦」、3:00:40「三个商店搬空再加100来打」、3:21:40「本来300藏的 少去了一个商店」"
+    }
+   }
+  },
+  "events": {
+   "窥视箱中": {
+    "rules": [
+     {
+      "if": "holds('祭日之契') and target_ending=='IV' and ap==0 and sandbox_count>=2",
+      "option": "等等，这东西不太对劲",
+      "cite": "VOD-XL2-BOSS-01 血狼破军 BV1y2xh6aEHY 3:31:40（持祭日之契 → 失恒常量 → 六层熄日余径 → 旧日重燃）；双沙盘门槛沿用 C-EV-13（Benren BV1hzJz6mEv3）"
+     },
+     {
+      "if": "holds('祭日之契') and target_ending=='II' and ap==0 and sandbox_count>=2",
+      "option": "等等，这东西不太对劲",
+      "cite": "Benren BV1hzJz6mEv3（失恒常量几乎只能双沙盘）"
+     },
+     {
+      "if": "target_ending=='II' and ap==0 and not holds('祭日之契')",
+      "option": "保护证据，查缴那些机器！"
+     },
+     {
+      "else": "ask_user"
+     }
+    ],
+    "rules_note_xl2": "VOD-XL2-BOSS-01：结局Ⅳ线持祭日之契、行动力用完、双沙盘 → 选「等等，这东西不太对劲」（结局Ⅳ进六层熄日的唯一入口）；单沙盘 / 行动力没用完 / 不是Ⅳ线 → 照旧停下来问"
+   },
+   "和平守卫者": {
+    "rules": [
+     {
+      "if": "life<=7",
+      "option": "离开队伍"
+     },
+     {
+      "if": "no_residents_or_settlement",
+      "option": "离开队伍"
+     },
+     {
+      "if": "floor>=3 and life>7 and not settlement_done_this_floor",
+      "option": "加入队伍 → 守卫和平！",
+      "cite": "VOD-XL2-RS-02 血狼破军 BV1y2xh6aEHY 2:53:30（守卫和平！→ 最近的居民据点「败叶」）；VOD-XL-RS-01 三到五层每层一场据点；M-08 生命 ≤7 不进据点（上一行）"
+     },
+     {
+      "if": "settlement_beatable",
+      "option": "加入队伍 → 守卫和平！"
+     },
+     {
+      "else": "离开队伍"
+     }
+    ],
+    "rules_note_xl2": "VOD-XL2-RS-02：三层起本层还没打过居民据点、生命 >7 → 「守卫和平！」（立即前往最近的居民据点）；生命 ≤7（含未知）仍「离开队伍」"
+   }
+  },
+  "vod_xl2": {
+   "recollection_iv": {
+    "id": "VOD-XL2-IV-01",
+    "enabled": true,
+    "ending": "IV",
+    "never": [
+     "让这里有一个秋千"
+    ],
+    "rules": [
+     {
+      "if": "target_ending=='IV' and want_recollection and ap>=3",
+      "option": "3行动力换追忆",
+      "cite": "VOD-XL2-IV-01 血狼破军 BV1y2xh6aEHY 1:51:40「还好我有追忆 可以重走四层」"
+     }
+    ],
+    "rule": "结局Ⅳ：愈创之心一定拿追忆（多一次四层 = 多一层熄日余径矿），绝不选「让这里有一个秋千」（随机吃 2 件加工品：他 1:42:00 被吃掉结构性原理）；其他结局照旧",
+    "cite": "VOD-XL2-IV-01 血狼破军 BV1y2xh6aEHY 1:42:00 / 1:51:40"
+   }
+  },
+  "route_hints": {
+   "utopia_anchor": {
+    "id": "VOD-XL2-UT-01",
+    "enabled": true,
+    "squad": "文明开化",
+    "floors": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "max_value_loss": 0.15,
+    "jetpack": true,
+    "rule": "文明开化每层先拆邦（理想源 +2 行动力 +4 藏）：本层规划的第一站是理想源；走不到时可以用一次性喷气背包只飞理想源（喷气背包不飞商店、只飞价值 ≥80 的节点，用户 11-13；五层只在还留着另一个 0 行动力进 boss 的件时用）；实托邦规则照旧（被禁 / 0 分的理想源不强求）；先拆邦的路线比自由路线低 >15% 就不强求",
+    "cite": "VOD-XL2-UT-01 血狼破军 BV1y2xh6aEHY 32:20「邦肯定是要拆的」、1:00:40「拆完邦才有后续」、1:27:00、2:50:00「直接喷了 把它拆了得了」；金乌 二层清邦第一"
+   }
+  },
+  "shops": {
+   "no_midgame_refresh": {
+    "id": "VOD-XL2-SHOP-02",
+    "enabled": true,
+    "floors": [
+     3,
+     4,
+     5
+    ],
+    "keep_plank3": true,
+    "keep_dianxun_target": true,
+    "keep_late_targets": true,
+    "rule": "三到五层不做「碰运气」的商店刷新（黄店 / 绿店都不刷，含钱多刷 1 次 / 持铁锤刷 / 黄店每层刷新上限）：16 / 20 锭一刷很亏，刷新留到后面；有明确目标的刷新照旧：持 ≥3 株板藤的黄店（plank3_refresh）、典训第 7 种 → 第 8 种（dianxun_targeting_wired）、五层 ≥200 锭找金酒之杯 / 薄行囊（late_refresh_targets）",
+    "cite": "VOD-XL2-SHOP-02 血狼破军 BV1y2xh6aEHY 1:40:20–1:41:00「再刷实在是没收益 … 刷16和20钱会很亏」、2:33:20「刷新没用 刷新肯定留着之后发财」"
+   },
+   "sell_last": {
+    "id": "VOD-XL2-PV-01",
+    "enabled": true,
+    "items": [
+     "板藤"
+    ],
+    "rule": "板藤最后卖：先卖其他自然物，钱实在花不完要清店时才卖板藤（回声玉米仍是六层最后一件）",
+    "cite": "VOD-XL2-PV-01 血狼破军 BV1y2xh6aEHY 2:14:20、2:31:40「我觉得我这把钱花不完了 我要杀板藤了」"
+   },
+   "corn_tickets": {
+    "id": "VOD-XL2-SH-01",
+    "enabled": true,
+    "corn": "回声玉米",
+    "gain_per_corn": 3,
+    "price_min": 2,
+    "price_max": 4,
+    "from_floor": 2,
+    "base_score": 50,
+    "rule": "持回声玉米（每招募一次估价 +3/根）时，2–4 锭的招募券「是赚的」：券分 = max(原券分, 50) + 3×玉米根数（玉米收益要大于券价）。只改买不买：招谁照用户招募顺序（重装先机械师 > 主C精二 > 强力六星 > 临时 > 职业储备 > 强力五星 / 四星精二 > 免费四星 > 免费三星），不放弃、存券上限 3、四星花希望不招 / 五星不招都不变；买券仍守一层出店 ≥20、本层后面商店的留钱和 overlay 35，绝不取前瞻性投资",
+    "cite": "VOD-XL2-SH-01 血狼破军 BV1y2xh6aEHY 2:17:40「买券是赚的钱 买一点」「我们是两根玉米啊」；2:55 / 2:58 / 3:13 卖玉米 +118 / +100 / +54 / +72",
+    "user_approved": "用户 2026-11-13「这个不冲突吧，你觉得这两个冲突吗，他只是买票，买票照样可以follow我的规则，我的规则该怎么招还是怎么招」"
+   }
+  }
+ },
+ "append": {
+  "node_value.modifiers": [
+   {
+    "id": "M-XL2-IV-01",
+    "if": "target_ending=='IV' and floor in [4,5] and relic_count>=50",
+    "node": "remnant",
+    "set_min": 85,
+    "note": "结局Ⅳ四层起把熄日余径挖完（追忆层 + 五层清空，他藏品 63→261）",
+    "cite": "VOD-XL2-IV-01 血狼破军 BV1y2xh6aEHY 2:44:40「把矿挖完」、3:25:20「五层的矿被我清空了」"
+   },
+   {
+    "id": "M-XL2-LG-01",
+    "if": "hammer_goal and loss_gain_has_trade",
+    "node": "loss_gain",
+    "set_min": 80,
+    "note": "五层现金 ≥100、本层 ≥2 个商店：失与得赌锈蚀的铁锤",
+    "cite": "VOD-XL2-LG-01 血狼破军 BV1y2xh6aEHY 2:59:40"
+   },
+   {
+    "id": "M-XL2-LG-02",
+    "if": "holds('锈蚀的铁锤') and floor>=5",
+    "node": [
+     "strange_merchant",
+     "secret_merchant"
+    ],
+    "set_min": 90,
+    "note": "有锈蚀的铁锤（商店 -50%）：本层商店都要进、绿店清空",
+    "cite": "VOD-XL2-LG-01 血狼破军 BV1y2xh6aEHY 3:05:40「正常肯定是要去商店了 因为我有铁锤啊」、3:21:40"
+   }
+  ],
+  "no_wasted_nodes.node_caps": [
+   {
+    "id": "U-NW-XL2-FS",
+    "node": "forward_step",
+    "if": "forward_step_useful==False",
+    "set_max": 1,
+    "why": "先行一步：按用户派人顺序（机械师优先，临时机械师不算）没有值得派的人 → 不专门去（路过只选休息）",
+    "cite": "VOD-XL2-FS-01 血狼破军 BV1y2xh6aEHY 0:45:00–0:52:00（二层没有值得派的人就不去）、2:15:48"
+   }
+  ]
+ }
+}

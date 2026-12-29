@@ -1,0 +1,6 @@
+{
+ "postrun": {
+  "lifegame_on_missing": "skip",
+  "_note": "2026-11-11: 找不到的节点（多半已点亮，如育儿袋 = 第4列第1个，ark lifegame 可查）跳过，接着点下一个；用户优先级顺序不变"
+ }
+}

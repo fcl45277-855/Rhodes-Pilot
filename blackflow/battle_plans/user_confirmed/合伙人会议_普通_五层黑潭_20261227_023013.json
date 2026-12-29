@@ -1,0 +1,763 @@
+{
+  "stage": "合伙人会议",
+  "stage_id": "ro6_t_4",
+  "variant": "normal",
+  "floor": 7,
+  "main_floor": 5,
+  "initial_dp": 0,
+  "elite": {
+    "赤刃明霄陈": 2,
+    "予愿安洁莉娜": 2,
+    "酒神": 2,
+    "机械师": 2,
+    "浊心斯卡蒂": 2,
+    "褐果": 1,
+    "塔露拉": 1,
+    "桃金娘": 1,
+    "谬因": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [],
+  "replay_status": "learning_only",
+  "result_outcome": "win",
+  "dated_plan": "合伙人会议.20261227-0230.json",
+  "skills": {
+    "赤刃明霄陈": 3,
+    "予愿安洁莉娜": 3,
+    "酒神": 2,
+    "机械师": 3,
+    "浊心斯卡蒂": 2,
+    "褐果": 1,
+    "塔露拉": 2,
+    "桃金娘": 1,
+    "谬因": 2
+  },
+  "minimum_elite": {
+    "赤刃明霄陈": 2,
+    "予愿安洁莉娜": 2,
+    "酒神": 2,
+    "机械师": 2,
+    "浊心斯卡蒂": 2,
+    "褐果": 1,
+    "塔露拉": 1,
+    "桃金娘": 1,
+    "谬因": 1
+  },
+  "skills_by_name": {
+    "赤刃明霄陈": "赤霄·天喟",
+    "予愿安洁莉娜": "酸橙的心事",
+    "酒神": "群体性谵妄",
+    "机械师": "工程学十字星",
+    "浊心斯卡蒂": "同葬无光之愿",
+    "褐果": "积微成著",
+    "塔露拉": "阂断骤雪",
+    "桃金娘": "支援号令·β型",
+    "谬因": "临界瞬爆"
+  },
+  "levels": {
+    "赤刃明霄陈": 90,
+    "予愿安洁莉娜": 90,
+    "酒神": 90,
+    "机械师": 90,
+    "浊心斯卡蒂": 90,
+    "褐果": 60,
+    "塔露拉": 80,
+    "桃金娘": 60,
+    "谬因": 80
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "黑流树海笔记",
+      "沙盘β",
+      "铁卫-新典训",
+      "基础物联终端",
+      "《光耀卡西米尔》",
+      "贵族刺剑",
+      "设计师量尺",
+      "坚御之手",
+      "高级物联终端",
+      "铁卫-侵掠",
+      "圆石祭坛",
+      "折戟-浴血",
+      "支柱-新典训",
+      "锈刃-突破",
+      "种植者保单",
+      "损坏的左轮弹巢",
+      "涌动之餐",
+      "蓝色丝巾",
+      "皇家利口酒",
+      "摩根队长佳酿",
+      "舞者手链",
+      "显圣吊坠",
+      "阿卡胡拉饭碗",
+      "悲伤的红",
+      "至宝指环",
+      "伪翅",
+      "四叶草化石",
+      "染血辞典",
+      "异铁小圆盾"
+    ],
+    "collectibles_hud_count": 29,
+    "collectibles_complete": true,
+    "collectibles_source": "reconstructed",
+    "collectibles_at": "battle_start",
+    "squad": "地质调查分队",
+    "difficulty": 13,
+    "target_ending": "II",
+    "life": 4,
+    "shield": 8,
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "utopia": {
+      "name": "巨人摇篮",
+      "phase": null,
+      "effect": "我方攻击力提升，但对较远的敌人造成的伤害降低。",
+      "policy": null,
+      "policy_effect": null,
+      "cleared": false
+    },
+    "temporary": [
+      "谬因"
+    ]
+  },
+  "note": "仅学习五层黑潭普通事件战。零基帧号、第一条手势编号1、位置按行列。触发参考击杀和费用，wall_offset_s为录像相对秒，不是游戏钟。按实战卡面含沙盘β，不能按固定秒强放。酒神三次猫为单拖放无转向。第64手势短滑后仍在选向，第65次向右，帧190右箭头、191费用扣6。第20–21、39–40点在技能外，未触发。褐果、桃金娘、谬因离场无撤退手势。卡达只查看，未部署海嗣。浊心斯卡蒂实战帧74为同葬无光之愿，覆盖旧缓存。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        3,
+        7
+      ],
+      "observed_dp": 24,
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        4,
+        5
+      ],
+      "frames": [
+        16,
+        17
+      ],
+      "wall_offset_s": 17.06,
+      "direction": "left",
+      "min_dp": 24
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        3,
+        7
+      ],
+      "observed_dp": 2,
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        6,
+        7
+      ],
+      "frames": [
+        17,
+        18
+      ],
+      "wall_offset_s": 18.304,
+      "skill": 3,
+      "skill_name": "赤霄·天喟"
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        5,
+        8
+      ],
+      "observed_dp": 20,
+      "trigger": {
+        "kills": 13
+      },
+      "gestures": [
+        9,
+        10
+      ],
+      "frames": [
+        27,
+        28
+      ],
+      "wall_offset_s": 30.284,
+      "direction": "left",
+      "min_dp": 18
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        5,
+        8
+      ],
+      "observed_dp": 6,
+      "trigger": {
+        "kills": 13
+      },
+      "gestures": [
+        11,
+        12
+      ],
+      "frames": [
+        30,
+        31,
+        32
+      ],
+      "wall_offset_s": 32.564,
+      "skill": 3,
+      "skill_name": "酸橙的心事"
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        3,
+        7
+      ],
+      "observed_dp": 21,
+      "trigger": {
+        "kills": 17
+      },
+      "gestures": [
+        13,
+        14
+      ],
+      "frames": [
+        40,
+        41,
+        42
+      ],
+      "wall_offset_s": 42.304,
+      "skill": 3,
+      "skill_name": "赤霄·天喟"
+    },
+    {
+      "n": 6,
+      "type": "deploy",
+      "operator": "酒神",
+      "tile": [
+        4,
+        7
+      ],
+      "observed_dp": 36,
+      "trigger": {
+        "kills": 18
+      },
+      "gestures": [
+        15,
+        16
+      ],
+      "frames": [
+        45,
+        46
+      ],
+      "wall_offset_s": 48.852,
+      "direction": "left",
+      "min_dp": 19
+    },
+    {
+      "n": 7,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        5,
+        9
+      ],
+      "observed_dp": 32,
+      "trigger": {
+        "kills": 20
+      },
+      "gestures": [
+        17,
+        18
+      ],
+      "frames": [
+        53,
+        54
+      ],
+      "wall_offset_s": 58.176,
+      "direction": "left",
+      "min_dp": 25
+    },
+    {
+      "n": 8,
+      "type": "summon",
+      "operator": "本能的召唤",
+      "tile": [
+        4,
+        3
+      ],
+      "observed_dp": 17,
+      "trigger": {
+        "kills": 22
+      },
+      "gestures": [
+        19
+      ],
+      "frames": [
+        57,
+        58
+      ],
+      "wall_offset_s": 64.252,
+      "direction": "none",
+      "min_dp": 8,
+      "owner": "酒神",
+      "placement": "single_drag",
+      "drop": [
+        519,
+        297
+      ]
+    },
+    {
+      "n": 9,
+      "type": "deploy",
+      "operator": "浊心斯卡蒂",
+      "tile": [
+        4,
+        6
+      ],
+      "observed_dp": 36,
+      "trigger": {
+        "kills": 24
+      },
+      "gestures": [
+        23,
+        24
+      ],
+      "frames": [
+        74,
+        75,
+        76
+      ],
+      "wall_offset_s": 80.324,
+      "direction": "right",
+      "min_dp": 11
+    },
+    {
+      "n": 10,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        2,
+        7
+      ],
+      "observed_dp": 27,
+      "trigger": {
+        "kills": 24
+      },
+      "gestures": [
+        26,
+        27
+      ],
+      "frames": [
+        79,
+        80
+      ],
+      "wall_offset_s": 84.344,
+      "direction": "up",
+      "min_dp": 15
+    },
+    {
+      "n": 11,
+      "type": "skill",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        3,
+        7
+      ],
+      "observed_dp": 14,
+      "trigger": {
+        "kills": 24
+      },
+      "gestures": [
+        28,
+        29
+      ],
+      "frames": [
+        81,
+        82
+      ],
+      "wall_offset_s": 85.56,
+      "skill": 3,
+      "skill_name": "赤霄·天喟"
+    },
+    {
+      "n": 12,
+      "type": "summon",
+      "operator": "本能的召唤",
+      "tile": [
+        3,
+        5
+      ],
+      "observed_dp": 25,
+      "trigger": {
+        "kills": 33
+      },
+      "gestures": [
+        30
+      ],
+      "frames": [
+        89,
+        90
+      ],
+      "wall_offset_s": 92.076,
+      "direction": "none",
+      "min_dp": 8,
+      "owner": "酒神",
+      "placement": "single_drag",
+      "drop": [
+        650,
+        349
+      ]
+    },
+    {
+      "n": 13,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        5,
+        8
+      ],
+      "observed_dp": 29,
+      "trigger": {
+        "kills": 37
+      },
+      "gestures": [
+        31,
+        32
+      ],
+      "frames": [
+        96,
+        97
+      ],
+      "wall_offset_s": 98.251,
+      "skill": 3,
+      "skill_name": "酸橙的心事"
+    },
+    {
+      "n": 14,
+      "type": "summon",
+      "operator": "本能的召唤",
+      "tile": [
+        3,
+        10
+      ],
+      "observed_dp": 74,
+      "trigger": {
+        "kills": 44
+      },
+      "gestures": [
+        34
+      ],
+      "frames": [
+        124,
+        125
+      ],
+      "wall_offset_s": 122.408,
+      "direction": "none",
+      "min_dp": 8,
+      "owner": "酒神",
+      "placement": "single_drag",
+      "drop": [
+        1059,
+        330
+      ]
+    },
+    {
+      "n": 15,
+      "type": "deploy",
+      "operator": "塔露拉",
+      "tile": [
+        4,
+        10
+      ],
+      "observed_dp": 75,
+      "trigger": {
+        "kills": 44
+      },
+      "gestures": [
+        37,
+        38
+      ],
+      "frames": [
+        129,
+        130
+      ],
+      "wall_offset_s": 128.3,
+      "direction": "down",
+      "min_dp": 23
+    },
+    {
+      "n": 16,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        10
+      ],
+      "observed_dp": 59,
+      "trigger": {
+        "kills": 44
+      },
+      "gestures": [
+        42,
+        43
+      ],
+      "frames": [
+        135,
+        136,
+        137
+      ],
+      "wall_offset_s": 134.08,
+      "direction": "left",
+      "min_dp": 13,
+      "owner": "机械师",
+      "vacated_by": "本能的召唤",
+      "vacancy_frames": [
+        125,
+        134,
+        135,
+        137
+      ]
+    },
+    {
+      "n": 17,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        5,
+        9
+      ],
+      "observed_dp": 47,
+      "trigger": {
+        "kills": 44
+      },
+      "gestures": [
+        44,
+        45
+      ],
+      "frames": [
+        137,
+        138,
+        139
+      ],
+      "wall_offset_s": 135.48,
+      "skill": 3,
+      "skill_name": "工程学十字星"
+    },
+    {
+      "n": 18,
+      "type": "deploy",
+      "operator": "桃金娘",
+      "tile": [
+        3,
+        6
+      ],
+      "observed_dp": 85,
+      "trigger": {
+        "kills": 46
+      },
+      "gestures": [
+        49,
+        50
+      ],
+      "frames": [
+        163,
+        164
+      ],
+      "wall_offset_s": 159.576,
+      "direction": "left",
+      "min_dp": 11
+    },
+    {
+      "n": 19,
+      "type": "skill",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        3,
+        7
+      ],
+      "observed_dp": 75,
+      "trigger": {
+        "kills": 46
+      },
+      "gestures": [
+        51,
+        52
+      ],
+      "frames": [
+        164,
+        165,
+        166
+      ],
+      "wall_offset_s": 160.743,
+      "skill": 3,
+      "skill_name": "赤霄·天喟"
+    },
+    {
+      "n": 20,
+      "type": "skill",
+      "operator": "桃金娘",
+      "tile": [
+        3,
+        6
+      ],
+      "observed_dp": 86,
+      "trigger": {
+        "kills": 50
+      },
+      "gestures": [
+        53,
+        54
+      ],
+      "frames": [
+        172,
+        173
+      ],
+      "wall_offset_s": 166.871,
+      "skill": 1,
+      "skill_name": "支援号令·β型"
+    },
+    {
+      "n": 21,
+      "type": "deploy",
+      "operator": "谬因",
+      "tile": [
+        5,
+        10
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 53
+      },
+      "gestures": [
+        60,
+        61
+      ],
+      "frames": [
+        187,
+        188
+      ],
+      "wall_offset_s": 181.587,
+      "direction": "left",
+      "min_dp": 35
+    },
+    {
+      "n": 22,
+      "type": "summon",
+      "operator": "中继器",
+      "tile": [
+        5,
+        7
+      ],
+      "observed_dp": 65,
+      "trigger": {
+        "kills": 53
+      },
+      "gestures": [
+        63,
+        64,
+        65
+      ],
+      "frames": [
+        189,
+        190,
+        191
+      ],
+      "wall_offset_s": 184.404,
+      "direction": "right",
+      "min_dp": 6,
+      "owner": "谬因"
+    },
+    {
+      "n": 23,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        5,
+        9
+      ],
+      "observed_dp": 69,
+      "trigger": {
+        "kills": 53
+      },
+      "gestures": [
+        67,
+        68,
+        69
+      ],
+      "frames": [
+        199,
+        200
+      ],
+      "wall_offset_s": 191.432,
+      "skill": 3,
+      "skill_name": "工程学十字星"
+    },
+    {
+      "n": 24,
+      "type": "skill",
+      "operator": "赤刃明霄陈",
+      "tile": [
+        3,
+        7
+      ],
+      "observed_dp": 82,
+      "trigger": {
+        "kills": 55
+      },
+      "gestures": [
+        70,
+        71
+      ],
+      "frames": [
+        206,
+        207,
+        208
+      ],
+      "wall_offset_s": 198.319,
+      "skill": 3,
+      "skill_name": "赤霄·天喟"
+    },
+    {
+      "n": 25,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        5,
+        8
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 61
+      },
+      "gestures": [
+        73,
+        74
+      ],
+      "frames": [
+        230,
+        231,
+        233
+      ],
+      "wall_offset_s": 220.039,
+      "skill": 3,
+      "skill_name": "酸橙的心事"
+    }
+  ]
+}

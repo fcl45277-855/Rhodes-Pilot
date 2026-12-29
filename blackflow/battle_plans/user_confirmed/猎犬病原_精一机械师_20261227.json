@@ -1,0 +1,149 @@
+{
+  "stage": "猎犬病原",
+  "stage_id": "ro6_n_1_1",
+  "floor": 1,
+  "variant": "normal",
+  "initial_dp": 15,
+  "elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "褐果": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      3,
+      5
+    ]
+  ],
+  "occupied_slots": [],
+  "dated_plan": "猎犬病原.20261227-0830.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1
+  },
+  "minimum_elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "褐果": 1
+  },
+  "levels": {
+    "机械师": 80,
+    "卡达": 60,
+    "褐果": 60
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "卡达": "同步索敌攻击",
+    "褐果": "积微成著"
+  },
+  "speed": "2X",
+  "timing": "起手15费。按费用钟、手势和实际卡费核对。",
+  "note": "普通一层三格全空。第171帧选中结构性原理，第17次触控撤退，第172帧出现40秒冷却。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 5.9
+      },
+      "direction": "right",
+      "min_dp": 20
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "time": 27.9
+      }
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 31.1
+      },
+      "direction": "right",
+      "min_dp": 18
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        2,
+        1
+      ],
+      "trigger": {
+        "time": 40.2
+      },
+      "direction": "right",
+      "min_dp": 12
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 123.3
+      }
+    },
+    {
+      "n": 6,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 129.0
+      },
+      "direction": "right",
+      "min_dp": 10,
+      "owner": "机械师"
+    },
+    {
+      "n": 7,
+      "type": "retreat",
+      "operator": "结构性原理",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "time": 140.3
+      },
+      "owner": "机械师"
+    }
+  ]
+}

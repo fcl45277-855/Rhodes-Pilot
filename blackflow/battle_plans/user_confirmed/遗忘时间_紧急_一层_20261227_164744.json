@@ -1,0 +1,419 @@
+{
+  "stage": "遗忘时间",
+  "stage_id": "ro6_e_1_2",
+  "floor": 1,
+  "variant": "emergency",
+  "initial_dp": 10,
+  "elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "褐果": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      5,
+      4
+    ],
+    [
+      3,
+      7
+    ]
+  ],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "遗忘时间.20261227-1647.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "卡达": 2,
+    "褐果": 1
+  },
+  "minimum_elite": {
+    "机械师": 1,
+    "卡达": 1,
+    "褐果": 1
+  },
+  "levels": {
+    "机械师": 80,
+    "卡达": 60,
+    "褐果": 60
+  },
+  "skill_names": {
+    "机械师": "协防术式",
+    "卡达": "同步索敌攻击",
+    "褐果": "积微成著"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "渴血钳兽"
+    ],
+    "collectibles_hud_count": 1,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "渴血钳兽": "我方干员击倒敌人时，回复10%最大生命"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 4,
+    "shield": 1,
+    "utopia": null,
+    "area": "玻利瓦尔肤层",
+    "parts_before_move": [
+      "坎诺特特快",
+      "种子",
+      "种子"
+    ],
+    "parts_after_activation": [
+      "坎诺特特快",
+      "种子",
+      "种子"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 3,
+    "travel": "徒步",
+    "entry_part": null,
+    "activated_parts": [],
+    "part_effects": {
+      "坎诺特特快": "装载后能够移动至任意不期而遇节点，并将其转换为诡意行商（可移动1次）",
+      "种子": "可在秘境行商中培育并获得奖励"
+    },
+    "buff_note": "紧急敌人强化并增加新敌人。渴血钳兽使我方干员击倒敌人后回复10%最大生命。无零件进场增益。"
+  },
+  "note": "一层紧急无箱，仅学习，继续手打。机械师、卡达各手动开启二技能一次，褐果一技能未开。结构性原理归机械师。",
+  "timing": "按击杀数及相对录像首帧的手势起止秒数记录。附近帧读数保留帧号。暂停与开技能时的慢速使费用不能作为连续时钟。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        1
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        4,
+        5
+      ],
+      "frames": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "wall_offset_s": 53.227,
+      "observed_dp": 20,
+      "confirm_offset_s": 54.687,
+      "note": "",
+      "direction": "up",
+      "min_dp": 20,
+      "dp_clock": 12.0,
+      "dp_clock_range": [
+        11.1,
+        17.6
+      ],
+      "dp_clock_source": "mixed"
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        4,
+        2
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        6,
+        7
+      ],
+      "frames": [
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "wall_offset_s": 63.515,
+      "observed_dp": 18,
+      "confirm_offset_s": 65.291,
+      "note": "",
+      "direction": "down",
+      "min_dp": 18,
+      "dp_clock": 29.1,
+      "dp_clock_range": [
+        28.0,
+        34.1
+      ],
+      "dp_clock_source": "mixed"
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        1
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        8,
+        9
+      ],
+      "frames": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "wall_offset_s": 68.859,
+      "observed_dp": 6,
+      "confirm_offset_s": 69.555,
+      "note": "0转1杀，43帧就绪，44帧技能生效。",
+      "dp_clock": 34.2,
+      "dp_clock_range": [
+        30.8,
+        40.0
+      ],
+      "dp_clock_source": "mixed"
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        1,
+        2
+      ],
+      "trigger": {
+        "kills": 4
+      },
+      "gestures": [
+        14,
+        15
+      ],
+      "frames": [
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "wall_offset_s": 98.615,
+      "observed_dp": 29,
+      "confirm_offset_s": 99.775,
+      "note": "",
+      "direction": "up",
+      "min_dp": 12,
+      "dp_clock": 57.2,
+      "dp_clock_range": [
+        56.6,
+        61.0
+      ],
+      "dp_clock_source": "mixed"
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        4,
+        2
+      ],
+      "trigger": {
+        "kills": 5
+      },
+      "gestures": [
+        16,
+        17
+      ],
+      "frames": [
+        124,
+        125,
+        126,
+        127,
+        128
+      ],
+      "wall_offset_s": 105.555,
+      "observed_dp": 29,
+      "confirm_offset_s": 106.327,
+      "note": "同步索敌攻击，技能条转为持续状态。",
+      "dp_clock": 68.5,
+      "dp_clock_range": [
+        67.0,
+        70.0
+      ],
+      "dp_clock_source": "dp"
+    },
+    {
+      "n": 6,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        5,
+        1
+      ],
+      "trigger": {
+        "kills": 12
+      },
+      "gestures": [
+        20,
+        21
+      ],
+      "frames": [
+        235,
+        236,
+        237,
+        238,
+        239
+      ],
+      "wall_offset_s": 146.367,
+      "observed_dp": 64,
+      "confirm_offset_s": 148.519,
+      "note": "",
+      "owner": "机械师",
+      "direction": "right",
+      "min_dp": 10,
+      "dp_clock": 105.0,
+      "dp_clock_range": [
+        104.3,
+        107.0
+      ],
+      "dp_clock_source": "dp"
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "summon_gone",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        5,
+        1
+      ],
+      "frames": [
+        258,
+        259,
+        260
+      ],
+      "manual": false,
+      "note": "召唤物离场，未主动撤退。"
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      3
+    ],
+    "frames": [
+      17,
+      18,
+      19
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        1
+      ],
+      "frames": [
+        2,
+        4
+      ],
+      "reason": "暂停。"
+    },
+    {
+      "gestures": [
+        2
+      ],
+      "frames": [
+        17,
+        18
+      ],
+      "reason": "恢复。"
+    },
+    {
+      "gestures": [
+        10
+      ],
+      "frames": [
+        55,
+        56
+      ],
+      "reason": "预览褐果。"
+    },
+    {
+      "gestures": [
+        11
+      ],
+      "frames": [
+        56,
+        57
+      ],
+      "reason": "暂停。"
+    },
+    {
+      "gestures": [
+        12
+      ],
+      "frames": [
+        111,
+        113
+      ],
+      "reason": "恢复。"
+    },
+    {
+      "gestures": [
+        13
+      ],
+      "frames": [
+        113,
+        114
+      ],
+      "reason": "预览维什戴尔，未部署。"
+    },
+    {
+      "gestures": [
+        18
+      ],
+      "frames": [
+        129,
+        130
+      ],
+      "reason": "暂停。"
+    },
+    {
+      "gestures": [
+        19
+      ],
+      "frames": [
+        203,
+        204
+      ],
+      "reason": "恢复。"
+    },
+    {
+      "gestures": [
+        22,
+        23
+      ],
+      "frames": [
+        240,
+        243
+      ],
+      "reason": "查看褐果，241帧两层充能。点(983,245)关闭面板，未点开技，之后仍就绪。"
+    }
+  ]
+}

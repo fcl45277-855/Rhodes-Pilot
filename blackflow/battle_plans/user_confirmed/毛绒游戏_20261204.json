@@ -1,0 +1,109 @@
+{
+  "stage": "毛绒游戏",
+  "stage_id": "ro6_c_1_b",
+  "variant": "normal",
+  "dated_plan": "毛绒游戏.20261204-1537.json",
+  "result_outcome": "win",
+  "skills": {
+    "机械师": 2,
+    "凯尔希·思衡托": 2,
+    "梅": 2
+  },
+  "minimum_elite": {
+    "机械师": 2,
+    "凯尔希·思衡托": 1,
+    "梅": 2
+  },
+  "speed": "2X",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        2,
+        1
+      ],
+      "trigger": {
+        "time": 1.5
+      },
+      "direction": "right"
+    },
+    {
+      "n": 2,
+      "type": "summon",
+      "operator": "结构性原理",
+      "tile": [
+        5,
+        1
+      ],
+      "trigger": {
+        "time": 6.3
+      },
+      "direction": "left",
+      "owner": "机械师"
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        2,
+        1
+      ],
+      "trigger": {
+        "time": 21.0
+      }
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 22.8
+      },
+      "direction": "left"
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "梅",
+      "tile": [
+        1,
+        1
+      ],
+      "trigger": {
+        "time": 35.3
+      },
+      "direction": "right"
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        2,
+        3
+      ],
+      "trigger": {
+        "time": 40.1
+      }
+    },
+    {
+      "n": 7,
+      "type": "skill",
+      "operator": "梅",
+      "tile": [
+        1,
+        1
+      ],
+      "trigger": {
+        "time": 82.7
+      }
+    }
+  ]
+}

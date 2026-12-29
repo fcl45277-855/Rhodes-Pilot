@@ -1,0 +1,686 @@
+{
+  "stage": "永无安宁",
+  "stage_id": "ro6_b_4",
+  "variant": "boss",
+  "floor": 5,
+  "initial_dp": 10,
+  "elite": {
+    "桃金娘": 1,
+    "机械师": 2,
+    "塔露拉": 2,
+    "闪灵": 2,
+    "酒神": 2,
+    "娜仁图亚": 2,
+    "予愿安洁莉娜": 2
+  },
+  "box_layout": "empty",
+  "checked_slots": [],
+  "replay_status": "learning_only",
+  "result_outcome": "win",
+  "dated_plan": "永无安宁.20261227-0301.json",
+  "skills": {
+    "桃金娘": 1,
+    "机械师": 3,
+    "塔露拉": 3,
+    "闪灵": 2,
+    "酒神": 2,
+    "娜仁图亚": 3,
+    "予愿安洁莉娜": 3
+  },
+  "minimum_elite": {
+    "桃金娘": 1,
+    "机械师": 2,
+    "塔露拉": 2,
+    "闪灵": 2,
+    "酒神": 2,
+    "娜仁图亚": 2,
+    "予愿安洁莉娜": 2
+  },
+  "skills_by_name": {
+    "桃金娘": "支援号令·β型",
+    "机械师": "工程学十字星",
+    "塔露拉": "日冕重烈",
+    "闪灵": "自动掩护",
+    "酒神": "群体性谵妄",
+    "娜仁图亚": "吞日",
+    "予愿安洁莉娜": "酸橙的心事"
+  },
+  "levels": {
+    "桃金娘": 60,
+    "机械师": 90,
+    "塔露拉": 90,
+    "闪灵": 90,
+    "酒神": 90,
+    "娜仁图亚": 90,
+    "予愿安洁莉娜": 90
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "黑流树海笔记",
+      "沙盘β",
+      "铁卫-新典训",
+      "基础物联终端",
+      "《光耀卡西米尔》",
+      "贵族刺剑",
+      "设计师量尺",
+      "坚御之手",
+      "高级物联终端",
+      "铁卫-侵掠",
+      "圆石祭坛",
+      "折戟-浴血",
+      "支柱-新典训",
+      "锈刃-突破",
+      "种植者保单",
+      "损坏的左轮弹巢",
+      "涌动之餐",
+      "蓝色丝巾",
+      "皇家利口酒",
+      "摩根队长佳酿",
+      "舞者手链",
+      "显圣吊坠",
+      "阿卡胡拉饭碗",
+      "悲伤的红",
+      "至宝指环",
+      "伪翅",
+      "四叶草化石",
+      "染血辞典",
+      "异铁小圆盾",
+      "猎犬咖啡",
+      "紧急活性剂",
+      "生命之水",
+      "军团护心镜",
+      "高卢银行支票",
+      "黄金平原",
+      "渴血钳兽"
+    ],
+    "collectibles_hud_count": 36,
+    "collectibles_complete": true,
+    "collectibles_source": "reconstructed",
+    "collectibles_at": "battle_start",
+    "squad": "地质调查分队",
+    "difficulty": 13,
+    "target_ending": "I",
+    "life": 1,
+    "shield": 18,
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "entry_move": "报废轮子",
+    "entry_passives": [
+      "白模鸟"
+    ]
+  },
+  "note": "五层一结局，仅学习。位置按行列，帧从0、手势从1开始。wall_offset_s为录像相对秒，费用和击杀按邻近帧保存，不能当作逐帧精确游戏时钟。首张卡等11费再放。第5至7次为机械师首次试放取消，8至9次才向下部署。桃金娘在第二次开技后被击倒，无手动撤退。塔露拉实际为日冕重烈，帧18、122、155、180及火浪复核。酒神、闪灵自动触发。第40至42次机械师技能未就绪退出，45至46次才生效。没有部署酒神的猫或机械师的结构性原理。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "桃金娘",
+      "tile": [
+        7,
+        7
+      ],
+      "observed_dp": 10,
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        1,
+        2
+      ],
+      "frames": [
+        0,
+        1
+      ],
+      "wall_offset_s": 1.418,
+      "direction": "right",
+      "min_dp": 11,
+      "dp_basis": "开局读数10，桃金娘卡费11。落地前费用数字未采到，部署须等到11费。帧1落地后3费。"
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "桃金娘",
+      "tile": [
+        7,
+        7
+      ],
+      "observed_dp": 3,
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        3,
+        4
+      ],
+      "frames": [
+        1,
+        2,
+        3
+      ],
+      "wall_offset_s": 2.786,
+      "skill": 1,
+      "skill_name": "支援号令·β型"
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        6,
+        9
+      ],
+      "observed_dp": 29,
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        8,
+        9
+      ],
+      "frames": [
+        8,
+        9
+      ],
+      "wall_offset_s": 11.086,
+      "direction": "down",
+      "min_dp": 25
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "塔露拉",
+      "tile": [
+        7,
+        9
+      ],
+      "observed_dp": 27,
+      "trigger": {
+        "kills": 4
+      },
+      "gestures": [
+        10,
+        11
+      ],
+      "frames": [
+        18,
+        27,
+        29
+      ],
+      "wall_offset_s": 33.19,
+      "direction": "left",
+      "min_dp": 25
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "桃金娘",
+      "tile": [
+        7,
+        7
+      ],
+      "observed_dp": 4,
+      "trigger": {
+        "kills": 4
+      },
+      "gestures": [
+        12,
+        13
+      ],
+      "frames": [
+        30,
+        31,
+        32
+      ],
+      "wall_offset_s": 34.466,
+      "skill": 1,
+      "skill_name": "支援号令·β型"
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "塔露拉",
+      "tile": [
+        7,
+        9
+      ],
+      "observed_dp": 4,
+      "trigger": {
+        "kills": 4
+      },
+      "gestures": [
+        14,
+        15
+      ],
+      "frames": [
+        29,
+        31,
+        32,
+        33
+      ],
+      "wall_offset_s": 35.522,
+      "skill": 3,
+      "skill_name": "日冕重烈"
+    },
+    {
+      "n": 7,
+      "type": "deploy",
+      "operator": "闪灵",
+      "tile": [
+        6,
+        6
+      ],
+      "observed_dp": 38,
+      "trigger": {
+        "kills": 20
+      },
+      "gestures": [
+        16,
+        17
+      ],
+      "frames": [
+        42,
+        43,
+        44
+      ],
+      "wall_offset_s": 49.191,
+      "direction": "right",
+      "min_dp": 21
+    },
+    {
+      "n": 8,
+      "type": "deploy",
+      "operator": "酒神",
+      "tile": [
+        6,
+        8
+      ],
+      "observed_dp": 33,
+      "trigger": {
+        "kills": 27
+      },
+      "gestures": [
+        18,
+        19
+      ],
+      "frames": [
+        53,
+        54
+      ],
+      "wall_offset_s": 60.766,
+      "direction": "down",
+      "min_dp": 19
+    },
+    {
+      "n": 9,
+      "type": "deploy",
+      "operator": "娜仁图亚",
+      "tile": [
+        6,
+        7
+      ],
+      "observed_dp": 38,
+      "trigger": {
+        "kills": 29
+      },
+      "gestures": [
+        20,
+        21
+      ],
+      "frames": [
+        66,
+        67
+      ],
+      "wall_offset_s": 74.13,
+      "direction": "down",
+      "min_dp": 17
+    },
+    {
+      "n": 10,
+      "type": "skill",
+      "operator": "娜仁图亚",
+      "tile": [
+        6,
+        7
+      ],
+      "observed_dp": 34,
+      "trigger": {
+        "kills": 29
+      },
+      "gestures": [
+        22,
+        23
+      ],
+      "frames": [
+        74,
+        75,
+        76
+      ],
+      "wall_offset_s": 80.495,
+      "skill": 3,
+      "skill_name": "吞日"
+    },
+    {
+      "n": 11,
+      "type": "skill",
+      "operator": "塔露拉",
+      "tile": [
+        7,
+        9
+      ],
+      "observed_dp": 51,
+      "trigger": {
+        "kills": 37
+      },
+      "gestures": [
+        24,
+        25
+      ],
+      "frames": [
+        83,
+        84
+      ],
+      "wall_offset_s": 90.247,
+      "skill": 3,
+      "skill_name": "日冕重烈"
+    },
+    {
+      "n": 12,
+      "type": "skill",
+      "operator": "娜仁图亚",
+      "tile": [
+        6,
+        7
+      ],
+      "observed_dp": 89,
+      "trigger": {
+        "kills": 49
+      },
+      "gestures": [
+        26,
+        27
+      ],
+      "frames": [
+        101,
+        102
+      ],
+      "wall_offset_s": 109.359,
+      "skill": 3,
+      "skill_name": "吞日"
+    },
+    {
+      "n": 13,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        6,
+        9
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 53
+      },
+      "gestures": [
+        28,
+        29
+      ],
+      "frames": [
+        117,
+        118,
+        119
+      ],
+      "wall_offset_s": 122.971,
+      "skill": 3,
+      "skill_name": "工程学十字星"
+    },
+    {
+      "n": 14,
+      "type": "skill",
+      "operator": "塔露拉",
+      "tile": [
+        7,
+        9
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 58
+      },
+      "gestures": [
+        30,
+        31
+      ],
+      "frames": [
+        121,
+        122,
+        123
+      ],
+      "wall_offset_s": 126.866,
+      "skill": 3,
+      "skill_name": "日冕重烈"
+    },
+    {
+      "n": 15,
+      "type": "deploy",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        5,
+        8
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 72
+      },
+      "gestures": [
+        32,
+        33
+      ],
+      "frames": [
+        149,
+        150
+      ],
+      "wall_offset_s": 157.946,
+      "direction": "right",
+      "min_dp": 18
+    },
+    {
+      "n": 16,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        5,
+        8
+      ],
+      "observed_dp": 82,
+      "trigger": {
+        "kills": 72
+      },
+      "gestures": [
+        34,
+        35
+      ],
+      "frames": [
+        150,
+        151
+      ],
+      "wall_offset_s": 159.222,
+      "skill": 3,
+      "skill_name": "酸橙的心事"
+    },
+    {
+      "n": 17,
+      "type": "skill",
+      "operator": "塔露拉",
+      "tile": [
+        7,
+        9
+      ],
+      "observed_dp": 90,
+      "trigger": {
+        "kills": 75
+      },
+      "gestures": [
+        36,
+        37
+      ],
+      "frames": [
+        154,
+        155,
+        156
+      ],
+      "wall_offset_s": 163.642,
+      "skill": 3,
+      "skill_name": "日冕重烈"
+    },
+    {
+      "n": 18,
+      "type": "skill",
+      "operator": "娜仁图亚",
+      "tile": [
+        6,
+        7
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 75
+      },
+      "gestures": [
+        38,
+        39
+      ],
+      "frames": [
+        165,
+        166,
+        167
+      ],
+      "wall_offset_s": 174.73,
+      "skill": 3,
+      "skill_name": "吞日"
+    },
+    {
+      "n": 19,
+      "type": "skill",
+      "operator": "塔露拉",
+      "tile": [
+        7,
+        9
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 78
+      },
+      "gestures": [
+        43,
+        44
+      ],
+      "frames": [
+        179,
+        180,
+        181
+      ],
+      "wall_offset_s": 186.147,
+      "skill": 3,
+      "skill_name": "日冕重烈"
+    },
+    {
+      "n": 20,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        6,
+        9
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 78
+      },
+      "gestures": [
+        45,
+        46
+      ],
+      "frames": [
+        182,
+        183,
+        184,
+        185
+      ],
+      "wall_offset_s": 188.614,
+      "skill": 3,
+      "skill_name": "工程学十字星"
+    },
+    {
+      "n": 21,
+      "type": "skill",
+      "operator": "娜仁图亚",
+      "tile": [
+        6,
+        7
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 82
+      },
+      "gestures": [
+        47,
+        48
+      ],
+      "frames": [
+        201,
+        202,
+        203
+      ],
+      "wall_offset_s": 204.735,
+      "skill": 3,
+      "skill_name": "吞日"
+    },
+    {
+      "n": 22,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        5,
+        8
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 82
+      },
+      "gestures": [
+        49,
+        50
+      ],
+      "frames": [
+        203,
+        204
+      ],
+      "wall_offset_s": 206.207,
+      "skill": 3,
+      "skill_name": "酸橙的心事"
+    },
+    {
+      "n": 23,
+      "type": "skill",
+      "operator": "塔露拉",
+      "tile": [
+        7,
+        9
+      ],
+      "observed_dp": 99,
+      "trigger": {
+        "kills": 82
+      },
+      "gestures": [
+        51,
+        52
+      ],
+      "frames": [
+        204,
+        205,
+        206
+      ],
+      "wall_offset_s": 208.975,
+      "skill": 3,
+      "skill_name": "日冕重烈"
+    }
+  ]
+}

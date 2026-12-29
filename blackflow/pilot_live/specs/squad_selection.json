@@ -1,0 +1,914 @@
+{
+ "doc": "选分队规则（每局开局用）。输入：目标结局、难度、选分队页上能选的分队（含卡片说明 → 升级档）、我方 roster、用户标记。输出：一个分队 + 理由 + 备选顺序。不为「多换分队」轮换。键名照 policy_data.json（start.squad_by_ending / squad_never / squad_note；state_vars.target_ending / difficulty / endings_cleared / sandbox）。规则编号 SEL-xx。本文件不改 policy_data（另一个工作流在改），要合并的内容放在 merge_into_policy_data。 规则 / 冲突的键照 specs/squad_profile_文明开化.json（id / phase / when / condition / action / priority / cite / status；id / topic / primary / others / adopted）。",
+ "version": "2026-11-11",
+ "user_rule": {
+  "quote_19_40": "「正常情况下选最容易通关、最容易胡的分队」",
+  "quote_19_45": "「单独把 T0 分队各自整理不同策略，其他用同一个通用策略就行」",
+  "recorded_as": "specs/USER_SQUAD_RULE.md：在当前难度和目标结局下选通关率最高 / 上限最高的分队；T0 不适合当前目标时才考虑第二档；多换分队不是目标，只有用户要求或为了解锁才换；与之冲突的轮换安排一律去掉。",
+  "interpretation": "「T0 适合」= T0 在手册02 §2.3 适用结局表里对这个结局的评级不低于所有可选分队的最高评级（t0_fit_threshold='best_rating'）。评级相同时 T0 优先。另一种读法（T0 只要 ≥★★ 就优先）放在 switches 里，用户要时改一个值。"
+ },
+ "switches": {
+  "t0_fit_threshold": {
+   "value": "best_rating",
+   "alt": "at_least_two_stars",
+   "effect_of_alt": "结局Ⅱ/Ⅲ 时多边（★★）排到堡垒（★★★）前面",
+   "who_changes": "只有用户"
+  },
+  "goal_high_roll": {
+   "value": false,
+   "meaning": "用户说本局要「胡」/ 追藏品数时设 true：结局Ⅰ–Ⅲ 也先选多边（已点鳍）",
+   "who_changes": "只有用户（当局有效）"
+  },
+  "civ_ready": {
+   "value": false,
+   "meaning": "用户确认已熟悉二三层追猎图和三层「圆石技艺」（POLICY R-S-05；文明开化 profile CIV-01 的同名 flag）；false 时不选文明开化",
+   "who_changes": "只有用户"
+  }
+ },
+ "inputs": {
+  "target_ending": "R-S-01 / R-S-02：用户给了就用用户的；否则 N7 Ⅰ → N8 Ⅱ → N9 Ⅲ → N10 Ⅳ（start.ending_default_difficulty）",
+  "difficulty": "本局保密等级 N",
+  "available": "选分队页上未置灰的分队（页面读到才算；没读到的不猜）",
+  "squad_level": "卡片说明对应的升级档（见 prerequisites.*.detect）",
+  "endings_cleared": "state_vars.endings_cleared",
+  "sandbox": "state_vars.sandbox（本局打算拿几个沙盘；只影响开法，不影响选队）"
+ },
+ "tiers_dlc1": {
+  "T0": [
+   "文明开化",
+   "多边贸易"
+  ],
+  "第二档": [
+   "踏足遍历",
+   "开拓者",
+   "堡垒战术",
+   "远程战术"
+  ],
+  "第三档": [
+   "破坏战术",
+   "突击战术",
+   "高台突破",
+   "地面突破",
+   "特勤"
+  ],
+  "有分歧": [
+   "本源研修",
+   "后勤",
+   "地质调查"
+  ],
+  "弱": [
+   "团结阵线",
+   "指挥"
+  ],
+  "最弱": [
+   "矛头"
+  ],
+  "cite": "手册02 §2.2 L1280–L1291（DLC1 裁定 #85）"
+ },
+ "ending_ratings": {
+  "doc": "手册02 §2.3 L1297–L1310；★★★=3 ★★=2 ★=1 ✗=不可选；表里没有的行记「未评」，按 1 处理且不自动选",
+  "远程战术": {
+   "I": 3,
+   "II": 2,
+   "III": 2,
+   "IV": "✗"
+  },
+  "堡垒战术": {
+   "I": 2,
+   "II": 3,
+   "III": 3,
+   "IV": "✗"
+  },
+  "破坏战术": {
+   "I": 2,
+   "II": 1,
+   "III": 2,
+   "IV": "✗"
+  },
+  "多边贸易": {
+   "I": 2,
+   "II": 2,
+   "III": 2,
+   "IV": 3
+  },
+  "文明开化": {
+   "I": 1,
+   "II": 2,
+   "III": 2,
+   "IV": 3
+  },
+  "开拓者": {
+   "I": 2,
+   "II": 2,
+   "III": 2,
+   "IV": 3
+  },
+  "踏足遍历": {
+   "I": 2,
+   "II": 2,
+   "III": 2,
+   "IV": 3
+  },
+  "地质调查": {
+   "I": 1,
+   "II": 2,
+   "III": 2,
+   "IV": 1
+  },
+  "本源研修": {
+   "I": 2,
+   "II": 2,
+   "III": 3,
+   "IV": 1
+  },
+  "团结阵线": {
+   "I": 2,
+   "II": "✗",
+   "III": "✗",
+   "IV": 1
+  },
+  "后勤": {
+   "I": 2,
+   "II": 1,
+   "III": 1,
+   "IV": "✗"
+  },
+  "特勤": {
+   "I": 2,
+   "II": 1,
+   "III": 1,
+   "IV": "✗"
+  },
+  "指挥": {
+   "I": 2,
+   "II": 1,
+   "III": 1,
+   "IV": "✗"
+  },
+  "矛头": {
+   "I": 1,
+   "II": "✗",
+   "III": "✗",
+   "IV": "✗"
+  },
+  "突击战术": {
+   "I": "未评",
+   "II": "未评",
+   "III": "未评",
+   "IV": "✗"
+  },
+  "高台突破": {
+   "I": "未评",
+   "II": "未评",
+   "III": "未评",
+   "IV": "未评"
+  },
+  "地面突破": {
+   "I": "未评",
+   "II": "未评",
+   "III": "未评",
+   "IV": "未评"
+  }
+ },
+ "prerequisites": {
+  "多边贸易": {
+   "hard": [
+    "生命游戏已点「鳍」（零件箱 +4、进店送苔藓）"
+   ],
+   "detect": "卡片说明含「每次进入行商节点时获得1个<枯苔藓球>」",
+   "if_missing": "只点鳃 → 当普通非职业队（★），不自动选；在开局报告里提醒",
+   "cite": "手册02 L1275 裁定；squad_profile_多边贸易 MB-01"
+  },
+  "文明开化": {
+   "hard": [
+    "target_ending=='IV'（文明开化 profile 只为结局Ⅳ写；Ⅰ ★、Ⅱ/Ⅲ ★★ 只在用户点名时）",
+    "civ_unlocked：已解锁（生命游戏「羽毛」）",
+    "civ_mingguan：已点「鸣管」（+4 藏、追猎后下一层实托邦率提高）",
+    "mech_e2_unlocked：机械师能精二（保密等级 ≥1 + 通关任意结局）",
+    "civ_ready：用户确认熟悉二三层追猎图和圆石技艺（R-S-05）",
+    "difficulty>=2（N0–N1 不生成实托邦；Ⅳ 默认 N10，一般不会碰到）"
+   ],
+   "gate": "target_ending=='IV' and civ_unlocked and civ_mingguan and mech_e2_unlocked and civ_ready",
+   "soft": [
+    "difficulty<9：二层更常不刷紧急 → 下一层不刷实托邦，实托邦链更容易断（推断，只提醒，不挡）",
+    "difficulty>=16：版本答案（逐晓）"
+   ],
+   "detect": "卡片说明含「4个随机收藏品」或「通过追猎进入下一区域时，触发实托邦概率增加」= 鸣管",
+   "if_any_missing": "不选（从 start.squad_by_ending.IV 去掉，文明开化 profile CC-14）；用户点名时照用户",
+   "cite": "specs/squad_profile_文明开化.json CIV-01 / CC-14；rc_squads band_15/16/25；手册02 L1228、L1244、L1274、L1291、L1594；手册01 L554；POLICY R-S-05"
+  },
+  "远程战术": {
+   "hard": [
+    "已解锁",
+    "owns('维什戴尔')"
+   ],
+   "cite": "实战4、5"
+  },
+  "堡垒战术": {
+   "hard": [
+    "已解锁",
+    "owns('机械师')"
+   ],
+   "soft": [
+    "开局必须按 squad_profile_通用 的堡垒参数（坚不可摧：机械师先招吃直升）"
+   ],
+   "cite": "手册02 L1375；实战6"
+  },
+  "踏足遍历": {
+   "hard": [
+    "已解锁（通关任意结局 1 次）"
+   ],
+   "cite": "手册02 L1242"
+  },
+  "开拓者": {
+   "hard": [
+    "已解锁（生命游戏「蹄」）"
+   ],
+   "soft": [
+    "点到「睑板」（开局稀有加工品 + 旅行绒）才是满级"
+   ],
+   "detect": "卡片说明含「稀有的加工品」= 睑板",
+   "cite": "手册02 L1268"
+  },
+  "本源研修": {
+   "hard": [
+    "owns('真言')（结局Ⅲ ★★★ 的体系核心）"
+   ],
+   "if_missing": "不自动选",
+   "cite": "以当前玩家实际练度为准"
+  },
+  "破坏战术": {
+   "hard": [
+    "已解锁"
+   ],
+   "note": "只在用户点名时选"
+  },
+  "其他": {
+   "note": "突击 / 高台 / 地面 / 地质 / 后勤：只在用户点名时选；团结 / 矛头 / 指挥 / 特勤(未升级)：squad_never"
+  }
+ },
+ "fit_rule": {
+  "steps": [
+   "1. 候选 = 页面上能选的分队 − never_default − 硬前提不满足的。",
+   "2. 每个候选取它对 target_ending 的评级（ending_ratings）；✗ 去掉。",
+   "3. 排序键：评级高 → 本结局的直接证据（录像数、我方实战：验证过 > 没打过 > 分队原因输过）→ 档位高（T0 > 第二档 > 第三档 > 有分歧 > 弱）→ 升级已满（不需要再点生命游戏的在前）。2026-11-11 起证据排在档位前（用户规则「参考所有攻略，选最容易通关的」+「实战结果优先」）。",
+   "4. 取第一名。T0 只有在评级不低于最高评级时才排第一 —— 这就是「T0 不适合当前目标时才考虑第二档」。",
+   "5. 自动选择只在 fallback_order 里的分队之间进行；轮到表外分队时停下来问用户。"
+  ],
+  "tie_breaks": {
+   "多边 vs 文明（Ⅳ）": "文明开化 CIV-01 四项都成立 → 文明在前（DLC1 5 票「文明 ≥ 多边」、虎杖「多边下限不如文明」）；任何一项不成立 → 去掉文明，多边在前（下限稳、不用熟悉追猎图：手册02 L1244、R-S-05）",
+   "踏足 vs 开拓者（Ⅳ）": "踏足在前：同为第二档，踏足没有升级要点（满级即可用），开拓者要点到睑板才满级；虎杖给踏足「夯」；维云斯「没练过全追猎先玩踏足遍历」（文明开化 profile when_to_pick）",
+   "同为 ★★（Ⅰ：堡垒 vs 多边）": "堡垒在前：猫柳 N15 一结局 14 藏通关（BV1GQK66HEaA）、DLC1 最强职业队；多边没有任何结局Ⅰ录像、吃现金（用户不取前瞻性投资）、鳍未点（EC-02）",
+   "同为 ★★（Ⅱ/Ⅲ：远程 vs 多边）": "远程在前：我方唯一实战验证过的开局（第 5、7 局用户亲打通关结局Ⅰ）、Benren 远程 N15 二三连打；多边要鳍、吃现金（EC-03）",
+   "第二档 ★★ 之间（Ⅱ/Ⅲ，多边之后）": "踏足 > 开拓者"
+  }
+ },
+ "fallback_order": {
+  "doc": "代码按顺序取第一个页面可选、且前提满足的；* = 有硬前提（见 prerequisites）。表外的不自动选；文明开化只在结局Ⅳ且 CIV-01 四项成立时排第一，其余情况只在用户点名时用。2026-11-11 复核（pilot_specs_pending/endings_squads.*）：同评级时按本结局直接证据 + 我方实战排 → Ⅰ 堡垒提到多边前，Ⅱ/Ⅲ 远程提到多边前（EC-01..03）；goal_high_roll / t0_fit_threshold 开关照旧把多边挪到最前。",
+  "I": [
+   "远程战术",
+   "堡垒战术",
+   "多边贸易*",
+   "踏足遍历",
+   "开拓者"
+  ],
+  "II": [
+   "堡垒战术",
+   "远程战术",
+   "多边贸易*",
+   "踏足遍历",
+   "开拓者"
+  ],
+  "III": [
+   "堡垒战术",
+   "远程战术",
+   "多边贸易*",
+   "踏足遍历",
+   "开拓者"
+  ],
+  "IV": [
+   "多边贸易*",
+   "踏足遍历",
+   "开拓者"
+  ],
+  "IV_civ_first": {
+   "if": "target_ending=='IV' and civ_unlocked and civ_mingguan and mech_e2_unlocked and civ_ready",
+   "order": [
+    "文明开化*",
+    "多边贸易*",
+    "踏足遍历",
+    "开拓者"
+   ],
+   "cite": "文明开化 profile CIV-01 / CC-14"
+  },
+  "I_to_III_high_roll": {
+   "if": "switches.goal_high_roll",
+   "order": "把「多边贸易*」挪到最前，其余不变"
+  },
+  "IV_none": "都不可选 → 停下来问用户（结局Ⅳ不用职业队，#87）"
+ },
+ "default_choice": [
+  {
+   "ending": "I",
+   "difficulty": "任意（默认 N7）",
+   "squad": "远程战术",
+   "why": "★★★；我方两次用户亲打通关（第 5 局 N7、第 7 局 N8 0 漏、结算「强制重启」），第 12 局 N9 进行中；T0 对结局Ⅰ只有 ★★（多边）/ ★（文明）；第一备选堡垒（猫柳 N15 录像）",
+   "cite": "手册02 §2.3 L1300、L1228；实战5、7；pilot_v02 日志 20261110-205435 永无安宁 plan.json；POLICY R-S-03"
+  },
+  {
+   "ending": "II",
+   "difficulty": "任意（默认 N8）",
+   "squad": "堡垒战术",
+   "why": "★★★（DLC1 最强职业队，#87）；boss 方案一（天猫 + 火陈 + 星熊，6 票）全员精二；实战6 的一层失败是开局（稳扎稳打 + 精一维什戴尔）和脚本打仗的问题，不算分队。第一备选远程（实战验证过的开局）",
+   "cite": "手册02 §2.3 裁定 #87、L1285；decisions §5 第 6 局",
+   "requires": "开局按 squad_profile_通用.squad_effects.堡垒战术（坚不可摧：机械师先招直升 + 天猫 + 卡达）"
+  },
+  {
+   "ending": "III",
+   "difficulty": "任意（默认 N9）",
+   "squad": "堡垒战术",
+   "why": "★★★（本源研修也是 ★★★，但核心真言我方没有）；畸症默认走伤害线（永控要酒神 S1，和用户的酒神 S2 规则冲突）。第一备选远程",
+   "cite": "手册02 §2.3"
+  },
+  {
+   "ending": "IV",
+   "difficulty": "任意（默认 N10）",
+   "squad": "文明开化（CIV-01 四项都成立时）；否则多边贸易（已点鳍）",
+   "fallback": "踏足遍历 → 开拓者 → 问用户（不用职业队）；鳍未点时多边被 SEL-03 跳过 → 踏足遍历就是实际选择",
+   "why": "两个 T0 都是 ★★★；文明开化方差大、要熟悉追猎图，所以只在用户确认 civ_ready 等四项后才排第一；否则多边下限更稳。2026-11-11：生命游戏还没点鳍（第 12 局状态只有鳃）→ 现在实际选踏足遍历（《去踏足》约 +170 锭，替代取投资）",
+   "cite": "手册02 L1228、L1244、L1284、L1303；文明开化 profile CIV-01；POLICY R-S-05"
+  },
+  {
+   "ending": "I–III",
+   "difficulty": "任意",
+   "squad": "多边贸易（已点鳍）",
+   "condition": "switches.goal_high_roll（用户说要胡）",
+   "why": "运气好时上限最高（凉笙均藏约 200）",
+   "cite": "手册02 L1284；凉笙 BV1VA8a6xE93 0:13"
+  }
+ ],
+ "bad_fit": [
+  {
+   "squad": "文明开化",
+   "when": "target_ending!='IV' and 用户没点名",
+   "why": "文明开化专属策略只为结局Ⅳ写（CIV-01）；结局Ⅰ ★，Ⅱ/Ⅲ ★★ 且不如堡垒 ★★★",
+   "cite": "文明开化 profile CIV-01；手册02 L1303"
+  },
+  {
+   "squad": "文明开化",
+   "when": "not civ_mingguan",
+   "why": "没点鸣管：只有 +2 藏、没有「追猎后提实托邦率」；整局实托邦 0–1 个时强度 = 拉完了 / NPC",
+   "cite": "手册02 L1274、L1291；金乌 BV1U6aP6VEta（DLC0 文明开化 30 连胜：均邦 1.57、没有 ≥4 邦的局）"
+  },
+  {
+   "squad": "文明开化",
+   "when": "not civ_ready",
+   "why": "要熟悉二三层追猎图和三层「圆石技艺」（约 1/7 刷在它上面，打不了就绕或重开）；全追猎每层多一场用户亲手打的追猎战",
+   "cite": "POLICY R-S-05；手册02 L1244、L1323；文明开化 profile when_to_pick"
+  },
+  {
+   "squad": "文明开化",
+   "when": "not mech_e2_unlocked",
+   "why": "金乌开法依赖精二机械师；评论「没精二机械师大概率死在二层」",
+   "cite": "文明开化 profile CIV-01；手册02 L1336"
+  },
+  {
+   "squad": "文明开化",
+   "when": "difficulty<2",
+   "why": "N0–N1 不生成实托邦 → 分队效果为零",
+   "cite": "手册02 L1594"
+  },
+  {
+   "squad": "文明开化",
+   "when": "difficulty<9（软，只提醒）",
+   "why": "二层更常不刷紧急 → 三层不刷实托邦（推断）",
+   "cite": "手册01 L554；手册02 L1320"
+  },
+  {
+   "squad": "多边贸易",
+   "when": "target_ending in ['II','III'] and 堡垒战术可选 and t0_fit_threshold=='best_rating'",
+   "why": "★★ < 堡垒 ★★★",
+   "cite": "手册02 §2.3 #87"
+  },
+  {
+   "squad": "多边贸易",
+   "when": "target_ending=='I' and not goal_high_roll",
+   "why": "★★ < 远程 ★★★；多边发育后置，结局Ⅰ速通用不上它的上限",
+   "cite": "手册02 §2.3"
+  },
+  {
+   "squad": "多边贸易",
+   "when": "未点鳍（只有鳃）",
+   "why": "箱子只 +2、不送苔藓 → 不是 T0",
+   "cite": "手册02 L1275"
+  },
+  {
+   "id": "BF-MB-I-III",
+   "squad": "多边贸易",
+   "when": "target_ending in ['I','II','III'] and not goal_high_roll and t0_fit_threshold=='best_rating'",
+   "why": "和远程 / 堡垒同为 ★★ 时排在它们后面：没有该结局的直接录像、商店队吃现金（用户不取前瞻性投资）、鳍未点",
+   "cite": "pilot_specs_pending/endings_squads.md EC-02 / EC-03"
+  }
+ ],
+ "never_default": {
+  "list": [
+   "特勤(未升级)",
+   "矛头",
+   "团结阵线",
+   "指挥"
+  ],
+  "only_if_user_names": [
+   "破坏战术",
+   "突击战术",
+   "高台突破",
+   "地面突破",
+   "地质调查",
+   "后勤",
+   "本源研修",
+   "特勤(升级)"
+  ],
+  "cite": "POLICY R-S-06；policy start.squad_never（代码另把指挥加进 nevers）；实战1–3；手册02 §2.2"
+ },
+ "deviation": [
+  {
+   "when": "用户在聊天里点名分队",
+   "do": "用用户的（R-S-02 同理）"
+  },
+  {
+   "when": "用户要做解锁局（例如凑 5 名某两职业解锁职业队）",
+   "do": "按用户说的分队；没说分队时仍按本表选，在局内按 R-S-07 凑人（不为凑人降低主力）"
+  },
+  {
+   "when": "默认分队不在页面上 / 前提不满足",
+   "do": "按 fallback_order 取下一个，并在开局报告里写原因"
+  },
+  {
+   "when": "同一个默认分队连续 2 局因为分队本身的原因失败（例：三层前出不了精二主 C）",
+   "do": "停下来问用户要不要换，不自动换"
+  }
+ ],
+ "no_rotation": {
+  "removed": [
+   "手册02 §2.5「我方轮换建议（每结局各一遍、尽量不同分队）」—— 整节作废",
+   "手册02 §2.5「N11–N14 轮换踏足 / 开拓者 / 地质 / 本源 / 破坏各通一次」「N15 矛头、突击、团结降难度补不同分队」—— 作废",
+   "手册02 §1 第 4 步「看『不同分队通关』进度」—— 不再作为选队依据"
+  ],
+  "kept": "R-S-07 凑职业解锁只作局内招募的平局取舍，不改选队",
+  "cite": "specs/USER_SQUAD_RULE.md「多换分队不是默认目标」"
+ },
+ "merge_into_policy_data": {
+  "doc": "建议合并到 policy_data.json / POLICY.md（由维护它们的工作流决定）；代码现在只读 start.squad_by_ending（按顺序取页面上第一个、跳过 squad_never），不会检查前提 → squad_requires 需要改代码",
+  "start.squad_by_ending": {
+   "I": [
+    "远程战术",
+    "堡垒战术",
+    "多边贸易",
+    "踏足遍历",
+    "开拓者"
+   ],
+   "II": [
+    "堡垒战术",
+    "远程战术",
+    "多边贸易",
+    "踏足遍历",
+    "开拓者"
+   ],
+   "III": [
+    "堡垒战术",
+    "远程战术",
+    "多边贸易",
+    "踏足遍历",
+    "开拓者"
+   ],
+   "IV": [
+    "多边贸易",
+    "踏足遍历",
+    "开拓者"
+   ]
+  },
+  "start.squad_requires": {
+   "多边贸易": "card_desc_contains('每次进入行商节点时获得1个<枯苔藓球>')",
+   "文明开化": "target_ending=='IV' and civ_unlocked and civ_mingguan and mech_e2_unlocked and civ_ready",
+   "远程战术": "owns('维什戴尔')",
+   "堡垒战术": "owns('机械师')",
+   "本源研修": "owns('真言')"
+  },
+  "start.squad_order_overrides": [
+   {
+    "if": "target_ending=='IV' and civ_unlocked and civ_mingguan and mech_e2_unlocked and civ_ready",
+    "move_first": "文明开化",
+    "note": "= 文明开化 profile CC-14"
+   },
+   {
+    "if": "user_flag('goal_high_roll') and target_ending in ['I','II','III'] and squad_requires_ok('多边贸易')",
+    "move_first": "多边贸易"
+   }
+  ],
+  "start.squad_never": [
+   "特勤(未升级)",
+   "矛头",
+   "团结阵线",
+   "指挥"
+  ],
+  "start.squad_note": "按 specs/squad_selection.json：评级（手册02 §2.3）> 档位 > 实战证据；T0 只在评级不输时优先；不轮换。多边要卡片显示已点鳍；文明开化只在结局Ⅳ且 CIV-01 四项成立时排第一。",
+  "POLICY.md": "R-S-03/04/05 改成引用本文件；R-S-07 只留「局内凑职业」；删掉对手册02 §2.5 轮换的引用"
+ },
+ "rules": [
+  {
+   "id": "SEL-01",
+   "phase": "选队",
+   "when": "开局选分队",
+   "condition": null,
+   "action": "用户点名 → 用用户的；否则按 fit_rule 和 fallback_order。",
+   "priority": 1,
+   "cite": "USER_SQUAD_RULE.md；POLICY R-S-02",
+   "status": "data_only → merge_into_policy_data"
+  },
+  {
+   "id": "SEL-02",
+   "phase": "选队",
+   "when": "选分队页",
+   "condition": null,
+   "action": "读每张卡片说明定升级档；没读到的前提一律按「未满足」。",
+   "priority": 1,
+   "cite": "prerequisites.*.detect",
+   "status": "needs code（CC-GN-06 / CC-MB-01 / 文明 CC-02）"
+  },
+  {
+   "id": "SEL-03",
+   "phase": "选队",
+   "when": "选分队页，候选有多边贸易",
+   "condition": "not lifegame_fin",
+   "action": "不按 T0，不自动选，开局报告里提醒「多边只点到鳃」。",
+   "priority": 1,
+   "cite": "手册02 L1275",
+   "status": "needs code（CC-MB-01）"
+  },
+  {
+   "id": "SEL-04",
+   "phase": "选队",
+   "when": "选分队",
+   "condition": "target_ending in ['I','II','III']",
+   "action": "Ⅰ → 远程战术；Ⅱ/Ⅲ → 堡垒战术；不可选时按 fallback_order。",
+   "priority": 1,
+   "cite": "手册02 §2.3、#87；实战4、5",
+   "status": "live（start.squad_by_ending）after merge"
+  },
+  {
+   "id": "SEL-05",
+   "phase": "选队",
+   "when": "选分队",
+   "condition": "target_ending=='IV'",
+   "action": "CIV-01 四项成立 → 文明开化；否则 多边（已点鳍）→ 踏足 → 开拓者；都没有就问用户；永不选职业队。",
+   "priority": 1,
+   "cite": "手册02 §2.3、L1228；POLICY R-S-05；文明开化 profile CIV-01 / CC-14",
+   "status": "live after merge；文明门槛 needs code（文明 CC-14）"
+  },
+  {
+   "id": "SEL-06",
+   "phase": "选队",
+   "when": "选分队，目标结局Ⅳ",
+   "condition": "target_ending=='IV' and civ_unlocked and civ_mingguan and mech_e2_unlocked and civ_ready",
+   "action": "文明开化排在多边前面（与文明开化 profile CC-14 一致）；difficulty<9 时在开局报告里提醒实托邦链易断（不挡）。",
+   "priority": 2,
+   "cite": "文明开化 profile CIV-01 / CC-14；手册02 L1284（5 票 DLC1）、L1303（N16 版本答案）",
+   "status": "needs code（文明 CC-14）"
+  },
+  {
+   "id": "SEL-07",
+   "phase": "选队",
+   "when": "文明开化是候选",
+   "condition": "target_ending!='IV' or not (civ_unlocked and civ_mingguan and mech_e2_unlocked and civ_ready) or difficulty<2",
+   "action": "目标不是结局Ⅳ（用户没点名）、或 civ_unlocked / civ_mingguan / mech_e2_unlocked / civ_ready 任一不成立、或 N<2 → 去掉文明开化。",
+   "priority": 1,
+   "cite": "bad_fit",
+   "status": "needs code（文明 CC-14）"
+  },
+  {
+   "id": "SEL-08",
+   "phase": "选队",
+   "when": "用户说本局要胡",
+   "condition": "goal_high_roll and target_ending in ['I','II','III']",
+   "action": "多边（已点鳍）排第一。",
+   "priority": 2,
+   "cite": "USER_SQUAD_RULE「最容易胡」",
+   "status": "data_only（squad_order_overrides）"
+  },
+  {
+   "id": "SEL-09",
+   "phase": "选队",
+   "when": "选到堡垒战术",
+   "condition": "'堡垒战术' in squad",
+   "action": "开局必须按 squad_profile_通用 的堡垒参数（坚不可摧先招机械师吃直升；没有坚不可摧 → 取长补短酒神直升；稳扎稳打时不开精一维什戴尔）。",
+   "priority": 1,
+   "cite": "实战6；squad_profile_通用 GN-05/06",
+   "status": "live after 通用 overlay（start.recruit_combo_by_squad / opening_trio）；直升保护 needs code（CC-GN-01）"
+  },
+  {
+   "id": "SEL-10",
+   "phase": "选队",
+   "when": "选分队",
+   "condition": null,
+   "action": "不为「不同分队通关」或换口味换队；同一 (结局, 难度, 解锁) 下每局选同一个分队。",
+   "priority": 1,
+   "cite": "USER_SQUAD_RULE.md",
+   "status": "live（不轮换 = 不写轮换代码）"
+  },
+  {
+   "id": "SEL-11",
+   "phase": "选队",
+   "when": "局后复盘",
+   "condition": "same_default_squad_squad_attributable_losses>=2",
+   "action": "停下来问用户，不自动换。",
+   "priority": 2,
+   "cite": "推断（避免把运气差当成分队差）",
+   "status": "data_only（复盘时人工判断）"
+  },
+  {
+   "id": "SEL-12",
+   "phase": "选队",
+   "when": "开局报告",
+   "condition": null,
+   "action": "写出：目标结局、难度、选的分队、它的评级 / 档位、跳过了哪些更高的候选和原因（未解锁 / 没点鳍 / 不熟追猎图）。",
+   "priority": 3,
+   "cite": "POLICY R-S-02「开局时把选择说出来」",
+   "status": "needs code（开局报告文字）"
+  },
+  {
+   "id": "SEL-13",
+   "phase": "选队",
+   "when": "选定分队后写开局报告",
+   "condition": null,
+   "action": "开局报告引用 ending_plans.<目标结局>（分队、开局、关键干员、boss 打法、信心），用户确认过的打法优先于报告。",
+   "priority": 3,
+   "cite": "pilot_specs_pending/endings_squads.md",
+   "status": "implemented 2026-11-11（profiles.choose_squad → report.plan + report.text 末尾「打法 ending_plans.<结局>」）"
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "SEL-C01",
+   "topic": "「T0 不适合」怎么算",
+   "primary": "评级不低于最高评级才算适合（本文件默认）→ Ⅱ/Ⅲ 用堡垒",
+   "others": "T0 只要 ≥★★ 就适合 → Ⅱ/Ⅲ 用多边",
+   "adopted": "默认 primary 的读法（用户原话是「最容易通关」，§2.3 给堡垒 ★★★）；把 switches.t0_fit_threshold 改成 at_least_two_stars 就是 others 的读法"
+  },
+  {
+   "id": "SEL-C02",
+   "topic": "多边 vs 文明（Ⅳ）",
+   "primary": "手册02 L1244：文明方差最大，多边 / 开拓者 / 踏足下限更稳；R-S-05 文明要熟练",
+   "others": "DLC1 5 票文明 ≥ 多边；虎杖「多边下限不如文明」；N16 版本答案",
+   "adopted": "按文明开化 profile CIV-01 / CC-14：四项都成立才排第一，否则去掉；不另加难度门槛（N<9 只提醒）"
+  },
+  {
+   "id": "SEL-C03",
+   "topic": "堡垒的实战证据",
+   "primary": "实战6 堡垒一层就输",
+   "others": "手册 #87 堡垒 > 远程（Ⅱ/Ⅲ）",
+   "adopted": "实战6 是开局和打法问题 → 仍默认堡垒，但开局必须按 SEL-09"
+  },
+  {
+   "id": "SEL-C04",
+   "topic": "轮换",
+   "primary": "手册02 §2.5 每结局各一遍、尽量不同分队",
+   "others": "用户规则：不轮换",
+   "adopted": "§2.5 作废（no_rotation）"
+  },
+  {
+   "id": "SEL-C05",
+   "topic": "指挥",
+   "primary": "POLICY R-S-06：首通 / 刚升难度第一局可用指挥",
+   "others": "代码把指挥一律加进 nevers；用户规则「最容易通关」",
+   "adopted": "默认不选（never_default）；用户点名才用"
+  },
+  {
+   "id": "SEL-C06",
+   "topic": "文明开化最低难度",
+   "primary": "硬下限 N2（实托邦开始生成）",
+   "others": "N9 以下二层更常不刷紧急 → 实托邦链易断（推断）；N16 版本答案；文明开化 profile 没设难度门槛",
+   "adopted": "N2 硬下限；N<9 只在开局报告里提醒"
+  },
+  {
+   "id": "SEL-C07",
+   "topic": "踏足 vs 开拓者的先后",
+   "primary": "本文件：踏足在前（不用再点生命游戏、虎杖给夯）",
+   "others": "文明开化 profile CIV-01 action 文字顺序「多边贸易 / 开拓者 / 踏足遍历」",
+   "adopted": "那句只是列举，没有排序依据 → 保持踏足在前"
+  },
+  {
+   "id": "SEL-C08",
+   "topic": "结局Ⅰ：#87 堡垒 > 远程 vs §2.3 远程 ★★★",
+   "primary": "§2.3 单结局评级 + 我方实战（第 5、7 局远程通关）",
+   "others": "#87「结局Ⅰ–Ⅲ 堡垒 > 远程 > 破坏」",
+   "adopted": "#87 是职业队总体排序；结局Ⅰ 远程第一、堡垒第一备选（EC-01）"
+  },
+  {
+   "id": "SEL-C09",
+   "topic": "同 ★★ 平局：T0 档位优先 vs 本结局证据优先",
+   "primary": "本结局直接证据 + 我方实战优先（2026-11-11 复核）",
+   "others": "v2026-11-10：T0 > 第二档（多边排在堡垒 / 远程前）",
+   "adopted": "Ⅰ 堡垒在多边前；Ⅱ/Ⅲ 远程在多边前。用户要胡（goal_high_roll）或改 t0_fit_threshold 时多边照旧排第一（EC-02/03）"
+  },
+  {
+   "id": "SEL-C10",
+   "topic": "远程开局第三人：卡达 vs 阿米娅",
+   "primary": "用户招募顺序：推荐四星（卡达）在推荐五星（阿米娅）前",
+   "others": "第 5、7 局两次通关都是阿米娅（0 希望）",
+   "adopted": "用户 2026-11-11「用阿米娅」→ pick [阿米娅, 卡达]：阿米娅优先，没有就卡达（EC-06 结案）"
+  },
+  {
+   "id": "SEL-C11",
+   "topic": "分队平均收益：地质调查 vs 文明开化",
+   "primary": "手册 DLC1 裁定（黑流树海_融合总手册 L1288）：文明开化第一档；地质有分歧取低档（虎杖 NPC）",
+   "others": "金乌 BV1U6aP6VEta（DLC0，字幕 2:12–2:25）：文明开化平均不如地质调查（地质每两战给一藏，收益稳定）",
+   "adopted": "只记 DLC0 这一票，不改评级 / 选择（地质仍只在用户点名时选）"
+  },
+  {
+   "id": "SEL-C12",
+   "topic": "按 MAA 自动战斗适配度选分队（首通结局Ⅰ推荐指挥）",
+   "primary": "用户亲手打每一场战斗；endings_squads.md：Ⅰ = 远程战术，指挥 = 弱 / never_default",
+   "others": "squads_summary.md §0/§1/§16：指挥容错最好，适合 MAA 自动战斗",
+   "adopted": "自动化适配这条标准作废，不改（policy conflicts C-OSR-33）"
+  }
+ ],
+ "unknowns": [
+  "Q-01（已结案 2026-11-11）：第 7 局 N8 远程结算「结局=強制重启」→ 结局Ⅰ已通关；踏足遍历 / 团结阵线应已解锁、结局Ⅱ–Ⅳ 前置满足。",
+  "我方生命游戏：鳃 / 鳍 / 鳔、羽毛 / 顶冠 / 鸣管、蹄 / 角 / 睑板 点到哪；鳍是否要先到 N9。",
+  "选分队页卡片说明能否完整显示升级档效果（SEL-02 依赖）。",
+  "高台 / 地面 / 破坏 / 突击 是否已解锁（只影响用户点名时）。",
+  "文明开化 profile 的 CIV-01 变量（civ_unlocked / civ_mingguan / mech_e2_unlocked / civ_ready）要由 CC-02 / CC-14 落地；本文件沿用同名变量。",
+  "Q-07（2026-11-11 用户批准买鳍）：policy_data.lifegame.priority 已把鳍提到最前；点亮后结局Ⅳ 自动选多边贸易。",
+  "Q-08（已结案 2026-11-11）：用户批准结局Ⅲ 用酒神 S1（只限畸症；其他地方仍是 S2）。"
+ ],
+ "ending_plans": {
+  "doc": "2026-11-11 复核后的每结局打法摘要（profiles.ending_plan_summary 读：开局报告引用 squad / effective_now / confidence / key_operators_required / boss_plan，SEL-13；只是报告文字，不改选择）。完整版见 pilot_specs_pending/endings_squads.json / .md。",
+  "I": {
+   "squad": "远程战术",
+   "fallback": [
+    "堡垒战术",
+    "多边贸易",
+    "踏足遍历",
+    "开拓者"
+   ],
+   "effective_now": "远程战术",
+   "confidence": "高",
+   "combo": "稳扎稳打（重装 / 术师 / 狙击）；没有 → 坚不可摧（天猫直升）→ 先手必胜",
+   "first_recruits": [
+    "狙击券 → 维什戴尔（4 希望，首招直升精二 Lv90，S3）—— 必须是第一个本家（医疗 / 狙击）4★+",
+    "重装券 → 机械师（2 希望，S2；局内招募精通直升精二，第 7 局实测）",
+    "术师券 → 阿米娅（0 希望，用户 2026-11-11 指定优先；第 5、7 局两次通关都是她）；页面没有阿米娅 → 卡达（0 希望）"
+   ],
+   "key_operators_required": {
+    "维什戴尔": 2,
+    "机械师": 2,
+    "凯尔希·思衡托": 2
+   },
+   "boss_plan": "boss 传送到最后部署的干员处 → 诱饵重装（斩业星熊 / 古米）最后下在 [6,4]，二阶段只打 B 点。",
+   "skills": {
+    "维什戴尔": "S3",
+    "酒神": "S2",
+    "圣聆初雪": "S2",
+    "机械师": "S2"
+   },
+   "never_recruit": [
+    "黑键",
+    "异客"
+   ],
+   "no_forward_investment": true,
+   "no_originite": true,
+   "spec": "pilot_specs_pending/endings_squads.json endings.I"
+  },
+  "II": {
+   "squad": "堡垒战术",
+   "fallback": [
+    "远程战术",
+    "多边贸易",
+    "踏足遍历",
+    "开拓者"
+   ],
+   "effective_now": "堡垒战术",
+   "confidence": "中",
+   "combo": "坚不可摧（重装 / 医疗 / 术师）；没有 → 取长补短（酒神直升，最后手段）→ 稳扎稳打（不要精一维什戴尔）",
+   "first_recruits": [
+    "重装券 → 机械师（0 希望，第一个本家 4★+ → 吃直升精二，S2）",
+    "医疗券 → 凯尔希·思衡托（6 希望，精一就强；N13/N15 加价不算开局）",
+    "术师券 → 卡达（0 希望）；一层第一战避开炮手图（灌水贤者），被迫打就全放草丛"
+   ],
+   "key_operators_required": {
+    "机械师": 2,
+    "凯尔希·思衡托": 2,
+    "赤刃明霄陈": 2,
+    "斩业星熊": 2,
+    "灵知": 2,
+    "遥": 2,
+    "阿消": 2
+   },
+   "boss_plan": "方案一（默认，6 票）：开局回费先锋左下 [2,7] → 斩业星熊 → 清中下十字路口 → 天猫先放右组 [9,3]（洛伦茨没倒前源阶方不攻击）→ 火陈 [6,5]↑、星熊 [7,5]↑、灵知 / 遥 在 [5,4]/[7,4] → 等天猫 S3 → 先清两侧小怪 → 打倒洛伦茨 → 火陈、星熊、天猫、灵知同开 S3；火陈扛不住爆炸就开星熊锁血；天猫用战术锚点在洛伦茨复活后换到左组 [3,3]。约 2 轮。",
+   "skills": {
+    "维什戴尔": "S3",
+    "酒神": "S2",
+    "圣聆初雪": "S2",
+    "机械师": "S2"
+   },
+   "never_recruit": [
+    "黑键",
+    "异客"
+   ],
+   "no_forward_investment": true,
+   "no_originite": true,
+   "spec": "pilot_specs_pending/endings_squads.json endings.II"
+  },
+  "III": {
+   "squad": "堡垒战术",
+   "fallback": [
+    "远程战术",
+    "多边贸易",
+    "踏足遍历",
+    "开拓者"
+   ],
+   "effective_now": "堡垒战术",
+   "confidence": "中",
+   "combo": "坚不可摧；没有 → 取长补短（酒神直升 4 + 罗小黑 + 褐果）；绝不重复第 6 局的稳扎稳打 + 精一维什戴尔",
+   "first_recruits": [
+    "重装券 → 机械师（0 希望，直升精二，S2）",
+    "医疗券 → 凯尔希·思衡托（6 希望）",
+    "术师券 → 卡达（0 希望；之后派去「树的源头」拿信标的就是他）"
+   ],
+   "key_operators_required": {
+    "机械师": 2,
+    "凯尔希·思衡托": 2,
+    "赤刃明霄陈": 2,
+    "圣聆初雪": 2,
+    "维什戴尔": 2,
+    "遥": 2,
+    "斩业星熊": 2,
+    "乌啾": 2,
+    "酒神": 2
+   },
+   "boss_plan": "主 = 金乌伤害线（2026-11-11 wiring PW-III-01，用户「冲突时以金乌为准」；金乌 BV11pNo6HEfh）：火陈 S3 + 初雪 S2 + 维什戴尔 S3（+异客）+ 4 奶硬吃，带湮没光明 + 击坠神明。备选 永控（用户 2026-11-11 批准酒神 S1）：boss 开始移动后按 酒神 S1 → 遥 →（暴雨 / 迷彩）→ 机械师 → 斩业星熊 顺序部署；酒神 S1 束缚把 boss 钉在右上 [9,1]–[10,1]（妹抖鸦）或左上路口；三阶段起飞由凯尔希·思衡托阻挡 + 酒神麻痹 → 原地降落；机械师血量最高吃灾厄之口，星熊此时不开技能；酒神 S1 要能续杯（攻速 / 技力藏）",
+   "skills": {
+    "维什戴尔": "S3",
+    "酒神": "S2",
+    "圣聆初雪": "S2",
+    "机械师": "S2"
+   },
+   "never_recruit": [
+    "黑键",
+    "异客"
+   ],
+   "no_forward_investment": true,
+   "no_originite": true,
+   "spec": "pilot_specs_pending/endings_squads.json endings.III",
+   "boss_route": "主：金乌伤害线（火陈 S3 / 初雪 S2 / 维什戴尔 S3 + 4 奶，PW-III-01 金乌胜）；备：酒神 S1 永控 + 卡耗子（用户 2026-11-11 批准酒神 S1，仅限结局Ⅲ 畸症）；兜底：生吃（目标生命 + 护盾 ≥ 31 + 剩余漏怪数）",
+   "skill_exceptions": {
+    "酒神": {
+     "skill": "S1",
+     "scope": "结局Ⅲ 畸症 boss 战（含六层到 boss 前换技能）",
+     "approved": "用户 2026-11-11「酒神S1」",
+     "elsewhere": "S2（全局规则不变）"
+    }
+   }
+  },
+  "IV": {
+   "squad": "多边贸易",
+   "fallback": [
+    "踏足遍历",
+    "开拓者"
+   ],
+   "effective_now": "踏足遍历",
+   "confidence": "中低",
+   "combo": "灵活部署（先锋 / 辅助 / 特种）= 洁开（结局Ⅳ 或 N≥10，GN-09 / MB-04）",
+   "first_recruits": [
+    "特种券 → 予愿安洁莉娜（6 希望，精一 S2，全程主 C）",
+    "辅助券 → 深海色（0 希望）",
+    "先锋券 → 桃金娘（0 希望，替冬时；冬时账号精零）"
+   ],
+   "key_operators_required": {
+    "予愿安洁莉娜": 2,
+    "机械师": 2,
+    "凛御银灰": 2,
+    "斩业星熊": 2,
+    "凯尔希·思衡托": 2,
+    "赤刃明霄陈": 2,
+    "阿斯卡纶": 2,
+    "黍": 2
+   },
+   "boss_plan": "熄日：蓝门 [6,7]；boss 43 s 从 [6,0] 进场；8 个愿板开局站 [5,1–4]/[7,1–4]；右侧雕像 [12,5]、弹跳独轮车 [0,1]；唯一高台 [4,5]；x=6 列只有 [6,2][6,5][6,6] 能放人。",
+   "skills": {
+    "维什戴尔": "S3",
+    "酒神": "S2",
+    "圣聆初雪": "S2",
+    "机械师": "S2"
+   },
+   "never_recruit": [
+    "黑键",
+    "异客"
+   ],
+   "no_forward_investment": true,
+   "no_originite": true,
+   "spec": "pilot_specs_pending/endings_squads.json endings.IV",
+   "boss_route": "按形态强杀（先法伤推鸟再物理）+ 生吃兜底（≥31 + 漏怪，目标 ≥41 进场）",
+   "civ_first_if": "target_ending=='IV' and civ_unlocked and civ_mingguan and mech_e2_unlocked and civ_ready"
+  }
+ }
+}

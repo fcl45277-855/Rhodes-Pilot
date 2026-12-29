@@ -1,0 +1,1507 @@
+{
+ "_meta": {
+  "area": "route_nodes",
+  "date": "2026-11-11",
+  "why": "学习记录集成（路线 / 节点）：每条都有 cite；代码读者在 bfpilot/policy_nodes.py（_route_node_vars、battle_verdict、exit_goals、resident_gate、route_reminders、hunt_tradeoff、_encounter_ok）。测试 tests/test_v07_k_route_nodes.py。",
+  "sources": [
+   "knowledge/integrated/01_总纲与运营.md §2.1 L89 / §2.3 L147 / §2.4 L171-173 / §2.5 L185-186 / §4.5 L437 / §4.10 L515 / §5.1 L530-531 / §5.2 L545-550 / §5.3 L568-578 / §6",
+   "knowledge/integrated/02_分队与开局.md §2.4、待验证 #5 / #12",
+   "knowledge/integrated/04_关卡_一至三层.md §0.3/§0.4/§1.1/§2.x/§3.x/§4/§5",
+   "knowledge/integrated/05_关卡_四至六层.md §0.2/§1/§2.9/§6.1/§7.1/§8.6",
+   "knowledge/integrated/06_结局与机制.md §1.1/§6.4/§9.3/§10",
+   "knowledge/blackflow_playbook.md L70/L185/L254/L319/L335/L355",
+   "chunk 2 (2026-11-11): knowledge/blackflow_playbook.md L326-327; knowledge/blackflow_decisions.md §3.2/§3.3/§3.8/§3.10/§3.11/§3.13/§3.14",
+   "knowledge/blackflow_stages.md L118-L377 (自在道爷); knowledge/blackflow.md §0/§1.2/§4.2-§4.4/§7",
+   "knowledge/sources: BV12AK865E5j 欣翼, BV12mut6jE8e 一片黄金羽, BV14j3q6jELP 里雪(+评论), BV15aNZ6NE89 泥萌都是托, BV16HKn6gEN1 小鬼卡比, BV16QJY6LEb7 白樱, BV1AfKw6AEft 金乌, BV1B1uJ61EJs 重生之冰, BV18gn66nEYc 有毒的粽子, BV1CrYB6eEt5 里雪, BV1D7Nf6YE6E 凉笙, BV1EWxd6sEVn 糯米没有球, BV1DssX6AEsY 柠檬味の小小猪, BV1DtKA6GETz 阿鱼, BV1Fqtd6YE21 重生之冰, BV1G9KJ68EWV 染雨阳, BV1Fn4z6jEch 小昙(评论), BV1GdKk64Eo9 白樱",
+   "核验_用户视频应用情况_2026-11-10.md L34/L43/L46/L112/L129",
+   "chunk 3 (2026-11-11): knowledge/sources BV1GdKk64Eo9 白樱, BV1HzbX6tEfR 翎樱, BV1J5MQ6PEQF 黑蓑, BV1K53G6rEV5 真人不露相, BV1L3hG6GEkA 金乌, BV1La4t6uEcs 明光子, BV1MLtM6VE79 Benren, BV1PBKA6iEz6 轻雨凌霄, BV1P7326qEBJ 有节操好, BV1RPum67Efg 昀屿, BV1PTGc6rEUS 柏喙, BV1RCnJ6TECd 某中二的鸽子, BV1TP4q6JE7V 豹猫, BV1SfpF6GEzC 阿泽40K, BV1UFJq6iELk 里雪りあ, BV1Unhb6gEgL 归月云间, BV1UbbC6VECS 芜香芋, BV1VpMB6nEp2 昀屿, BV1VqKF6zEJa 黑蓑, BV1Z3b16YEjB 重生之冰, BV1ZXKv6LEvq 白樱(+评论), BV1Zx3J6jEJi 我好长一管血条呢, BV1cZ3J6xEsE 某中二的鸽子, BV1cd4A62EGv 阿泽40K",
+   "chunk 4 (2026-11-11): BV1dEHe6CEWg 柏喙; BV1cutT6tETW 糖该葡萄糖; BV1fEGc6AEaw 我好长一管血条呢; BV1hAhV6qE6s / BV1vt3M6jEqE 有精二就能杀; BV1gk3h6NEEG 谷雨天歌; BV1fZ421U7Zx / BV1UFJq6iELk 里雪りあ; BV1hLp16uEAX 阿巴阿ba阿baa; BV1iy8o6eEKa 暴力澄闪; BV1hyuC6eEes Tasmore梦马君; BV1iBKP6sErH / BV1hzJz6mEv3; BV1ivg468Euq 阿鱼; BV1k3W86SEo8 幻天冥; BV1nHYc6XEFF awsdf9; BV1nRhT6qE5D 金乌; BV1oRKA69E1W 云深折竹; BV1rTJd6yE4U 八云月; BV1t4nc6KESj 构史学泰斗; BV1shtW67EdU 昀屿; BV1tZnJ6oExW 清风常入梦; BV1wbnK6gE5A 明光子; cv51804141 黑白的星子; cv53490838 逐晓; cv53539910 不下雪呦; round2_分队 / round2_抓位 / round2_机制数值",
+   "chunk 5 (2026-11-11): round2_机制数值 §A-5/§A-6/§D-5/§D-9（里雪生成、金乌地脉、血狼N16、凉笙蓝图、冰减法）；round2_结局boss §六11 / round2_运营路线 §1.2/§1.5/§1.6/§1.14（BV1ZhJ86wE9W、BV1rTJd6yE4U、awsdf9、谷雨天歌 BV1gk3h6NEEG）；text_tieba 技巧与路线 §1#14/§2/§4、text_bwiki 难度支援生命游戏 §4 血管、text_guides_summary；stages P10/P15/P18/P19/P27/P28/P30/P32/P34/P35/P37/P46/P47/P52/P56/P57（自在道爷 BV1Uc3J6YESY）；04 畸症 4:20-4:35；endings_squads.md 结局Ⅰ + fighter_live LESSONS L18/L23/L27；金乌 BV1SV3t64En1 / BV1sFJd6JEXt / BV1Dc3d6uE9Q / BV1xc8y6LELm / BV1S8Jd6ZEyq（P1-10/P51-80）/ BV1qLhN6xECc / BV1L3hG6GEkA；BV1s1K861Eoy",
+   "chunk 6 (2026-11-11): knowledge/sources/BV1L3hG6GEkA_金乌_P1-13.md §0-1/§0-2/§2/§4（P4 结算、P11 节点面板）、BV1L3hG6GEkA_金乌_P14-25.md P20/P24/P25（L70-77、L100-121）、BV1L3hG6GEkA_金乌_黑流地脉全关卡合集.md:96"
+  ],
+  "why_chunk2": "chunk 2/6：M-RN-11..20、RN-R11..R22、unknown_prior 权重 / 隐藏尽头 / 据点推断、hunt_policy.3/5、route.py no_item_into / last_use_free。测试 tests/test_v07_k_route_nodes.py (chunk 2 段)。",
+  "why_chunk3": "chunk 3/6：M-RN-21..33、RN-R23..R34、C-RN-17..29、Q-RN-12..15；代码 policy_nodes ghost_map_check（一层鬼图停下报告）、thin_floor1、template_code、visited_policy_keys、bagua_remnant_entry、lookout_reveal、route_reminders note_from、祭日之契 → 果腹只给耐久 1 的件、_loss_gain 文明之烬被盖住、_portal 源石之城要主C。测试 tests/test_v07_k_route_nodes.py (chunk 3 段)。",
+  "why_chunk4": "chunk 4 (2026-11-11): 十字路口点亮加分 / 三层不盲进未知凶戾 / 余径 avoid 表生效 / 踏足遍历二到五层全揭露 / 开拓者先行一步排在作战后 / 结局Ⅱ座椅不留给五层 / N16 一二层追猎阵容 / 生命≤5 与霜晶树不追猎 / 五六层战力弱只走非战斗 / 结局Ⅲ四五层应急助力 / 涂装坎诺特安全的角落 / 其余冲突与待问记录",
+  "why_chunk5": "chunk 5 (2026-11-11): 名单派生 cond 变量（反隐 / 法伤 / 挡三 / 近战 / 回费 / 雇佣机械师 / 血管存券）、go-gate 用同一套变量、羽瞰点照亮加分、N14 漏猎犬多留 1 行动力、六层Ⅲ持攻速藏不追猎（never_if 先于 allow）、光荣远征不追打法写进追猎提问、刺生灾害紧急版门槛、安全的角落 存券+血管、三层 boss 前 ≥6 人（只报告）、丛林法则 加工品进（用户开关）、其余冲突与待问",
+  "why_chunk6": "chunk 6/6：黑流地脉晚期途经护盾 −1（utopia.walk_shield_cost → policy_nodes.walk_shield_cost → route walk_penalty）、M-RN-21 不给三层圆石技艺加分、结算「消除了本区域的实托邦影响」→ utopia_cleared_f<n> + 主题旗标关闭、漏狗预计扣行动力（route_hints.hound_leak_ap.expected_leak → hound_leak_ap_cost → 负 ap_bonus_cells）、C-RN-61 命运共享。测试 tests/test_v07_k_route_nodes.py (chunk 6 段)。"
+ },
+ "merge": {
+  "utopia": {
+   "threat_order": [
+    "去温栏",
+    "黑流地脉",
+    "微型胶囊",
+    "减回费",
+    "储藏室",
+    "其他"
+   ],
+   "threat_note": "减回费：持怦然信标（结局Ⅲ线）又没有精二机械师时算阴间邦（≥ 黑流地脉）→ 理想源分数 0（M-RN-01），先补战力或绕开；其他情况按普通邦",
+   "threat_cite": "手册01§2.5 威胁排序 L185（糖该；重生之冰：减回费）",
+   "threat_note_微型胶囊": "微型胶囊（中后期，三层起）同 黑流地脉 / 去温栏：先清理想源或用加工品跳过受影响的作战，否则直接离开本层（RN-R13）",
+   "battle_hints": {
+    "倾斜沙丘": "沙暴方向：面朝沙暴部署（背对会被吹偏）",
+    "易碎同盟": "同盟单位脆：别让敌人摸到同盟，必要时先清同盟附近",
+    "停止点": "停止点会让单位停顿：别把唯一阻挡放在停止点后面",
+    "微型胶囊": "中后期威胁同黑流地脉：清理想源或用加工品跳过受影响的作战",
+    "去温栏": "先清理想源再打其他作战",
+    "used_by": "route_hints.reminders RN-R13..R16（计划文字；主题由楼层提示 / flags.utopia_<主题> 识别）",
+    "cite": "knowledge/blackflow.md §4.4 实托邦 L513-539（BWiki 乌托邦幸福论 / PRTS / 233）",
+    "verified": false
+   },
+   "walk_shield_cost": {
+    "themes": {
+     "黑流地脉": [
+      "晚期"
+     ]
+    },
+    "penalty": 15,
+    "penalty_low_life": 25,
+    "low_life": 7,
+    "note": "护盾",
+    "v10_note": "UT-08/UT-10 (2026-11-13): 护盾 −1 是方针「修正」，不是黑流地脉晚期本身 → 按方针计（utopia.policy_walk_cost.修正 15/25 ≥ 空节点 15）；assume_phase_from_floor 删除（阶段按难度档，见 utopia.stage_by_difficulty）",
+    "rule": "黑流地脉晚期：途经受实托邦影响的节点时护盾 −1。每进入一个受影响节点（步行路径上的每一格、加工品落点）路线扣分，同样行动力的路走影响少的那条；理想源本身不扣，计划里先清了理想源之后不再扣；面板上写了「途经…护盾」时任何主题都算",
+    "range_from": "节点面板含「受实托邦影响」/「修正\"<主题>\"」的格 + flags.utopia_range_f<n>（'c,r' 列表）；没读到范围时只出提醒",
+    "used_by": "policy_nodes.utopia_info(range_cells / phase / walk_shield) → walk_shield_cost → route MapPlanRequest.walk_penalty；route.plan 备注 / choose_plan 理由写「途经实托邦影响节点 N 次(护盾 −N)」",
+    "verified": false,
+    "cite": "金乌 BV1L3hG6GEkA P11 0:06 三层节点面板原文（knowledge/sources/BV1L3hG6GEkA_金乌_P1-13.md §0-1、§2 末条、§4 策略层 #1）"
+   }
+  },
+  "route_hints": {
+   "floor1_templates": {
+    "B": "B（十字）：走节点多的下路；右下诡秘多为不期；右中诡秘约 90% 诡意行商 / 10% 小径",
+    "中心出生": "起点在中间：商店是第二个节点 → 打一战就进店",
+    "cite": "AU-05; 手册01§2.4 模板表 L171-173（柏喙 BV1PTGc6rEUS A/B/C；白樱；真人不露相）; playbook L254 (R2 #59)",
+    "used_by": "数据（交接 / 人看）：ark 还不给模板编号，unknown_prior 没法按模板改先验"
+   },
+   "floor6_III_fixed": {
+    "rightmost": "shop",
+    "boss_neighbours": [
+     "encounter",
+     "battle",
+     "fate",
+     "strange_merchant"
+    ],
+    "used_by": "policy_nodes.floor6_boss_cands → unknown_prior（六层、结局Ⅲ：boss 相邻的未知诡秘只按 不期/诡意行商 估值，未知凶戾按 作战）",
+    "cite": "手册01§2.3 L147（里雪 / 柏喙 ×2）"
+   },
+   "remnant": {
+    "legs_short": "缺腿（<2 次常规移动件）时余径先打右侧",
+    "floor3_jump_gate": "left_side_done and omni_moves>=2 and relic_count>=30",
+    "floor3_jump_note": "三层左半清完、全向移动件 ≥2、藏品 ≥30 才跳右侧余径（凉笙）",
+    "used_by_2026_11_11": "route_hints.reminders RN-R2 / RN-R3（只提醒，不改路线）",
+    "cite_2026_11_11": "手册01§5.3 熄日余径 L569（凉笙；4 票）; 05§8.6 L933 (×4)",
+    "floor3_gate_live_2026_11_11": "M-RN-11：结局Ⅳ 三层，floor3_jump_gate 不成立 → 余径作战 0 分（不进）。left_side_done = 用户标记 或 余径外所有内容节点都已访问（policy_nodes._remnant_floor3_gate）",
+    "floor3_gate_cite": "playbook L326-327（四结局路线的三层起，凉笙 / 伯爵）; 手册01§5.3 L569"
+   },
+   "remnant_blind_risk": {
+    "floors": {
+     "3": [
+      "安魂节起义",
+      "取景胜地"
+     ],
+     "4": [
+      "灵魂归宿",
+      "未来见闻",
+      "刺生灾害"
+     ]
+    },
+    "rule": "探险家活着时不盲飞没看清关名的余径作战，先探出关名（M-RN-08 降 25 分；battle_verdict 用下一层的打/跳表判）",
+    "cite": "05§2.9 L278（构史学泰斗 BV1t4nc6KESj 评论）"
+   },
+   "invalid_autopsy": {
+    "beacon_floors": [
+     3,
+     4,
+     5
+    ],
+    "beacon_live": "M-RN-03（未定位前未知作战 / 未知凶戾 0 分）、M-RN-04/05（四层最后一个未揭开的未知凶戾 = 无效验尸：有反隐 55，没有 0）",
+    "beacon_cite": "手册01§5.3 L568 [Benren/芜香芋 ×2]、L578 [重生之冰 BV1n9uq6NEWu]、04§3 三层通用引言"
+   },
+   "teleport_encounter": {
+    "rule": "不期里的传送事件（传到应急助力 / 据点）不算完成原不期，原不期周围不会被点亮；路线别指望它揭示周围节点",
+    "status": "covered：路线器不建模「完成节点点亮周围」，未知格只按 node_steps 先验估值",
+    "cite": "手册01§2.1 L89 [里雪]"
+   },
+   "item_entry_battles": [
+    "贫瘠行军",
+    "丛林法则",
+    "熄日"
+   ],
+   "item_entry_note": "白模鸟 / 涂装黎博利只在用加工品进作战节点时触发（追猎 / 命运所指不触发）→ 高压关和熄日用加工品进（提醒 RN-R5；六层 Ⅲ/Ⅳ boss 由 exit_goals require_item_entry 执行）",
+   "item_entry_cite": "05§0.2 攻速零件行（不想上班456, §9）、§4.3; 06§1.1 / §6.4（维云斯）",
+   "reminders": [
+    {
+     "id": "RN-R1",
+     "if": "battles_done>=3 and holds_any('老妈妈的融雪','坎诺特的触须')",
+     "note": "本层已打 ≥3 场：可用融雪 / 触须飞回店里招人、卖自然物、理背包；战后的券没有合适人选也回店招（低优先）",
+     "cite": "手册01§4.5 L437 [白樱 BV1ZXKv6LEvq 11:19–11:32]"
+    },
+    {
+     "id": "RN-R2",
+     "if": "target_ending=='IV' and legs<2 and floor in [3,4,5]",
+     "note": "缺腿（<2 次常规移动件）：余径先打右侧",
+     "cite": "手册01§5.3 L569 [凉笙; 4 票]; 05§8.6 L933"
+    },
+    {
+     "id": "RN-R3",
+     "if": "target_ending=='IV' and floor==3 and not (left_side_done and omni_moves>=2 and relic_count>=30)",
+     "note": "三层先别跳右侧余径：门槛是左半清完 + 全向移动件 ≥2 + 藏品 ≥30",
+     "cite": "手册01§5.3 L569 [凉笙]"
+    },
+    {
+     "id": "RN-R4",
+     "if": "'开拓者' in squad",
+     "note": "开拓者：一层固定诡意行商的位置未定（中右 / 尽头附近），别按位置硬找；入层时记下开拓者送的是加工品还是概念体（约 36% 概念体，待验证）",
+     "cite": "手册02 待验证#5 L423（§10-15; 里雪 BV1fL8d6eEx8）"
+    },
+    {
+     "id": "RN-R5",
+     "if": "holds_any('白模鸟','涂装黎博利') and floor>=4",
+     "note": "攻速概念体只在用加工品进作战节点时触发（追猎 / 命运所指不触发）：贫瘠行军 / 丛林法则 / 紧急 / 熄日 用加工品进",
+     "cite": "05§0.2（不想上班456）、§4.3"
+    },
+    {
+     "id": "RN-R6",
+     "if": "holds('失落之钥') and floor==4",
+     "note": "失落之钥：安排紧急 + 普通作战场数，让指挥等级在进黄店前刚好到 10（给 50 锭）；ark 读不到等级，请你自己看",
+     "cite": "playbook L335 / L354（柏喙）"
+    },
+    {
+     "id": "RN-R7",
+     "if": "holds('洛伦茨之眼')",
+     "note": "洛伦茨之眼：用加工品移到羽瞰点会揭露全图（含余径 / 制图桌），先用再规划路线",
+     "cite": "06§9.3 L429（里雪 UFJq）、L435"
+    },
+    {
+     "id": "RN-R8",
+     "if": "box_free<1",
+     "note": "零件箱满：紧急作战（含紧急事件战、50 费丰饶树种）必掉零件 → 进紧急前先在店里卖 / 丢一件（M-RN-07 紧急 −10）",
+     "cite": "06§10.1 L458、§10.3 L483"
+    },
+    {
+     "id": "RN-R9",
+     "if": "utopia_theme=='储藏室'",
+     "note": "储藏室实托邦：图标和停止点很像，主题按楼层提示 / 理想源面板文字确认后才执行 M-22（先清理想源再进店）",
+     "cite": "手册01§2.5 L186 [幻天冥]"
+    },
+    {
+     "id": "RN-R10",
+     "if": "target_ending=='III' and has_beacon and not autopsy_located and floor in [3,4,5]",
+     "note": "持怦然信标、无效验尸还没定位：不盲进没看清关名的作战 / 未知凶戾（M-RN-03）",
+     "cite": "手册01§5.3 L568 [Benren/芜香芋]、L578 [重生之冰]"
+    },
+    {
+     "id": "RN-R11",
+     "if": "resident_on_lookout",
+     "note": "居民停在羽瞰点 / 藏果地：居民不会走进你当前所在和上一步走过的节点 → 可以用路线把它困在那里白打一场（打居民在羽瞰点不耗行动力）",
+     "cite": "blackflow_decisions.md §3.14 L569（真人不露相 BV1K53G6rEV5 居民技巧）",
+     "verified": false
+    },
+    {
+     "id": "RN-R12",
+     "if": "floor==6 and target_ending=='III' and holds_any('击坠“神明”','焚毁“文明”','湮没“光明”','源私钥')",
+     "note": "六层手里有削弱藏品：进调谐仪式交掉，别用移动件跳过入口的命运所指（AU-130 只适用于一件都没有，C-RN-08）",
+     "cite": "blackflow.md §7 结局Ⅲ step 5 L696-700"
+    },
+    {
+     "id": "RN-R13",
+     "if": "utopia_theme in ['去温栏','黑流地脉'] or (utopia_theme=='微型胶囊' and (utopia_phase_late or (not utopia_phase_known and floor>=3)))",
+     "note": "去温栏 / 黑流地脉 / 微型胶囊(中晚期)实托邦：先清理想源，或用加工品跳过受影响的作战；都做不到就直接离开本层（blackflow.md §4.4 决策，v10 UT-14）",
+     "cite": "blackflow.md §4.4 L513-539"
+    },
+    {
+     "id": "RN-R14",
+     "if": "utopia_theme=='倾斜沙丘'",
+     "note": "倾斜沙丘实托邦：朝向≠沙暴的干员攻击 −20/35/50%，敌人移速 −15% → 面朝沙暴部署，或让其他干员替他挡沙暴（v10 UT-20）",
+     "cite": "blackflow.md §4.4 L513-539"
+    },
+    {
+     "id": "RN-R15",
+     "if": "utopia_theme=='易碎同盟'",
+     "note": "易碎同盟实托邦：我方单位部署后损失30/50/70%生命（初/中/晚期，每个单位退场前一次）→ 先放奶/高血量，别连续重部署（v10 UT-20）",
+     "cite": "blackflow.md §4.4 L513-539"
+    },
+    {
+     "id": "RN-R16",
+     "if": "utopia_theme in ['停止点','减回费']",
+     "note": "停止点实托邦：费用自然回复 −20/25/40%（初/中/晚期）→ 开局压力大，先放低费（blackflow.md §4.4，v10 UT-20）",
+     "cite": "blackflow.md §4.4 L513-539"
+    },
+    {
+     "id": "RN-R17",
+     "if": "floor==5 and wonderland_on_map",
+     "note": "五层树洞只有 2 行动力，田字洞里有 1–4 个不期 → 进洞前留一个融雪 / 小八界（三、四层洞 2–3 行动力，一字 / 中字洞一个轮子能走完）",
+     "cite": "里雪 BV1CrYB6eEt5 3:46–4:56（树洞构造）"
+    },
+    {
+     "id": "RN-R18",
+     "if": "holds('小八界') and ap>=1 and holds_any('老妈妈的融雪','坎诺特的触须','一次性喷气背包','结构性原理') and not (target_ending=='IV' and floor>=3 and floor<=5 and not holds_any('结构性原理','一次性喷气背包','力反馈方向盘','老妈妈的融雪'))",
+     "note": "有全图飞兜底：可以考虑用小八界（落错了能飞回来）；pilot 不会自动规划小八界（R-F-52），要用请你自己点",
+     "cite": "凉笙 BV1D7Nf6YE6E 32:33（三层，新增 小八界）"
+    },
+    {
+     "id": "RN-R19",
+     "if": "holds('小八界') and target_ending=='IV' and floor>=3 and floor<=5 and not holds_any('结构性原理','一次性喷气背包','力反馈方向盘','老妈妈的融雪')",
+     "note": "结局Ⅳ线三到五层、没有全图飞 / 方向盘：别用小八界（可能落到右侧余径空岛回不来）",
+     "cite": "柠檬味の小小猪 BV1DssX6AEsY 核心结论 7"
+    },
+    {
+     "id": "RN-R20",
+     "if": "target_ending=='II' and floor==5 and holds('沙盘α') and holds('沙盘β')",
+     "note": "同时有沙盘α / β：进五层就揭露真命运所指 → 不用花 50 锭「修正结果」；路线仍按 3 点预留走（真命运所指的位置要你在交接里确认）",
+     "cite": "阿鱼 BV1DtKA6GETz 核心结论 5（rogue_6_end_2_trigger_1/_3）",
+     "verified": false
+    },
+    {
+     "id": "RN-R21",
+     "if": "box_free<2 and floor>=2",
+     "note": "零件箱快满：连打据点（掉 2 件）/ 紧急 / 狭路 / 居民前先在店里卖、树洞献祭或先用掉一次性件；箱满时别全图飞进紧急 + 据点（M-RN-16 据点 −10）",
+     "cite": "重生之冰 BV1B1uJ61EJs 核心结论 10、详解四"
+    },
+    {
+     "id": "RN-R22",
+     "if": "holds('果腹')",
+     "note": "果腹：每件加工品最后一次移动不耗行动力（路线已按 0 算）；多次件可以故意用到剩 1 次（剩 1 次件进店卖 1 锭）",
+     "cite": "糯米没有球 BV1EWxd6sEVn 核心结论 2、7"
+    },
+    {
+     "id": "RN-R23",
+     "if": "floor==1",
+     "note_from": "route_hints.floor1_templates",
+     "prefix": "一层模板对照：",
+     "cite": "AU-05; 柏喙 BV1PTGc6rEUS 核心结论 3；白樱 BV1GdKk64Eo9 一层图 1/3"
+    },
+    {
+     "id": "RN-R24",
+     "if": "map_template_code",
+     "note_from": "route_hints.template_tendencies.{map_template_code}",
+     "prefix": "本层基底倾向：",
+     "cite": "黑蓑 BV1J5MQ6PEQF 核心结论 8"
+    },
+    {
+     "id": "RN-R24b",
+     "if": "map_template_guess and not map_template_code",
+     "note_from": "route_hints.template_tendencies.{map_template_guess}",
+     "prefix": "本层基底倾向（按 MAA 版型推断，未核对；确认请 state set flags.map_template_f<层>=1a）：",
+     "cite": "黑蓑 BV1J5MQ6PEQF 核心结论 8",
+     "verified": false
+    },
+    {
+     "id": "RN-R25",
+     "if": "floor==2 and not visited_shop_this_floor and holds('雾滚草')",
+     "note": "持雾滚草：先打作战开视野、让它叠价，再进黄店",
+     "cite": "Benren BV1MLtM6VE79 二层 22:52",
+     "verified": false
+    },
+    {
+     "id": "RN-R26",
+     "if": "floor==2 and not visited_shop_this_floor and holds('霜晶树')",
+     "note": "持霜晶树：留够去先行一步的行动力，多打几场再进黄店",
+     "cite": "Benren BV1MLtM6VE79 二层 22:52",
+     "verified": false
+    },
+    {
+     "id": "RN-R28",
+     "if": "floor==5 and target_ending=='I'",
+     "note": "追猎一结局：五层命运所指可以当跳板省一次大跳（假命运所指能拿藏品）；路线器不建模命运所指，请你看着用",
+     "cite": "Benren BV1MLtM6VE79 五层",
+     "verified": false
+    },
+    {
+     "id": "RN-R29",
+     "if": "floor==3 and target_ending=='III'",
+     "note": "三层看到的削弱节点（泪之聚落 / 特殊失与得 / 无效验尸）之后层还在：不必为它在三层绕路，四层再拿",
+     "cite": "归月云间 BV1Unhb6gEgL 核心结论 5（评论）",
+     "verified": false
+    },
+    {
+     "id": "RN-R30",
+     "if": "floor==4 and box_free<=0 and wonderland_on_map",
+     "note": "四层零件溢出：先花 1 步打普通作战用掉多余轮子 → 进树洞消耗零件 → 出洞再打两场补零件 → 大跳去黄店叠板藤",
+     "cite": "昀屿 BV1VpMB6nEp2 四层 1:00:20（单源）",
+     "verified": false
+    },
+    {
+     "id": "RN-R31",
+     "if": "floor==3 and target_ending=='III' and has_beacon",
+     "note": "持怦然信标：三层必有泪之聚落 → 用它的位置推断其他未知诡秘",
+     "cite": "重生之冰 BV1Z3b16YEjB 三层",
+     "verified": false
+    },
+    {
+     "id": "RN-R32",
+     "if": "resident_on_lookout",
+     "note": "羽瞰点被占住时旁边可能出现「临界空地」：战力够且顺路可以白打一场拿零件（pilot 还认不出这个节点名）",
+     "cite": "昀屿 BV1RPum67Efg 39:23",
+     "verified": false
+    },
+    {
+     "id": "RN-R33",
+     "if": "bagua_remnant_entry",
+     "note": "本层剩下的未知诡秘全在熄日余径：小八界 = 不耗行动力定向飞进余径（pilot 不点小八界，要用请你自己点）",
+     "cite": "阿泽40K BV1cd4A62EGv P5 3:54 / P13 8:25",
+     "verified": false
+    },
+    {
+     "id": "RN-R34",
+     "if": "wonderland_on_map and floor in [2,3,4,5] and not heavy_contract_seen_run",
+     "note": "树洞里的不期可能是沉重的契约（+2 / +5 行动力）：洞里走不期有机会把整洞走完",
+     "cite": "芜香芋 BV1UbbC6VECS 事件表 沉重的契约",
+     "verified": false
+    },
+    {
+     "id": "RN-R35",
+     "if": "target_ending=='III' and not has_beacon and floor in [2,3]",
+     "note": "怦然信标时机：拿了之后下一层我方生命 −40%、敌人 +20%。有精二就能杀「求稳四层拿」，谷雨「二层条件满足就拿」；现规则三层起就拿（C-RN-31），队伍不稳时可以等到四层",
+     "cite": "有精二就能杀 BV1hAhV6qE6s 核心结论 8 / 冲突 6; 谷雨天歌 BV1gk3h6NEEG 核心结论 7"
+    },
+    {
+     "id": "RN-R36",
+     "if": "'踏足遍历' in squad and floor in [2,3,4,5]",
+     "note": "踏足遍历：先用加工品踩作战把本层点亮拿《去踏足》（20/30/40/50 锭），再带着这笔钱进黄店；身上留 ~3 个引擎",
+     "cite": "幻天冥 BV1k3W86SEo8 核心结论 1/2/5"
+    },
+    {
+     "id": "RN-R37",
+     "if": "'多边贸易' in squad and floor in [2,3,4]",
+     "note": "树洞门票：进黄店前把多次加工品用到只剩 1–2 次，黄店后补 2–3 个轮子 / 假肢再进洞（压低祭品权重）；黄绿店都找到了但没见到洞，就别专门花行动力找洞；居民洞先走洞内不期",
+     "cite": "不下雪呦 cv53539910 节点表「误入奇境（树洞）」"
+    },
+    {
+     "id": "RN-R38",
+     "if": "'多边贸易' in squad and floor==2 and (holds('回声玉米') or holds('恋心草'))",
+     "note": "多边二层：一层已拿战斗型自然物（玉米 / 恋心草）且看到黄店 → 先打 ≤2 场作战再进黄店；否则全力先找黄店",
+     "cite": "不下雪呦 cv53539910 核心结论 4"
+    },
+    {
+     "id": "RN-R39",
+     "if": "utopia_present and not utopia_cleared",
+     "note": "确认理想源：选中波纹红色紧急后，「开始作战」左边多一个图标，点开是「理想源」介绍；普通紧急没有（只看不点开始行动）",
+     "cite": "云深折竹 BV1oRKA69E1W 核心结论 2 / 评论区"
+    },
+    {
+     "id": "RN-R40",
+     "if": "'开拓者' in squad",
+     "note": "开拓者：先行一步排在本层作战之后再走（派出的人下一层开头才回来）；路线器已按此排序",
+     "cite": "我好长一管血条呢 BV1fEGc6AEaw 核心结论 4"
+    },
+    {
+     "id": "RN-R41",
+     "if": "floor==4",
+     "note": "四层不期：每个约 8.4% 是追忆（3 个≈23%，8 个≈50%）；见过的事件会移出池子，最后剩货从口出",
+     "cite": "round2_运营路线 §1.6/§1.14（awsdf9 / 柏喙）"
+    },
+    {
+     "id": "RN-R42",
+     "if": "wonderland_on_map and holds_any('小八界','重弹簧')",
+     "note": "树洞不算新区域：小八界 / 重弹簧进出树洞后还能用，别为进洞提前用掉",
+     "cite": "贴吧 技巧与路线 §1 #14（p/10886178049）"
+    },
+    {
+     "id": "RN-R43",
+     "if": "floor==1 and (utopia_theme=='倾斜沙丘' or utopia('倾斜沙丘')) and team_size<=3",
+     "note": "一层倾斜沙丘实托邦：初始队打灌水贤者普通版也会漏 2（能绕就绕；要打就把后面的精英留给结构性原理）",
+     "cite": "金乌 BV1S8Jd6ZEyq P1 L42-62"
+    },
+    {
+     "id": "RN-R44",
+     "if": "floor>=4 and holds_any('白模鸟','涂装黎博利') and not concept_item_entry_ok",
+     "note": "持攻速概念体：默认不用加工品进普通作战（C-RN-16）；要把它用在丛林法则 / 贫瘠行军（道爷 P32 +140%）就 `pilot.py state set flags.concept_item_entry_ok=true`，路线器会只用加工品进那一格",
+     "cite": "stages P32（自在道爷）；05§0.2 不想上班456；Q-RN-28"
+    }
+   ],
+   "yellow_shop_search": {
+    "emergency_aid_live": "policy_nodes.shop_weights：二层起看到应急助力且没见黄店 → 未知诡秘按黄店估值的权重 ×(1−p_no_yellow_shop_bump)",
+    "floor1_near_exit": "经验(单源): 一层黄店一般在终点附近 → 终点旁的未知诡秘黄店权重 ×1.5（shop_weights, verified:false）",
+    "floor1_near_exit_cite": "泥萌都是托 BV15aNZ6NE89 0:30",
+    "resident_detour": "居民不进险路尽头 / 小径 / 两种商店：居民绕开的未知诡秘多半是商店 —— 只作数据：ark 不给居民走过的轨迹，路线器没法判断「绕开」（真人不露相 BV1K53G6rEV5）"
+   },
+   "likely_settlement": {
+    "rules": [
+     "进层第一眼（还没走任何节点）且 ≥2 个居民：离每个居民都 ≤5 步的未知凶戾 = 据点候选；记进 flags.likely_settlement_f<层>（居民走动后失效）",
+     "五层：最左边的作战节点是未知凶戾、左边没有未揭开格 → 当据点候选（单源，verified:false）"
+    ],
+    "effect": "候选格按 settlement 估值（×0.6 未知折扣），其他未知凶戾不再按据点估值；生命 ≤7 时所有未知凶戾仍禁止进入（H-06 不变）",
+    "used_by": "policy_nodes.likely_settlement_cells → node_value_why / unknown_prior；settlement_memo",
+    "cite": "里雪りあ BV14j3q6jELP 核心结论 6；blackflow_decisions.md §3.3 L158（阿泽40K）/ §3.11（柏喙 BV1PTGc6rEUS）",
+    "verified": false
+   },
+   "floor6_III_weakeners": {
+    "rule": "六层结局Ⅲ：手里有削弱藏品（击坠“神明” / 焚毁“文明” / 湮没“光明” / 源私钥）→ 进调谐仪式交掉；AU-130「用移动件跳过入口命运所指、不交削弱」只在一件都没有时适用",
+    "used_by": "RN-R12（计划文字）；endings.III.floor6_skip_weaken 的改写见 integration/route_nodes.md 跨区需求",
+    "cite": "knowledge/blackflow.md §7 结局Ⅲ step 5 L696-700；policy_data endings.III.floor6_skip_weaken（AU-130 柏喙）"
+   },
+   "template_tendencies": {
+    "1a": "1a：容易穷（少店少钱）",
+    "1b": "1b：险路小径 / 黄店概率高",
+    "2e": "2e：多紧急 / 据点",
+    "2g": "2g：多紧急 / 据点",
+    "3b": "3b：容易极端穷",
+    "4e": "4e：常有双羽瞰点",
+    "4g": "4g：常有双羽瞰点",
+    "4j": "4j：常有双羽瞰点",
+    "5a": "5a：常有 4 个以上紧急 / 据点",
+    "5j": "5j：得偿多",
+    "cite": "黑蓑影卫攻略组 BV1J5MQ6PEQF 核心结论 8（arkrog 基底说明）",
+    "verified": false,
+    "used_by": "RN-R24（flags.map_template_f<层> 用户确认的基底）/ RN-R24b（MAA 版型 floor-N-KK 推断成 N+第KK个字母，未核对 Q-RN-15）：只出提醒，不改分"
+   },
+   "yellow_shop_timing": {
+    "雾滚草": "持雾滚草：二层先打作战开视野、让它叠价，再进黄店",
+    "霜晶树": "持霜晶树：留够去先行一步的行动力，多打几场再进黄店",
+    "cash_high": "一层没进 / 少买绿店、钱多：二层优先进黄店",
+    "items": "加工品用完再进（黄店补腿）",
+    "cite": "Benren_9961 BV1MLtM6VE79 二层 + 画面补读 22:52（单源）",
+    "verified": false,
+    "used_by": "RN-R25 / RN-R26（提醒，不改分：node_value.2.secret_merchant 100 仍最高）"
+   },
+   "floor5_hunt_I": {
+    "rule": "五层打追猎一结局：命运所指可以当跳板省一次大跳；假命运所指能拿藏品",
+    "cite": "Benren_9961 BV1MLtM6VE79 五层",
+    "verified": false,
+    "used_by": "RN-R28（提醒：路线器不建模命运所指节点）；五层 据点 66 > 紧急 65 已在 chunk 1（#14）"
+   },
+   "ending_III": {
+    "weakener_nodes_persist": {
+     "value": true,
+     "note": "三层见到的削弱节点（泪之聚落 / 特殊失与得 / 无效验尸）之后层仍在 → 不为它在三层绕路，可以四层再拿",
+     "cite": "归月云间 BV1Unhb6gEgL 核心结论 5（UP 评论回复）",
+     "verified": false,
+     "conflict": "POLICY.md L147 只说无效验尸下一层会再刷；单源 → 只提醒（RN-R29）"
+    },
+    "floor3_tears_prior": {
+     "if": "has_beacon and floor==3",
+     "expect_event": "泪之聚落",
+     "note": "二层先行一步拿了信标 → 三层必有泪之聚落：用它的位置推断别的诡秘",
+     "cite": "重生之冰 BV1Z3b16YEjB 二层末 / 三层",
+     "verified": false,
+     "used_by": "RN-R31（提醒；unknown_prior 不改：泪之聚落不在 node_value 表里）"
+    }
+   },
+   "critical_clearing": {
+    "rule": "羽瞰点被敌人 / 居民占住时，旁边会出现「临界空地」：可白打一场拿零件（战力够且顺路）",
+    "value_proposal": "≈ 普通作战 +10",
+    "status": "data_only：ark 还没给出这个节点名（types.node_kind('临界空地') = UNREAD → 0 分），节点名确认前只提醒（RN-R32、ARK 请求）",
+    "cite": "昀屿 BV1RPum67Efg 四层 39:23、新增·临界空地",
+    "verified": false
+   },
+   "bagua_remnant_entry": {
+    "rule": "结局Ⅳ、祭日之契还没拿：本层剩下的未知诡秘全在熄日余径时，小八界 = 不耗行动力定向飞进余径；三~五层Ⅳ线黄店的小八界有价值",
+    "cite": "阿泽40K BV1cd4A62EGv 开拓队 三/四层（P5 3:54、P6 8:22）、本源队 五层（P13 8:25）",
+    "used_by": "policy_nodes.bagua_remnant_entry → RN-R33（提醒）；route.py 仍不规划随机落点的小八界（R-F-52, Q-RN-14）；policy_shop 小八界估值见跨区需求",
+    "verified": false
+   },
+   "crossroads": {
+    "floors": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "if": "unknown_secrets_left>=3 or not secret_merchant_seen_this_floor",
+    "min_hidden": 2,
+    "bonus_per_hidden_neighbour": 5,
+    "max_bonus": 15,
+    "rule": "高价值节点还没点亮时，优先走相邻多个未知诡秘的「十字路口」节点（本身是诡秘 / 普通作战 / 应急助力也行）",
+    "inferred": true,
+    "used_by": "policy_nodes.crossroads_bonus → node_value_why（只加在本来就有分的格上；var _hidden_nb / secret_merchant_seen_this_floor）",
+    "cite": "awsdf9 BV1nHYc6XEFF P3 技巧 4.1「视野 = 行动力」(6:41); 商店队藏品运营 B2-4①; 三档技巧汇总 §F"
+   },
+   "full_reveal": {
+    "bonus_by_floor": {
+     "1": 15,
+     "2": 20,
+     "3": 30,
+     "4": 40,
+     "5": 50
+    },
+    "rule": "踏足遍历：本层只剩 ≤2 格没揭露时，用 1 件一次性加工品（不用全图 / 出口件）点亮全图拿《去踏足》；二层先点亮再进黄店；带 ~3 个引擎",
+    "used_by": "policy_nodes.reveal_item（一到五层；二层起要求奖励 ≥ 加工品使用成本）→ build_request 把该件成本记 0；RN-R36 提醒顺序",
+    "cite": "幻天冥 BV1k3W86SEo8 核心结论 1/2/5、§二层; round2_分队 1.2-8 / 3.4-2"
+   },
+   "no_blind_ominous": {
+    "floors": [
+     3
+    ],
+    "soft_floors": [
+     4,
+     5
+    ],
+    "unknown_stage": true,
+    "rule": "三层不走 / 不飞进没揭开的「未知的凶戾」或关名未知的作战，先用羽瞰点或相邻一步揭开；四五层按 ×0.6 打折（UNKNOWN_STAGE_DISCOUNT）",
+    "used_by": "policy_nodes.no_blind_cells → build_request forbidden（soft: 无路可走时 LRG#18 才强制进）；偏好追猎的层、理想源、余径、模板出口不受影响",
+    "cite": "构史学泰斗 BV1t4nc6KESj 核心结论 1 + 评论（1176 赞「不再盲跳」）; 昀屿 BV1shtW67EdU 核心结论 6; 手册01 L610「三层不盲跳」"
+   },
+   "lookout_fixed": {
+    "rule": "羽瞰点位置按地图构造固定 → 查构造可排除部分诡秘",
+    "data_only": true,
+    "needs": "构造表（与 dead_end_constructions 同一份，里雪 BV14j3q6jELP §3）",
+    "status": "不实现：没有构造表数据（Q-RN-16）",
+    "cite": "糖该葡萄糖 BV1cutT6tETW 节点透视技巧"
+   },
+   "dead_end_constructions": {
+    "rule": "险路尽头只在 1/2/4 层、个数固定、按构造固定位置（一层 3 个、二到五层 10 个）→ 知道起点或一个尽头就能查出其余",
+    "data_only": true,
+    "status": "不实现：没有构造表（Q-RN-16）；个数已在 dead_end_counts，hidden_dead_end_possible 已用",
+    "cite": "round2_机制数值 §D-2（里雪生成 / 龙哥）"
+   },
+   "floor1_shop_guess": {
+    "rule": "一层「中间一排最右边的节点一定是商店」",
+    "verified": false,
+    "status": "不实现：单源 UP 经验、没说是哪种店；一层黄店靠终点已有 NEAR_EXIT_SHOP_WEIGHT（C-RN-35）",
+    "cite": "谷雨天歌 BV1gk3h6NEEG 核心结论 5"
+   },
+   "residents_herd": {
+    "rule": "居民不进你当前 / 上一步节点 → 站位让它唯一能去的格是羽瞰点，打它不耗行动力；居民占着得偿所愿时用加工品走上去一架两吃",
+    "verified": false,
+    "status": "不实现：ark 不给居民移动轨迹，路线器不能规划堵路（同 chunk 2 居民绕路）；居民在羽瞰点 0 行动力已有 RN-R11",
+    "cite": "awsdf9 BV1nHYc6XEFF P3 技巧 7 (9:43)"
+   },
+   "wonderland_layer_ap0": {
+    "rule": "误入奇境（树洞）里行动力耗尽 = 回到主地图，不触发追猎 → 洞里可以把行动力花完",
+    "data_only": true,
+    "status": "不改路线器：pilot 没有「在洞里」的可靠标记（flags.in_wonderland 没人写；标错时在主地图放开行动力归零 = 追猎，危险）→ 跨区需求 + Q-RN-17",
+    "cite": "阿鱼 BV1ivg468Euq 核心结论 4（评论）; 手动 playbook §2"
+   },
+   "resident_stage_preview": {
+    "rule": "居民关（强买强卖 / 进退趋同）进入前「预览」能看到版本：海嗣花癫疯 / 运货帮手版难，直接跳",
+    "verified": false,
+    "status": "不实现：预览按钮没有实测过；battle_fight_skip 仍是 skip_if_unsure；简报提示 → 跨区（battle）",
+    "cite": "Tasmore梦马君 BV1hyuC6eEes 核心结论 18（弹幕单源）; 04_关卡_一至三层 L441"
+   },
+   "derived_vars": {
+    "arts_dps_ops": [
+     "阿米娅",
+     "卡达"
+    ],
+    "cost_regen_ops": [
+     "桃金娘",
+     "冬时",
+     "可露希尔",
+     "新约能天使"
+    ],
+    "arts_carry_ops": [
+     "凯尔希·思衡托"
+    ],
+    "rule": "cond 里点名、但以前没有代码算的变量，按编队名单 / 职业派生（下限：名单外的干员不算，判断只会更保守）；用户 flag 优先",
+    "vars": "has_arts_dps（+术师职业）、arts_true_dps_carry（+精二术师）、block3_count / has_block3（重装数）、melee_blockers（近卫+重装）、cost_regen_count、mech_e2_incl_hired、stored_tickets_count、lifegame_vessel、concept_item_entry_ok；anti_stealth 不在这里派生：policy_events.rule_vars 已按 thresholds.anti_stealth_ops（DB 核对的精二凛御银灰 / 银灰 / 伊内丝，C-EV-17）算好",
+    "used_by": "policy_nodes._derived_roster_vars / _route_node_vars → battle_fight_skip / battle_emergency_variant / safe_corner 的 cond；_go_gates 复查也用 map_vars",
+    "cite": "stages P10 虫虫游戏厅（阿米娅 / 卡达 / 术师）；05§3.4 丛林法则（天猫真伤）；金乌 BV1sFJd6JEXt 刺生灾害（回费：桃金娘 / 冬时 / 可露希尔 / 新约能天使）；金乌 BV1S8Jd6ZEyq P78 / BV1L3hG6GEkA（雇佣精二机械师）"
+   },
+   "lookout_reveal_bonus": {
+    "floors": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "per_unseen": 2,
+    "min_unseen": 2,
+    "max_bonus": 8,
+    "rule": "羽瞰点踩上去后照亮半径扩到曼哈顿 3（未进入 1–2 / 12 格，进入后 1–3 / 24 格）：能照出 ≥2 个未见格的羽瞰点每格 +2，封顶 +8（用来判断踩它能不能照出要找的未知格）",
+    "used_by": "policy_nodes.lookout_bonus（半径取 ap_sources 羽瞰点(照亮范围) 的格数换算）→ node_value_why",
+    "verified": false,
+    "cite": "round2_机制数值 §D-5（里雪生成）；白樱 BV1GdKk64Eo9 评论区（N0–2 4/12，C-RN-57）"
+   },
+   "hound_leak_ap": {
+    "min_difficulty": 14,
+    "extra_reserve": 1,
+    "stages": [
+     "猎犬病原"
+    ],
+    "rule": "N14 起战斗里每漏 1 只猎犬另扣 1 行动力（HUD 目标生命旁红色 −N）：本层还有要打的黑流地脉作战 / 猎犬关时，出口多留 1 行动力，免得漏狗把行动力扣到 0 变成强制追猎",
+    "used_by": "policy_nodes.hound_leak_reserve → build_request reserve_ap",
+    "refresh_prices_n16": "行商刷新价 N16 为 8/12/16/20（基础 4/8/12/16）→ shops.secret_merchant.refresh_prices_by_difficulty（跨区需求，商店区）",
+    "cite": "round2_机制数值 §A-6（金乌地脉，2 票）、§A-5（血狼N16 / 凉笙蓝图，2 票）、§B-2（猎犬只在黑流地脉隐藏组）",
+    "per_dog": 1,
+    "expected_leak": {
+     "未来见闻": 8,
+     "不解之缘": 2,
+     "暴力押运": 1
+    },
+    "expected_leak_kinds": [
+     "紧急"
+    ],
+    "expected_leak_rule": "N14 起黑流地脉下（理想源未清）有价值的紧急作战按金乌录像的漏狗数预扣行动力（负 ap_bonus_cells）：未来见闻 −8、不解之缘 −2（开场狗）、暴力押运 −1；路线器不会让预扣把行动力压到 0（0 = 强制追猎）。金乌是成型阵容，实际可能漏更多 → 这是下限；普通作战仍只靠 extra_reserve 多留 1",
+    "expected_leak_used_by": "policy_nodes.hound_leak_ap_cost → build_request ap_bonus_cells（route 负加成 + 至少剩 1 行动力）",
+    "expected_leak_cite": "金乌 BV1L3hG6GEkA P20 未来见闻紧急漏 8（L76-77）、P25 不解之缘紧急漏 2（L111-113）、BV1xc8y6LELm 暴力押运漏 1（C-RN-54）；手册05 §0.1 [金乌 ×2]"
+   },
+   "encounter_pool": {
+    "data_only": true,
+    "recollection_per_encounter_f4": 0.084,
+    "rule": "四层每个不期约 8.4% 是追忆（3 个 ≈23%，8 个 ≈50%）；遇到过的事件会移出池子，池子最后是货从口出 → 后面层的不期价值取决于前面用掉了多少有效事件",
+    "status": "四层只出提醒 RN-R41；按已见事件数降低五/六层不期分（seen_events_count）未做（Q-RN-29）",
+    "cite": "round2_运营路线 §1.6、§1.14、§3 冲突 17/27（awsdf9、柏喙、某中二的鸽子 BV1RCnJ6TECd）；round2_机制数值 §E-2（Moveut 愈创之心）"
+   }
+  },
+  "node_value": {
+   "2": {
+    "fruit_ground": 0,
+    "utopia_source": 85,
+    "invalid_autopsy": 45
+   },
+   "3": {
+    "fruit_ground": 0,
+    "utopia_source": 88
+   },
+   "4": {
+    "fruit_ground": 0,
+    "utopia_source": 75
+   },
+   "5": {
+    "settlement": 66,
+    "fruit_ground": 0
+   }
+  },
+  "hunt_policy": {
+   "1": {
+    "guard": "三层 boss 前主 C 精二；「下一层有紧急节点才刷邦」是未验证机制说明，不作判断条件（手册02 待验证#12）",
+    "allow": "'文明开化' in squad or (difficulty>=16 and has('机械师') and six_star_count>=2)",
+    "allow_cite_chunk4": "金乌 BV1nRhT6qE5D 核心结论 1（追猎难度阶梯）：N16 一层追猎最低 = 精一机械师 + ≥1 个精一六星（机械师本身是六星 → six_star_count>=2）；不满足走险路尽头"
+   },
+   "2": {
+    "guard": "三层 boss 前主 C 精二；「下一层有紧急节点才刷邦」是未验证机制说明，不作判断条件（手册02 待验证#12）",
+    "allow": "'文明开化' in squad or (difficulty>=16 and e2_count>=1)",
+    "allow_cite_chunk4": "金乌 BV1nRhT6qE5D 核心结论 1：N16 二层追猎至少一个精二（精二机械师可单 C）；变量未知 → 不追"
+   },
+   "3": {
+    "allow": "(boss in ['铁腕迷思'] and has_e2_carry) or (boss=='光荣远征' and holds('谒日之祈') and has_e2_carry and (has('酒神') or has('凯尔希·思衡托') or has('予愿安洁莉娜')))",
+    "never_if": "boss=='光荣远征' and not (holds('谒日之祈') and (has('酒神') or has('凯尔希·思衡托') or has('予愿安洁莉娜')))",
+    "ask_user_if": "boss in ['狂热敬虔','光荣远征'] (狂热敬虔：追猎结果是冰冷流亡，手册04§5.3 4 源建议不打 — C-26；光荣远征：持谒日之祈金条推不进才可追 #71，赤金厄运要酒神或凯尔希·思衡托)",
+    "costs": [
+     "攻速零件（白模鸟 / 涂装黎博利）不生效",
+     "下一层行动力 −1"
+    ],
+    "rewards": {
+     "哀悼铁腕": [
+      "希望上限 +5（道爷 P46 说 +6，C-RN-07 待结果卡核对）",
+      "可携带干员 +1"
+     ]
+    },
+    "cite_2026_11_11": "04§5 引言 / §5.1 结算 / §5 追不追（金乌门槛、#71）; playbook L185 / L322",
+    "note": "赤金厄运要酒神 / 凯尔希·思衡托 / 予愿安洁莉娜（「无敌起飞」）；克莱门莎打不了（小昙 BV1Fn4z6jEch 评论）",
+    "life_never_if": "life_raw<=5",
+    "life_cite": "黑白的星子 cv51804141 核心结论 7：目标生命 ≤5 时三、四层不要触发追猎（至少扣 1–2 血）",
+    "frost_guard": {
+     "if": "holds('霜晶树')",
+     "ask": "持霜晶树：追猎 / 非完美作战会碎掉它 → 先卖掉霜晶树或本层不追猎（state set flags.hunt_ack_f<层>=true/false）",
+     "cite": "黑白的星子 cv51804141 核心结论 7"
+    },
+    "alt_plans": {
+     "光荣远征": "持谒日之祈时金条会上移、推不进 → 32 锭方案失效：要么追猎（#71 可追，仍要酒神 / 天猫 / 予愿安洁莉娜），要么暗索 S1 放门口 ≈[5,5]（或其他钩索干员）拉金条，金条走到门前一格就撤（BV1ZhJ86wE9W、BV1rTJd6yE4U）"
+    },
+    "alt_plans_cite": "round2_结局boss §六 11；round2_运营路线 §1.5 + §2 光荣远征行 → hunt_tradeoff（追猎提问 / 计划文字）"
+   },
+   "5": {
+    "allow": "target_ending in ['I','IV']",
+    "allow_note": "五层追猎痛苦将息只给结局Ⅰ：结局Ⅱ / Ⅲ 线五层不计划追猎（Ⅲ 追了就丢掉六层畸症；没有出口路线时照旧停下来问你）",
+    "lineup_gate_alt": "attack_speed_relic and heavy_count>=1 and ranged_dps_count>=5",
+    "lineup_gate_alt_note": "痛苦将息：没有高攻速、多阻挡近卫 / 重装、≥5 个高台输出就跳（自在道爷 P52）；heavy_count / ranged_dps_count 从职业算，算不出（未知）只记一笔不拦",
+    "ending_note": "结局Ⅱ 五层不追（allow 不含 II）；结局Ⅳ 五层大红按钮之后追猎是正常路线（CIV-53，手册06）",
+    "cite_2026_11_11": "knowledge/blackflow.md §0 互斥与硬规则 L28、§4.2 L480-481（PRTS / 六边云）；blackflow_stages.md L371（P52）"
+   },
+   "4": {
+    "life_never_if": "life_raw<=5",
+    "frost_guard": {
+     "if": "holds('霜晶树')",
+     "ask": "持霜晶树：追猎 / 非完美作战会碎掉它 → 先卖掉霜晶树或本层不追猎（state set flags.hunt_ack_f<层>=true/false）",
+     "cite": "黑白的星子 cv51804141 核心结论 7"
+    },
+    "life_cite": "黑白的星子 cv51804141 核心结论 7：目标生命 ≤5 时三、四层不要触发追猎（至少扣 1–2 血）（基础四层不追；文明开化 profile 的四层追猎也读这两个键）"
+   },
+   "6": {
+    "never_if": "target_ending=='III' and holds_any('白模鸟','涂装黎博利')",
+    "never_note": "结局Ⅲ 六层追猎打的也是畸症，但「进 boss 前触发」的攻速藏不生效 → 持白模鸟 / 涂装黎博利时不耗尽行动力，用加工品进 boss（exit_goals 六层 require_item_entry）",
+    "never_cite": "knowledge/stages/04_三结局boss：畸症.md ## 关卡信息 类型 (4:20-4:35)"
+   }
+  },
+  "exits": {
+   "floor3_boss_leftover_ap_value": 2,
+   "floor3_boss_note": "三层 boss 后剩余行动力 1:1 转希望 → 到 boss 时剩余行动力每点按 2 分（同险路尽头；不为它走 0 收益空地）",
+   "floor3_boss_cite": "04§4 引言; POLICY R-F-15",
+   "dead_end_options_order": [
+    {
+     "option": "帮助倒下的探险家同伴",
+     "if": "target_ending=='IV' and option_present and ((floor==1 and cash-10>=20 and thin_floor1) or (floor>=2 and cash>=10))",
+     "gives": "谒日之祈 (10锭)",
+     "timing": "所有分队：一层瘦图（2 作战 + 1 不期 + 1 店）→ 一层拿；节点多 → 二层拿。一层一般不付 10 锭（除非缺笼控器且有小八界能飞尽头）。文明开化：拿完退出尽头、不进下一层、继续耗行动力进追猎。多边贸易开局 3 苔藓球最容易凑 10 锭。",
+     "cite": "AU-33; 手册02§2.4; 北城 BV1Dd4V6xEwV; 野人 BV1Fgn866Edr; 里雪 UFJq",
+     "if_note": "route_nodes chunk 3：一层只在瘦图（≤4 个内容节点，policy_nodes.thin_floor1）时付；与 timing 文字一致。豹猫 BV1TP4q6JE7V / 北城：一层不拿（尽头断追猎、加工品留二层）；文明开化 profile 仍按金乌 CIV-13（C-RN-20）"
+    },
+    {
+     "option": "召集同伴",
+     "if": "stored_tickets and hope_enough_for_planned_pick",
+     "flow": "点存的券 → 去招募 → 招完「确认离开」→ 回事件"
+    },
+    {
+     "option": "说服同伴",
+     "if": "always",
+     "gives": "1 N加工品(N16无) + 剩余行动力→希望 + 进下一层"
+    }
+   ]
+  },
+  "special_nodes": {
+   "encounter_floor2_exception": {
+    "if": "cash<8 and (ever_held_cage or seeds>=1) and encounters_visited_this_floor<1",
+    "rule": "二层平时不走不期；缺钱且拿过笼控器 / 有种子时可走 1 次不期赌呼吸的红苔（仍要 cash≥4，R-E-01）",
+    "value": "M-RN-06 set_min 45",
+    "verified": false,
+    "cite": "手册01§6 二层5 L601 [暴力澄闪 BV1iy8o6eEKa]; POLICY R-E-01"
+   },
+   "safe_corner": {
+    "value_by_useful": {
+     ">=3": 65,
+     "0": 40,
+     "note": "数一数 pick2_rank 里带条件的选项有几个现在成立（如机械师未精二 → 配给券）：≥3 个才值得专门去（M-RN-19 65），一个都没有降到 40（M-RN-20）",
+     "cite": "重生之冰 BV1Fqtd6YE21 12:52"
+    },
+    "variant_多边贸易": {
+     "rank": [
+      "零件箱+1",
+      "+2行动力",
+      "高级配给券",
+      "目标生命上限+3",
+      "+3希望"
+     ],
+     "data_only": true,
+     "status": "不生效（_safe_corner 不读 variant_*；与 C-14 伯爵 / 金乌冲突，记 C-RN-36）",
+     "cite": "暴力澄闪 BV1iy8o6eEKa 核心结论 10、三层"
+    },
+    "enter_with_item_if": "holds('涂装坎诺特')",
+    "enter_with_item_note": "持涂装坎诺特：装载加工品进入安全的角落得 1 个随机加工品 → 这时值得进（M-RN-36）；路线器不规划「用加工品进」，只加分 + 理由文字",
+    "enter_with_item_cite": "awsdf9 BV1nHYc6XEFF 三档技巧汇总 §G 补充（数据 rogue_6）",
+    "pick2_rank": [
+     {
+      "option": "高级配给券",
+      "if": "not main_c_e2 or (mech_in_team and not mech_e2)"
+     },
+     {
+      "option": "+2行动力",
+      "if": "ap - dist_exit <= 2"
+     },
+     {
+      "option": "零件箱+1",
+      "if": "box_free < 2"
+     },
+     {
+      "option": "目标生命上限+3",
+      "if": "life <= 7 or target_ending=='IV'"
+     },
+     {
+      "option": "尝试发出求援信号(存券)",
+      "if": "stored_tickets_count>0 and lifegame_vessel",
+      "lift_never": true,
+      "cite": "text_bwiki_难度支援生命游戏 §4 血管「安全的角落可以用留存的券招募」；text_guides_summary §4 安全的角落行（route_nodes chunk 5）"
+     },
+     {
+      "option": "+2行动力"
+     },
+     {
+      "option": "+3希望"
+     },
+     {
+      "option": "可携带+1"
+     },
+     {
+      "option": "目标生命上限+3"
+     },
+     {
+      "option": "零件箱+1"
+     }
+    ],
+    "stored_ticket_note": "never 里的「尝试发出求援信号(存券)」只在生命游戏点了血管、且手里有存券时可选（pick2_rank 第 5 行 lift_never；排在带条件的四项之后、无条件项之前；不期不点亮血管 → 照旧不选）"
+   },
+   "fate_double_sandbox": {
+    "if": "holds('沙盘α') and holds('沙盘β')",
+    "effect": "进五层直接揭露真命运所指（rogue_6_end_2_trigger_1 / _3）→ 不必花 50 锭修正结果",
+    "reserve_ap": "不变（3）：路线器不建模命运所指节点，降预留会让步数不够走到真命运所指；只出提醒 RN-R20",
+    "cite": "阿鱼 BV1DtKA6GETz 核心结论 5",
+    "verified": false,
+    "want_if_data_only": "holds('祭日之契') and user_wants_失恒常量",
+    "want_note": "攻略说双沙盘（α+β）点亮真节点，异格「失恒常量」几乎要两个；默认仍一个（endings.II.in_run），要不要双盘问用户（Q-RN-19）",
+    "want_cite": "可导函数的平均变化率 BV1iBKP6sErH 核心结论 5; Benren_9961 BV1hzJz6mEv3 核心结论 5"
+   },
+   "forward_step": {
+    "after_battles_if": "'开拓者' in squad",
+    "after_battles_cite": "我好长一管血条呢 BV1fEGc6AEaw 核心结论 4（单源 DLC0）",
+    "after_battles_used_by": "policy_nodes.forward_step_gate → route.MapPlanRequest.gated（先打本层一场有分的作战再进先行一步）",
+    "beacon_timing": {
+     "prefer_floor": 4,
+     "allow_floor3_if": "strong_team",
+     "status": "只提醒（RN-R35），默认不改（R-N-01③ 三层起就拿）",
+     "conflict": "C-RN-31",
+     "cite": "有精二就能杀 BV1hAhV6qE6s 核心结论 8 / 冲突 6; 谷雨天歌 BV1gk3h6NEEG 核心结论 7"
+    },
+    "send_note_chunk4": "攻略（血狼 / 昀屿文明）说洁精一就够、不派；用户 LIVE_RUN_GAPS #27/#29⑤ 要派予愿安洁莉娜 → 用户规则胜（C-RN-41）"
+   }
+  },
+  "battle_emergency_variant": {
+   "2": {
+    "无主地": "life>=8",
+    "_note_无主地": "无主地紧急会掉到 4–7 血 → 生命低时别进（04§2.2 金乌）"
+   },
+   "_live": "2026-11-11 起 policy_nodes.battle_verdict 读本表：紧急作战节点（emergency）且打/跳表判打时，再要求这里的条件",
+   "5": {
+    "刺生灾害": "(has('克莱门莎') or has('酒神')) and cost_regen_count>=2",
+    "_note_刺生灾害": "紧急刺生灾害默认跳：要有群体位移（克莱门莎 S2 / 酒神）且 ≥2 个回费（桃金娘 / 冬时 / 可露希尔 / 新约能天使 S3）才打；30 藏多精二六星也打了约 18 分钟、剩 1/4 血（金乌 BV1sFJd6JEXt 核心结论 #4/#9，单源 verified:false，只会更保守）"
+   }
+  },
+  "node_steps": {
+   "counts": {
+    "secret_merchant": {
+     "1": [
+      0,
+      1
+     ]
+    },
+    "encounter": {
+     "1": [
+      0,
+      1
+     ]
+    },
+    "wish": {
+     "1": [
+      0,
+      1
+     ]
+    },
+    "path_exit": {
+     "1": [
+      0,
+      1
+     ]
+    },
+    "floor1_note": "一层剩下的诡秘各类最多 1 个（不期 / 得偿 / 秘境行商 / 险路小径）→ 见过一个，别的未知诡秘不再按这类估值（核验 L43/L46 柏喙 BV1PTGc6rEUS、黑蓑 BV1J5MQ6PEQF；手册01 L536）。与 M-RN-02「一层两个以上得偿」(凉笙) 记为 C-RN-06",
+    "battle_note_4": "糖该葡萄糖 BV1cutT6tETW：四层普通作战上限 5 个、无效验尸也算普通作战 → 统计 [0,4]（黑蓑 AU-135）不改，无效验尸单独算（C-RN-30）"
+   }
+  },
+  "wonderland_fog": {
+   "gold": {
+    "note": "源石之城：敌人随身上的锭数变强（100 锭封顶）；洞尾必有商店 → 有全图件先飞商店花钱，或直接退出；进了没把握就打两场后去洞尾商店离开（Benren）",
+    "note_cite": "里雪 BV14j3q6jELP 补充 F（木讷小生 16赞、AlmondBlossom_ 29赞）",
+    "enter": "cash<20 and has_e2_carry",
+    "enter_note": "源石之城最难（昀屿：「巨人」类洞和源石之城没数值千万别硬闯）→ 缺钱(<20) 且有精二主 C 才进；生命 ≤7 本来就不进（H-06）；进了没把握：打两场就去洞尾固定商店离开（出店仍 +10 锭，Benren）",
+    "enter_cite": "昀屿 BV1VpMB6nEp2 四层 1:05:39；Benren BV1MLtM6VE79 四层；C-RN-22"
+   },
+   "ap_by_floor": {
+    "3": [
+     2,
+     3
+    ],
+    "4": [
+     2,
+     3
+    ],
+    "5": [
+     2
+    ],
+    "note": "树洞行动力：三、四层 2–3，五层只有 2（五层田字洞 1–4 个不期 → 带融雪 / 小八界，RN-R17）",
+    "cite": "里雪 BV1CrYB6eEt5 3:46–4:56",
+    "used_by": "RN-R17（提醒）；进洞门槛仍是 wonderland_min_omni_moves_after_sacrifice"
+   },
+   "red": {
+    "note": "趋利避害（战斗洞，最常见）：四层只有 2 行动力的「两火洞」紧急只有 2 个、左右各一 → 一普通一紧急就出（重生之冰；默认仍不进，C-RN-23）",
+    "note_cite": "重生之冰 BV1Z3b16YEjB 核心结论 8 / 四层"
+   },
+   "inside_encounter": {
+    "if": "floor in [2,3,4,5] and not heavy_contract_seen_run",
+    "note": "洞里的不期可能是沉重的契约（+2 / +5 行动力），走不期可能把整洞走完",
+    "cite": "芜香芋 BV1UbbC6VECS 事件表 沉重的契约 row",
+    "verified": false,
+    "used_by": "policy_nodes._portal 理由文字；RN-R34"
+   },
+   "same_floor_parts": {
+    "rule": "树洞（误入奇境，先行一步除外）不算新区域：只能本层用的零件（小八界、重弹簧）进出树洞后照样能用，不要因为要进树洞就提前用掉",
+    "used_by": "RN-R42（提醒）；路线器本来就不在进洞前消耗零件；items.rules 文字 → 跨区需求",
+    "cite": "text_tieba_明日方舟吧_技巧与路线 §1 #14（p/10886178049）；text_guides_summary §1 #13"
+   }
+  },
+  "items": {
+   "紧急逃生座椅": {
+    "release_if": "target_ending=='II' and floor<=4",
+    "release_note": "结局Ⅱ线五层出口是命运所指（座椅只能去尽头 / 小径 / 恶敌），不必留到五层 → 一、二、四层可以当最后一点行动力的出口跳",
+    "release_cite": "阿巴阿ba阿baa BV1hLp16uEAX 核心结论 6 / 冲突; 里雪 BV1UFJq6iELk",
+    "release_used_by": "policy_nodes.reserve_released → plan_items（不套 BOSS_RESERVE max_spend 0）"
+   }
+  },
+  "thresholds": {
+   "floor3_boss_min_team": 6
+  }
+ },
+ "append": {
+  "utopia.rules": [
+   {
+    "type": "减回费",
+    "rule": "持怦然信标且没有精二机械师 → 威胁 ≥ 黑流地脉：理想源 0 分（M-RN-01），先补战力或绕开",
+    "cite": "手册01§2.5 L185 [重生之冰]"
+   },
+   {
+    "type": "储藏室",
+    "rule": "图标和停止点很像：主题只按楼层提示 / 理想源面板文字确认（代码不看图标），没确认前不当储藏室邦处理",
+    "cite": "手册01§2.5 L186 [幻天冥]",
+    "data_only": true
+   },
+   {
+    "type": "微型胶囊",
+    "rule": "三层起同黑流地脉 / 去温栏：先清理想源或用加工品跳过受影响的作战，否则离开本层（RN-R13）",
+    "cite": "blackflow.md §4.4"
+   },
+   {
+    "type": "方针 修正 / 激进",
+    "rule": "每走一步扣护盾 / 生命 → 同路过扣锭，少走路",
+    "cite": "blackflow.md §4.4",
+    "data_only": true
+   },
+   {
+    "type": "identify",
+    "rule": "波纹红色紧急 + 「开始作战」左侧多一个理想源图标 才算理想源；普通紧急没有",
+    "status": "提醒 RN-R39；识别图标要 parse / ark 支持（跨区）",
+    "cite": "云深折竹 BV1oRKA69E1W 核心结论 2 / 评论区"
+   },
+   {
+    "type": "黑流地脉",
+    "stage": "晚期",
+    "rule": "途经受影响节点 护盾 −1（三层已是晚期）：能绕就绕，能打理想源就先打（打完后面节点不刷狗、不再扣护盾）",
+    "used_by": "utopia.walk_shield_cost",
+    "cite": "金乌 BV1L3hG6GEkA P11（BV1L3hG6GEkA_金乌_P1-13.md §0-1）"
+   },
+   {
+    "type": "any",
+    "rule": "结算出现「你消除了本区域的实托邦影响」→ 本层实托邦已清除（flags.utopia_cleared_f<n>=true，主题旗标关闭，之后不再出猎犬提醒），即使那个节点没被认出是理想源",
+    "used_by": "policy_nodes.utopia_info(_settlement_cleared 读 state.battles 文字) → utopia_memo；state.py 把结算整行存下来 → 跨区需求（chunk 6）",
+    "cite": "金乌 BV1L3hG6GEkA P4 结算（虫虫游戏厅 紧急；BV1L3hG6GEkA_金乌_P1-13.md §0-2）"
+   }
+  ],
+  "route_hints.residents": [
+   "被居民占据的作战节点带「居民的恶意」，打据点后消除、被占节点恢复；打居民只让原节点消失 [单源 重生之冰 05§6.1 L603，待验证，不改分]",
+   "居民不会走进你当前所在和上一步走过的节点 → 居民停在羽瞰点 / 藏果地时可用路线把它困住白打一场（真人不露相 BV1K53G6rEV5，data_only，RN-R11 提醒）",
+   "五层：地图最左边的作战节点一定是居民据点（流窜居民在据点附近生成）[阿泽40K / 柏喙 BV1PTGc6rEUS，单源，route_hints.likely_settlement ②]",
+   "流窜居民不会走进商店两侧的格子：居民绕开的那两格旁边的未知诡秘，商店概率更高（昀屿 BV1VpMB6nEp2 57:49；data_only：ark 不给居民轨迹）",
+   "打赢流窜居民会让它占着的原节点消失，打据点则恢复：要保留被占节点（无效验尸 / 藏果地 / 失与得）就等居民走开或先打据点，不打居民本体（M-RN-27；昀屿 / 黑蓑 BV1VqKF6zEJa 核心结论 6）"
+  ],
+  "route_hints.visit_order.rules": [
+   {
+    "if": "battles_done>=3 and holds_any('老妈妈的融雪','坎诺特的触须')",
+    "first": "battles",
+    "then": "shop(again)",
+    "why": "打完约 3 场飞回店里招人 / 卖自然物 / 理背包",
+    "live": "提醒 RN-R1（不改路线）",
+    "verified": false,
+    "cite": "手册01§4.5 L437 [白樱 BV1ZXKv6LEvq，低优先]"
+   },
+   {
+    "if": "floor==4 and box_free<=0 and wonderland_on_map",
+    "first": "battle(用掉多余轮子)",
+    "then": "wonderland → battle×2 → secret_merchant",
+    "why": "零件溢出时的顺序：普通作战用件 → 树洞消耗零件 → 出洞补件 → 大跳黄店叠板藤",
+    "live": "提醒 RN-R30（不改路线）",
+    "verified": false,
+    "cite": "昀屿 BV1VpMB6nEp2 四层 1:00:20"
+   }
+  ],
+  "node_value.modifiers": [
+   {
+    "id": "M-RN-01",
+    "if": "utopia_theme in ['停止点','减回费'] and has_beacon and not mech_e2",
+    "node": "utopia_source",
+    "set": 0,
+    "note": "减回费邦 + 怦然信标 + 没精二机械师 = 阴间邦",
+    "cite": "手册01§2.5 L185 [重生之冰]"
+   },
+   {
+    "id": "M-RN-02",
+    "if": "floor==1 and wish_seen_count>=2 and holds('涂装佩洛') and cash>=4",
+    "node": "wish",
+    "set_min": 72,
+    "note": "一层两个以上得偿：收益略高于紧急(70)；没有涂装佩洛时得偿仍不主动进（不加分）；复核：现金 <4 付不起得偿（R-SH-04 / M-20），不抬分",
+    "cite": "手册01§4.10 L515 [凉笙，单源]",
+    "verified": false
+   },
+   {
+    "id": "M-RN-03",
+    "if": "target_ending=='III' and has_beacon and not autopsy_located and floor in [3,4,5] and not stage_known",
+    "node": [
+     "battle",
+     "unknown_ominous"
+    ],
+    "set": 0,
+    "note": "拿了信标、还没定位无效验尸 → 不盲进作战",
+    "cite": "手册01§5.3 L568 [Benren/芜香芋 ×2]; 04§3 引言"
+   },
+   {
+    "id": "M-RN-04",
+    "if": "autopsy_candidate and anti_stealth_ok",
+    "node": "unknown_ominous",
+    "set_min": 55,
+    "note": "持信标在四层：最后一个没揭开的未知凶戾 = 无效验尸（有反隐：顺路打，55）",
+    "cite": "手册01§5.3 L578 [重生之冰 BV1n9uq6NEWu]"
+   },
+   {
+    "id": "M-RN-05",
+    "if": "autopsy_candidate and not anti_stealth_ok",
+    "node": "unknown_ominous",
+    "set": 0,
+    "note": "无效验尸要反隐；没有反隐标记（flags.anti_stealth）→ 不进",
+    "cite": "手册01§5.3 L578; battle_fight_skip.4.无效验尸 (AU-11/AU-96)"
+   },
+   {
+    "id": "M-RN-06",
+    "if": "floor==2 and cash<8 and (ever_held_cage or seeds>=1) and encounters_visited_this_floor<1",
+    "node": "encounter",
+    "set_min": 45,
+    "note": "二层缺钱：一次不期赌呼吸的红苔（special_nodes.encounter_floor2_exception 放行）",
+    "cite": "手册01§6 二层5 [暴力澄闪 BV1iy8o6eEKa]",
+    "verified": false
+   },
+   {
+    "id": "M-RN-07",
+    "if": "box_free<1",
+    "node": "emergency",
+    "add": -10,
+    "note": "紧急必掉零件：零件箱满时先卖 / 丢一件",
+    "cite": "06§10.1 L458、§10.3 L483"
+   },
+   {
+    "id": "M-RN-08",
+    "if": "remnant_with_explorer and not stage_known",
+    "node": "remnant",
+    "add": -25,
+    "note": "探险家活着时不盲飞没看清关名的余径作战",
+    "cite": "05§2.9 L278（构史学泰斗 BV1t4nc6KESj 评论）"
+   },
+   {
+    "id": "M-RN-09",
+    "if": "'远程战术' in squad and target_ending in ['II','III'] and floor==2 and command_level<3",
+    "node": "battle",
+    "set_min": 55,
+    "note": "远程战术打Ⅱ/Ⅲ：二层打到指挥 3 级（只在选了远程时生效；当前Ⅱ/Ⅲ选堡垒，远程是第一备选）",
+    "cite": "playbook L70 (R2 #58, Benren)"
+   },
+   {
+    "id": "M-RN-10",
+    "if": "floor in [2,3,4,5]",
+    "node": "fruit_ground",
+    "add": 15,
+    "note": "迷藏的藏果地（节点角标 橡果 [推断]）顺路拿",
+    "cite": "playbook L355; route_hints.fruit_ground (AU-13 重生之冰)",
+    "verified": false
+   },
+   {
+    "id": "M-RN-11",
+    "if": "target_ending=='IV' and floor==3 and not remnant_gate_ok",
+    "node": "remnant",
+    "set": 0,
+    "note": "三层余径：左半清完 + 全向移动件 ≥2 + 藏品 ≥30 才飞（不盲飞余径作战 / 理想源）",
+    "cite": "playbook L326-327（凉笙 / 伯爵）; route_hints.remnant.floor3_jump_gate"
+   },
+   {
+    "id": "M-RN-12",
+    "if": "squad_profile=='文明开化' and holds('探测先锋') and not utopia('黑流地脉')",
+    "node": "loss_gain",
+    "add": -15,
+    "note": "文明开化持探测先锋：不专门去失与得换它（抵消 M-13）；黑流地脉（猎犬威胁）时才顺路换",
+    "cite": "文明开化_分阶段运营_金乌为主.md L143、§7.1 L295、§12 #12（金乌 5:29-5:33）; CIV-77 / CIV-C12"
+   },
+   {
+    "id": "M-RN-13",
+    "if": "has_beacon and floor in [3,4,5] and not autopsy_node and not utopia_node",
+    "node": [
+     "battle",
+     "emergency",
+     "settlement",
+     "wandering_resident"
+    ],
+    "add": -15,
+    "note": "拿了怦然信标（己方生命 −40%、敌方 +20%）：少打可选作战直接冲；无效验尸 / 理想源不受影响",
+    "cite": "knowledge/blackflow.md §4.3 Ⅳ层 L503、§7 结局Ⅲ step 7 L702（vgover）"
+   },
+   {
+    "id": "M-RN-14",
+    "if": "target_ending=='III' and weakener_node_occupied and life>=8",
+    "node": "settlement",
+    "set_min": 85,
+    "note": "居民占了削弱节点（泪之聚落 / 回滚文明 / 无效验尸）→ 先打据点赶走全部居民；生命 ≤7 仍不进（H-06）",
+    "cite": "knowledge/blackflow.md §1.2 居民据点行 L95（贴吧）",
+    "var_source": "居民（兽头）格的文字含削弱节点名，或 flags.weakener_occupied_f<层>"
+   },
+   {
+    "id": "M-RN-15",
+    "if": "life_raw<=3",
+    "node": [
+     "battle",
+     "wandering_resident"
+    ],
+    "set": 0,
+    "note": "生命只剩 1–3：别再进普通作战 / 居民，走非作战节点靠层间回复 / 事件把生命攒回来（H-06 照旧）",
+    "cite": "一片黄金羽 BV12mut6jE8e 核心结论 5「容错换战力」"
+   },
+   {
+    "id": "M-RN-16",
+    "if": "box_free<2",
+    "node": "settlement",
+    "add": -10,
+    "note": "据点掉 2 件零件：零件箱空位 <2 时先腾地方（RN-R21）",
+    "cite": "重生之冰 BV1B1uJ61EJs 核心结论 10"
+   },
+   {
+    "id": "M-RN-17",
+    "if": "fertile_soil_this_floor and squad_profile!='文明开化'",
+    "node": "battle",
+    "set_min": 45,
+    "note": "希望的沃土层：普通作战的额外零件池出加工品是平常 2.5 倍 → 值得打",
+    "cite": "里雪 BV1CrYB6eEt5 2:07",
+    "var_source": "flags.fertile_soil_floor（呼吸的红苔 交笼控器 / 种种子后由事件区写入：跨区需求）",
+    "verified": false
+   },
+   {
+    "id": "M-RN-18",
+    "if": "floor==4 and not visited_shop_this_floor",
+    "node": "wandering_resident",
+    "add": 10,
+    "note": "四层上来先打流窜居民（居民乱跑会打乱路线），再规划进店",
+    "cite": "糯米没有球 BV1EWxd6sEVn 核心结论 10; R-F-80①"
+   },
+   {
+    "id": "M-RN-19",
+    "if": "safe_corner_useful>=3",
+    "node": "safe_corner",
+    "set_min": 65,
+    "note": "安全的角落 ≥3 个选项现在有用 → 值得专门去",
+    "cite": "重生之冰 BV1Fqtd6YE21 12:52"
+   },
+   {
+    "id": "M-RN-20",
+    "if": "safe_corner_useful==0",
+    "node": "safe_corner",
+    "set_max": 40,
+    "note": "安全的角落没有一个带条件的选项有用 → 只在顺路时进",
+    "cite": "重生之冰 BV1Fqtd6YE21 12:52"
+   },
+   {
+    "id": "M-RN-21",
+    "if": "utopia('黑流地脉') and floor in [2,3,4,5] and life>7 and not (floor==3 and utopia_source_is_cobble)",
+    "node": "utopia_source",
+    "add": 10,
+    "note": "黑流地脉（猎犬）邦：理想源尽早清，否则受影响的作战要用加工品跳过",
+    "cite": "金乌 BV1L3hG6GEkA 核心结论 7、10；金乌 BV1L3hG6GEkA P4/P11（BV1L3hG6GEkA_金乌_P1-13.md §0-2）、黑流地脉全关卡合集.md:96",
+    "note_chunk6": "三层圆石技艺理想源不加分（M-17 先置 0，原来 +10 会把它变回 10 分的目标）；其他层理想源 2:85+10 / 3:88+10 / 4:75+10 / 5:紧急65+10，都高于普通紧急"
+   },
+   {
+    "id": "M-RN-22",
+    "if": "floor==6 and legend_gang_seen_run and dance_seen_run",
+    "node": "encounter",
+    "add": -30,
+    "note": "六层不期：压本（传奇团伙）和跳舞都出过 → 不期降分（Benren：优先紧急；但六层紧急默认 10 不改，C-RN-28）",
+    "cite": "Benren BV1MLtM6VE79 六层",
+    "verified": false
+   },
+   {
+    "id": "M-RN-23",
+    "if": "floor==6 and duck_done",
+    "node": "encounter",
+    "set_max": 30,
+    "note": "五层已打鸭本（≈5 藏）→ 六层不期收益低",
+    "cite": "昀屿 BV1RPum67Efg 1:39:50",
+    "verified": false,
+    "var_source": "flags.duck_done（用户 / 战斗区）或五层已访问节点关名含 合伙人会议 / 鸭爵"
+   },
+   {
+    "id": "M-RN-24",
+    "if": "holds('失落之钥') and command_level<10 and floor>=3 and life>7",
+    "node": "emergency",
+    "add": 10,
+    "note": "持失落之钥：多打紧急把指挥等级升到 10（给 50 锭）；生命 ≤7 不加（M-08 / H-06）",
+    "cite": "昀屿 BV1RPum67Efg 核心结论 8、1:24:04 / 1:44:08",
+    "var_source": "command_level：RunState.command_level 或 flags.command_level（ark 读不到时条件未知 → 不加，RN-R6 提醒）"
+   },
+   {
+    "id": "M-RN-25",
+    "if": "target_ending=='IV' and holds('谒日之祈') and floor in [4,5] and not in_remnant",
+    "node": "encounter",
+    "add": -15,
+    "note": "Ⅳ线（余径）不期变多但有效事件数不变，多为马头 → 余径外的不期打折",
+    "cite": "某中二的鸽子 BV1RCnJ6TECd 核心结论 4",
+    "verified": false
+   },
+   {
+    "id": "M-RN-26",
+    "if": "target_ending=='IV' and explorer_dead and not explorer_revived and floor<=4 and in_remnant",
+    "node": "encounter",
+    "add": 30,
+    "note": "探险家在余径阵亡 → 下一层优先找余径不期（手术祭坛）复活；只复活一次，五层阵亡救不回来",
+    "cite": "阿泽40K BV1cd4A62EGv 通用与对策 §二.1.8；开拓队 四层 P6",
+    "var_source": "flags.explorer_dead / flags.explorer_revived（余径战后由用户或战斗区写入）"
+   },
+   {
+    "id": "M-RN-27",
+    "if": "resident_on_keep_node",
+    "node": "wandering_resident",
+    "set_max": 10,
+    "note": "居民占着要保留的节点（削弱节点 / 失与得 / 藏果地）：打居民会让原节点消失 → 等它走开或先打据点",
+    "cite": "昀屿 BV1VpMB6nEp2 57:49；黑蓑 BV1VqKF6zEJa 核心结论 6"
+   },
+   {
+    "id": "M-RN-28",
+    "if": "'地质调查' in squad and floor<=2 and new_node_type",
+    "node": [
+     "battle",
+     "emergency",
+     "encounter",
+     "wish",
+     "loss_gain",
+     "safe_corner",
+     "secret_merchant",
+     "strange_merchant",
+     "emergency_aid",
+     "narrow",
+     "forward_step",
+     "lookout",
+     "wonderland"
+    ],
+    "add": 10,
+    "inferred": true,
+    "note": "地质调查：一、二层优先走本局没走过的节点类型叠笔记",
+    "cite": "翎樱 BV1HzbX6tEfR 核心结论 1–2"
+   },
+   {
+    "id": "M-RN-29",
+    "if": "'地质调查' in squad and floor==1 and team_size>=5",
+    "node": "battle",
+    "add": -10,
+    "inferred": true,
+    "note": "地质调查一层人少时，普通战能补券和经验。五人是估算，已经成队才降低普通战收益。",
+    "cite": "昀屿 BV1VpMB6nEp2 核心结论 1、5，翎樱 BV1HzbX6tEfR 1:38–1:51"
+   },
+   {
+    "id": "M-RN-30",
+    "if": "'地质调查' in squad and floor>=3",
+    "node": [
+     "wonderland",
+     "narrow",
+     "secret_merchant"
+    ],
+    "add": 10,
+    "inferred": true,
+    "note": "地质调查三层起：树洞 / 狭路 / 黄店 > 紧急 / 不期（据点已由 profile M-GN-01 +10）",
+    "cite": "翎樱 BV1HzbX6tEfR 节点评级图"
+   },
+   {
+    "id": "M-RN-31",
+    "if": "'地质调查' in squad and floor>=3",
+    "node": "emergency_aid",
+    "add": -10,
+    "inferred": true,
+    "note": "地质调查三层起：应急助力最低",
+    "cite": "翎樱 BV1HzbX6tEfR 节点评级图"
+   },
+   {
+    "id": "M-RN-32",
+    "if": "'多边贸易' in squad and difficulty>=15 and e2_count<2",
+    "node": "emergency",
+    "add": -15,
+    "note": "N15 多边贸易：两个精二之前少进紧急（前期容易暴毙）",
+    "cite": "BV1ZXKv6LEvq 评论区 楼1（2 赞，单源）",
+    "verified": false
+   },
+   {
+    "id": "M-RN-33",
+    "if": "target_ending=='III' and civ_ember_hidden_this_floor",
+    "node": "loss_gain",
+    "set_min": 60,
+    "note": "这层的文明之烬失与得被藏果地盖住（没有复原文明）→ 上供目标改为本层另一个失与得",
+    "cite": "某中二的鸽子 BV1cZ3J6xEsE 核心结论 1、4",
+    "var_source": "flags.civ_ember_hidden_f<层>（policy_nodes._loss_gain 写入）",
+    "verified": false
+   },
+   {
+    "id": "M-RN-34",
+    "if": "floor==5 and (legend_gang_seen_run or dance_seen_run)",
+    "node": "encounter",
+    "add": -10,
+    "note": "不期遇到过就移出池子（货从口出除外）：本局已出过传奇团伙 / 被歌颂的影子 → 五层不期略降（六层见 M-RN-22）",
+    "cite": "柏喙 BV1dEHe6CEWg N15职业队运营 核心结论 12 (19:26)",
+    "verified": false
+   },
+   {
+    "id": "M-RN-35",
+    "if": "floor==2 and plan_second_secret_visit",
+    "node": "unknown_secret",
+    "add": -10,
+    "note": "二层决定二进黄店后别盲踩诡秘（踩到绿店 / 应急助力打乱节奏）；只在用户 flags.plan_second_secret_visit=true 时生效，默认仍按 R-F-63 盲走",
+    "cite": "柏喙 BV1dEHe6CEWg 核心结论 6、9; C-RN-32"
+   },
+   {
+    "id": "M-RN-36",
+    "if": "holds('涂装坎诺特')",
+    "node": "safe_corner",
+    "add": 15,
+    "note": "持涂装坎诺特：装载加工品进安全的角落得 1 个随机加工品 → 「默认不专门去安全屋」的例外",
+    "cite": "awsdf9 BV1nHYc6XEFF 三档技巧汇总 §G 补充（数据 rogue_6）"
+   },
+   {
+    "id": "M-RN-37",
+    "if": "floor in [5,6] and e2_count<2 and relic_count<40",
+    "node": [
+     "battle",
+     "emergency",
+     "settlement",
+     "wandering_resident"
+    ],
+    "set": 0,
+    "inferred": true,
+    "note": "五、六层战力弱（精二 <2、藏品 <40，如望单核）：只走非战斗节点；理想源 / 无效验尸 / 余径不受影响",
+    "cite": "有精二就能杀 BV1vt3M6jEqE 核心结论 2「五、六层只走非战斗节点」"
+   },
+   {
+    "id": "M-RN-38",
+    "if": "target_ending=='III' and floor in [4,5] and six_star_count<4",
+    "node": "emergency_aid",
+    "set_min": 75,
+    "inferred": true,
+    "note": "结局Ⅲ：四、五层各走一次应急助力（只雇推荐的强力六星，choose_hire 不变）补打畸症的战力",
+    "cite": "有精二就能杀 BV1vt3M6jEqE 核心结论 5（P1 8:02, P4 75:45/82:27）; 手册 §7-31 金乌 / 小歪; C-RN-37"
+   }
+  ],
+  "conflicts": [
+   "C-RN-01 #56 总排序异议：自在道爷（BV1Uc3J6YESY P1）紧急 > 狭路 ≈ 不期 ≈ 先行一步 > 秘境行商 > 普通作战 > 应急助力；里雪（BV1CrYB6eEt5）据点被高估、找玉米等自然物走狭路 + 黄店 → 不改 node_value（现排序是多源裁定 #56），只记录（手册01§5.1 L530-531）",
+   "C-RN-02 层序异议：awsdf9（BV1nHYc6XEFF）三层 黄店 > 树洞 > 狭路 > 不期 = 紧急、「三层筛不期可以」；伯爵（BV1iVxw6aEgX）「一层不期卖掉笼控器就能走」；用户图（2026-11-10）五层（结局Ⅰ）据点 > 紧急 → 只采纳用户图：node_value.5.settlement 66（> 紧急 65 的平局决胜；M-15 / M-08 仍把它清零），另外两条不改（手册01§5.2 L548-550、待验证#26）",
+   "C-RN-03 手册02§2.4 各分队非 T0 打法（开拓者一层诡意行商只买迷藏 +1 件；地质 节点档；踏足 一二层钱全进黄店、三层起绿店扫货；远程 #58 两套路线；本源 酒神开不抓机械师）与用户 11-10 19:45「其他用同一个通用策略就行」冲突 → 不实现，留记录免得再被审计标出（02§2.4 L119-171）",
+   "C-RN-04 多边贸易评论 D0「有两个精二前别进紧急」（BV1ZXKv6LEvq 评论，单源）与手册01§5.2 M-02（一层诡秘少时紧急 ≥80）方向相反 → 不进通用分数；要实现应放进 squad_profile_多边贸易（跨区）",
+   "C-RN-05 一层节点优先级：用户提供的图（blackflow_decisions §3.10 L466）+ 柏喙 BV1PTGc6rEUS「非战斗 > 紧急 > 普通作战」vs 手册「一层打满 3 战」（M-02 诡秘 <3 时紧急 ≥80、M-03 +15、POLICY L83）→ 不改分，问用户（Q-RN-07）",
+   "C-RN-06 一层得偿个数：node_steps.counts.wish.1 = [0,1]（柏喙 / 黑蓑 统计）vs M-RN-02「一层两个以上得偿」（凉笙，单源）→ 先验按最多 1 个；M-RN-02 只在真看到 ≥2 个时生效，保留",
+   "C-RN-07 哀悼铁腕追猎奖励：手册04§5.1 L836「希望上限 +5、可携带 +1」vs 自在道爷 P46「+6、+1」→ 不改行为，下次看结果卡核对（hunt_policy.3.rewards 文字两个都写）",
+   "C-RN-08 六层结局Ⅲ：手册06 / blackflow.md §7「进调谐仪式交削弱藏品」vs AU-130 柏喙「用移动件跳过入口命运所指、不交削弱」→ 手里有削弱藏品时交（RN-R12）；AU-130 只在一件都没有时适用（endings.III.floor6_skip_weaken 改写 → 跨区需求）",
+   "C-RN-09 blackflow.md §4.2 L462-463 [推断]「每步前要 最近出口步数 + 1 ≤ 行动力（留 1 点）」vs 用户 2026-11-11 步数规则（耗光行动力，最后一步进出口；R-F-10 AP_after − dist ≥ 0 不留余量）→ 用户规则胜，不实现",
+   "C-RN-10 欣翼来了 BV12AK865E5j 公式化一结局「四五层不再发育、放生零件、直奔出口」vs 用户 2026-11-11 每层耗光行动力、多走节点 → 用户规则胜，不实现",
+   "C-RN-11 白樱 BV16QJY6LEb7 / events_all final1：文明开化追猎层在险路尽头选「离开黑池」进追猎 vs types.FORBIDDEN_TEXT「离开黑池」(R-F-21，安全门) → pilot 不点（不放松安全门），改为 STOP 让用户自己点（_leave_dead_end）；要放开需用户确认（Q-RN-09）。已解决（用户 2026-11-13 Yes, allow it；幻术杯 BV1aqWa66EUV 10:24）：只在本层计划以追猎结束时 pilot 自己点（policy_nodes.dead_end_leave_allowed），小八界误入 EV-17 / 非追猎层仍禁止",
+   "C-RN-12 阿泽40K BV1SfpF6GEzC P1「一层一分钱不花、不进店」（DLC1 前 N12）vs R-SH-20 一层诡意行商必进、出店 ≥20 → 不改（核验 L34 / L129）",
+   "C-RN-13 有毒的粽子 BV18gn66nEYc（DLC1）安全的角落收益仅次于余径挖掘、高于狭路；选项序 +2AP ≥ +1箱 > 配给券 > 携带+1 > 3希望 vs node_value safe_corner 55 / narrow 90-95、pick2_rank（+3希望 在 携带+1 前、零件箱最后）→ 不改分，待用户决定",
+   "C-RN-14 居民据点 / 流窜居民价值：手册 二层 80 / 65 vs 里雪 BV1CrYB6eEt5（据点被高估，已在 C-RN-01）/ 凉笙 BV1D7Nf6YE6E 1:15:37「流窜居民 = 普通作战 + 1 零件，不顺路不打」→ 保持分数",
+   "C-RN-15 白樱 BV1GdKk64Eo9「三、四层持霜晶树 / 恋心草且主 C 精二时每层打 4–5 场（战斗爽）」vs 手册 三四层 狭路 / 树洞 / 黄店 95–85、普通作战 25 → 不改分，问用户（Q-RN-11）",
+   "C-RN-16 攻速概念体用法：金乌 BV1AfKw6AEft「持白模鸟只用加工品进 boss，别用加工品进作战」vs 不想上班456（RN-R5）「高压关 / 熄日用加工品进」→ 路线器默认不用加工品进普通作战（route no_item_into）；要为高压关用掉概念体由你决定（RN-R5 提醒保留）",
+   "C-RN-17 余径作战难度：明光子 BV1La4t6uEcs 评论「灵魂归宿、四层紧急刺生灾害反而好打，取景胜地 / 安魂节起义末波跑怪难」vs endings.IV.remnant_battles.avoid（里雪 Lng6 / 阿泽40K 站位✗）→ 保持 avoid（两源 > 单评论）",
+   "C-RN-18 追猎：Benren BV1MLtM6VE79「三层追猎可接受（亏最少）、四层有较多战斗叠层自然物且出口差可追」+ 弹幕 BV1P7326qEBJ「三层埃尔伯特追猎版最好打，德莱昂 ×2.5 血别碰」vs hunt_policy.3（只铁腕迷思 / 光荣远征条件）/ hunt_policy.4 不追 → 不改（记录）",
+   "C-RN-19 三层不期：Benren「持笼控器或保留种子、且打得过熊紧急时可走」vs events._gate「三层只走已知高收益」→ 不改；源石之城「打两场去洞尾商店」写进 wonderland_fog.gold.note",
+   "C-RN-20 一层拿谒日之祈：豹猫 BV1TP4q6JE7V + 北城「一层不拿（尽头断追猎、加工品留二层；带 ≥24 锭进二层、二层留 10 锭）」vs 金乌 / 维云斯 / 伯爵 CIV-13（手册02 ×5，一层:二层≈3:2）→ 文明开化 profile 保持 CIV-13（票多）；基础规则把一层条件收紧为「瘦图」（与 timing 文字一致）",
+   "C-RN-21 阿泽40K BV1SfpF6GEzC「二层半天找不到黄店：打几场紫节点，再不行早点重开」vs 用户规则「永不放弃本局」→ 不实现，只报告（R-F-69 / CIV-81）",
+   "C-RN-22 源石之城：昀屿 BV1VpMB6nEp2「巨人类洞和源石之城最难，没数值千万别硬闯」vs 手册「缺钱(<20)就进」→ 进入条件加 has_e2_carry（wonderland_fog.gold.enter）",
+   "C-RN-23 红雾两火洞：重生之冰 BV1Z3b16YEjB「四层 2 行动力两火洞：一普通一紧急就出」vs wonderland_fog.red enter:false（R-F-66 实战5）→ 默认不改，只在理由里提示；要进由你决定（Q-RN-13）",
+   "C-RN-24 白模鸟：重生之冰 BV1Z3b16YEjB 四层把白模鸟用在无效验尸（喷气背包飞进）vs floor_checklists.4「白模鸟留着」/ endings 六层 boss → 不改",
+   "C-RN-25 出口：重生之冰 BV1Z3b16YEjB「手里有 2 个全图件、下一层行动力够时选尽头，小径常是一次性件」vs 用户步数规则（99_user_ap_rule：小径带走行动力 8/点）→ 不实现（用户规则 2026-11-11 优先）",
+   "C-RN-26 小八界三层：阿泽40K BV1cd4A62EGv「三层没有险路尽头，小八界怎么盲跳都不亏」vs R-F-52 / items.小八界.never_if「三层 boss 前不用（安眠一隅约 1.5% / 0.66% 结束本层）」→ 不改，问用户",
+   "C-RN-27 狭路相逢：阿泽40K BV1cd4A62EGv「DLC1 二档塞满垃圾零件，只在三层队伍没成型时专门去，四层起看顺路」vs node_value 3/4/5 narrow 95/90/90 → 不改（可选降到 70 需你确认）",
+   "C-RN-28 六层紧急：Benren「压本和跳舞都出过 → 优先紧急」vs node_value.6.emergency 10（默认紧急跳）→ 只给不期 −30（M-RN-22），紧急分不动",
+   "C-RN-29 活木抢店：我好长一管血条呢 BV1Zx3J6jEJi「低练度 N15 只要蓝门 4–5 人火力线 + ≥5 个 1–3 费炮灰就能抢，不限六层」vs shops.shop_robbery.活木「只在六层、钱有余、用户同意」→ 商店区（跨区），仍需用户同意",
+   "C-RN-30 四层普通作战个数：糖该葡萄糖 BV1cutT6tETW「四层普通作战 ≤5、无效验尸也算」vs node_steps.counts.battle.4 = [0,4]（黑蓑 AU-135 统计）→ 保持 4，无效验尸单独算（只记数据 battle_note_4）",
+   "C-RN-31 怦然信标时机：有精二就能杀 BV1hAhV6qE6s「求稳四层拿」vs 谷雨天歌 BV1gk3h6NEEG「二层条件满足就拿」vs R-N-01③ 现规则三层起拿 → 默认不改，二三层提醒（RN-R35）",
+   "C-RN-32 二层盲踩：柏喙 BV1dEHe6CEWg「二层绝不盲踩诡秘，决定二进黄店后尤其别踩」vs R-F-63「盲走选经过未知诡秘最多的路线」→ 默认 R-F-63；用户设 flags.plan_second_secret_visit=true 时 M-RN-35 生效",
+   "C-RN-33 一层绿店：谷雨天歌 BV1gk3h6NEEG「一层已拿狙击 / 重装券、绿店不顺路就不进」vs R-SH-20「一层绿店必进」（多源）→ 不改",
+   "C-RN-34 awsdf9 BV1nHYc6XEFF：三层追猎能省一个大飞（P3 技巧 12）、四层均藏局黄店后把不期走完（每层 3 个，P3 13.1-13.3）vs hunt_policy.3（只铁腕迷思 / 光荣远征条件）和 M-24（重生之冰：稳过时紧急 ≥75 排在不期前）→ 不改；「均藏」目标要用户批准（三层不期部分已在 C-RN-02）",
+   "C-RN-35 一层商店位置：谷雨天歌「中间一排最右边一定是商店」（单源）vs 现有 一层黄店靠终点权重（泥萌都是托）→ 不加",
+   "C-RN-36 安全的角落（多边 大箱子）：暴力澄闪 BV1iy8o6eEKa「零件箱+1 优先于配给券」vs pick2_rank / C-14（伯爵 + 金乌）→ variant_多边贸易 只记数据（data_only），不生效",
+   "C-RN-37 结局Ⅲ 应急助力：金乌 / 小歪 / 有精二就能杀 BV1vt3M6jEqE「四五层各一次，打畸症的主要战力」vs 自在道爷「收益最低」→ 采纳多数：M-RN-38（六星 <4 时四五层 ≥75）；雇人仍只雇推荐强力六星",
+   "C-RN-38 望单核层序：有精二就能杀 BV1vt3M6jEqE 三层 狭路 > 树洞 > 不期 > 秘境行商 …、四层不期 > 秘境 vs node_value.3.encounter 15 / 4 encounter 70 < secret 85（金乌 / 北城 / POLICY）→ 不改",
+   "C-RN-39 六层作战难度：构史学泰斗 BV1t4nc6KESj 评论共识 命运共享（最易）< 同域共存 < 贫瘠行军（最难）vs battle_fight_skip.6（命运共享 skip、贫瘠行军 skip_unless_full_team）→ 不改默认；贫瘠行军门槛不应比命运共享松 → 跨区（battle）",
+   "C-RN-40 二层作战：黑白的星子 cv51804141「一层没出精二，二层所有战斗谨慎或避开（N9 以下除外）」vs M-28（野人 AU-09：二层没精二主 C → 先打仗找券）→ 不改",
+   "C-RN-41 先行一步派人：血狼 / 昀屿文明（round2_抓位 §一-A11、§三-12）「派机械师或维什戴尔、洁精一就够不派」vs 用户 LIVE_RUN_GAPS #27/#29⑤ 派予愿安洁莉娜 → 用户规则胜；POLICY.md R-N-01 / §5.2「不派洁」文字过时 → 跨区",
+   "C-RN-42 种植园惊魂：黑白的星子 cv51804141「输出 / 治疗 / 人手不够时避开」vs 05§1 总表「打，很简单」（自在道爷 / 有精二 / 昀屿）→ 保持 fight（3 源 > 1 源）",
+   "C-RN-43 文明开化余径先后：明光子 BV1wbnK6gE5A「缺腿时先打右侧余径」vs CIV-30/34/40（金乌：左边做完再飞余径）→ 基础数据 route_hints.remnant.legs_short 已写；profile 采纳金乌（CIV-C24 → 跨区）",
+   "C-RN-44 三层小八界：不下雪呦 cv53539910「三层小八界随时可用（飞未探出节点 / 余径）」vs items.小八界.never_if（AU-35 三层 boss 前不用）→ 同 C-RN-26，不改",
+   "C-RN-45 狂热敬虔追猎版：有节操好N15（round2_机制数值 §A-3）「埃尔伯特追猎版最好打（闪烁冷却 30→75 秒）」→ 加到 C-26 / C-RN-18 的「可追」一票；hunt_policy.3 仍 ask_user",
+   "C-RN-46 二三结局连打：里雪りあ BV1fZ421U7Zx / 谷雨天歌 BV1gk3h6NEEG「两条结局线按地图灵活互转」；不下雪呦 cv53539910 多边一三 / 二三 / 二四连打 vs 用户「按结局定队、每局一个 target_ending」（R-S-01）→ 不实现，问用户（Q-RN-20）",
+   "C-RN-47 四层树洞：冰减法「四层基本不会有」[待核]（round2_机制数值 §D-9）vs POLICY R-F-65 / AU-17 约 67%、node_steps.counts.wonderland.4=[0,1] → 不改，实战记录核对（Q-RN-22）",
+   "C-RN-48 五层节点序（贴吧 p/10876940941 回复，DLC0）误入奇境 > 不期 > 临时招募 > 狭路 > 紧急 > 得偿 > 普通 vs node_value.5（狭路 90 / 树洞 90 / 黄店 85 / 紧急 65 / 不期 50）→ 早期帖，DLC1 后不采信，不改",
+   "C-RN-49 无主地紧急：自在道爷 P15 只用 机械师+维什戴尔+卡达 零漏「很好打」vs 04§2.2 金乌 紧急版各录像掉到 4–7 血 → 保守规则不变（battle_emergency_variant.2.无主地 life>=8）；04§2.2 加对照句 → 跨区（手册）",
+   "C-RN-50 暴力押运紧急：自在道爷 P30「单挡三也能打、双挡三随便打」vs 梦马「反隐 或 ≥2 重装」vs GShan「反隐 + 挡 3」→ cond 不改；block3_count 已派生，alt cond 「or block3_count>=1」交 60_battle 由你定",
+   "C-RN-51 三层追猎：自在道爷 P46/P47「三层追猎也最好别追（收益低、下一层行动力 −1）」vs 手册#71 / 梦马君「三层追猎有害性最低」/ 实战4 完美 → 保持 hunt_policy.3（铁腕迷思 + 精二主C）；道爷记为少数派（奖励 +6 vs +5 见 C-RN-07）",
+   "C-RN-52 生存习性：数据 0 高台（实战9 LESSONS L23，远程战术差点进去又从编队页退出，不扣行动力）vs 04 录像有远程位 维什戴尔[7,5] / 提丰[9,1] [待核] → 远程战术条件交 60_battle（跨区）；先实测可部署高亮",
+   "C-RN-53 一层灌水贤者 小队：金乌 BV1Dc3d6uE9Q 低星三人（精一阿米娅 + 精一休谟斯 + 深海色）N15 紧急 17/17 0 漏；金乌 BV1S8Jd6ZEyq P2/P4、BV1qLhN6xECc P1 鹿开（机械师 [4,2] 草丛 + 布丁 + 褐果）紧急 0 漏 vs small_team_skip（实战6：精一维什戴尔开局、没站草丛、ark 脚本打输）→ 默认仍跳，豁免由你定（Q-RN-26）",
+   "C-RN-54 黑流地脉下的紧急暴力押运：金乌 BV1xc8y6LELm 精二机械师 + 精二维什戴尔 + 精二酒神 11/12 命（漏 1）可过 vs 手册05§1 总表「黑流地脉跳」→ cond 改写交 60_battle（单源 verified:false）",
+   "C-RN-55 咩的朋友（二层追猎）：金乌 P59/P60 有机械师两人 0 漏、建议「有机械师就打」vs battle_fight_skip.2 forced_only + hunt_policy.2（N7 不追，R-F-30）→ 不改；alt cond mech_in_team 交 60_battle（data_only）",
+   "C-RN-56 一视同仁 / 易燃隐患（二层追猎）：金乌 N16 BV1S8Jd6ZEyq P61-80「精二机械师 + 一个主C / 望 / 重装 可打一视同仁；天猫 + ≥3 预备可打易燃隐患」、04 判定「有望或能挡真熊的重装就打」vs forced_only → hunt_policy.2 不改（二层不主动追猎）；被迫进入时的条件交 60_battle（Q-RN-27）",
+   "C-RN-57 羽瞰点照亮范围：白樱评论「N0–2 起始 4 / 走过后 12，N3 起 12 / 24」vs 里雪生成「未进入曼哈顿 1–2（12），进入后 1–3（24）」不分难度 → ap_sources 两档保留，lookout_bonus 按难度表取半径（N3 起两者一致）",
+   "C-RN-58 三层居民据点：BV1s1K861Eoy 简介「暗索卡法在三、四、五层据点也能用」vs 05§6.1「三层不生成（只在树洞）」→ 不改，Q-RN-25",
+   "C-RN-59 无效验尸要不要反隐：AU-11/AU-96 要反隐 vs 小呱 0 藏 / 金乌 BV1SV3t64En1 4 藏（望 + 棋子，三层 55/55、生命 9、0 漏，最后 100 秒没录到）→ 60_battle 已加 has_e2('望')；anti_stealth 由 events 区 rule_vars 按 thresholds.anti_stealth_ops 派生（精二凛御银灰 / 银灰 / 伊内丝，C-EV-17），本区不重复；铅踝「目光如炬」能攻击隐匿但不让隐匿失效（50_opening 核对）、「有精二主C + 机械师」两种替代条件交 60_battle；Q-RN-24",
+   "C-RN-60 三层 boss 人数：endings_squads.md 结局Ⅰ「6 人以上」+ LESSONS L18/L27 vs boss_gate 只看精二主C + 生命 ≥8 → 不加硬门槛（招募顺序是用户的），三层计划文字报告人数（boss_team_note），清单加「≥6人(含应急临时)」",
+   "C-RN-61 命运共享（六层）黑流地脉：金乌 BV1L3hG6GEkA P24 紧急 0 漏（0 秒场内 [5,3][6,4][7,3] 3 只狗；晓歌先上，维什戴尔 ≈[8,5] + 高台搭档 ≈[9,5]，场上常驻 2–3 人，在 [6..8,4..6] 清掉；生命 28 的后期局）vs battle_fight_skip.6.命运共享='skip'（梦马君 / 卡比 #139）→ 默认不改（单段录像、后期厚血局）；金乌 P24 作为 alt_conds_unverified.6.命运共享 的佐证和 per_map 站位文字 → 跨区（60_battle）"
+  ],
+  "open_questions": [
+   "Q-RN-01 结局Ⅲ线五层：永无安宁 boss 是否保留一次性白模鸟（不在五层用掉、留给六层畸症；涂装黎博利可以用）[推断 06§6.4 维云斯，问用户一次]；六层 Ⅲ/Ⅳ boss 用加工品进已落地（exit_goals）",
+   "Q-RN-02 无效验尸「信标后不盲进作战」的层数：手册01 写在三层通用、route_hints 只写四层 → 现在 3–5 层都生效（M-RN-03），待实战确认",
+   "Q-RN-03 「居民的恶意」（被居民占据的作战节点）只在打据点后消除 —— 单源（重生之冰），待验证；不改分",
+   "Q-RN-04 节点角标「橡果」= 藏果地是推断（DESIGN §badges）；找一帧确认，M-RN-10 现为 verified:false",
+   "Q-RN-05 一层「两个以上得偿时收益略高于紧急」（凉笙）现在只在持涂装佩洛时生效（同句「没有涂装佩洛时得偿不主动进」），读法待确认",
+   "Q-RN-06 紧急版附加条件（battle_emergency_variant）缺变量时按跳处理：一层猎犬病原紧急要 block_enough（只有用户标记 flags.block_enough）+ 有医疗，否则不进",
+   "Q-RN-07 一层：按你的图「非战斗（不期 / 得偿）> 紧急 > 普通作战、不追猎」走（不期 65 / 得偿 60、M-02 降到 ≤ 不期），还是按手册「一层打满 3 战」（现状）？（C-RN-05）",
+   "Q-RN-08 白模狗等「非作战节点触发」的零件 / 概念体是否把狭路相逢也算非作战（白樱 BV1GdKk64Eo9 评论单源，核验 L112/L129）→ 实战确认前 M-29 不加 narrow",
+   "Q-RN-09 已答（用户 2026-11-13 Yes, allow it；幻术杯 BV1aqWa66EUV 10:24–10:50「离开黑池」回到同一层地图、行动力保留，再打一个节点后追猎）：追猎层（本层计划以追猎结束：hunt_preferred_this_floor 且 hunt_pref.preferred，无 hunt_fallback）pilot 自己点险路尽头的「离开黑池」（policy_nodes.dead_end_leave_allowed → safety.black_pool_leave_ok / policy_events.gate_why；离开后 flags.dead_end_left=本层，不再进尽头）；小八界误入（EV-17）和其他层仍是禁止项（R-F-21）。原问题：文明开化追猎层要不要允许 pilot 自己点「离开黑池」（C-RN-11）",
+   "Q-RN-10 DLC1 后三层狭路是否还在 2–4 步（评论单源）→ 收到第二个来源再放宽 node_steps.narrow.3",
+   "Q-RN-11 三、四层「战斗爽」（白樱）要不要采纳：持霜晶树 / 恋心草且主 C 精二时每层多打 2 场普通作战（C-RN-15）",
+   "Q-RN-12 一层鬼图（白樱）：pilot 现在停下报告三种选择；要不要允许「多打一场后一层追猎（拼死一搏）」？hunt_policy.1 目前不允许一层追猎",
+   "Q-RN-13 四层红雾「两火洞」（2 行动力，重生之冰）要不要作为可选进入（一普通一紧急就出）？现在默认不进",
+   "Q-RN-14 小八界：本层未知诡秘全在余径时要不要让路线器把小八界当 0 行动力入岛件（落点随机，阿泽40K）？现在只提醒（RN-R33）",
+   "Q-RN-15 MAA 楼层版型 floor-N-KK 是否等于 arkrog 基底 N + 第 KK 个字母？未核对；RN-R24b 只按推断提醒",
+   "Q-RN-16 羽瞰点 / 险路尽头按地图构造固定位置（糖该葡萄糖 BV1cutT6tETW；里雪 BV14j3q6jELP §3）：需要一份构造表（起点 → 尽头 / 羽瞰点格）才能用来排除诡秘；有表后再接 unknown_prior",
+   "Q-RN-17 树洞里行动力耗尽回主地图不追猎（阿鱼 BV1ivg468Euq 评论）：pilot 要先能可靠识别「在洞里」（进洞 / 出洞的画面）才敢放开洞内行动力归零；需要一帧洞内地图",
+   "Q-RN-18 羽瞰点回步是否永久（谷雨天歌 DLC0 称永久，里雪评论称已修复）：实测后再让路线器把走过的羽瞰点格当 0 步中转",
+   "Q-RN-19 结局Ⅱ 要不要拿两个沙盘（α+β 点亮真命运所指；异格「失恒常量」几乎要两个）？现在只拿一个",
+   "Q-RN-20 要不要支持二三 / 一三 / 二四结局连打（双目标，按地图灵活互转）？现在每局一个 target_ending",
+   "Q-RN-21 居民关进入前的「预览」按钮能否看出版本（海嗣花癫疯 / 运货帮手版）？实测后 parse 读版本，battle_fight_skip 加版本条件",
+   "Q-RN-22 四层到底会不会出树洞（冰减法「基本没有」[待核] vs 约 67%）？实战每局记一笔四层节点（C-RN-47）",
+   "Q-RN-23 [待验证] 迷藏果在曲折密道上、从密道另一端拾取不消耗果子（贴吧 技巧与路线 §1 楼中楼 2026-07，可能是 bug）—— 只报告给你，不自动利用",
+   "Q-RN-24 精二望的棋子触发伤害打不打得到无效验尸（ISW-NO）的隐匿单位？看金乌 BV1SV3t64En1 300–428 s 那 5 个 enemy_2133_shdopl_a 是怎么死的（C-RN-59）",
+   "Q-RN-25 三层会不会生成居民据点（BV1s1K861Eoy 简介 vs 05§6.1 / 梦马君弹幕）？实战看到就记一笔（C-RN-58）",
+   "Q-RN-26 一层灌水贤者：队伍恰好是 机械师 + 布丁 + 褐果 / 苏苏洛（鹿开，草丛站位）或低星三人（阿米娅 + 深海色 + 休谟斯），且不是倾斜沙丘实托邦时，要不要不跳（你自己打）？现在一律跳（small_team_skip，C-RN-53）",
+   "Q-RN-27 二层被迫进一视同仁 / 易燃隐患时，按金乌阵容（精二机械师 / 天猫 + ≥3 预备）当作能打？只有你决定二层追猎时才有用（C-RN-56）",
+   "Q-RN-28 攻速概念体（白模鸟 / 涂装黎博利）要不要用在丛林法则 / 贫瘠行军（用加工品进，+140% 攻速）？要就 `pilot.py state set flags.concept_item_entry_ok=true`；默认不用（C-RN-16，金乌）",
+   "Q-RN-29 不期池会消耗（见过的移出、最后是货从口出）：要不要按已见有效事件数降低五 / 六层不期分？现在只有 M-RN-22 / M-RN-34 按传奇团伙 / 跳舞降分",
+   "Q-RN-30 「你消除了本区域的实托邦影响」是因为虫虫游戏厅本身是理想源，还是紧急胜利附带（金乌 P4 待查）；代码两种都按已清除处理",
+   "Q-RN-31 黑流地脉护盾 −1：加工品飞进受影响节点算不算「途经」、四 / 五层是否也是晚期（只有三层面板 P11）→ 现在落点也扣、三层起默认晚期（assume_phase_from_floor verified:false），实测后改 utopia.walk_shield_cost"
+  ],
+  "data_only_keys.live_changes": [
+   "route_nodes 2026-11-11: battle_emergency_variant → policy_nodes._emergency_variant（紧急作战节点）; route_hints.reminders → route_reminders（计划文字）; route_hints.visit_order.rules[0] → resident_gate（据点在居民之后）; route_hints.floor6_III_fixed → unknown_prior; hunt_policy.3.costs/rewards → hunt_tradeoff; special_nodes.encounter_floor2_exception → _encounter_ok; exits.floor3_boss_leftover_ap_value → exit_goals; M-23 / M-26 变量由 _route_node_vars 计算",
+   "route_nodes chunk 2 (2026-11-11): route_hints.remnant.floor3_jump_gate → M-RN-11 (_remnant_floor3_gate); route_hints.yellow_shop_search.p_no_yellow_shop_bump → shop_weights; route_hints.likely_settlement → likely_settlement_cells; dead_end_counts → hidden_dead_end_possible; hunt_policy.5.lineup_gate_alt → hunt_pref; special_nodes.safe_corner.pick2_rank → var safe_corner_useful; wonderland_fog.<色>.note → _portal 文字",
+   "route_nodes chunk 3 (2026-11-11): stop_loss_report_only[一层鬼图] → ghost_map_check; route_hints.floor1_templates / template_tendencies → route_reminders note_from (RN-R23/24); ap_sources 羽瞰点 reveal_radius → node_value_why; wonderland_fog.inside_encounter / gold.enter(has_e2_carry) → _portal; exits.dead_end_options_order[0].if thin_floor1; 祭日之契 → build_request last_use_free"
+  ],
+  "ap_sources": [
+   {
+    "source": "果腹",
+    "net": "每件加工品最后一次移动 0 行动力",
+    "if": "holds('果腹')",
+    "live": "route.MapPlanRequest.last_use_free（policy_nodes.build_request）",
+    "cite": "糯米没有球 BV1EWxd6sEVn 核心结论 2、7"
+   },
+   {
+    "source": "羽瞰点(照亮范围)",
+    "reveal_radius": {
+     "N0-2": [
+      4,
+      12
+     ],
+     "N3+": [
+      12,
+      24
+     ]
+    },
+    "note": "N0–N2 起始照亮 4 格、走过后 12 格；N3 起 12 / 24 格",
+    "verified": false,
+    "used_by": "policy_nodes.lookout_reveal → node_value_why 文字（路线器不建模点亮）",
+    "cite": "白樱 BV1GdKk64Eo9 评论区（Sakura伏草，UP 回复「12 格好像」）"
+   },
+   {
+    "source": "羽瞰点(重复经过)",
+    "repeat_refund": "unverified",
+    "evidence": "谷雨天歌 BV1gk3h6NEEG 核心结论 5（DLC0）称回步永久：走过一次后节点消失，再经过该格仍返还 1 步；里雪评论称可能已修复",
+    "status": "不改路线器（只算第一次）；实测成立后在 route.py 把访问过的羽瞰点格成本置 0（Q-RN-18）"
+   }
+  ],
+  "node_steps.rules": [
+   "DLC1 后三层狭路可能不在 2–4 步、甚至整层没有（BV14j3q6jELP 评论 温蒂の工程蓄水泡，单源 verified:false）→ 暂不放宽 narrow.3 的 2–4，收到第二个来源再改（Q-RN-10）"
+  ],
+  "floor_checklists.3": [
+   "≥6人(含应急临时)"
+  ]
+ }
+}

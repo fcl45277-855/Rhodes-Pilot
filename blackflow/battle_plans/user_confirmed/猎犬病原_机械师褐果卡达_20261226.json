@@ -1,0 +1,116 @@
+{
+  "stage": "猎犬病原",
+  "stage_id": "ro6_n_1_1",
+  "floor": 1,
+  "variant": "normal",
+  "dated_plan": "猎犬病原.20261226-1750.json",
+  "result_outcome": "win",
+  "replay_status": "pending",
+  "require_ops": [
+    "机械师",
+    "褐果",
+    "卡达"
+  ],
+  "elite": {
+    "机械师": 1,
+    "褐果": 1,
+    "卡达": 1
+  },
+  "skills": {
+    "卡达": 2
+  },
+  "box_layout": "empty",
+  "box_slots": [
+    [
+      3,
+      5
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ]
+  ],
+  "timing_basis": "相对首次倍速键按下的实时时间（秒），没有费用钟读数，不能用作触发条件",
+  "unverified": [
+    "战中技能与生效状态",
+    "本场实际费用、部署时点和技能触发条件",
+    "三箱位有箱实帧验证"
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "direction": "right",
+      "observed_drag_s": 0.972,
+      "observed_release_s": 2.059
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        4,
+        1
+      ],
+      "direction": "right",
+      "observed_drag_s": 11.672,
+      "observed_release_s": 12.963
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        3,
+        3
+      ],
+      "observed_press_s": 15.147,
+      "activation_observed": false
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        4,
+        2
+      ],
+      "direction": "right",
+      "observed_drag_s": 19.011,
+      "observed_release_s": 20.215
+    },
+    {
+      "n": 5,
+      "type": "skill",
+      "operator": "卡达",
+      "tile": [
+        4,
+        2
+      ],
+      "observed_press_s": 43.683,
+      "activation_observed": false
+    },
+    {
+      "n": 6,
+      "type": "summon",
+      "operator": "结构性原理",
+      "owner": "机械师",
+      "tile": [
+        3,
+        4
+      ],
+      "direction": "right",
+      "observed_drag_s": 68.307,
+      "observed_release_s": 69.443
+    }
+  ]
+}

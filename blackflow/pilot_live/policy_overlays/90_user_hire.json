@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "area": "v10 P22 user hire rule",
+    "sources": [
+      "本地策略规则"
+    ]
+  },
+  "merge": {
+    "shops": {
+      "emergency_aid": {
+        "free_filler": false,
+        "free_filler_cite": "用户 2026-11-10 22:35: 应急助力只雇推荐的强势六星，没有就不雇 → 0 锭非推荐干员不再补满 (v10 P22)"
+      }
+    }
+  }
+}

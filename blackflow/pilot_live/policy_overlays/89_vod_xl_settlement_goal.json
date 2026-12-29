@@ -1,0 +1,32 @@
+{
+ "_meta": {
+  "area": "vod_learning",
+  "added": "2026-11-13 18:50",
+  "rule": "VOD-XL-RS-01",
+  "source": "血狼破军 BV18yM26MEzE 0:14-0:32「双黄店加一场居民据点是必打…因为这不打就会像我们昨天那把一样很穷」(作者明说); spec pilot_specs_pending/vod_learning/BV18yM26MEzE.json",
+  "approved": "用户 2026-11-13「Yes, adopt 1」",
+  "why": "三到五层每层的规划要排进至少一场居民据点（能在行动力 / 路线限制内排进时）。软目标：只在带据点的最好路线得分 ≥ 不带据点最好路线的 (1 - max_value_loss) 时强制带上，否则走更好的路线并在理由 / 清单里写明为什么没排。生命 ≤7 仍不进据点（M-08 / H-06，settlement_min_life），目标关闭。"
+ },
+ "merge": {
+  "route_hints": {
+   "settlement_goal": {
+    "id": "VOD-XL-RS-01",
+    "enabled": true,
+    "floors": [
+     3,
+     4,
+     5
+    ],
+    "mode": "soft_required",
+    "max_value_loss": 0.15,
+    "search_bonus": 500,
+    "value_if_missing": 75,
+    "value_if_missing_note": "node_value.3.settlement 是 null（数据里「三层不出据点」）。真在三层看到据点时按四层的 75 算，只用于这个目标；H-06 三层未知凶戾的门照旧（safety.settlement_floor 不变）",
+    "min_life_key": "thresholds.settlement_min_life",
+    "text": "三层起每层至少一场居民据点（双黄店 + 一场据点是必打）；生命 ≤7 不进（M-08 / H-06）",
+    "cite": "VOD-XL-RS-01 血狼破军 BV18yM26MEzE 0:14-0:32; 用户 2026-11-13「Yes, adopt 1」",
+    "user_approved": "2026-11-13「Yes, adopt 1」"
+   }
+  }
+ }
+}

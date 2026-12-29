@@ -1,0 +1,344 @@
+{
+ "_meta": {
+  "area": "events",
+  "why": "学习记录 → 脚本集成（不期而遇 / 事件选项）。2026-11-11 chunk 1/1。代码读取点：policy_events.rule_vars（anti_stealth / narrow_loss_no_life / sandbox_count / squad_size / has_noncheap_items / precious_items）、event_round_vars（round_by_option / round_items）、event_advice（events.<t>.advice、special_nodes.loss_gain.swap_advice）、ap_cost 守卫。报告：pilot_specs_pending/integration/events.md",
+  "sources": [
+   "integrated/01_总纲与运营.md §5.3 狭路相逢 L555（明光子 BV1La4t6uEcs）",
+   "integrated/04 §3.10 湖中魇（stages P61 / GShan / 血条呢 / owo ×4）",
+   "integrated/05_关卡_四至六层.md §5.2 step 5（我们第 4 局；阿泽40K）、§8.2 L851（自在道爷 P60）",
+   "06_结局与机制.md L481 §10.3 失与得",
+   "knowledge/blackflow_playbook.md L312 / L345 / L629 / L791 / L973（白哲 #155、增压子 R3 #182）",
+   "knowledge/blackflow_decisions.md L143 / L231 / L507（阿泽40K、凉笙 BV1VA8a6xE93、柏喙）",
+   "knowledge/文明开化_分阶段运营_金乌为主.md §7.1（金乌）",
+   "BV11pNo6HEfh / BV1Aj3y68EV8（金乌）",
+   "BV12kNd6SE6L（Moveut时差 愈创之心）",
+   "BV1Fqtd6YE21 / BV1RaYW65EbW（重生之冰）",
+   "BV1MRKP6CErt（RRRRRROAR 源私钥）、BV1PBKA6iEz6（轻雨凌霄）",
+   "BV1QegV6XEZe（博丽灵空 剑锤）",
+   "BV1RPum67Efg / BV1shtW67EdU（昀屿）、BV1RCnJ6TECd（某中二的鸽子）",
+   "BV1W1Nd6mESG（雨季生源-SORS 猎印）",
+   "BV1aGng6qEio（Zackrein / 萧然Q）",
+   "BV1cd4A62EGv（阿泽40K 本源队）",
+   "BV1e8xg6XEqz（白哲pure）、BV1fL8d6eEx8（里雪）",
+   "BV1iHNd6PEbH（负衡Fu）、BV1iBKP6sErH（可导函数的平均变化率）",
+   "BV1oSKc6JEhn（增压子 跳舞）",
+   "BV1vt3M6jEqE（狭路评论区 UP）、BV1vtNd6FE34（GShanmaster P90）",
+   "cv53742163（晓月夜727）、cv53539910（不下雪呦）",
+   "round2_结局boss.md（Benren BV1hzJz6mEv3；BV17S3R6mEH4 / BV1G9KJ68EWV / BV1xNNZ6XEtN）",
+   "knowledge/stages/60_鸭爵与雇员-合伙人会议-紧急.md（P60）",
+   "BV1vFaH6vErj（金乌 n16 鹿开初始队狗本）+ levels/ISW-NO_陌生旅伴.md 漏怪扣血表"
+  ]
+ },
+ "merge": {
+  "thresholds": {
+   "anti_stealth_ops": [
+    {
+     "name": "凛御银灰",
+     "e2": true,
+     "note": "精二 S3 破隐（S2 也让前方敌人隐匿失效）"
+    },
+    {
+     "name": "银灰",
+     "e2": true,
+     "note": "精二天赋「鹰眼视觉」：攻击范围内敌人隐匿失效"
+    },
+    {
+     "name": "伊内丝",
+     "e2": true,
+     "note": "精二天赋「影哨」：攻击范围内敌人隐匿失效（events_all 湖中魇成型：伊内丝 [7,2]）"
+    }
+   ],
+   "anti_stealth_ops_cite": "int006：04 §3.10 湖中魇（P61 / GShan / 血条呢 / owo ×4）；AU-96。policy_events.rule_vars 用它派生 anti_stealth（flags.anti_stealth 手设优先）。复核 2026-11-11（C-EV-17）：删掉凯尔希·思衡托——blackflow.db op_chars / op_skills 里她没有任何「隐匿失效」效果，04 §3.10 里她是站场输出、反隐靠中间装置 / 伊内丝；银灰 / 伊内丝按 DB 精二天赋补上"
+  },
+  "events": {
+   "湖中仙女": {
+    "advice": [
+     {
+      "if": "not anti_stealth",
+      "text": "湖中魇（紧急，及无效验尸）有隐身单位：队里没有破隐（精二凛御银灰 / 精二银灰 / 精二伊内丝；凯尔希·思衡托不破隐）就别进",
+      "cite": "04 §3.10 湖中魇 ×4；int006"
+     }
+    ]
+   },
+   "传奇团伙": {
+    "advice": [
+     {
+      "if": "not anti_stealth",
+      "text": "没有反隐：普通版「阻拦到底」也有 3 个隐藏单位，汉科会隐匿 → 靠群伤，大招留到 242 s 汉科出场；自在道爷 P60 说没反隐选无事选项，但这个事件没有免费不打的选项（果断求饶 = 交一半锭，永不选），你自己决定打不打（C-EV-01）",
+      "cite": "自在道爷 P60；events_all bat4；AU-96"
+     }
+    ]
+   },
+   "原始娱乐": {
+    "rules": [
+     {
+      "if": "1==1",
+      "user_rule": "2026-11-13「以后这个都默认打，不要撤退」",
+      "option": "直视对方",
+      "leads_to_battle": "狭路相逢·搏杀(单人120s)",
+      "cite": "src053：GShanmaster BV1vtNd6FE34 P90@19「节点红字写明失败不扣目标生命」；events_all sala1「三层打输不扣目标生命，life≤7 也照打」。narrow_loss_no_life = 三层，或你读到红字后手设 flags.narrow_loss_no_life。仍要 user_ok_event_battle（Q-10）"
+     },
+     {
+      "else": "回避视线"
+     }
+    ],
+    "advice": [
+     {
+      "text": "右档两组都是隐藏敌人 → 推荐右档（DLC1 中档垃圾多，右档可能掉果腹）",
+      "cite": "明光子 BV1La4t6uEcs 单源；BV1vt3M6jEqE 评论区 UP"
+     },
+     {
+      "if": "floor==3 and relic_count>=80",
+      "text": "藏品 ≥80：三层可考虑右档拿藏（默认仍中档；里雪：右档只为凑券，C-EV-11）",
+      "cite": "白哲pure BV1e8xg6XEqz；playbook L312 #155"
+     }
+    ]
+   },
+   "掠夺成性": {
+    "advice": [
+     {
+      "text": "右档两组都是隐藏敌人 → 推荐右档（DLC1 中档垃圾多，右档可能掉果腹）",
+      "cite": "明光子 BV1La4t6uEcs 单源；BV1vt3M6jEqE 评论区 UP"
+     },
+     {
+      "if": "floor>=5",
+      "text": "五层末尾（自然物卖完、商店清完，之后零件没用了）→ 右档拿藏；或不缺步数也不缺钱时打右档",
+      "cite": "阿泽40K（decisions L143）；凉笙 BV1VA8a6xE93（L231）；BV1vt3M6jEqE"
+     },
+     {
+      "text": "普通狭路上场的人之后照常可用；只有树洞 / 空岛狭路洞（消耗螺旋）里上场的人会意识模糊 → 那里才派工具人",
+      "cite": "05 §5.2 step 5（我们第 4 局：共斗后维什戴尔继续出战；阿泽40K）"
+     }
+    ]
+   },
+   "思乡心切": {
+    "alt": [
+     {
+      "if": "strong_team and life>7 and user_ok_event_battle",
+      "cite": "events_all bat1 赶跑它: if 战力够 and life>=8, user_ok_event_battle (verify 2026-11-11; was want_battle_rewards, never set, and no life check)",
+      "option": "赶跑",
+      "note": "战力富余（望 + 1 人够、狗吃 2–3 个棋子就死）且想要战斗奖励时（AU-84）"
+     },
+     {
+      "if": "user_ok_event_battle and life>=3 and has('机械师') and squad_size>=2",
+      "option": "赶跑",
+      "cite": "金乌 BV1vFaH6vErj（N15 精一机械师 + 布丁 16/16 无漏；N16 生命 4/4 一层第一个节点就赶跑）；levels/ISW-NO_陌生旅伴.md：只有 2 个狙击步兵漏了各扣 1（最多 −2），源石虫 ×13 / 流泪小子扣 0",
+      "note": "鹿开机械师队：机械师 [7,4]←S2 + 至少 1 名高台远程 [5..7,2]（布丁不在 roster → 卡达等替补）。life≥3 保证最坏 −2 后仍 ≥1。仍要 user_ok_event_battle（Q-10 / AU-84），H-06 据点规则不受影响"
+     }
+    ]
+   },
+   "血衣之下": {
+    "alt": [
+     {
+      "if": "holds('剑锤') or sandbox_count>=2",
+      "option": "离开(生命上限+2)",
+      "cite": "博丽灵空 BV1QegV6XEZe 0:35（剑锤太贵，拿两个放不起人）；重生之冰 BV1RaYW65EbW 6:25（第一个剑锤值得）；events_all relic1 high_cost_env（双沙盘 +5 费）"
+     },
+     {
+      "if": "high_cost_env",
+      "option": "离开(生命上限+2)"
+     }
+    ]
+   },
+   "愈创之心": {
+    "precious_items": [
+     "结构性原理",
+     "简易遥控器",
+     "一次性喷气背包",
+     "力反馈方向盘",
+     "坎诺特特快",
+     "小八界"
+    ],
+    "rules": [
+     {
+      "if": "holds_cage",
+      "option": "+5行动力"
+     },
+     {
+      "if": "want_recollection and holds('源私钥') and target_ending!='III'",
+      "option": "源私钥换追忆",
+      "cite": "events_all normal5 priority 2 (verify 2026-11-11)"
+     },
+     {
+      "if": "want_recollection and ap>=3 and has_precious_items",
+      "option": "3行动力换追忆"
+     },
+     {
+      "if": "want_recollection and ap>=3 and holds_any('祭日之契','谒日之祈')",
+      "option": "3行动力换追忆",
+      "cite": "Moveut时差 BV12kNd6SE6L 核心结论 3"
+     },
+     {
+      "if": "want_recollection and ap>=3 and has_noncheap_items",
+      "option": "3行动力换追忆",
+      "cite": "Moveut时差 BV12kNd6SE6L：包里有非廉价件（外骨骼 / 气垫等）且 ap≥3 → 用 3 行动力"
+     },
+     {
+      "if": "want_recollection and only_cheap_items",
+      "option": "随机2件加工品换追忆"
+     },
+     {
+      "else": "离开"
+     }
+    ],
+    "rules_cite": "src026 + doc020（金乌 8:11；手册 L1134）；code ap_cost 守卫：要行动力的选项没有足够行动力时永不选"
+   },
+   "调谐仪式": {
+    "round_by_option": {
+     "建立信仰抵御黑风": 1,
+     "建立文化抵御黑焰": 2,
+     "建立认同抵御黑流": 3
+    },
+    "round_items": {
+     "1": "击坠“神明”",
+     "2": "焚毁“文明”",
+     "3": "湮没“光明”"
+    },
+    "rules": [
+     {
+      "if": "holds_any('击坠“神明”','焚毁“文明”','湮没“光明”','源私钥')",
+      "option": "我有一些头绪"
+     },
+     {
+      "if": "holds('击坠“神明”')",
+      "option": "建立信仰抵御黑风"
+     },
+     {
+      "if": "holds('焚毁“文明”')",
+      "option": "建立文化抵御黑焰"
+     },
+     {
+      "if": "holds('湮没“光明”')",
+      "option": "建立认同抵御黑流"
+     },
+     {
+      "if": "holds('源私钥') and key_target==tuning_round",
+      "option": "用源私钥作弊",
+      "cite": "RRRRRROAR BV1MRKP6CErt 决策建议；events_all end3 key_target"
+     },
+     {
+      "if": "holds('源私钥') and tuning_round>=1",
+      "option": "ask_user",
+      "note": "钥匙留给别的轮：建议「我们无能为力」，你确认"
+     },
+     {
+      "else": "离开"
+     }
+    ],
+    "advice": [
+     {
+      "if": "holds('源私钥') and tuning_round>=1 and key_target!=tuning_round",
+      "text": "源私钥只有一把：只缺 1 件→顶那一轮；缺 ≥2 件→留给第 2 轮焚毁「文明」（第 2 轮不缺则第 3 轮）。这一轮不是钥匙的目标轮 → 建议「我们无能为力」",
+      "cite": "RRRRRROAR BV1MRKP6CErt"
+     }
+    ],
+    "cite": "events_all end3 (EV-02)；v0.7-K src035 key_target"
+   },
+   "好奇心与死": {
+    "rules": [
+     {
+      "if": "target_ending=='II' and ap==0",
+      "option": "这是什么戏法？",
+      "cite": "负衡Fu BV1iHNd6PEbH 评论区；可导函数 BV1iBKP6sErH 核心结论 7：0 行动力会强制追猎 → 结局Ⅰ"
+     },
+     {
+      "if": "target_ending=='II' and ap_enough_to_search",
+      "option": "这是什么戏法？"
+     },
+     {
+      "if": "target_ending=='II' and ap_enough_to_search==False and cash-50>=reserve",
+      "option": "修正结果"
+     },
+     {
+      "if": "target_ending=='II' and ap>=1 and cash-50>=reserve",
+      "option": "ask_user",
+      "note": "ap_enough_to_search 没人设（flags.ap_enough_to_search）→ 问你"
+     },
+     {
+      "else": "这是什么戏法？"
+     }
+    ],
+    "advice": [
+     {
+      "if": "target_ending=='II'",
+      "text": "付 50 锭「修正结果」后必须还有 ≥1 行动力（0 行动力强制追猎 → 结局Ⅰ）；钱和行动力在真命运所指前花完。柏喙：不花 50 锭，拿一个藏品去找下一个（C-EV-03）",
+      "cite": "负衡Fu BV1iHNd6PEbH；可导函数 BV1iBKP6sErH；柏喙 decisions L507"
+     }
+    ],
+    "cite": "events_all end1 (EV-13)；v0.7-K src046"
+   },
+   "窥视箱中": {
+    "rules": [
+     {
+      "if": "holds('祭日之契') and target_ending=='II' and ap==0 and sandbox_count>=2",
+      "option": "等等，这东西不太对劲",
+      "cite": "Benren BV1hzJz6mEv3（失恒常量几乎只能双沙盘）"
+     },
+     {
+      "if": "target_ending=='II' and ap==0 and not holds('祭日之契')",
+      "option": "保护证据，查缴那些机器！"
+     },
+     {
+      "else": "ask_user"
+     }
+    ],
+    "advice": [
+     {
+      "if": "holds('祭日之契') and sandbox_count<2",
+      "text": "只有一个沙盘：「等等，这东西不太对劲」进的失恒常量几乎只能双沙盘打（要号角 / 克莱门莎和 ≥5000 血的阵容）；普通Ⅱ boss 是「保护证据，查缴那些机器！」→ 你决定（C-EV-13）",
+      "cite": "round2_结局boss §四 6 / §九 6（Benren BV1hzJz6mEv3）"
+     }
+    ]
+   }
+  },
+  "special_nodes": {
+   "loss_gain": {
+    "swap_advice": [
+     {
+      "text": "想要黑夜呢喃 / 薄行囊：只能交 8 锭 N 档藏品换",
+      "cite": "06_结局与机制 L481 §10.3"
+     },
+     {
+      "if": "box_free<3",
+      "text": "零件箱空位 <3：别换 8 锭档（囊中骨 / 林中小手会一次塞 3 件爆包），改换 16 锭档赌锈蚀的铁锤",
+      "cite": "重生之冰 BV1Fqtd6YE21 核心结论 8"
+     },
+     {
+      "text": "用藏品换概念体基本是亏的 → 别换概念体",
+      "cite": "重生之冰 BV1Fqtd6YE21 新增 5"
+     },
+     {
+      "if": "holds('猎印')",
+      "text": "持猎印：探测先锋每层给我方 +10 法抗 → 之后还要打结局 boss / 追猎时先别换它（排到 16 锭无用藏之后）",
+      "cite": "雨季生源-SORS BV1W1Nd6mESG"
+     }
+    ],
+    "swap_advice_cite": "v0.7-K：policy_events._decide_event 把它接到失与得的「请你来换」问题里（交换界面归用户）"
+   }
+  }
+ },
+ "append": {
+  "conflicts": [
+   "C-EV-01 合伙人会议没反隐：自在道爷 P60「选事件里的无事选项」vs AU-96（只有紧急版要反隐）+ events_all bat4（传奇团伙没有免费不打的选项，果断求饶 = 交一半锭永不选）→ 不改：仍选「凭什么？」(普通战，要 user_ok_event_battle / Q-10)，没反隐时交接加汉科隐匿提示（events.传奇团伙.advice）",
+   "C-EV-02 跳舞冲第 8 圈：增压子 R3 #182「≥18 血入场、跳满 8 圈剩 1 血」/ 18–20 一次、21–23 两次 vs 里雪 AU-83 ≥19 + EV-16 每圈开跳前生命 ≥8（生命 ≤7 不付血）→ 不改 19，也不为犬植浆把生命付到 ≤7；脚本按入场生命算无退血可达圈数（13→4、19→7、22→8）写进理由（policy_events.dance_reach）",
+   "C-EV-03 五层假命运所指（好奇心与死）：柏喙「不花 50 锭修正结果，拿一个藏品去找下一个」vs MAA / events_all end1「行动力不够搜时付 50」→ 规则改成：ap==0 永不付；ap_enough_to_search 未知时问用户；交接写柏喙意见",
+   "C-EV-04（C-14 补充）金色凝滞金乌排序 零件箱+1 > +2 行动力 > 携带+1 > 其他：只在文明开化（金乌自己的分队）考虑；C-14 裁定照旧 R-N-11，variant_文明开化 仍是 data_only（policy_nodes / profile 不归 events 区，见 integration/events.md 跨区需求）",
+   "C-EV-05 结局Ⅲ削弱：金乌 BV1Aj3y68EV8 后来只打无效验尸、不去不期 / 失与得上供（倾囊资助 / 复原文明）vs #117 weakeners_priority [无效验尸, 复原文明, 倾囊资助] → 不改（永控方案下本来不拿）",
+   "C-EV-06 不期筛池：重生之冰 BV1RaYW65EbW / 某中二的鸽子 BV1RCnJ6TECd「前三层（含二层）踩不期筛事件池、二层五火 +5 不亏」vs events._gate「二层不走不期」+ 沉重的契约 +5 只在 floor≥4 → 不改默认；生命 ≤7 规则不受影响",
+   "C-EV-07 文明开化笼控器：萧然Q（Zackrein BV1aGng6qEio）「不拿笼控器：拿过就让呼吸的红苔进池占一个不期位」vs 金乌 CIV-16 / CIV-72「一二层付血拿、二层黄店卖 16」→ 默认仍按金乌；当层不期少、红苔会挤掉高价值事件时可考虑离开（profile 归分队区）",
+   "C-EV-08 安全的角落「尝试发出求援信号」（用存券，结果随机）：阿泽40K BV1cd4A62EGv 本源局赌赢（推断 +2 行动力，单源）vs special_nodes.safe_corner.never → 不改 never",
+   "C-EV-09（C-11 补充）沉寂之屋：阿泽40K BV1cd4A62EGv P3 2:43「不要用源石锭换笼控器」vs pay 规则 cash-8>=reserve 付 8 锭 → 不改（一二层预留 20，要 ≥28 锭才付）；单源",
+   "C-EV-10 二层不期低难度例外：昀屿 BV1shtW67EdU「低难度 / 箱子弱时二层不期值得进（临时 6★、安保措施）」vs events._gate「二层不走不期」→ 不改默认（高难度保持）",
+   "C-EV-11 狭路右档：白哲pure BV1e8xg6XEqz「三层藏品 ≥80 打三档（右档）拿藏」vs 里雪 BV1fL8d6eEx8 / 手册「右档只为凑券、默认中档」→ 默认中档；藏品 ≥80 时在交接里提示（events.原始娱乐.advice），选档仍由用户",
+   "C-EV-12 结局Ⅲ只能拿一件削弱时拿哪件：晓月夜 cv53742163 / 自在道爷 = 复原文明（否则首次灾厄之口封待部署区）vs 不下雪 cv53539910（多边：失与得削弱藏不拿、只拿无效验尸）vs weakeners_priority 无效验尸优先 → 不改，等用户裁定（endings 区）",
+   "C-EV-13 窥视箱中单沙盘：Benren BV1hzJz6mEv3「失恒常量几乎只能双沙盘打」vs 旧规则「持祭日之契 + Ⅱ线 + ap==0 → 不太对劲」→ 改成要 sandbox_count≥2，单沙盘停下来问",
+   "C-EV-14 畸症高台：round2_结局boss §五 8（BV17S3R6mEH4 / BV1G9KJ68EWV / BV1xNNZ6XEtN）「固定高台在第一次灾厄之口后无论拿没拿击坠神明都会塌」vs events_all 泪之聚落「击坠神明 = 首次灾厄之口不摧毁危朽高台」→ events_all 理由已标待验证；核心只放方形高台",
+   "C-EV-15 调谐仪式入口：轻雨凌霄 BV1PBKA6iEz6 / RRRRRROAR「有削弱藏品或源私钥就选我有一些头绪依次提交，只有一件都没有时才用移动件绕过入口命运所指」vs endings.III.floor6_skip_weaken（AU-130）无条件跳过 → events 规则已按前者；endings 文本改写见跨区需求",
+   "C-EV-17（复核 2026-11-11）破隐干员：events 集成第一版把凯尔希·思衡托（不要求精二）算成破隐，会让队里只有她时自动派生 anti_stealth=true，进湖中魇（紧急）/ 鸭本（扎穿货车车胎）这两张要反隐的图 vs blackflow.db：她的天赋 / 三个技能都没有隐匿失效；04 §3.10「没有反隐只能靠中间的反隐装置」、events_all 湖中魇成型用伊内丝破隐 → thresholds.anti_stealth_ops 改成 精二凛御银灰 / 精二银灰（鹰眼视觉）/ 精二伊内丝（影哨），flags.anti_stealth 手设仍优先",
+   "C-EV-16（C-28 补充）失与得换藏：重生之冰 BV1Fqtd6YE21「零件箱空位 <3 时不换 8 锭档（会一次塞 3 件爆包）改换 16 锭档」vs R-N-31 固定顺序（薄行囊 8 锭档优先）→ 交换界面归用户，按箱位给提示（special_nodes.loss_gain.swap_advice）"
+  ],
+  "open_questions": [
+   "Q-EV-01 昀屿 BV1RPum67Efg（三层 18:59、四层 1:09:20）：某个要求上供的不期，不交会每张图重复出现、卡一个不期位 → 该交就交。事件名在记录里仍是 [待查]，确认是哪个事件后再在它的 rules 里加「cash-cost>=reserve → 交」"
+  ]
+ }
+}

@@ -1,0 +1,133 @@
+{
+  "_meta": {
+    "area": "user_rule",
+    "added": "2026-11-11",
+    "covers": {
+      "VOD-XL2-NR-01": "events.掠夺成性 走近金块 (BUG-XL2-01, 用户 2026-11-13 12:02 狭路相逢默认打) — VOD 学习总交接 2026-11-14 §5"
+    },
+    "source": "本地策略规则",
+    "why": "本地策略规则",
+    "sources": [
+      "本地策略规则",
+      "integrated/01_总纲与运营.md §2.7 误入奇境（进入门槛 #77：交完祭品还剩 ≥3 次全向移动；雾色表：橙 / 蓝好，绿中，红最差默认不进；树洞里打输 = 整局结束）",
+      "integrated/01_总纲与运营.md §5 节点排序表（三层 狭路 = 误入奇境；四层 误入奇境 > 狭路；五层 狭路 = 误入奇境，一结局低藏局只走非战斗 + 应急助力 5 票）",
+      "integrated/01_总纲与运营.md L364 固定预留：每层进事件前 不期 10 锭（敲动杠杆 3 次）/ 至少 4 锭 → 预留就是给不期花的",
+      "knowledge/blackflow.md L737 敲动杠杆：钱够就敲三次，否则敲一次",
+      "integrated/05_关卡_四至六层.md §5 狭路相逢（默认二档；维什戴尔 + 初始技力藏品可单人过所有狭路；机械师 + 维什戴尔共斗完美；搏杀打输不扣目标生命）",
+      "policy_data shops.emergency_aid.price 6★ = 4 锭；policy_ops.choose_hire：雇后现金 < 本层预留就不雇",
+      "R-N-31..33 失与得：只有 relic_swap_order / part_swap 里的东西才换"
+    ]
+  },
+  "merge": {
+    "user_rules": {
+      "no_wasted_nodes": {
+        "words": "不要浪费自己走过的和要走的每个节点",
+        "rule": "每个走进去的节点都要拿到东西（藏品 / 希望 / 零件 / 护盾 / 锭 / 招募）：① 路线：到了只会选「多一事不如少一事 / 离开 / 放弃」的节点，只按路过价值（1 分）算，不为它专门走；② 决策：在节点上优先选有收益的选项，攻略 / 用户规则说有害时才拒绝；误入奇境按手册 §2.7（雾色 + 门槛）进；狭路在队伍够硬时打（默认二档，选档在预备环节由你定）；③ 最后一层（结局Ⅰ = 五层 boss）进 boss 前，留一件 0 行动力的件进 boss，其余加工品 / 行动力都可以花在有收益的节点上。",
+        "event_battle_default": "flags.user_ok_event_battle 没设时：生命 >7（H-06）且队伍够硬（flags.strong_team 或有精二主 C）且不是一结局低藏局五层（「五层不打仗」）→ 当作允许事件战斗；你显式设 false 仍然不打。进战斗的事件选项仍会先问你（Q-10 gate 不变），战斗都由你打。",
+        "never_risk_run": "生命 ≤7 不进据点 / 不打事件战斗（H-06）；红雾战斗洞仍不进；绿雾（居民洞）仍问你；树洞门槛（交完祭品 ≥3 次全向移动）不变",
+        "implemented_by": "policy_events.rule_vars / event_battle_default（user_ok_event_battle、portal_entry_ok、f5_low_relic_no_fight）；policy_nodes._portal（portal_entry_ok）、no_waste_caps + node_value_why / unknown_prior（node_caps U-NW-01..04）、loss_gain_goods（loss_gain_has_trade）、final_floor_items（build_request）、map_vars（wonderland_fog_floor）、decide_map（hire_rows_scrolled 复位）；events.敲动杠杆 / 掠夺成性 规则",
+        "keeps": "98_user_emergency_aid（U-EA-01 封顶 5 仍在最后）、99_user_ap_rule（剩余行动力计分不变）、35_user_shop_funding 不变；H-02 不碰前瞻性投资；不花源石 / 至纯源石 / 合成玉",
+        "decision_pending": "user_ok_event_battle 的默认值（现在：没设 = 按上面的条件允许）；绿雾居民洞要不要默认进",
+        "cite": "用户 2026-11-11（第 12 局）"
+      }
+    },
+    "no_wasted_nodes": {
+      "enabled": true,
+      "decline_value": 1,
+      "event_battle_default": {
+        "enabled": true,
+        "if": "life>7 and (strong_team or has_e2_carry) and not f5_low_relic_no_fight",
+        "note": "flags.user_ok_event_battle 没设（不是 false）时才用；用户都自己打仗，队伍打得过就别把狭路 / 赶跑这类节点白走；一结局低藏局五层按手册「五层不打仗、血盾全留给结局」",
+        "cite": "用户 2026-11-11；手册01§5 节点排序（五层一结局低藏 5 票）；05§5.1 狭路"
+      },
+      "portal_default": {
+        "enabled": true,
+        "if": "life>7 and (strong_team or has_e2_carry)",
+        "note": "溯源（误入奇境入口）：没设 flags.user_ok_event_battle 时，生命 >7 且有精二主 C → 按雾色表 + ≥3 次全向移动门槛进（洞里的战斗用下一层关卡、打输整局结束 → 要求队伍够硬）",
+        "cite": "手册01§2.7（裁定 #77）；用户 2026-11-11"
+      },
+      "node_caps": [
+        {
+          "id": "U-NW-01",
+          "node": "wonderland",
+          "if": "not portal_entry_ok",
+          "set_max": 1,
+          "why": "误入奇境：不允许进洞（生命≤7 / 队伍不够硬 / 你设了不打事件战斗）→ 到了只会「不应该冒进」",
+          "cite": "用户 2026-11-11；第 12 局 step 1441 / 1583"
+        },
+        {
+          "id": "U-NW-02",
+          "node": "narrow",
+          "if": "1==0",
+          "disabled_by": "用户 2026-11-13「以后这个都默认打，不要撤退」(狭路相逢永远打)",
+          "old_if": "not user_ok_event_battle or (life<=7 and not narrow_loss_no_life) or f5_low_relic_no_fight",
+          "set_max": 1,
+          "why": "狭路相逢：不打（不允许事件战斗 / 生命≤7 / 一结局低藏局五层不打仗）→ 到了只会「回避视线 / 放弃金块」",
+          "cite": "用户 2026-11-11；第 12 局 step 1497 / 1559；手册01§5（五层一结局低藏只走非战斗 + 应急助力）"
+        },
+        {
+          "id": "U-NW-03",
+          "node": "emergency_aid",
+          "if": "cash-4<reserve",
+          "set_max": 1,
+          "why": "应急助力：现金不够雇六星（6★ 4 锭，雇后要留本层预留）→ 到了只会离开",
+          "cite": "用户 2026-11-11；第 12 局 step 1554（3 锭）；shops.emergency_aid.price；policy_ops.choose_hire"
+        },
+        {
+          "id": "U-NW-04",
+          "node": "loss_gain",
+          "if": "loss_gain_has_trade==False and target_ending!='III' and not holds('涂装阿戈尔')",
+          "set_max": 1,
+          "why": "失与得：身上没有值得换的藏品 / 零件（R-N-31..33）→ 到了只会离开",
+          "cite": "用户 2026-11-11；第 12 局 step 1425"
+        }
+      ],
+      "final_floor": {
+        "enabled": true,
+        "by_ending": {
+          "I": 5
+        },
+        "item_use_cost": 1.0,
+        "note": "本局最后一层（结局Ⅰ 五层 boss 永无安宁）：boss 之后加工品没用 → 层间的保留（exit_only 全图件、R-F-53 最后一个轮子、R-F-54 结构性原理留一次）作废；一件 0 行动力的喷气背包 / 座椅留给进 boss。结局Ⅱ–Ⅳ 的最后一层（六层）没实测，没写进 by_ending。",
+        "cite": "用户 2026-11-11；第 12 局 step 1594（3 行动力 + 结构性原理 3 次没用就进 boss）"
+      }
+    },
+    "events": {
+      "敲动杠杆": {
+        "rules": [
+          {
+            "if": "cash-10>=reserve",
+            "option": "敲三次"
+          },
+          {
+            "if": "cash-4>=reserve",
+            "option": "敲一次"
+          },
+          {
+            "if": "floor>=3 and cash>=4",
+            "option": "敲一次",
+            "cite": "手册01 L364：三层起的预留（不期至少 4 锭）就是给不期花的；blackflow.md L737 默认敲一次；用户 2026-11-11 不浪费节点（第 12 局 step 1304：7 锭、预留 4 → 不敲）"
+          },
+          {
+            "else": "不敲"
+          }
+        ]
+      },
+      "掠夺成性": {
+        "rules": [
+          {
+            "if": "life>=0",
+            "user_rule": "2026-11-13 12:02 狭路相逢默认打, 不撤退 (BUG-XL2-01: this overlay overrode it)",
+            "old_if": "user_ok_event_battle and life>7 and not f5_low_relic_no_fight",
+            "option": "走近金块",
+            "leads_to_battle": "狭路相逢·共斗(双人180s)",
+            "cite": "events_all sala2 (EV-02)；用户 2026-11-11 不浪费节点（没设 flag 时按 no_wasted_nodes.event_battle_default）；一结局低藏局五层不打仗（手册01§5，5 票）"
+          },
+          {
+            "else": "放弃金块"
+          }
+        ]
+      }
+    }
+  }
+}

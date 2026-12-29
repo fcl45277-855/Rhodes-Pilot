@@ -1,0 +1,5 @@
+{
+  "steps": [
+    {"action":"goto 终端", "before":"(?m)^# scene=home\\b", "expect":"(?m)^# scene=terminal\\b", "timeout":12}
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "_meta": {
+  "area": "vod_learning",
+  "added": "2026-11-14 06:00",
+  "rule": "TENT-SHOP-01",
+  "source": "VOD session 2026-11-14 by evidence: 绵阳 0 步触须进一层绿店; 皮丶蛋丶丶 BV1BHWa6DEoq 解说四层商店 218 锭时说 触须 > 结构性原理; 青云 漏四层绿店少收藏品",
+  "approved": "VOD 决策 2026-11-14 (keep the default, add the exception)",
+  "why": "MR3-mb_tutorials-038 (作者规则, low, [推断]) 三四层留 2 次坎诺特的触须给五层，默认不变。例外：三四层有 ≥100 锭、本层有一个有价值的没去过的诡意行商，不用触须的规划走不到它而放开触须的规划能进 → 用放开触须的规划（policy_nodes.tentacle_shop_release，像 #29⑥ _lift_boss_reserve）。只放开触须；一次性喷气背包从不进商店（用户规则，item_policy never_into）。R-F-55 常备 1 个照旧。"
+ },
+ "merge": {
+  "route_hints": {
+   "tentacle_shop": {
+    "id": "TENT-SHOP-01",
+    "enabled": true,
+    "floors": [
+     3,
+     4
+    ],
+    "cash_min": 100,
+    "text": "三四层触须默认留给五层；有 ≥100 锭且诡意行商只有触须才到得了时，用触须进店",
+    "cite": "TENT-SHOP-01 VOD 决策 2026-11-14: 绵阳 0 步触须进一层绿店 / 皮丶蛋丶丶 四层 218 锭 触须>结构性原理 / 青云 漏四层绿店少收藏品"
+   }
+  }
+ }
+}

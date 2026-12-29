@@ -1,0 +1,973 @@
+{
+  "stage": "湖中魇",
+  "stage_id": "ro6_e_t_5",
+  "floor": 4,
+  "variant": "emergency",
+  "initial_dp": 20,
+  "elite": {
+    "机械师": 2,
+    "维什戴尔": 2,
+    "凛御银灰": 2,
+    "砾": 1,
+    "梅": 1,
+    "卡达": 2,
+    "褐果": 1,
+    "塔露拉": 2
+  },
+  "box_layout": "empty",
+  "checked_slots": [],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "result_outcome": "win",
+  "dated_plan": "湖中魇.20261227-1328.json",
+  "skills": {
+    "机械师": 3,
+    "维什戴尔": 3,
+    "凛御银灰": 2,
+    "砾": 1,
+    "梅": 1,
+    "卡达": 2,
+    "褐果": 1,
+    "塔露拉": 3
+  },
+  "minimum_elite": {
+    "机械师": 2,
+    "维什戴尔": 2,
+    "凛御银灰": 2,
+    "砾": 1,
+    "梅": 1,
+    "卡达": 2,
+    "褐果": 1,
+    "塔露拉": 2
+  },
+  "levels": {
+    "机械师": 90,
+    "维什戴尔": 90,
+    "凛御银灰": 90,
+    "砾": 60,
+    "梅": 60,
+    "卡达": 60,
+    "褐果": 60,
+    "塔露拉": 90
+  },
+  "skill_names": {
+    "机械师": "工程学十字星",
+    "维什戴尔": "爆裂黎明",
+    "凛御银灰": "御敌的锋锐",
+    "砾": "影袭",
+    "梅": "麻痹弹",
+    "卡达": "同步索敌攻击",
+    "褐果": "积微成著",
+    "塔露拉": "日冕重烈"
+  },
+  "deploy_limit": 10,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "沙盘β",
+      "散轶诗简",
+      "断杖-新典训",
+      "高卢银行支票",
+      "生命之水",
+      "悲伤的红",
+      "童趣玩偶",
+      "蓝色丝巾",
+      "鸭力板",
+      "种植者保单",
+      "微缩舞台模型",
+      "特级馥郁咖啡豆",
+      "香草沙士汽水",
+      "贵族刺剑",
+      "染血辞典",
+      "天穹尘埃",
+      "古旧乐谱残章-γ",
+      "皇帝的恩宠",
+      "沙盘α",
+      "“小格兰法洛”",
+      "锈蚀刀片",
+      "迷藏",
+      "窜天源石虫",
+      "猎犬咖啡",
+      "至宝指环",
+      "医者-自医",
+      "精选兽肉罐头-γ",
+      "钝爪-新典训",
+      "独奏八音盒",
+      "地形图-γ",
+      "古老壁画",
+      "“老妈的鼓励”",
+      "皇帝的收藏",
+      "赤金的远征"
+    ],
+    "collectibles_hud_count": 34,
+    "collectibles_source": "reconstructed",
+    "collectibles_complete": true,
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "散轶诗简": "【召唤物】的部署费用-5、生命值+30%、攻击力+30%，并且不再消耗部署位",
+      "断杖-新典训": "立即进阶一个【术师】干员（不消耗希望），并使其：攻击时降低目标5点法术抗性（最多降低25）",
+      "高卢银行支票": "所有干员的初始技力+12",
+      "生命之水": "初始技力+3，所有攻击和受击回复的技能每2.5秒回复1点技力",
+      "悲伤的红": "零件箱中每有1个零件，所有干员的生命和攻击力+8%",
+      "童趣玩偶": "敌人被晕眩、冻结、束缚时，每秒受到2000点法术伤害",
+      "蓝色丝巾": "希望+2，可携带干员+1",
+      "鸭力板": "源石锭+6，诡意行商和秘境行商节点直接揭露视野",
+      "种植者保单": "若我方干员在5秒内未受到伤害，则获得最大生命20%的屏障",
+      "微缩舞台模型": "初始部署费用+20",
+      "特级馥郁咖啡豆": "可携带干员+1，可同时部署人数+1，护盾值+1",
+      "香草沙士汽水": "所有自然回复技能的技力恢复+0.2/秒",
+      "贵族刺剑": "所有我方近战单位的攻击力+25%",
+      "染血辞典": "所有干员生命值低于10%时，仅一次立刻获得最大生命100%的屏障",
+      "天穹尘埃": "远程干员在手动开启技能时，使攻击范围内的所有敌人浮空5秒",
+      "古旧乐谱残章-γ": "希望+4，所有我方单位的攻击速度+6",
+      "皇帝的恩宠": "所有我方近战单位的攻击力+15%",
+      "沙盘α": "我方单位部署费用+2，让探索开启不同的方向，同时持有【沙盘β】可以揭示源阶方的所在位置",
+      "“小格兰法洛”": "每次敌人进入保护目标点时，立刻对全场所有敌人造成5秒晕眩",
+      "锈蚀刀片": "所有敌方单位受到的物理伤害+15%",
+      "迷藏": "每次进入新区域时标记一个节点，探索该节点后获得一个较为稀有的随机自然物",
+      "窜天源石虫": "干员起飞时，对攻击范围内所有敌人造成相当于自身攻击力400%的物理伤害",
+      "猎犬咖啡": "我方单位的生命和攻击力+30%，敌人出现时有3%概率生命+100%",
+      "至宝指环": "战斗掉落的源石锭+50%",
+      "医者-自医": "所有【医疗】干员的技力恢复+0.3/秒",
+      "精选兽肉罐头-γ": "可携带干员+1，所有我方单位每秒回复10点生命",
+      "钝爪-新典训": "立即进阶一个【先锋】干员（不消耗希望），并使其：每次开启技能后攻击力+10%（最多+60%）",
+      "独奏八音盒": "希望+4，可同时部署人数+1",
+      "地形图-γ": "可同时部署人数+1，所有我方单位的防御力+8%",
+      "古老壁画": "敌人进入和解除浮空、失重状态时，受到1000点法术伤害，并在10秒内失去特殊能力",
+      "“老妈的鼓励”": "下一个招募或进阶的干员首次部署时攻击力+50%",
+      "皇帝的收藏": "所有敌方单位受到的法术伤害+30%",
+      "赤金的远征": "希望+4，可携带干员+1，可同时部署人数+1"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 1,
+    "shield": 1,
+    "utopia": {
+      "name": "易碎同盟",
+      "phase": "晚期",
+      "effect": null,
+      "policy": null,
+      "policy_effect": null,
+      "cleared": false
+    },
+    "area": "受害者腐殖",
+    "parts_before_move": [
+      "试作外骨骼",
+      "标准引擎",
+      "结构性原理",
+      "回声玉米",
+      "多生苔藓",
+      "涂装佩洛"
+    ],
+    "parts_capacity": 10,
+    "parts_count": 6,
+    "travel": "标准引擎进入湖中仙女，三次各付1锭触发紧急战斗",
+    "part_effects": {
+      "试作外骨骼": "装载后能够移动至直线3格内任意节点（可移动2次）",
+      "标准引擎": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "结构性原理": "装载后能够移动至任意节点（可移动3次）",
+      "回声玉米": "每次招募干员时估价+3",
+      "多生苔藓": "获得时立刻获得3个<枯苔藓球>，获得零件时估价+1",
+      "涂装佩洛": "装载加工品移动至得偿所愿节点时，获得1个随机收藏品"
+    },
+    "deployment_cost_modifier": 5,
+    "recorded_cost_includes_modifier": true,
+    "buff_target": {
+      "断杖-新典训": "卡达",
+      "钝爪-新典训": "凛御银灰"
+    },
+    "buff_note": "双沙盘加5费，支票和生命之水加初始技力，诗简减召唤费，悲伤的红按零件数增益。银灰开技减费。白模鸟在3448战后获得，不计入本场。"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        8,
+        9
+      ],
+      "frames": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "wall_offset_s": 15.567,
+      "observed_dp": 38,
+      "confirm_offset_s": 17.867,
+      "note": "",
+      "direction": "left",
+      "min_dp": 27
+    },
+    {
+      "n": 2,
+      "type": "device_skill",
+      "operator": "侦测器",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        14,
+        15
+      ],
+      "frames": [
+        23,
+        24,
+        25
+      ],
+      "wall_offset_s": 23.399,
+      "observed_dp": 18,
+      "confirm_offset_s": 23.995,
+      "note": "反隐，中心装置发光。",
+      "skill_name": "反隐",
+      "device_id": "trap_005_sensor"
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "机械师",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        16,
+        17
+      ],
+      "frames": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "wall_offset_s": 24.435,
+      "observed_dp": 18,
+      "confirm_offset_s": 25.135,
+      "note": "面板就绪后点击，24至28帧金光并攻击，随后被击倒。"
+    },
+    {
+      "n": 4,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "kills": 1
+      },
+      "gestures": [
+        19,
+        20
+      ],
+      "frames": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "wall_offset_s": 33.747,
+      "observed_dp": 33,
+      "confirm_offset_s": 37.723,
+      "note": "35帧在装置左侧，36帧进入再部署。",
+      "direction": "right",
+      "min_dp": 29
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "kills": 1
+      },
+      "gestures": [
+        24,
+        25
+      ],
+      "frames": [
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "wall_offset_s": 45.291,
+      "observed_dp": 19,
+      "confirm_offset_s": 55.743,
+      "note": "",
+      "vacated_by": "机械师",
+      "direction": "left",
+      "min_dp": 17
+    },
+    {
+      "n": 6,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "kills": 1
+      },
+      "gestures": [
+        26,
+        27
+      ],
+      "frames": [
+        45,
+        46,
+        47,
+        48
+      ],
+      "wall_offset_s": 56.483,
+      "observed_dp": 3,
+      "confirm_offset_s": 57.187,
+      "note": "梅15变4。"
+    },
+    {
+      "n": 7,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "kills": 1
+      },
+      "gestures": [
+        30,
+        31
+      ],
+      "frames": [
+        57,
+        58,
+        59,
+        60
+      ],
+      "wall_offset_s": 68.927,
+      "observed_dp": 8,
+      "confirm_offset_s": 69.687,
+      "note": "卡达23变12。"
+    },
+    {
+      "n": 8,
+      "type": "deploy",
+      "operator": "砾",
+      "tile": [
+        5,
+        6
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        33,
+        34
+      ],
+      "frames": [
+        64,
+        65,
+        66
+      ],
+      "wall_offset_s": 76.039,
+      "observed_dp": 11,
+      "confirm_offset_s": 77.147,
+      "note": "",
+      "direction": "left",
+      "min_dp": 6
+    },
+    {
+      "n": 9,
+      "type": "retreat",
+      "operator": "砾",
+      "tile": [
+        5,
+        6
+      ],
+      "trigger": {
+        "kills": 6
+      },
+      "gestures": [
+        35,
+        36
+      ],
+      "frames": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "wall_offset_s": 78.567,
+      "observed_dp": 9,
+      "confirm_offset_s": 80.727,
+      "note": ""
+    },
+    {
+      "n": 10,
+      "type": "deploy",
+      "operator": "梅",
+      "tile": [
+        2,
+        4
+      ],
+      "trigger": {
+        "kills": 6
+      },
+      "gestures": [
+        39,
+        40
+      ],
+      "frames": [
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "wall_offset_s": 85.843,
+      "observed_dp": 15,
+      "confirm_offset_s": 87.823,
+      "note": "",
+      "direction": "up",
+      "min_dp": 4
+    },
+    {
+      "n": 11,
+      "type": "retreat",
+      "operator": "梅",
+      "tile": [
+        2,
+        4
+      ],
+      "trigger": {
+        "kills": 6
+      },
+      "gestures": [
+        42,
+        43
+      ],
+      "frames": [
+        76,
+        77
+      ],
+      "wall_offset_s": 90.035,
+      "observed_dp": 13,
+      "confirm_offset_s": 90.791,
+      "note": ""
+    },
+    {
+      "n": 12,
+      "type": "deploy",
+      "operator": "卡达",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "kills": 6
+      },
+      "gestures": [
+        45,
+        46
+      ],
+      "frames": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "wall_offset_s": 92.107,
+      "observed_dp": 17,
+      "confirm_offset_s": 93.259,
+      "note": "",
+      "direction": "up",
+      "min_dp": 12
+    },
+    {
+      "n": 13,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "kills": 7
+      },
+      "gestures": [
+        48,
+        49
+      ],
+      "frames": [
+        78,
+        79,
+        80,
+        81
+      ],
+      "wall_offset_s": 95.115,
+      "observed_dp": 8,
+      "confirm_offset_s": 95.739,
+      "note": "梅再部署费22变11。"
+    },
+    {
+      "n": 14,
+      "type": "retreat",
+      "operator": "卡达",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "kills": 7
+      },
+      "gestures": [
+        51,
+        52
+      ],
+      "frames": [
+        81,
+        82
+      ],
+      "wall_offset_s": 98.387,
+      "observed_dp": 9,
+      "confirm_offset_s": 99.414,
+      "note": ""
+    },
+    {
+      "n": 15,
+      "type": "deploy",
+      "operator": "褐果",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "kills": 8
+      },
+      "gestures": [
+        57,
+        58
+      ],
+      "frames": [
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "wall_offset_s": 101.867,
+      "observed_dp": 18,
+      "confirm_offset_s": 103.183,
+      "note": "",
+      "direction": "up",
+      "min_dp": 17
+    },
+    {
+      "n": 16,
+      "type": "skill",
+      "operator": "褐果",
+      "tile": [
+        3,
+        5
+      ],
+      "trigger": {
+        "kills": 8
+      },
+      "gestures": [
+        60,
+        61
+      ],
+      "frames": [
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96
+      ],
+      "wall_offset_s": 107.023,
+      "observed_dp": 4,
+      "confirm_offset_s": 110.895,
+      "note": "积微成著。第93帧为点按前画面。94帧就绪标志熄灭，出现浮空，95帧恢复就绪。"
+    },
+    {
+      "n": 17,
+      "type": "skill",
+      "operator": "凛御银灰",
+      "tile": [
+        4,
+        7
+      ],
+      "trigger": {
+        "kills": 9
+      },
+      "gestures": [
+        70,
+        71
+      ],
+      "frames": [
+        102,
+        103,
+        104,
+        105
+      ],
+      "wall_offset_s": 126.947,
+      "observed_dp": 14,
+      "confirm_offset_s": 127.591,
+      "note": "塔露拉27变16。"
+    },
+    {
+      "n": 18,
+      "type": "deploy",
+      "operator": "塔露拉",
+      "tile": [
+        5,
+        6
+      ],
+      "trigger": {
+        "kills": 9
+      },
+      "gestures": [
+        74,
+        75
+      ],
+      "frames": [
+        110,
+        111,
+        112
+      ],
+      "wall_offset_s": 136.983,
+      "observed_dp": 34,
+      "confirm_offset_s": 137.767,
+      "note": "",
+      "direction": "left",
+      "min_dp": 16
+    },
+    {
+      "n": 19,
+      "type": "skill",
+      "operator": "塔露拉",
+      "tile": [
+        5,
+        6
+      ],
+      "trigger": {
+        "kills": 9
+      },
+      "gestures": [
+        76,
+        77
+      ],
+      "frames": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "wall_offset_s": 138.327,
+      "observed_dp": 22,
+      "confirm_offset_s": 138.931,
+      "note": "日冕重烈向左发射火焰。"
+    },
+    {
+      "n": 20,
+      "type": "device_skill",
+      "operator": "侦测器",
+      "tile": [
+        3,
+        4
+      ],
+      "trigger": {
+        "kills": 9
+      },
+      "gestures": [
+        78,
+        79
+      ],
+      "frames": [
+        115,
+        116,
+        117,
+        118,
+        119,
+        120
+      ],
+      "wall_offset_s": 140.727,
+      "observed_dp": 23,
+      "confirm_offset_s": 141.379,
+      "note": "再次反隐，117帧起装置发光。",
+      "skill_name": "反隐",
+      "device_id": "trap_005_sensor"
+    }
+  ],
+  "observed_events": [
+    {
+      "kind": "automatic_exit",
+      "operator": "机械师",
+      "tile": [
+        4,
+        7
+      ],
+      "frames": [
+        28,
+        29
+      ]
+    },
+    {
+      "kind": "automatic_exit",
+      "operator": "维什戴尔",
+      "tile": [
+        3,
+        3
+      ],
+      "frames": [
+        35,
+        36
+      ]
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      1
+    ],
+    "frames": [
+      0,
+      1,
+      2
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "frames": [
+        5,
+        8
+      ],
+      "reason": "卡栏预览，最终切到机械师。"
+    },
+    {
+      "gestures": [
+        6,
+        7
+      ],
+      "frames": [
+        8,
+        14
+      ],
+      "reason": "查看侦测器后点空地。"
+    },
+    {
+      "gestures": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "frames": [
+        18,
+        23
+      ],
+      "reason": "查看机械师后切银灰卡片并取消。"
+    },
+    {
+      "gestures": [
+        18
+      ],
+      "frames": [
+        28,
+        29
+      ],
+      "reason": "点暂停区。"
+    },
+    {
+      "gestures": [
+        21,
+        22
+      ],
+      "frames": [
+        35,
+        36
+      ],
+      "reason": "点维什戴尔所在格，下一次点击(720,584)在卡栏边缘，未按技能键。"
+    },
+    {
+      "gestures": [
+        23
+      ],
+      "frames": [
+        37,
+        38
+      ],
+      "reason": "预览银灰。"
+    },
+    {
+      "gestures": [
+        28,
+        29
+      ],
+      "frames": [
+        46,
+        53
+      ],
+      "reason": "预览星熊、褐果。"
+    },
+    {
+      "gestures": [
+        32
+      ],
+      "frames": [
+        59,
+        64
+      ],
+      "reason": "预览砾。"
+    },
+    {
+      "gestures": [
+        37,
+        38
+      ],
+      "frames": [
+        67,
+        71
+      ],
+      "reason": "查看塔露拉，切梅。"
+    },
+    {
+      "gestures": [
+        41
+      ],
+      "frames": [
+        75,
+        76
+      ],
+      "reason": "塔露拉预览。"
+    },
+    {
+      "gestures": [
+        44
+      ],
+      "frames": [
+        76,
+        77
+      ],
+      "reason": "卡栏点击。"
+    },
+    {
+      "gestures": [
+        47
+      ],
+      "frames": [
+        78,
+        79
+      ],
+      "reason": "卡栏点击。"
+    },
+    {
+      "gestures": [
+        50
+      ],
+      "frames": [
+        79,
+        80
+      ],
+      "reason": "褐果预览。"
+    },
+    {
+      "gestures": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "frames": [
+        81,
+        84
+      ],
+      "reason": "卡栏切换后选褐果。"
+    },
+    {
+      "gestures": [
+        59
+      ],
+      "frames": [
+        86,
+        87
+      ],
+      "reason": "星熊预览。"
+    },
+    {
+      "gestures": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "frames": [
+        93,
+        101
+      ],
+      "reason": "反复预览星熊，未落地。"
+    },
+    {
+      "gestures": [
+        72,
+        73
+      ],
+      "frames": [
+        103,
+        109
+      ],
+      "reason": "星熊预览，未落地。"
+    }
+  ],
+  "unresolved": []
+}

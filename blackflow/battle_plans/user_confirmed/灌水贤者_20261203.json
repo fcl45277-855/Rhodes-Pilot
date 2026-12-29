@@ -1,0 +1,70 @@
+{
+  "stage": "灌水贤者",
+  "variant": "normal",
+  "result_outcome": "win",
+  "timing": "费用钟（开局费用 10，回费 1/s），来自录像 out/confirmed_20261203/20261203-190559_灌水贤者 plan.json / summary.txt",
+  "skills": {
+    "予愿安洁莉娜": 2
+  },
+  "speed": "2X",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        6
+      ],
+      "maa": [
+        6,
+        2
+      ],
+      "direction": "left",
+      "trigger": {
+        "time": 8.0
+      },
+      "when": "录像 0:08 部署（费用 18 够了，录像 cost_paid 18）；朝左 = 拖动 dx=-237 dy=+24，ark+触摸记录 sure"
+    },
+    {
+      "n": 2,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "ready": true
+      },
+      "when": "第1次: 好了就开（推算）：S2 重力自定义 初始 20 / 消耗 29 SP、自动回复，部署后约 9 秒就绪（≈0:17–0:21）；录像从开战到 1:15 每 ≤1 秒一张快照都没有就绪标记 → 就绪即开（和 11-12 打法的第一次一样没拍到）"
+    },
+    {
+      "n": 3,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "ready": true
+      },
+      "when": "第2次: 好了就开（录像 1:15，就绪标记出现约 5 秒后用户开）"
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "予愿安洁莉娜",
+      "tile": [
+        3,
+        6
+      ],
+      "trigger": {
+        "ready": true
+      },
+      "when": "第3次: 好了就开（录像 2:11）"
+    }
+  ],
+  "dated_plan": "battle_plans/灌水贤者.20261203-1905.json"
+}

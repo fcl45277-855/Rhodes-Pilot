@@ -1,0 +1,491 @@
+{
+  "stage": "黑色逆流",
+  "stage_id": "ro6_e_3_6",
+  "floor": 3,
+  "variant": "emergency",
+  "initial_dp": 40,
+  "elite": {
+    "维什戴尔": 2,
+    "机械师": 2,
+    "酒神": 1,
+    "凯尔希·思衡托": 1,
+    "冻河": 1
+  },
+  "box_layout": "empty",
+  "checked_slots": [
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      6
+    ]
+  ],
+  "occupied_slots": [],
+  "replay_status": "learning_only",
+  "dated_plan": "黑色逆流.20261227-0956.json",
+  "result_outcome": "win",
+  "skills": {
+    "维什戴尔": 3,
+    "机械师": 3,
+    "酒神": 2,
+    "凯尔希·思衡托": 2,
+    "冻河": 2
+  },
+  "minimum_elite": {
+    "维什戴尔": 2,
+    "机械师": 2,
+    "酒神": 1,
+    "凯尔希·思衡托": 1,
+    "冻河": 1
+  },
+  "levels": {
+    "维什戴尔": 90,
+    "机械师": 90,
+    "酒神": 80,
+    "凯尔希·思衡托": 80,
+    "冻河": 80
+  },
+  "skill_names": {
+    "维什戴尔": "爆裂黎明",
+    "机械师": "工程学十字星",
+    "酒神": "群体性谵妄",
+    "凯尔希·思衡托": "保护性拒止",
+    "冻河": "意欲呼啸之心"
+  },
+  "deploy_limit": 6,
+  "speed": "2X",
+  "conditions": {
+    "collectibles": [
+      "凯旋号角",
+      "沙盘β",
+      "玻璃小鸟",
+      "悲伤的红",
+      "微缩舞台模型",
+      "可疑的集点卡",
+      "“庇护”",
+      "鸭力板",
+      "演出用香水",
+      "人偶之家",
+      "军团护心镜",
+      "古怪的长笛",
+      "精神治疗录像带"
+    ],
+    "collectibles_hud_count": 13,
+    "collectibles_complete": true,
+    "collectibles_source": "reconstructed",
+    "collectibles_at": "battle_start",
+    "collectible_effects": {
+      "凯旋号角": "敌人受到的一次性晕眩、寒冷、冻结等异常效果影响时间提高75%",
+      "沙盘β": "我方单位部署费用+3，让探索开启不同的方向，同时持有【沙盘α】可以揭示源阶方的所在位置",
+      "玻璃小鸟": "希望+4，可携带干员+1",
+      "悲伤的红": "零件箱中每有1个零件，所有干员的生命和攻击力+8%",
+      "微缩舞台模型": "初始部署费用+20",
+      "可疑的集点卡": "每去过一种类型的非战斗节点，战斗掉落的源石锭+10%",
+      "“庇护”": "高台干员部署时立刻获得最大生命100%的屏障",
+      "鸭力板": "源石锭+6，诡意行商和秘境行商节点直接揭露视野",
+      "演出用香水": "所有我方单位每秒回复1%的最大生命值",
+      "人偶之家": "初始部署费用+10",
+      "军团护心镜": "所有我方单位的防御力+25%",
+      "古怪的长笛": "希望+4，可携带干员+1",
+      "精神治疗录像带": "敌人受到的一次性晕眩、寒冷、冻结等异常效果影响时间提高150%"
+    },
+    "squad": "文明开化分队",
+    "difficulty": 14,
+    "target_ending": "II",
+    "life": 6,
+    "shield": 4,
+    "utopia": {
+      "name": "易碎同盟",
+      "phase": "晚期",
+      "effect": null,
+      "policy": null,
+      "policy_effect": null,
+      "cleared": false
+    },
+    "area": "血色空脉",
+    "parts_before_move": [
+      "标准引擎",
+      "报废轮子",
+      "结构性原理",
+      "试作外骨骼",
+      "血橙",
+      "回声玉米",
+      "白模狗",
+      "白模鸟",
+      "白模鸟",
+      "涂装阿戈尔"
+    ],
+    "part_effects": {
+      "标准引擎": "装载后能够移动至相邻8格内任意节点（可移动3次）",
+      "报废轮子": "装载后能够移动至直线2格内任意节点（可移动1次）",
+      "结构性原理": "装载后能够移动至任意节点（可移动3次）",
+      "试作外骨骼": "装载后能够移动至直线3格内任意节点（可移动2次）",
+      "血橙": "进入非战斗节点时估价+2",
+      "回声玉米": "每次招募干员时估价+3",
+      "白模狗": "装载加工品移动至非作战节点时，获得1个随机收藏品（可激活1次）",
+      "白模鸟": "装载加工品移动至作战节点时，本次战斗我方单位攻击速度+50，战斗后获得1个随机收藏品（可激活1次）",
+      "涂装阿戈尔": "装载加工品移动至失与得节点时，获得2个随机收藏品"
+    },
+    "parts_capacity": 12,
+    "parts_count": 7,
+    "parts_after_activation": [
+      "标准引擎",
+      "结构性原理",
+      "试作外骨骼",
+      "血橙",
+      "回声玉米",
+      "白模狗",
+      "涂装阿戈尔"
+    ],
+    "entry_part": "报废轮子",
+    "activated_parts": [
+      "白模鸟",
+      "白模鸟"
+    ],
+    "effective_attack_speed_bonus_estimate": 100,
+    "deployment_cost_modifier": 3,
+    "recorded_cost_includes_modifier": true,
+    "emergency_effect": "敌人攻击力、生命值和移动速度提高，出现新敌人。",
+    "buff_note": "装载报废轮子进场，零件10→7。双白模鸟按单件效果合计攻速+100，额外掉落2件随机藏品，攻速未直接读表。战后共领3件藏品，不区分具体哪件来自白模鸟。悲伤的红按7件折算生命与攻击力各+56%，维什戴尔生命2360→3682与之吻合。微缩舞台模型和人偶之家初始费用合计+30，开局首读40。庇护提供高台屏障，军团护心镜加25%防御，演出用香水每秒回复1%最大生命。"
+  },
+  "note": "开局维什戴尔、酒神和冻河朝右。2杀手动开爆裂黎明。凯尔希·思衡托放左侧，机械师先在上路朝左，酒神放猫后撤机械师。下路第二次放猫，等猫消失后同格重部署机械师朝右。冻河二技能能让手动技能自动开启，未把自动开技算成手动指令。",
+  "timing": "击杀数取触控前后画面。时间从首条触控起算，包含慢放和选中面板时间。",
+  "steps": [
+    {
+      "n": 1,
+      "type": "deploy",
+      "operator": "维什戴尔",
+      "tile": [
+        2,
+        5
+      ],
+      "trigger": {
+        "kills": 0
+      },
+      "gestures": [
+        1,
+        2
+      ],
+      "frames": [
+        2,
+        3,
+        4
+      ],
+      "wall_offset_s": 0.0,
+      "direction": "right",
+      "min_dp": 27
+    },
+    {
+      "n": 2,
+      "type": "deploy",
+      "operator": "酒神",
+      "tile": [
+        2,
+        4
+      ],
+      "trigger": {
+        "kills": 1
+      },
+      "gestures": [
+        4,
+        5
+      ],
+      "frames": [
+        11,
+        12,
+        13,
+        14,
+        16
+      ],
+      "wall_offset_s": 9.711,
+      "direction": "right",
+      "min_dp": 19
+    },
+    {
+      "n": 3,
+      "type": "deploy",
+      "operator": "冻河",
+      "tile": [
+        3,
+        3
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        6,
+        7
+      ],
+      "frames": [
+        17,
+        18,
+        19
+      ],
+      "wall_offset_s": 15.363,
+      "direction": "right",
+      "min_dp": 20
+    },
+    {
+      "n": 4,
+      "type": "skill",
+      "operator": "维什戴尔",
+      "tile": [
+        2,
+        5
+      ],
+      "trigger": {
+        "kills": 2
+      },
+      "gestures": [
+        8,
+        9
+      ],
+      "frames": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "wall_offset_s": 19.535
+    },
+    {
+      "n": 5,
+      "type": "deploy",
+      "operator": "凯尔希·思衡托",
+      "tile": [
+        2,
+        2
+      ],
+      "trigger": {
+        "kills": 6
+      },
+      "gestures": [
+        11,
+        12
+      ],
+      "frames": [
+        33,
+        34,
+        35
+      ],
+      "wall_offset_s": 30.079,
+      "direction": "right",
+      "min_dp": 22
+    },
+    {
+      "n": 6,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        6,
+        3
+      ],
+      "trigger": {
+        "kills": 8
+      },
+      "gestures": [
+        13,
+        14
+      ],
+      "frames": [
+        45,
+        46,
+        47,
+        48,
+        50
+      ],
+      "wall_offset_s": 42.623,
+      "direction": "left",
+      "min_dp": 25
+    },
+    {
+      "n": 7,
+      "type": "summon",
+      "operator": "本能的召唤",
+      "tile": [
+        6,
+        7
+      ],
+      "trigger": {
+        "kills": 9
+      },
+      "gestures": [
+        15
+      ],
+      "frames": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "wall_offset_s": 50.047,
+      "owner": "酒神",
+      "placement": "single_drag",
+      "direction": "none",
+      "min_dp": 8
+    },
+    {
+      "n": 8,
+      "type": "retreat",
+      "operator": "机械师",
+      "tile": [
+        6,
+        3
+      ],
+      "trigger": {
+        "kills": 9
+      },
+      "gestures": [
+        16,
+        17,
+        18
+      ],
+      "frames": [
+        57,
+        58,
+        59,
+        60
+      ],
+      "wall_offset_s": 55.303
+    },
+    {
+      "n": 9,
+      "type": "summon",
+      "operator": "本能的召唤",
+      "tile": [
+        1,
+        4
+      ],
+      "trigger": {
+        "kills": 17
+      },
+      "gestures": [
+        22
+      ],
+      "frames": [
+        94,
+        95,
+        96,
+        97
+      ],
+      "wall_offset_s": 89.395,
+      "owner": "酒神",
+      "placement": "single_drag",
+      "direction": "none",
+      "min_dp": 8
+    },
+    {
+      "n": 10,
+      "type": "deploy",
+      "operator": "机械师",
+      "tile": [
+        1,
+        4
+      ],
+      "trigger": {
+        "kills": 19
+      },
+      "gestures": [
+        23,
+        24
+      ],
+      "frames": [
+        99,
+        100,
+        101,
+        102,
+        103
+      ],
+      "wall_offset_s": 95.695,
+      "vacated_by": "本能的召唤",
+      "direction": "right",
+      "min_dp": 37
+    }
+  ],
+  "observed_events": [
+    {
+      "operator": "机械师",
+      "frames": [
+        51,
+        55,
+        57
+      ],
+      "kind": "automatic_skill",
+      "note": "上路机械师在手动撤退前已自动开技。"
+    },
+    {
+      "operator": "凯尔希·思衡托",
+      "frames": [
+        35,
+        47,
+        86,
+        88
+      ],
+      "kind": "automatic_skill",
+      "note": "二技能自动开启，未手动停技。"
+    },
+    {
+      "operator": "维什戴尔",
+      "frames": [
+        72,
+        75,
+        82,
+        90,
+        92
+      ],
+      "kind": "automatic_skill",
+      "note": "第二次爆裂黎明区间没有手动开技触控。"
+    },
+    {
+      "operator": "魂灵之影",
+      "owner": "维什戴尔",
+      "kind": "automatic_summon",
+      "frames": [
+        4,
+        24,
+        87
+      ],
+      "note": "维什戴尔技能衍生，不是手动部署。"
+    }
+  ],
+  "speed_change": {
+    "gestures": [
+      3
+    ],
+    "frames": [
+      3,
+      4
+    ],
+    "speed": "2X"
+  },
+  "ui_actions": [
+    {
+      "gestures": [
+        10
+      ],
+      "frames": [
+        26,
+        27,
+        28,
+        31
+      ],
+      "reason": "查看褐果的积微成著，未将卡片拖到战场。"
+    },
+    {
+      "gestures": [
+        19,
+        20,
+        21
+      ],
+      "frames": [
+        85,
+        86,
+        87,
+        88
+      ],
+      "reason": "选中凯尔希·思衡托，保护性拒止显示STOP和6/10。随后点中魂灵之影并关闭面板，未点停技键，技能仍在继续。"
+    }
+  ]
+}

@@ -1,0 +1,1038 @@
+{
+"nodes": [
+{
+"id": "rogue_6_outbuff_1",
+"col": 1,
+"ord": 1,
+"name": "骨架",
+"cost": 1,
+"type": "NORMAL",
+"desc": "初始护盾值+1",
+"front": [],
+"next": [
+"rogue_6_outbuff_2",
+"rogue_6_outbuff_3"
+]
+},
+{
+"id": "rogue_6_outbuff_2",
+"col": 2,
+"ord": 1,
+"name": "子宫",
+"cost": 1,
+"type": "NORMAL",
+"desc": "源流样本获取效率+2%",
+"front": [
+"rogue_6_outbuff_1"
+],
+"next": [
+"rogue_6_outbuff_4",
+"rogue_6_outbuff_5"
+]
+},
+{
+"id": "rogue_6_outbuff_3",
+"col": 2,
+"ord": 2,
+"name": "脑",
+"cost": 1,
+"type": "NORMAL",
+"desc": "战斗获取指挥经验+10%",
+"front": [
+"rogue_6_outbuff_1"
+],
+"next": [
+"rogue_6_outbuff_5",
+"rogue_6_outbuff_6"
+]
+},
+{
+"id": "rogue_6_outbuff_4",
+"col": 3,
+"ord": 1,
+"name": "皮",
+"cost": 1,
+"type": "NORMAL",
+"desc": "我方单位防御力+2%",
+"front": [
+"rogue_6_outbuff_2"
+],
+"next": [
+"rogue_6_outbuff_7"
+]
+},
+{
+"id": "rogue_6_outbuff_5",
+"col": 3,
+"ord": 2,
+"name": "心脏",
+"cost": 1,
+"type": "NORMAL",
+"desc": "我方单位生命值+5%",
+"front": [
+"rogue_6_outbuff_2",
+"rogue_6_outbuff_3"
+],
+"next": [
+"rogue_6_outbuff_8"
+]
+},
+{
+"id": "rogue_6_outbuff_6",
+"col": 3,
+"ord": 3,
+"name": "爪",
+"cost": 1,
+"type": "NORMAL",
+"desc": "我方单位攻击力+2%",
+"front": [
+"rogue_6_outbuff_3"
+],
+"next": [
+"rogue_6_outbuff_9"
+]
+},
+{
+"id": "rogue_6_outbuff_7",
+"col": 4,
+"ord": 1,
+"name": "育儿袋",
+"cost": 1,
+"type": "KEY",
+"desc": "探险中会出现“误入奇境”节点",
+"front": [
+"rogue_6_outbuff_4"
+],
+"next": [
+"rogue_6_outbuff_10"
+]
+},
+{
+"id": "rogue_6_outbuff_8",
+"col": 4,
+"ord": 2,
+"name": "声带",
+"cost": 1,
+"type": "KEY",
+"desc": "“失与得”出现额外选项（可以交换零件）",
+"front": [
+"rogue_6_outbuff_5"
+],
+"next": [
+"rogue_6_outbuff_10",
+"rogue_6_outbuff_11"
+]
+},
+{
+"id": "rogue_6_outbuff_9",
+"col": 4,
+"ord": 3,
+"name": "眼睛",
+"cost": 1,
+"type": "KEY",
+"desc": "探险中会出现“先行一步”节点",
+"front": [
+"rogue_6_outbuff_6"
+],
+"next": [
+"rogue_6_outbuff_11"
+]
+},
+{
+"id": "rogue_6_outbuff_10",
+"col": 5,
+"ord": 1,
+"name": "脊髓",
+"cost": 2,
+"type": "KEY",
+"desc": "“诡意行商”与“秘境行商”节点可刷新商品",
+"front": [
+"rogue_6_outbuff_7",
+"rogue_6_outbuff_8"
+],
+"next": [
+"rogue_6_difficulty_1"
+]
+},
+{
+"id": "rogue_6_outbuff_11",
+"col": 5,
+"ord": 2,
+"name": "额叶",
+"cost": 2,
+"type": "KEY",
+"desc": "“诡意行商”节点可以出售零件",
+"front": [
+"rogue_6_outbuff_8",
+"rogue_6_outbuff_9"
+],
+"next": [
+"rogue_6_difficulty_1"
+]
+},
+{
+"id": "rogue_6_difficulty_1",
+"col": 6,
+"ord": 1,
+"name": "分裂",
+"cost": 0,
+"type": "DIFFICULTY",
+"desc": "“指挥分队”效果提升; 源流样本获取效率+2%; “羽瞰点”揭露的视野范围变大",
+"front": [
+"rogue_6_outbuff_10",
+"rogue_6_outbuff_11"
+],
+"next": [
+"rogue_6_outbuff_12",
+"rogue_6_outbuff_13",
+"rogue_6_outbuff_14"
+]
+},
+{
+"id": "rogue_6_outbuff_12",
+"col": 7,
+"ord": 1,
+"name": "骨架",
+"cost": 1,
+"type": "NORMAL",
+"desc": "初始护盾值+1",
+"front": [
+"rogue_6_difficulty_1"
+],
+"next": [
+"rogue_6_outbuff_15"
+]
+},
+{
+"id": "rogue_6_outbuff_13",
+"col": 7,
+"ord": 2,
+"name": "子宫",
+"cost": 1,
+"type": "NORMAL",
+"desc": "源流样本获取效率+2%",
+"front": [
+"rogue_6_difficulty_1"
+],
+"next": [
+"rogue_6_outbuff_16"
+]
+},
+{
+"id": "rogue_6_outbuff_14",
+"col": 7,
+"ord": 3,
+"name": "壳",
+"cost": 1,
+"type": "NORMAL",
+"desc": "初始源石锭+2",
+"front": [
+"rogue_6_difficulty_1"
+],
+"next": [
+"rogue_6_outbuff_17"
+]
+},
+{
+"id": "rogue_6_outbuff_15",
+"col": 8,
+"ord": 1,
+"name": "羽毛",
+"cost": 2,
+"type": "KEY",
+"desc": "解锁“文明开化分队”",
+"front": [
+"rogue_6_outbuff_12"
+],
+"next": [
+"rogue_6_outbuff_18"
+]
+},
+{
+"id": "rogue_6_outbuff_16",
+"col": 8,
+"ord": 2,
+"name": "鳃",
+"cost": 2,
+"type": "KEY",
+"desc": "解锁“多边贸易分队”",
+"front": [
+"rogue_6_outbuff_13"
+],
+"next": [
+"rogue_6_outbuff_19"
+]
+},
+{
+"id": "rogue_6_outbuff_17",
+"col": 8,
+"ord": 3,
+"name": "蹄",
+"cost": 2,
+"type": "KEY",
+"desc": "解锁“开拓者分队”",
+"front": [
+"rogue_6_outbuff_14"
+],
+"next": [
+"rogue_6_outbuff_20"
+]
+},
+{
+"id": "rogue_6_outbuff_18",
+"col": 9,
+"ord": 1,
+"name": "皮",
+"cost": 1,
+"type": "NORMAL",
+"desc": "我方单位防御力+2%",
+"front": [
+"rogue_6_outbuff_15"
+],
+"next": [
+"rogue_6_outbuff_21"
+]
+},
+{
+"id": "rogue_6_outbuff_19",
+"col": 9,
+"ord": 2,
+"name": "心脏",
+"cost": 1,
+"type": "NORMAL",
+"desc": "我方单位生命值+5%",
+"front": [
+"rogue_6_outbuff_16"
+],
+"next": [
+"rogue_6_outbuff_21",
+"rogue_6_outbuff_22"
+]
+},
+{
+"id": "rogue_6_outbuff_20",
+"col": 9,
+"ord": 3,
+"name": "爪",
+"cost": 1,
+"type": "NORMAL",
+"desc": "我方单位攻击力+2%",
+"front": [
+"rogue_6_outbuff_17"
+],
+"next": [
+"rogue_6_outbuff_22"
+]
+},
+{
+"id": "rogue_6_outbuff_21",
+"col": 10,
+"ord": 1,
+"name": "瘤胃",
+"cost": 3,
+"type": "KEY",
+"desc": "每次通过结局后，前瞻性投资系统源石锭余额+5",
+"front": [
+"rogue_6_outbuff_18",
+"rogue_6_outbuff_19"
+],
+"next": [
+"rogue_6_outbuff_23"
+]
+},
+{
+"id": "rogue_6_outbuff_22",
+"col": 10,
+"ord": 2,
+"name": "前肢",
+"cost": 3,
+"type": "KEY",
+"desc": "可携带干员数+1",
+"front": [
+"rogue_6_outbuff_19",
+"rogue_6_outbuff_20"
+],
+"next": [
+"rogue_6_outbuff_24"
+]
+},
+{
+"id": "rogue_6_outbuff_23",
+"col": 11,
+"ord": 1,
+"name": "毛皮",
+"cost": 2,
+"type": "NORMAL",
+"desc": "我方单位防御力+4%",
+"front": [
+"rogue_6_outbuff_21"
+],
+"next": [
+"rogue_6_outbuff_25"
+]
+},
+{
+"id": "rogue_6_outbuff_24",
+"col": 11,
+"ord": 2,
+"name": "利爪",
+"cost": 2,
+"type": "NORMAL",
+"desc": "我方单位攻击力+4%",
+"front": [
+"rogue_6_outbuff_22"
+],
+"next": [
+"rogue_6_outbuff_25"
+]
+},
+{
+"id": "rogue_6_outbuff_25",
+"col": 12,
+"ord": 1,
+"name": "颊囊",
+"cost": 3,
+"type": "KEY",
+"desc": "初始额外获得1个“种子”零件",
+"front": [
+"rogue_6_outbuff_23",
+"rogue_6_outbuff_24"
+],
+"next": [
+"rogue_6_difficulty_2"
+]
+},
+{
+"id": "rogue_6_difficulty_2",
+"col": 13,
+"ord": 1,
+"name": "卵生",
+"cost": 0,
+"type": "DIFFICULTY",
+"desc": "“后勤分队”效果提升; 源流样本获取效率+2%; “诡意行商”中会额外出售两个商品",
+"front": [
+"rogue_6_outbuff_25"
+],
+"next": [
+"rogue_6_outbuff_26",
+"rogue_6_outbuff_27"
+]
+},
+{
+"id": "rogue_6_outbuff_26",
+"col": 14,
+"ord": 1,
+"name": "子宫",
+"cost": 2,
+"type": "NORMAL",
+"desc": "源流样本获取效率+2%",
+"front": [
+"rogue_6_difficulty_2"
+],
+"next": [
+"rogue_6_outbuff_28",
+"rogue_6_outbuff_29"
+]
+},
+{
+"id": "rogue_6_outbuff_27",
+"col": 14,
+"ord": 2,
+"name": "脑",
+"cost": 2,
+"type": "NORMAL",
+"desc": "战斗获取指挥经验+10%",
+"front": [
+"rogue_6_difficulty_2"
+],
+"next": [
+"rogue_6_outbuff_29",
+"rogue_6_outbuff_30"
+]
+},
+{
+"id": "rogue_6_outbuff_28",
+"col": 15,
+"ord": 1,
+"name": "皮",
+"cost": 2,
+"type": "NORMAL",
+"desc": "我方单位防御力+2%",
+"front": [
+"rogue_6_outbuff_26"
+],
+"next": [
+"rogue_6_outbuff_31"
+]
+},
+{
+"id": "rogue_6_outbuff_29",
+"col": 15,
+"ord": 2,
+"name": "心脏",
+"cost": 2,
+"type": "NORMAL",
+"desc": "我方单位生命值+5%",
+"front": [
+"rogue_6_outbuff_26",
+"rogue_6_outbuff_27"
+],
+"next": [
+"rogue_6_outbuff_32"
+]
+},
+{
+"id": "rogue_6_outbuff_30",
+"col": 15,
+"ord": 3,
+"name": "爪",
+"cost": 2,
+"type": "NORMAL",
+"desc": "我方单位攻击力+2%",
+"front": [
+"rogue_6_outbuff_27"
+],
+"next": [
+"rogue_6_outbuff_33"
+]
+},
+{
+"id": "rogue_6_outbuff_31",
+"col": 16,
+"ord": 1,
+"name": "血液",
+"cost": 3,
+"type": "KEY",
+"desc": "进入“安全的角落”时回复3点目标生命值",
+"front": [
+"rogue_6_outbuff_28"
+],
+"next": [
+"rogue_6_outbuff_34"
+]
+},
+{
+"id": "rogue_6_outbuff_32",
+"col": 16,
+"ord": 2,
+"name": "手掌",
+"cost": 3,
+"type": "KEY",
+"desc": "“失与得”节点可交换次数+1",
+"front": [
+"rogue_6_outbuff_29"
+],
+"next": [
+"rogue_6_outbuff_34"
+]
+},
+{
+"id": "rogue_6_outbuff_33",
+"col": 16,
+"ord": 3,
+"name": "喙",
+"cost": 3,
+"type": "KEY",
+"desc": "“先行一步”归来时额外获得随机加工品",
+"front": [
+"rogue_6_outbuff_30"
+],
+"next": [
+"rogue_6_outbuff_34"
+]
+},
+{
+"id": "rogue_6_outbuff_34",
+"col": 17,
+"ord": 1,
+"name": "壳",
+"cost": 3,
+"type": "NORMAL",
+"desc": "初始源石锭+2",
+"front": [
+"rogue_6_outbuff_31",
+"rogue_6_outbuff_32",
+"rogue_6_outbuff_33"
+],
+"next": [
+"rogue_6_outbuff_35",
+"rogue_6_outbuff_36",
+"rogue_6_outbuff_37"
+]
+},
+{
+"id": "rogue_6_outbuff_35",
+"col": 18,
+"ord": 1,
+"name": "颊囊",
+"cost": 4,
+"type": "KEY",
+"desc": "初始额外获得1个“种子”零件",
+"front": [
+"rogue_6_outbuff_34"
+],
+"next": [
+"rogue_6_outbuff_38"
+]
+},
+{
+"id": "rogue_6_outbuff_36",
+"col": 18,
+"ord": 2,
+"name": "牙齿",
+"cost": 4,
+"type": "KEY",
+"desc": "战斗获得零件时额外增加1个可选项",
+"front": [
+"rogue_6_outbuff_34"
+],
+"next": [
+"rogue_6_outbuff_39"
+]
+},
+{
+"id": "rogue_6_outbuff_37",
+"col": 18,
+"ord": 3,
+"name": "翅膀",
+"cost": 4,
+"type": "KEY",
+"desc": "进入第一层时，行动力+1",
+"front": [
+"rogue_6_outbuff_34"
+],
+"next": [
+"rogue_6_outbuff_40"
+]
+},
+{
+"id": "rogue_6_outbuff_38",
+"col": 19,
+"ord": 1,
+"name": "毛皮",
+"cost": 3,
+"type": "NORMAL",
+"desc": "我方单位防御力+4%",
+"front": [
+"rogue_6_outbuff_35"
+],
+"next": [
+"rogue_6_difficulty_3"
+]
+},
+{
+"id": "rogue_6_outbuff_39",
+"col": 19,
+"ord": 2,
+"name": "心脏",
+"cost": 3,
+"type": "NORMAL",
+"desc": "我方单位生命值+5%",
+"front": [
+"rogue_6_outbuff_36"
+],
+"next": [
+"rogue_6_difficulty_3"
+]
+},
+{
+"id": "rogue_6_outbuff_40",
+"col": 19,
+"ord": 3,
+"name": "利爪",
+"cost": 3,
+"type": "NORMAL",
+"desc": "我方单位攻击力+4%",
+"front": [
+"rogue_6_outbuff_37"
+],
+"next": [
+"rogue_6_difficulty_3"
+]
+},
+{
+"id": "rogue_6_difficulty_3",
+"col": 20,
+"ord": 1,
+"name": "胎生",
+"cost": 0,
+"type": "DIFFICULTY",
+"desc": "“矛头分队”效果提升; 源流样本获取效率+2%; 通过“险路尽头”或“险路小径”进入下一区域后目标生命上限+2",
+"front": [
+"rogue_6_outbuff_38",
+"rogue_6_outbuff_39",
+"rogue_6_outbuff_40"
+],
+"next": [
+"rogue_6_outbuff_41",
+"rogue_6_outbuff_42"
+]
+},
+{
+"id": "rogue_6_outbuff_41",
+"col": 21,
+"ord": 1,
+"name": "甲壳",
+"cost": 3,
+"type": "NORMAL",
+"desc": "初始源石锭+4",
+"front": [
+"rogue_6_difficulty_3"
+],
+"next": [
+"rogue_6_outbuff_43",
+"rogue_6_outbuff_44"
+]
+},
+{
+"id": "rogue_6_outbuff_42",
+"col": 21,
+"ord": 2,
+"name": "脑",
+"cost": 3,
+"type": "NORMAL",
+"desc": "战斗获取指挥经验+10%",
+"front": [
+"rogue_6_difficulty_3"
+],
+"next": [
+"rogue_6_outbuff_44",
+"rogue_6_outbuff_45"
+]
+},
+{
+"id": "rogue_6_outbuff_43",
+"col": 22,
+"ord": 1,
+"name": "顶冠",
+"cost": 5,
+"type": "KEY",
+"desc": "“文明开化分队”效果提升",
+"front": [
+"rogue_6_outbuff_41"
+],
+"next": [
+"rogue_6_outbuff_46"
+]
+},
+{
+"id": "rogue_6_outbuff_44",
+"col": 22,
+"ord": 2,
+"name": "鳍",
+"cost": 5,
+"type": "KEY",
+"desc": "“多边贸易分队”效果提升",
+"front": [
+"rogue_6_outbuff_41",
+"rogue_6_outbuff_42"
+],
+"next": [
+"rogue_6_outbuff_47"
+]
+},
+{
+"id": "rogue_6_outbuff_45",
+"col": 22,
+"ord": 3,
+"name": "角",
+"cost": 5,
+"type": "KEY",
+"desc": "“开拓者分队”效果提升",
+"front": [
+"rogue_6_outbuff_42"
+],
+"next": [
+"rogue_6_outbuff_48"
+]
+},
+{
+"id": "rogue_6_outbuff_46",
+"col": 23,
+"ord": 1,
+"name": "皮",
+"cost": 3,
+"type": "NORMAL",
+"desc": "我方单位防御力+2%",
+"front": [
+"rogue_6_outbuff_43"
+],
+"next": [
+"rogue_6_outbuff_49",
+"rogue_6_outbuff_50"
+]
+},
+{
+"id": "rogue_6_outbuff_47",
+"col": 23,
+"ord": 2,
+"name": "心脏",
+"cost": 3,
+"type": "NORMAL",
+"desc": "我方单位生命值+5%",
+"front": [
+"rogue_6_outbuff_44"
+],
+"next": [
+"rogue_6_outbuff_50"
+]
+},
+{
+"id": "rogue_6_outbuff_48",
+"col": 23,
+"ord": 3,
+"name": "爪",
+"cost": 3,
+"type": "NORMAL",
+"desc": "我方单位攻击力+2%",
+"front": [
+"rogue_6_outbuff_45"
+],
+"next": [
+"rogue_6_outbuff_50",
+"rogue_6_outbuff_51"
+]
+},
+{
+"id": "rogue_6_outbuff_49",
+"col": 24,
+"ord": 1,
+"name": "毛皮",
+"cost": 3,
+"type": "NORMAL",
+"desc": "我方单位防御力+4%",
+"front": [
+"rogue_6_outbuff_46"
+],
+"next": [
+"rogue_6_outbuff_52"
+]
+},
+{
+"id": "rogue_6_outbuff_50",
+"col": 24,
+"ord": 2,
+"name": "信息素",
+"cost": 5,
+"type": "KEY",
+"desc": "可部署人数+1",
+"front": [
+"rogue_6_outbuff_46",
+"rogue_6_outbuff_47",
+"rogue_6_outbuff_48"
+],
+"next": [
+"rogue_6_outbuff_53"
+]
+},
+{
+"id": "rogue_6_outbuff_51",
+"col": 24,
+"ord": 3,
+"name": "利爪",
+"cost": 3,
+"type": "NORMAL",
+"desc": "我方单位攻击力+4%",
+"front": [
+"rogue_6_outbuff_48"
+],
+"next": [
+"rogue_6_outbuff_54"
+]
+},
+{
+"id": "rogue_6_outbuff_52",
+"col": 25,
+"ord": 1,
+"name": "子宫",
+"cost": 3,
+"type": "NORMAL",
+"desc": "源流样本获取效率+2%",
+"front": [
+"rogue_6_outbuff_49"
+],
+"next": [
+"rogue_6_outbuff_55"
+]
+},
+{
+"id": "rogue_6_outbuff_53",
+"col": 25,
+"ord": 2,
+"name": "甲壳",
+"cost": 3,
+"type": "NORMAL",
+"desc": "初始源石锭+4",
+"front": [
+"rogue_6_outbuff_50"
+],
+"next": [
+"rogue_6_outbuff_56"
+]
+},
+{
+"id": "rogue_6_outbuff_54",
+"col": 25,
+"ord": 3,
+"name": "子宫",
+"cost": 3,
+"type": "NORMAL",
+"desc": "源流样本获取效率+2%",
+"front": [
+"rogue_6_outbuff_51"
+],
+"next": [
+"rogue_6_outbuff_57"
+]
+},
+{
+"id": "rogue_6_outbuff_55",
+"col": 26,
+"ord": 1,
+"name": "鸣管",
+"cost": 3,
+"type": "KEY",
+"desc": "“文明开化分队”消除理想源时额外获得2个随机收藏品，通过追猎进入下一区域时触发实托邦概率增加",
+"front": [
+"rogue_6_outbuff_52"
+],
+"next": [
+"rogue_6_outbuff_58"
+]
+},
+{
+"id": "rogue_6_outbuff_56",
+"col": 26,
+"ord": 2,
+"name": "鳔",
+"cost": 3,
+"type": "KEY",
+"desc": "“多边贸易分队”初始携带3个枯苔藓球",
+"front": [
+"rogue_6_outbuff_53"
+],
+"next": [
+"rogue_6_outbuff_58"
+]
+},
+{
+"id": "rogue_6_outbuff_57",
+"col": 26,
+"ord": 3,
+"name": "睑板",
+"cost": 3,
+"type": "KEY",
+"desc": "“开拓者分队”初始携带的加工品更加稀有且额外携带1个旅行绒",
+"front": [
+"rogue_6_outbuff_54"
+],
+"next": [
+"rogue_6_outbuff_58"
+]
+},
+{
+"id": "rogue_6_outbuff_58",
+"col": 27,
+"ord": 1,
+"name": "瘤胃",
+"cost": 3,
+"type": "KEY",
+"desc": "每次通过结局后，前瞻性投资系统源石锭余额+5",
+"front": [
+"rogue_6_outbuff_55",
+"rogue_6_outbuff_56",
+"rogue_6_outbuff_57"
+],
+"next": [
+"rogue_6_outbuff_59",
+"rogue_6_outbuff_60",
+"rogue_6_outbuff_61"
+]
+},
+{
+"id": "rogue_6_outbuff_59",
+"col": 28,
+"ord": 1,
+"name": "血管",
+"cost": 3,
+"type": "KEY",
+"desc": "“安全的角落”节点可使用留存的券招募干员",
+"front": [
+"rogue_6_outbuff_58"
+],
+"next": [
+"rogue_6_outbuff_62"
+]
+},
+{
+"id": "rogue_6_outbuff_60",
+"col": 28,
+"ord": 2,
+"name": "舌",
+"cost": 3,
+"type": "KEY",
+"desc": "“应急助力”节点出现打折栏位",
+"front": [
+"rogue_6_outbuff_58"
+],
+"next": [
+"rogue_6_outbuff_63"
+]
+},
+{
+"id": "rogue_6_outbuff_61",
+"col": 28,
+"ord": 3,
+"name": "食道",
+"cost": 3,
+"type": "KEY",
+"desc": "培育种子获得襁褓生灵时，源石锭+2",
+"front": [
+"rogue_6_outbuff_58"
+],
+"next": [
+"rogue_6_outbuff_64"
+]
+},
+{
+"id": "rogue_6_outbuff_62",
+"col": 29,
+"ord": 1,
+"name": "瘤胃",
+"cost": 3,
+"type": "KEY",
+"desc": "每次通过结局后，前瞻性投资系统源石锭余额+5",
+"front": [
+"rogue_6_outbuff_59"
+],
+"next": []
+},
+{
+"id": "rogue_6_outbuff_63",
+"col": 29,
+"ord": 2,
+"name": "瘤胃",
+"cost": 3,
+"type": "KEY",
+"desc": "每次通过结局后，前瞻性投资系统源石锭余额+5",
+"front": [
+"rogue_6_outbuff_60"
+],
+"next": []
+},
+{
+"id": "rogue_6_outbuff_64",
+"col": 29,
+"ord": 3,
+"name": "瘤胃",
+"cost": 3,
+"type": "KEY",
+"desc": "每次通过结局后，前瞻性投资系统源石锭余额+5",
+"front": [
+"rogue_6_outbuff_61"
+],
+"next": []
+}
+],
+"cols": 29
+}
