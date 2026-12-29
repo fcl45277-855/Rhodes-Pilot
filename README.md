@@ -161,7 +161,7 @@ flowchart LR
     O --> A
 ```
 
-用 `python -X utf8 check.py` 跑离线测试。Windows 下加 `--ui` 可以连桌面窗口一起测，测试时窗口保持隐藏。
+首次测试请在当前 Python 环境运行 `python -m pip install -r requirements.txt` 安装识别依赖。用 `python -X utf8 check.py` 跑离线测试。Windows 下加 `--ui` 可以连桌面窗口一起测，测试时窗口保持隐藏。
 
 ## 发布与隐私
 
