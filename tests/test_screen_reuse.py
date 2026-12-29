@@ -102,6 +102,25 @@ class FrameReuse(TestCase):
             self.assertEqual(len(list((Path(td)/"atlas").glob("*.jpg"))), 1)
 
 
+class OperatorMetadata(TestCase):
+    def test_one_read_for_roster_and_rarity_with_older_resource(self):
+        import json
+        with tempfile.TemporaryDirectory() as td:
+            e = NS(cfg={"maa_resource": [td]})
+            data = {"chars": {"op": dict(name="机械师", profession="SUPPORT", rarity=6),
+                              "summon": dict(name="结构性原理", profession="TOKEN", rarity=1)}}
+            (Path(td)/"battle_data.json").write_text(json.dumps(data), encoding="utf8")
+            with patch.object(arkinfo.json, "load", wraps=json.load) as load:
+                self.assertIn("结构性原理", arkinfo.oper_names(e))
+                self.assertNotIn("结构性原理", arkinfo.oper_names_real(e))
+                self.assertEqual(arkinfo.oper_rarity(e)["莫菲丝"], 6)
+                labels = [dict(t="莫菲丝",x=601,y=309,w=68,h=21,s=.99)]
+                self.assertEqual(arkinfo._squad_cards(e, labels)[0][0][0], "莫菲丝")
+                self.assertEqual(arkinfo._squad_cards(e, [])[0], [])
+                self.assertEqual(load.call_count, 1)
+            self.assertFalse(arkinfo.oper_names(NS(cfg={})))
+
+
 class ScoutHandoff(TestCase):
     def test_only_visible_cells_at_the_same_positions_confirm_the_camera(self):
         cells = [dict(ij=(i,j), x=700+100*i, y=200+100*j, label="作战")

@@ -5514,22 +5514,50 @@ def forward_extra(e, frame, words, ok=None):
     return seg
 
 
-_OPER_NAMES = None
+# The 6.22.0 archive predates these three verified CN operator records.
+# Only fill missing metadata. No recruitment, roster or promotion is inferred.
+_CARD_SUPPLEMENT = {"莫菲丝": 6, "罗兰": 5, "初旬": 5}
+
+
+@lru_cache(maxsize=4)
+def _card_index(roots):
+    """Read each resource once for aliases, playable operators and star counts."""
+    names, playable, stars = set(), set(), {}
+    classes = {"PIONEER", "WARRIOR", "TANK", "SNIPER", "CASTER", "MEDIC", "SUPPORT", "SPECIAL"}
+    for root in roots:
+        try:
+            with open(os.path.join(root, "battle_data.json"), encoding="utf-8") as f:
+                records = json.load(f).get("chars", {})
+        except (OSError, ValueError):
+            continue
+        for row in records.values():
+            name = row.get("name")
+            if not name:
+                continue
+            names.add(name)
+            if row.get("profession") in classes:
+                playable.add(name)
+            if row.get("rarity"):
+                try:
+                    stars.setdefault(name, int(row["rarity"]))
+                except (ValueError, TypeError):
+                    pass
+    if playable:
+        for name, count in _CARD_SUPPLEMENT.items():
+            if name not in names:
+                names.add(name)
+                playable.add(name)
+                stars[name] = count
+    return names, playable or names.copy(), stars
+
+
+def _operator_tables(e):
+    return _card_index(tuple(e.cfg.get("maa_resource") or ()))
 
 
 def oper_names(e):
-    """All operator names from MAA's battle_data.json (cached)."""
-    global _OPER_NAMES
-    if _OPER_NAMES is None:
-        names = set()
-        for root in e.cfg.get("maa_resource") or []:
-            try:
-                with open(os.path.join(root, "battle_data.json"), encoding="utf-8") as f:
-                    names |= {v.get("name") for v in json.load(f).get("chars", {}).values() if v.get("name")}
-            except (OSError, ValueError):
-                continue
-        _OPER_NAMES = names
-    return _OPER_NAMES
+    """All names, including deployables."""
+    return _operator_tables(e)[0]
 
 
 def fix_latin_oper(e, t):
@@ -6341,7 +6369,6 @@ def info_rogue_recruit(e, frame, words):
     return _rogue_recruit_cards(e, frame, words, hope, cap)
 
 
-_OPER_RARITY = None
 _CIRCLED = {c: i + 1 for i, c in enumerate("①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳")}
 _CIRCLED.update({c: i + 1 for i, c in enumerate("⑴⑵⑶⑷⑸⑹⑺⑻⑼")})
 RECRUIT_PANEL_X = 356        # the detail panel on the left covers everything left of this
@@ -6349,42 +6376,17 @@ RECRUIT_LV_OFF = (-188, 44)  # the level circle (LV + number) from the middle of
 RECRUIT_STAR = {6: "红", 5: "金", 4: "紫", 3: "蓝"}
 
 
-_OPER_REAL = None
 
 
 def oper_names_real(e):
     """Operators proper (the eight classes): what a name on a card / panel / list can be.  oper_names() also holds
     every summon, trap and device of the game ("“斩”", "12面骰子" ...), which must not attract a misread name."""
-    global _OPER_REAL
-    if _OPER_REAL is None:
-        out = set()
-        for root in e.cfg.get("maa_resource") or []:
-            try:
-                with open(os.path.join(root, "battle_data.json"), encoding="utf-8") as f:
-                    for v in json.load(f).get("chars", {}).values():
-                        if v.get("name") and v.get("profession") in ("PIONEER", "WARRIOR", "TANK", "SNIPER", "CASTER", "MEDIC", "SUPPORT", "SPECIAL"):
-                            out.add(v["name"])
-            except (OSError, ValueError):
-                continue
-        _OPER_REAL = out or set(oper_names(e))
-    return _OPER_REAL
+    return _operator_tables(e)[1]
 
 
 def oper_rarity(e):
     """{operator name: stars 1-6} from MAA's battle_data.json (cached)."""
-    global _OPER_RARITY
-    if _OPER_RARITY is None:
-        out = {}
-        for root in e.cfg.get("maa_resource") or []:
-            try:
-                with open(os.path.join(root, "battle_data.json"), encoding="utf-8") as f:
-                    for v in json.load(f).get("chars", {}).values():
-                        if v.get("name") and v.get("rarity"):
-                            out.setdefault(v["name"], int(v["rarity"]))
-            except (OSError, ValueError):
-                continue
-        _OPER_RARITY = out
-    return _OPER_RARITY
+    return _operator_tables(e)[2]
 
 
 def recruit_level(text):
